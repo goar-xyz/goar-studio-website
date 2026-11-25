@@ -633,7 +633,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             author: 'AI Assistant',
             reason: 'Clarify local-first encryption guarantee',
             original: 'API keys are stored on the phone for convenience.',
-            revised: 'API keys, SSH secrets, and vault profiles are encrypted on-device via Android Keystore-backed EncryptedSharedPreferences.',
+            revised: 'API keys, OAuth tokens, and SSH secrets are encrypted on-device via Android Keystore-backed EncryptedSharedPreferences.',
             status: 'pending' // pending | accepted | rejected
           }
         ],
@@ -1603,8 +1603,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         centerHtml = `
           <div class="g-welcome-monolith">
             <div class="g-welcome-logo-stage">
-              <img src="assets/ic_goar_mark.png?v=3.0.1" alt="Goar Studio" width="90" height="90" class="goar-mark-img goar-mark-dark-only"/>
-              <img src="assets/ic_goar_mark_black.png?v=3.0.1" alt="Goar Studio" width="90" height="90" class="goar-mark-img goar-mark-light-only"/>
+              <img src="assets/ic_goar_mark.png?v=4.0.0" alt="Goar Studio" width="90" height="90" class="goar-mark-img goar-mark-dark-only"/>
+              <img src="assets/ic_goar_mark_black.png?v=4.0.0" alt="Goar Studio" width="90" height="90" class="goar-mark-img goar-mark-light-only"/>
             </div>
             <div class="g-welcome-hairline"></div>
             <p class="g-welcome-quote">It all starts with an idea.</p>
@@ -1964,7 +1964,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           ${s.drawerToolsExpanded ? `
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="browser">
               ${dIcon('ic_nav_browser', '--m-drw-browser')}
-              <div><div style="font-weight:600">Studio Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">SmartCookieWeb shield &amp; live DevTools</div></div>
+              <div><div style="font-weight:600">Studio Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">Private tracker shield &amp; live DevTools</div></div>
             </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
               ${dIcon('ic_nav_files', '--m-drw-files')}
@@ -1997,8 +1997,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         <div class="g-drawer-overlay">
           <div class="g-drawer-sheet">
             <div class="g-drawer-header">
-              <img src="assets/ic_goar_mark.png?v=3.0.1" alt="" width="22" height="22" class="goar-mark-img goar-mark-dark-only"/>
-              <img src="assets/ic_goar_mark_black.png?v=3.0.1" alt="" width="22" height="22" class="goar-mark-img goar-mark-light-only"/>
+              <img src="assets/ic_goar_mark.png?v=4.0.0" alt="" width="22" height="22" class="goar-mark-img goar-mark-dark-only"/>
+              <img src="assets/ic_goar_mark_black.png?v=4.0.0" alt="" width="22" height="22" class="goar-mark-img goar-mark-light-only"/>
               <span class="g-drawer-header-title">Goar</span>
               <button class="g-drawer-close-btn" data-action="drawer-nav" data-dest="new-chat" aria-label="New chat" title="New chat">
                 ${I('edit', 18, 'var(--icon-chrome)')}
@@ -2360,8 +2360,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           <div class="g-scroll-body" style="gap:10px">
             <div style="border-radius:16px;background:var(--surface-container);border:1px solid var(--outline-variant);padding:16px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-                <img src="assets/ic_goar_mark.png?v=3.0.1" width="22" height="22" class="goar-mark-img goar-mark-dark-only"/>
-                <img src="assets/ic_goar_mark_black.png?v=3.0.1" width="22" height="22" class="goar-mark-img goar-mark-light-only"/>
+                <img src="assets/ic_goar_mark.png?v=4.0.0" width="22" height="22" class="goar-mark-img goar-mark-dark-only"/>
+                <img src="assets/ic_goar_mark_black.png?v=4.0.0" width="22" height="22" class="goar-mark-img goar-mark-light-only"/>
                 <strong style="font-size:14px">${esc(s.browserLoadedUrl)}</strong>
               </div>
               <div style="font-size:13px;color:var(--on-surface-variant);line-height:1.5">
@@ -2371,8 +2371,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           </div>
         ` : `
           <div class="g-browser-home">
-            <img src="assets/ic_goar_mark.png?v=3.0.1" width="52" height="52" class="goar-mark-img goar-mark-dark-only"/>
-            <img src="assets/ic_goar_mark_black.png?v=3.0.1" width="52" height="52" class="goar-mark-img goar-mark-light-only"/>
+            <img src="assets/ic_goar_mark.png?v=4.0.0" width="52" height="52" class="goar-mark-img goar-mark-dark-only"/>
+            <img src="assets/ic_goar_mark_black.png?v=4.0.0" width="52" height="52" class="goar-mark-img goar-mark-light-only"/>
             <div style="font-size:21px;font-weight:600;margin-top:12px">Browser</div>
             <div style="font-size:13px;color:var(--on-surface-variant);margin:4px 0 16px">Enter a URL or search query to start browsing</div>
             <div class="g-chip-scroll" style="margin-bottom:14px">
@@ -2750,7 +2750,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               : '<strong>Autonomous Browser:</strong> Inspecting live DOM &amp; verifying deployment headers on <code>goarxyz.com</code>.'}
           </div>
           <div class="g-pip-foot">
-            <span style="font-size:10px;font-family:var(--font-mono);color:var(--on-surface-variant)">SmartCookieWeb</span>
+            <span style="font-size:10px;font-family:var(--font-mono);color:var(--on-surface-variant)">Studio Browser</span>
             <button class="g-hero-mini-btn" style="padding:3px 9px;font-size:10.5px" data-action="pip-takeover">${s.pipTakeover ? 'Hand Back' : 'Take Over'}</button>
           </div>
         </div>
@@ -2953,8 +2953,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         <div class="g-scroll-body" style="padding-top:4px;gap:14px">
           <div style="display:flex;flex-direction:column;align-items:center;padding:8px 0">
             <div style="width:84px;height:84px;border-radius:50%;background:var(--surface-high);display:flex;align-items:center;justify-content:center">
-              <img src="assets/ic_goar_mark.png?v=3.0.1" width="52" height="52" class="goar-mark-img goar-mark-dark-only"/>
-              <img src="assets/ic_goar_mark_black.png?v=3.0.1" width="52" height="52" class="goar-mark-img goar-mark-light-only"/>
+              <img src="assets/ic_goar_mark.png?v=4.0.0" width="52" height="52" class="goar-mark-img goar-mark-dark-only"/>
+              <img src="assets/ic_goar_mark_black.png?v=4.0.0" width="52" height="52" class="goar-mark-img goar-mark-light-only"/>
             </div>
             <div style="font-size:19px;font-weight:700;margin-top:10px">Goar Studio</div>
             <div style="font-size:13px;color:var(--on-surface-variant)">Version 2.2.0 (Build 34)</div>
@@ -2965,7 +2965,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             <div class="goar-split-stack">
               <div class="goar-split-card g-settings-row" style="cursor:default">
                 ${I('ic_set_email', 20, 'var(--icon-chrome)')}
-                <div><div class="g-settings-row-title">Support</div><div class="g-settings-row-desc">admin@goarxyz.com</div></div>
+                <div><div class="g-settings-row-title">Support</div><div class="g-settings-row-desc">support@goarxyz.com</div></div>
               </div>
               <div class="goar-split-card g-settings-row" style="cursor:default">
                 ${I('public', 20, 'var(--icon-chrome)')}

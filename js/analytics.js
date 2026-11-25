@@ -9,7 +9,7 @@
  *      https://metrics.goarxyz.com/gtag/js + transport_url: metrics.goarxyz.com
  *   3. Cloudflare Web Analytics (RUM) beacon (auto-injected + token synced)
  *   4. Core Web Vitals (LCP, CLS, INP, TTFB) + product interaction telemetry
- *      to https://metrics.goarxyz.com/collect (live dashboard at /stats)
+ *      to https://metrics.goarxyz.com/collect
  * ============================================================================ */
 
 (function () {
@@ -161,7 +161,7 @@
     window.addEventListener("pagehide", flushCwv);
   }
 
-  // Delegated product interaction telemetry across Design.md, Skills, APIs, Simulator & Firebase
+  // Delegated product interaction telemetry across Design.md, Skills, APIs & Simulator
   document.addEventListener("click", (e) => {
     const el = e.target.closest(
       "[data-design-open],[data-design-copy-md],[data-skill-view],[data-skill-copy],[data-inspect-api],[data-inspect-mcp],[data-bookmark-kind],[data-action],[data-tour],#hub-run-live,#api-tester-send"
@@ -175,11 +175,9 @@
     if (el.dataset.inspectApi) return sendEdgeBeacon("api_inspect", { slug: el.dataset.inspectApi });
     if (el.dataset.inspectMcp) return sendEdgeBeacon("mcp_inspect", { slug: el.dataset.inspectMcp });
     if (el.id === "hub-run-live" || el.id === "api-tester-send") return sendEdgeBeacon("api_live_test", { label: el.id });
-    if (el.dataset.bookmarkKind) return sendEdgeBeacon("firebase_bookmark", { label: `${el.dataset.bookmarkKind}:${el.dataset.bookmarkSlug}` });
     if (el.dataset.tour) return sendEdgeBeacon("simulator_tour", { label: el.dataset.tour });
     if (el.dataset.action === "toggle-media-drawer") return sendEdgeBeacon("simulator_media_drawer", { label: "toggle" });
     if (el.dataset.action === "quick-connect-go") return sendEdgeBeacon("simulator_quick_connect", { label: "connect" });
-    if (el.dataset.action === "open-firebase-modal") return sendEdgeBeacon("firebase_modal_open", { label: "nav" });
     if (el.dataset.action === "toggle-site-theme") return sendEdgeBeacon("theme_toggle", { label: currentTheme() });
   }, { passive: true });
 

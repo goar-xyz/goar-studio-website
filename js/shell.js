@@ -17,7 +17,7 @@
     { title: "Skills Hub", sub: "3,291 verified SKILL.md playbooks across 18 open-source repos", href: "skills.html", badge: "3,291 Skills" },
     { title: "APIs & MCP Directory", sub: "186 curated REST APIs (55 zero-key) & 31 official MCP servers", href: "apis.html", badge: "217 Tools" },
     { title: "Open API & Developers", sub: "api.goarxyz.com live console, OpenAPI 3.1.0, WebMCP & Edge Search", href: "developers.html", badge: "REST API" },
-    { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & Google Drive OAuth Limited Use", href: "privacy.html", badge: "Legal" },
+    { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & local-first privacy guarantee", href: "privacy.html", badge: "Legal" },
     { title: "Security & Data Deletion", sub: "Android Keystore AES-256-GCM, SSRF defense & 4-way instant wipe", href: "data-protection.html", badge: "Security" },
     { title: "Terms of Service", sub: "100% creator ownership & BYOK workstation license", href: "terms.html", badge: "Legal" },
     { title: "Open Source Licenses", sub: "SPDX notices, native C++ engines & repository attributions", href: "licenses.html", badge: "SPDX" }

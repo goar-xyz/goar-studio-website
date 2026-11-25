@@ -159,8 +159,7 @@
   }
 
   function renderCard(it, compactStage) {
-    const saved = window.goarFirebase && window.goarFirebase.isBookmarked("design", it.slug);
-    const swatches = (it.colors || []).slice(0, 6);
+        const swatches = (it.colors || []).slice(0, 6);
     const fontTag = (it.fonts && it.fonts.length) ? it.fonts[0] : it.era;
     const tagText = it.collection === "google-stitch" ? "Google Stitch" : (it.collection === "brands" ? "Brand Spec" : it.type);
     const visualInner = it.coverPath
@@ -222,8 +221,7 @@
       if (activeCol === "library" && it.collection !== "library") return false;
       if (activeCol === "brands" && it.collection !== "brands") return false;
       if (activeCol === "google-stitch" && it.collection !== "google-stitch") return false;
-      if (activeCol === "saved" && !(window.goarFirebase && window.goarFirebase.isBookmarked("design", it.slug))) return false;
-      if (activeType !== "all" && it.type !== activeType) return false;
+            if (activeType !== "all" && it.type !== activeType) return false;
       if (activeMode !== "all") {
         const tk = resolveTokens(it);
         const ld = (it.lightDark || "").toLowerCase();
@@ -480,8 +478,7 @@
     modalSaveBtn.dataset.bookmarkSlug = it.slug;
     modalSaveBtn.dataset.bookmarkTitle = it.title;
     modalSaveBtn.dataset.bookmarkUrl = it.mdUrl;
-    window.goarFirebase && window.goarFirebase.refreshButtons();
-
+    
     renderStudioLeftPane(it);
     renderStudioAgentPane(it);
     setRightTab("raw");
@@ -790,13 +787,6 @@
       openDocModal(exists ? activeAgent.docSlug : "what-is-design-md");
     });
     renderAgentSetup();
-  }
-
-  if (window.goarFirebase) {
-    window.goarFirebase.subscribe(() => {
-      renderCollectionTabs();
-      if (activeCol === "saved") renderGrid();
-    });
   }
 
   renderSpotlight();

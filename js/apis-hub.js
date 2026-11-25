@@ -83,8 +83,7 @@
         return;
       }
       gridEl.innerHTML = list.map((m) => {
-        const saved = window.goarFirebase && window.goarFirebase.isBookmarked("mcp", m.id);
-        const host = resolveHost(m) || "localhost";
+                const host = resolveHost(m) || "localhost";
         return `
           <article class="skill-card">
             <div class="skill-card-head">
@@ -117,8 +116,7 @@
     let list = apis.filter((a) => {
       if (activeMode === "zerokey" && !a.zeroKey) return false;
       if (activeMode === "goar" && !a.inGoarApp) return false;
-      if (activeMode === "saved" && !(window.goarFirebase && window.goarFirebase.isBookmarked("api", a.id))) return false;
-      if (activeCat !== "all" && a.category !== activeCat) return false;
+            if (activeCat !== "all" && a.category !== activeCat) return false;
       if (q) {
         const hay = `${a.name} ${a.id} ${a.category} ${a.domain} ${a.baseUrl} ${a.description} ${a.authType}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -126,9 +124,7 @@
       return true;
     });
 
-    const savedMcps = activeMode === "saved"
-      ? mcps.filter((m) => window.goarFirebase && window.goarFirebase.isBookmarked("mcp", m.id))
-      : [];
+    const savedMcps = [];
 
     if (sortBy === "zerokey-first") {
       list = list.slice().sort((a, b) => (b.zeroKey ? 1 : 0) - (a.zeroKey ? 1 : 0) || (b.sampleUrl ? 1 : 0) - (a.sampleUrl ? 1 : 0) || a.name.localeCompare(b.name));
@@ -151,8 +147,7 @@
     }
 
     const apiCards = list.map((a) => {
-      const saved = window.goarFirebase && window.goarFirebase.isBookmarked("api", a.id);
-      const canTest = Boolean(a.sampleUrl);
+            const canTest = Boolean(a.sampleUrl);
       const host = resolveHost(a) || a.domain || "";
       return `
         <article class="skill-card">
@@ -351,12 +346,6 @@
     setTimeout(() => { e.target.textContent = "Copy cURL"; }, 1200);
   });
 
-  if (window.goarFirebase) {
-    window.goarFirebase.subscribe(() => {
-      renderModeTabs();
-      if (activeMode === "saved") renderGrid();
-    });
-  }
 
   renderModeTabs();
   renderGrid();

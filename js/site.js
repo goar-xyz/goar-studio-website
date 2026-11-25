@@ -99,7 +99,7 @@
     },
     {
       id: 'browser',
-      label: 'SmartCookieWeb',
+      label: 'Studio Browser',
       dot: 'var(--m-drw-browser)',
       caption: '<strong>Privacy Shield Browser + Manus Glass PiP:</strong> Shared user/agent browser with per-host Ad/Tracker Shield, <code>Sec-GPC: 1</code>, DevTools Network/Console inspector, and 1-tap takeover.'
     },
@@ -179,7 +179,7 @@
 
   function getSavedTheme() {
     try {
-      return localStorage.getItem('goar_site_theme_v2') || 'light';
+      return localStorage.getItem('goar_site_theme_v4') || 'light';
     } catch (_) {
       return 'light';
     }
@@ -187,12 +187,12 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('goar_site_theme_v2', theme); } catch (_) {}
+    try { localStorage.setItem('goar_site_theme_v4', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-toggle-icon]').forEach(el => {
       el.innerHTML = window.goarIcon(theme === 'dark' ? 'sun' : 'moon', 17);
     });
     document.querySelectorAll('[data-theme-toggle-label]').forEach(el => {
-      el.textContent = theme === 'dark' ? 'Light Mode' : 'Slate Dark';
+      el.textContent = theme === 'dark' ? 'Warm Cream' : 'Espresso Dark';
     });
   }
 
@@ -857,7 +857,7 @@
         modalSaveBtn.dataset.bookmarkSlug = skill.slug;
         modalSaveBtn.dataset.bookmarkTitle = skill.title;
         modalSaveBtn.dataset.bookmarkUrl = apiUrl;
-        window.goarFirebase && window.goarFirebase.refreshButtons();
+        
       }
       modalBackdrop.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -883,7 +883,7 @@
       const items = getFiltered();
       const visible = items.slice(0, pageLimit);
       const catObj = activeCat === 'saved'
-        ? { desc: 'Your saved SKILL.md playbooks synced locally and via Firebase Cloud Firestore.' }
+        ? { desc: 'Your saved SKILL.md playbooks stored locally in this browser.' }
         : (hub.categories.find(c => c.id === activeCat) || hub.categories[0]);
       if (catDescEl && catObj) catDescEl.textContent = catObj.desc;
       if (countLabel) countLabel.textContent = `Showing ${visible.length.toLocaleString()} of ${items.length.toLocaleString()} matching skills (${Number(hub.totalCount || hub.skills.length).toLocaleString()} total)`;
@@ -985,13 +985,6 @@
       });
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-    if (window.goarFirebase) {
-      window.goarFirebase.subscribe(() => {
-        renderCats();
-        if (activeCat === 'saved') renderGrid();
-      });
-    }
 
     renderCats();
     renderGrid();

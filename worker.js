@@ -125,8 +125,7 @@ export default {
         endpoints: {
           manifest: "https://api.goarxyz.com/v1/index.json",
           openapi: "https://api.goarxyz.com/v1/openapi.json",
-          search: "https://api.goarxyz.com/v1/search?q=swiss",
-          metrics: "https://metrics.goarxyz.com/stats"
+          search: "https://api.goarxyz.com/v1/search?q=linear"
         }
       }, 200, 0);
     }
