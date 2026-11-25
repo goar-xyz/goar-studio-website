@@ -1,0 +1,832 @@
+/* ============================================================================
+ * GOAR STUDIO — DESIGN.MD FLAGSHIP GALLERY & STUDIO INSPECTOR
+ * Consumer-Standard Editorial Monochrome Aesthetic (Linear × Framer × Apple HIG)
+ * ============================================================================ */
+
+/* ── Flagship Editorial Hero with Subtle Architectural Hairline Grid ── */
+.ds-hero {
+  position: relative;
+  padding: 76px 0 48px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.ds-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--on-bg) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--on-bg) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 18%, transparent 78%);
+  pointer-events: none;
+}
+.ds-hero::after {
+  content: '';
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 820px;
+  height: 360px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--on-bg) 8%, transparent), transparent 68%);
+  filter: blur(56px);
+  pointer-events: none;
+}
+.ds-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-container) 88%, transparent);
+  border: 1px solid var(--outline-variant);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 22px;
+  backdrop-filter: blur(12px);
+}
+.ds-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+.ds-hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(38px, 5.4vw, 66px);
+  font-weight: 700;
+  letter-spacing: -0.048em;
+  line-height: 1.02;
+  color: var(--on-bg);
+}
+.ds-hero-title span {
+  color: var(--on-surface-variant);
+}
+.ds-hero-sub {
+  margin: 0 0 30px;
+  max-width: 680px;
+  font-size: clamp(15.5px, 1.5vw, 17.5px);
+  line-height: 1.62;
+  color: var(--on-surface-variant);
+}
+.ds-hero-sub strong {
+  color: var(--on-bg);
+  font-weight: 600;
+}
+
+/* ── Command-K Hero Omnibox Search ── */
+.ds-omnibox-wrap {
+  width: 100%;
+  max-width: 660px;
+  margin-bottom: 16px;
+}
+.ds-omnibox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 14px 0 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on-bg) 16%, transparent);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 color-mix(in srgb, var(--on-bg) 8%, transparent);
+  backdrop-filter: blur(16px);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.ds-omnibox:focus-within {
+  border-color: color-mix(in srgb, var(--on-bg) 42%, transparent);
+  box-shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.72), 0 0 0 3px color-mix(in srgb, var(--on-bg) 9%, transparent);
+}
+.ds-omnibox input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--on-bg);
+  font-size: 15px;
+  font-family: var(--font-sans);
+}
+.ds-omnibox input::placeholder {
+  color: var(--on-surface-variant);
+}
+.ds-kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--surface-high);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+
+.ds-quick-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 30px;
+}
+.ds-quick-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: color-mix(in srgb, var(--surface-container) 75%, transparent);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.ds-quick-chip:hover {
+  color: var(--on-bg);
+  background: var(--surface-high);
+  border-color: color-mix(in srgb, var(--on-bg) 25%, transparent);
+}
+
+/* ── Restrained Editorial Metrics Ribbon ── */
+.ds-stat-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--on-bg) 9%, transparent);
+  width: 100%;
+  max-width: 820px;
+}
+.ds-stat-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+.ds-stat-item strong {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-bg);
+}
+.ds-stat-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+.ds-stat-action:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* ── Curated Iconic Global Brands & Google Stitch Spotlight Shelf ── */
+.ds-spotlight-section {
+  padding: 36px 0 12px;
+}
+.ds-section-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ds-section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 4px;
+}
+.ds-section-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: var(--on-bg);
+}
+.ds-spotlight-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(268px, 286px);
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.ds-spotlight-rail > * {
+  scroll-snap-align: start;
+}
+
+/* ── Sleek Sticky Filter Rail ── */
+.ds-toolbar {
+  position: sticky;
+  top: 64px;
+  z-index: 65;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: 14px 0;
+}
+.ds-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ds-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+}
+.ds-seg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.ds-seg-tab:hover {
+  color: var(--on-bg);
+}
+.ds-seg-tab.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.ds-seg-cnt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.72;
+}
+.ds-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ds-select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-bg);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.ds-density-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+}
+.ds-density-btn {
+  height: 30px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-density-btn.active {
+  background: var(--surface-high);
+  color: var(--on-bg);
+}
+
+/* ── Museum-Grade Gallery Grid & Cards ── */
+.ds-gallery-body {
+  padding: 28px 0 84px;
+}
+.ds-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ds-gallery-grid.density-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+.ds-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--on-bg) 28%, transparent);
+  box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.55);
+}
+
+.ds-card-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.ds-card-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.ds-card-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ds-card:hover .ds-card-stage img {
+  transform: scale(1.04);
+}
+
+/* Hover Reveal Action Dock (Clean artwork until hover!) */
+.ds-hover-dock {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(8, 8, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ds-card:hover .ds-hover-dock,
+.ds-card:focus-within .ds-hover-dock {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ds-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F4F6;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-dock-btn:hover {
+  background: #F4F4F6;
+  color: #060608;
+  border-color: #F4F4F6;
+}
+.ds-dock-btn.primary {
+  background: #F4F4F6;
+  color: #060608;
+  border-color: #F4F4F6;
+}
+.ds-dock-btn.is-bookmarked {
+  background: rgba(16, 185, 129, 0.24);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+/* Single Quiet Corner Tag on Stage */
+.ds-stage-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(8, 8, 12, 0.68);
+  color: rgba(244, 244, 246, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+/* ── Miniature Live UI Poster Canvas for Global Brands & Google Stitch Specs ── */
+.ds-brand-poster {
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.ds-brand-poster::before {
+  content: '';
+  position: absolute;
+  top: -45%;
+  right: -25%;
+  width: 72%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bp-accent, #3B82F6), transparent 70%);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.ds-bp-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  opacity: 0.72;
+}
+.ds-bp-dots {
+  display: flex;
+  gap: 4px;
+}
+.ds-bp-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+.ds-bp-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ds-bp-title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-bp-sub {
+  font-size: 10.5px;
+  opacity: 0.68;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-bp-ui-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ds-bp-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ds-bp-mini-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  border: 1px solid currentColor;
+  opacity: 0.72;
+}
+
+/* ── Editorial Card Footer ── */
+.ds-card-body {
+  padding: 14px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.ds-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ds-card-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  color: var(--on-bg);
+  line-height: 1.24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-card-era {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+.ds-card-desc {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.ds-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 75%, transparent);
+}
+.ds-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ds-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--on-bg) 22%, transparent);
+  transition: transform 140ms ease;
+}
+.ds-swatch:hover {
+  transform: scale(1.28);
+}
+.ds-font-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--on-surface-variant);
+  max-width: 115px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── FLAGSHIP FULL-SCREEN SPLIT-PANE DESIGN.MD STUDIO MODAL ── */
+.ds-studio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background: rgba(3, 3, 6, 0.80);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ds-studio-backdrop[hidden] {
+  display: none;
+}
+.ds-studio-modal {
+  width: 100%;
+  max-width: 1180px;
+  height: min(88vh, 840px);
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--on-bg) 16%, transparent);
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ds-studio-head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface-container);
+}
+.ds-studio-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  overflow: hidden;
+}
+.ds-studio-left {
+  padding: 20px 22px;
+  overflow-y: auto;
+  border-right: 1px solid var(--outline-variant);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ds-studio-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+}
+.ds-right-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+}
+.ds-code-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--bg);
+  color: var(--on-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ds-agent-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Live Interactive UI Sandbox Inside Modal ── */
+.ds-sandbox-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--on-bg) 16%, transparent);
+  transition: all 220ms ease;
+}
+.ds-sb-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--sb-border);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ds-sb-body {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ds-sb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ds-sb-card {
+  padding: 12px 13px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius, 12px);
+  background: var(--sb-surface);
+}
+.ds-sb-input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius, 10px);
+  background: var(--sb-surface);
+  color: inherit;
+  font-size: 12px;
+  outline: none;
+  flex: 1;
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1140px) {
+  .ds-gallery-grid.density-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ds-studio-split {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .ds-studio-left {
+    border-right: none;
+    border-bottom: 1px solid var(--outline-variant);
+    overflow: visible;
+  }
+  .ds-studio-right {
+    min-height: 380px;
+  }
+}
+@media (max-width: 900px) {
+  .ds-gallery-grid,
+  .ds-gallery-grid.density-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ds-hero {
+    padding: 52px 0 36px;
+  }
+  .ds-gallery-grid,
+  .ds-gallery-grid.density-compact {
+    grid-template-columns: 1fr;
+  }
+  .ds-studio-backdrop {
+    padding: 8px;
+  }
+  .ds-studio-modal {
+    height: 94vh;
+    border-radius: 18px;
+  }
+}

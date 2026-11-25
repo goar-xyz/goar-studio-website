@@ -1,7 +1,8 @@
 /* ============================================================================
- * GOAR STUDIO — DESIGN.MD LIBRARY CONTROLLER (design.html)
- * Renders ALL 806 extracted DESIGN.md styles & brands + 759 WebP covers + 37
- * full designmd.app guides, comparisons & blog articles in Goar's site style.
+ * GOAR STUDIO — FLAGSHIP DESIGN.MD STUDIO CONTROLLER (design.html)
+ * 892 real DESIGN.md files: 127 Global Brands + 759 Visual Styles + 6 Google
+ * Labs Stitch specs + 37 Guides. Features live interactive UI sandbox,
+ * Command-K search, click-to-copy CSS tokens & tailored Agent/Stitch export.
  * ============================================================================ */
 
 (function () {
@@ -17,23 +18,26 @@
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-  function hexLuminance(hex) {
+  function hexLum(hex) {
     const clean = String(hex || "#111115").replace("#", "");
-    if (clean.length !== 6) return 0.1;
+    if (clean.length !== 6) return 0.12;
     const r = parseInt(clean.slice(0, 2), 16) / 255;
     const g = parseInt(clean.slice(2, 4), 16) / 255;
     const b = parseInt(clean.slice(4, 6), 16) / 255;
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
 
-  function pickBrandColors(colors) {
-    const list = (colors && colors.length) ? colors : ["#0B0B0E", "#F4F4F6", "#3B82F6", "#10B981"];
-    const bg = list[0];
-    const isLightBg = hexLuminance(bg) > 0.55;
-    const fg = list.find((c) => Math.abs(hexLuminance(c) - hexLuminance(bg)) > 0.42) || (isLightBg ? "#0B0B0E" : "#F4F4F6");
-    const accent = list.find((c) => c !== bg && c !== fg) || (isLightBg ? "#111115" : "#F4F4F6");
-    const accentFg = hexLuminance(accent) > 0.52 ? "#0B0B0E" : "#FFFFFF";
-    return { bg, fg, accent, accentFg };
+  function resolveTokens(it) {
+    const t = it.tokens || {};
+    const list = (it.colors && it.colors.length) ? it.colors : ["#0B0B0E", "#141418", "#F4F4F6", "#3B82F6"];
+    const bg = t.bg || list[0];
+    const isDark = typeof t.isDark === "boolean" ? t.isDark : hexLum(bg) < 0.45;
+    const fg = t.fg || list.find((c) => Math.abs(hexLum(c) - hexLum(bg)) > 0.42) || (isDark ? "#F4F4F6" : "#0B0B0E");
+    const accent = t.accent || list.find((c) => c !== bg && c !== fg) || (isDark ? "#F4F4F6" : "#0B0B0E");
+    const accentFg = hexLum(accent) > 0.52 ? "#0B0B0E" : "#FFFFFF";
+    const surface = t.surface || (isDark ? "#141418" : "#F3F4F6");
+    const border = isDark ? "rgba(255,255,255,0.12)" : "rgba(11,11,14,0.12)";
+    return { bg, surface, fg, accent, accentFg, border, isDark };
   }
 
   const mdCache = new Map();
@@ -49,21 +53,19 @@
   const items = hub.items || [];
   const docs = hub.docs || [];
 
-  // KPI counters
-  const elTotal = document.getElementById("kpi-design-total");
-  const elCovers = document.getElementById("kpi-design-covers");
-  const elDocs = document.getElementById("kpi-design-docs");
-  if (elTotal) elTotal.textContent = String(hub.totalCount || items.length);
-  if (elCovers) elCovers.textContent = String(hub.coverCount || items.filter((x) => x.coverPath).length);
-  if (elDocs) elDocs.textContent = String(hub.docCount || docs.length);
+  // Live Hero Stats
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+  setTxt("kpi-design-total", hub.totalCount || items.length);
+  setTxt("kpi-design-brands", hub.brandCount || items.filter((x) => x.collection === "brands").length);
+  setTxt("kpi-design-covers", hub.coverCount || items.filter((x) => x.coverPath).length);
+  setTxt("kpi-design-docs", hub.docCount || docs.length);
 
   const rootCopyBtn = document.getElementById("design-copy-api-root");
   if (rootCopyBtn) {
     rootCopyBtn.addEventListener("click", () => {
-      const url = "https://goarxyz.com/api/v1/design-systems/index.json";
-      navigator.clipboard && navigator.clipboard.writeText(url).catch(() => {});
-      rootCopyBtn.textContent = "Copied!";
-      setTimeout(() => { rootCopyBtn.textContent = "Copy JSON URL"; }, 1300);
+      navigator.clipboard && navigator.clipboard.writeText("https://goarxyz.com/api/v1/design-systems/index.json").catch(() => {});
+      rootCopyBtn.textContent = "Copied API URL!";
+      setTimeout(() => { rootCopyBtn.textContent = "Copy REST API JSON"; }, 1400);
     });
   }
 
@@ -73,156 +75,56 @@
   const sortEl = document.getElementById("design-sort");
   const searchEl = document.getElementById("design-search");
   const gridEl = document.getElementById("design-grid");
+  const spotlightSection = document.getElementById("ds-spotlight-section");
+  const spotlightRail = document.getElementById("ds-spotlight-rail");
   const descEl = document.getElementById("design-cat-desc");
   const countEl = document.getElementById("design-result-count");
   const loadMoreWrap = document.getElementById("design-load-more-wrap");
   const loadMoreBtn = document.getElementById("design-load-more-btn");
   const loadMoreHint = document.getElementById("design-load-more-hint");
 
-  // Modal elements
+  // Modal Elements
   const modalBackdrop = document.getElementById("design-modal-backdrop");
   const modalTitle = document.getElementById("design-modal-title");
   const modalMeta = document.getElementById("design-modal-meta");
-  const modalTabs = document.getElementById("design-modal-tabs");
   const modalPreview = document.getElementById("design-modal-preview");
   const modalCode = document.getElementById("design-modal-code");
-  const modalFootUrl = document.getElementById("design-modal-foot-url");
+  const modalAgentPane = document.getElementById("design-modal-agent-pane");
+  const modalStats = document.getElementById("design-modal-stats");
+  const modalTabs = document.getElementById("design-modal-tabs");
   const modalSaveBtn = document.getElementById("design-modal-save");
   const modalCopyBtn = document.getElementById("design-modal-copy");
   const modalCopyApiBtn = document.getElementById("design-modal-copy-api");
   const modalDlBtn = document.getElementById("design-modal-dl");
 
-  let activeCol = "all"; // all | library | brands | docs | saved
+  let activeCol = "all"; // all | brands | library | google-stitch | docs | saved
   let activeType = "all";
   let activeMode = "all";
-  let sortBy = "styles-first";
+  let sortBy = "featured";
   let query = "";
   let pageLimit = 48;
+  let density = "comfortable";
 
-  let activeModalItem = null; // design item or doc item
+  let activeModalItem = null;
   let activeModalMd = "";
-  let activeModalTab = "preview";
+  let modalLeftMode = "sandbox"; // sandbox | artwork
+  let modalRadius = "12px";
+  let modalRightTab = "raw"; // raw | agent
 
-  // Populate style type filter dropdown
+  // Populate style categories dropdown
   if (typeEl && hub.types) {
-    typeEl.innerHTML = `<option value="all">All Style Types (${hub.types.length})</option>` +
+    typeEl.innerHTML = `<option value="all">All Categories (${hub.types.length})</option>` +
       hub.types.map((t) => `<option value="${esc(t.name)}">${esc(t.name)} (${t.count})</option>`).join("");
   }
 
   const COLLECTIONS = [
-    { id: "all", label: "All Systems", count: () => items.length, desc: "All 806 extracted DESIGN.md files from designmd.app — 759 visual styles with WebP previews + 47 real production brand systems." },
-    { id: "library", label: "Visual Styles", count: () => hub.styleCount || items.filter((x) => x.collection === "library").length, desc: "759 curated visual UI aesthetics with extracted WebP preview covers, hex color tokens, typography, and copy-ready DESIGN.md files." },
-    { id: "brands", label: "Real Brands", count: () => hub.brandCount || items.filter((x) => x.collection === "brands").length, desc: "47 real-world production brand design systems (Vercel, Resend, Clerk, Atlassian, Mintlify, Nuxt, Nubank, Financial Times & more) rendered with live extracted brand tokens." },
-    { id: "docs", label: "Guides, Comparisons & Blog", count: () => docs.length, desc: "Complete extracted designmd.app documentation: What is DESIGN.md, 12 AI coding tool guides (Claude Code, Cursor, Codex, Aider, Cline, Windsurf), comparisons, playbooks & articles." },
-    { id: "saved", label: "Saved (Firebase)", count: () => (window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter((b) => b.kind === "design").length : 0), desc: "Your personal DESIGN.md library synced locally and via Firebase Cloud Firestore." }
+    { id: "all", label: "All Specs", count: () => items.length, desc: "All 892 real DESIGN.md files — global brands, visual aesthetics & Google Labs Stitch references." },
+    { id: "brands", label: "Global Brands", count: () => items.filter((x) => x.collection === "brands").length, desc: "127 production brand design systems (Apple, Linear, Stripe, Airbnb, Vercel, Figma, Notion, Spotify, OpenAI, Claude, Supabase & more)." },
+    { id: "library", label: "Visual Styles", count: () => items.filter((x) => x.collection === "library").length, desc: "759 curated visual UI aesthetics with self-hosted WebP preview covers, hex palettes, and typography scales." },
+    { id: "google-stitch", label: "Google Stitch", count: () => items.filter((x) => x.collection === "google-stitch").length, desc: "Official Google Labs Stitch reference DESIGN.md templates & taste specifications." },
+    { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "37 extracted guides, comparisons (vs Cursor Rules, Figma Tokens, Tailwind), playbooks & editorial articles." },
+    { id: "saved", label: "Saved", count: () => (window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter((b) => b.kind === "design").length : 0), desc: "Your personal DESIGN.md collection synced via Firebase Cloud Firestore." }
   ];
-
-  function renderCollectionTabs() {
-    if (!colBar) return;
-    colBar.innerHTML = COLLECTIONS.map((c) => `
-      <button type="button" class="skills-cat-btn ${activeCol === c.id ? "active" : ""}" data-design-col="${c.id}">
-        <span>${esc(c.label)}</span>
-        <span class="skills-cat-count">${c.count()}</span>
-      </button>
-    `).join("");
-  }
-
-  function getFilteredItems() {
-    const q = query.trim().toLowerCase();
-
-    if (activeCol === "docs") {
-      return docs.filter((d) => {
-        if (!q) return true;
-        return `${d.title} ${d.section} ${d.description} ${d.slug}`.toLowerCase().includes(q);
-      });
-    }
-
-    let list = items.filter((it) => {
-      if (activeCol === "library" && it.collection !== "library") return false;
-      if (activeCol === "brands" && it.collection !== "brands") return false;
-      if (activeCol === "saved") {
-        if (!window.goarFirebase || !window.goarFirebase.isBookmarked("design", it.slug)) return false;
-      }
-      if (activeType !== "all" && it.type !== activeType) return false;
-      if (activeMode !== "all") {
-        const ld = (it.lightDark || "").toLowerCase();
-        if (activeMode === "both" && !(ld.includes("✓") && ld.split("/").filter((p) => p.includes("✓")).length >= 2)) return false;
-        if (activeMode === "dark" && !(ld.split("/")[1] && ld.split("/")[1].includes("✓"))) return false;
-        if (activeMode === "light" && !(ld.split("/")[0] && ld.split("/")[0].includes("✓"))) return false;
-      }
-      if (q) {
-        const hay = `${it.title} ${it.slug} ${it.type} ${it.era} ${it.description} ${(it.keywords || []).join(" ")} ${(it.fonts || []).join(" ")} ${(it.colors || []).join(" ")}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (sortBy === "styles-first") {
-      list = list.slice().sort((a, b) => (a.collection === "library" ? 0 : 1) - (b.collection === "library" ? 0 : 1) || a.title.localeCompare(b.title));
-    } else if (sortBy === "brands-first") {
-      list = list.slice().sort((a, b) => (a.collection === "brands" ? 0 : 1) - (b.collection === "brands" ? 0 : 1) || a.title.localeCompare(b.title));
-    } else if (sortBy === "size") {
-      list = list.slice().sort((a, b) => (b.bytes || 0) - (a.bytes || 0));
-    } else {
-      list = list.slice().sort((a, b) => a.title.localeCompare(b.title));
-    }
-    return list;
-  }
-
-  function renderVisualHeader(it) {
-    const swatches = (it.colors || []).slice(0, 5);
-    const swatchStrip = swatches.length ? `
-      <div class="design-swatch-strip" title="${esc(swatches.join(" · "))}">
-        ${swatches.map((hex) => `<span class="design-swatch-dot" style="background:${esc(hex)}"></span>`).join("")}
-      </div>
-    ` : "";
-
-    const modeBadge = it.collection === "brands"
-      ? "Brand Spec"
-      : (it.lightDark || "Style").replace(/\s+/g, " ");
-
-    const badges = `
-      <div class="design-card-badges">
-        <span class="design-glass-pill">${esc(it.type)}</span>
-        <span class="design-glass-pill">${esc(modeBadge)}</span>
-      </div>
-    `;
-
-    if (it.coverPath) {
-      return `
-        <div class="design-card-visual" data-design-open="${esc(it.slug)}">
-          <img src="${esc(it.coverPath)}" alt="${esc(it.title)} visual preview" loading="lazy" decoding="async" />
-          ${badges}
-          ${swatchStrip}
-        </div>
-      `;
-    }
-
-    // Live token-rendered Brand specimen canvas (for all 47 real production Brands)
-    const pal = pickBrandColors(it.colors);
-    const cleanBrandName = it.title.replace(/\s*DESIGN\.md\s*$/i, "").trim();
-    const fontLabel = (it.fonts && it.fonts[0]) ? it.fonts[0] : "System UI";
-    return `
-      <div class="design-card-visual" data-design-open="${esc(it.slug)}">
-        <div class="design-card-brand-canvas" style="background:${esc(pal.bg)};color:${esc(pal.fg)}">
-          <div class="design-brand-mini-bar">
-            <div class="design-brand-dots">
-              <span style="background:${esc(pal.fg)}"></span>
-              <span style="background:${esc(pal.accent)}"></span>
-              <span style="background:${esc((it.colors && it.colors[2]) || pal.fg)}"></span>
-            </div>
-            <span style="font-family:var(--font-mono);font-size:10px;opacity:0.7">${esc(fontLabel)}</span>
-          </div>
-          <div class="design-brand-headline">${esc(cleanBrandName)}</div>
-          <div class="design-brand-sample-row">
-            <span class="design-brand-cta-chip" style="background:${esc(pal.accent)};color:${esc(pal.accentFg)}">DESIGN.md</span>
-            <span class="design-brand-outline-chip">${esc(pal.bg)}</span>
-          </div>
-        </div>
-        ${swatchStrip}
-      </div>
-    `;
-  }
 
   const SECTION_LABELS = {
     "what-is-design-md": "Specification",
@@ -235,30 +137,160 @@
     "blog": "Article"
   };
 
+  function renderBrandPosterHtml(it) {
+    const tk = resolveTokens(it);
+    const cleanName = it.title.replace(/\s*DESIGN\.md\s*$/i, "").replace(/\s*\(Google Stitch Spec\)\s*$/i, "").trim();
+    const fontLabel = (it.fonts && it.fonts[0]) ? it.fonts[0] : (it.collection === "google-stitch" ? "Google Stitch" : "System UI");
+    const badge = it.collection === "google-stitch" ? "GOOGLE STITCH" : "DESIGN.MD";
+    return `
+      <div class="ds-brand-poster" style="background:${esc(tk.bg)};color:${esc(tk.fg)};--bp-accent:${esc(tk.accent)}">
+        <div class="ds-bp-nav">
+          <span class="ds-bp-dots"><i></i><i></i><i></i></span>
+          <span>${esc(fontLabel)}</span>
+        </div>
+        <div class="ds-bp-center">
+          <div class="ds-bp-title">${esc(cleanName)}</div>
+          <div class="ds-bp-sub">${esc((it.description || "").slice(0, 56))}</div>
+        </div>
+        <div class="ds-bp-ui-row">
+          <span class="ds-bp-cta" style="background:${esc(tk.accent)};color:${esc(tk.accentFg)}">${badge}</span>
+          <span class="ds-bp-mini-card">${esc(tk.bg)} · ${esc(tk.accent)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCard(it, compactStage) {
+    const saved = window.goarFirebase && window.goarFirebase.isBookmarked("design", it.slug);
+    const swatches = (it.colors || []).slice(0, 6);
+    const fontTag = (it.fonts && it.fonts.length) ? it.fonts[0] : it.era;
+    const tagText = it.collection === "google-stitch" ? "Google Stitch" : (it.collection === "brands" ? "Brand Spec" : it.type);
+    const visualInner = it.coverPath
+      ? `<img src="${esc(it.coverPath)}" alt="${esc(it.title)} visual preview" loading="lazy" decoding="async" />`
+      : renderBrandPosterHtml(it);
+
+    return `
+      <article class="ds-card">
+        <div class="ds-card-stage" data-design-open="${esc(it.slug)}">
+          ${visualInner}
+          <span class="ds-stage-tag">${esc(tagText)}</span>
+          <div class="ds-hover-dock">
+            <button type="button" class="ds-dock-btn ${saved ? "is-bookmarked" : ""}"
+              data-bookmark-kind="design"
+              data-bookmark-slug="${esc(it.slug)}"
+              data-bookmark-title="${esc(it.title)}"
+              data-bookmark-url="${esc(it.mdUrl)}">
+              <span data-bm-label>${saved ? "Saved" : "Save"}</span>
+            </button>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="ds-dock-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 11)} Copy</button>
+              <button type="button" class="ds-dock-btn primary" data-design-open="${esc(it.slug)}">Studio</button>
+            </div>
+          </div>
+        </div>
+        <div class="ds-card-body">
+          <div class="ds-card-top">
+            <h3 class="ds-card-title" title="${esc(it.title)}">${esc(it.title.replace(/\s*DESIGN\.md\s*$/i, ""))}</h3>
+            <span class="ds-card-era">${Math.max(1, Math.round((it.bytes || 2000) / 1024))} KB</span>
+          </div>
+          ${compactStage ? "" : `<p class="ds-card-desc">${esc(it.description)}</p>`}
+          <div class="ds-card-bottom">
+            <div class="ds-swatches">
+              ${swatches.map((hex) => `<span class="ds-swatch" style="background:${esc(hex)}" data-quick-hex="${esc(hex)}" title="Click to copy ${esc(hex)}"></span>`).join("")}
+            </div>
+            <span class="ds-font-pill" title="${esc(fontTag)}">${esc(fontTag)}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSpotlight() {
+    if (!spotlightRail) return;
+    const featured = items.filter((x) => x.featured).slice(0, 14);
+    spotlightRail.innerHTML = featured.map((it) => renderCard(it, true)).join("");
+  }
+
+  function renderCollectionTabs() {
+    if (!colBar) return;
+    colBar.innerHTML = COLLECTIONS.map((c) => `
+      <button type="button" class="ds-seg-tab ${activeCol === c.id ? "active" : ""}" data-design-col="${c.id}">
+        <span>${esc(c.label)}</span>
+        <span class="ds-seg-cnt">${c.count()}</span>
+      </button>
+    `).join("");
+  }
+
+  function getFilteredItems() {
+    const q = query.trim().toLowerCase();
+    if (activeCol === "docs") {
+      return docs.filter((d) => !q || `${d.title} ${d.section} ${d.description} ${d.slug}`.toLowerCase().includes(q));
+    }
+
+    let list = items.filter((it) => {
+      if (activeCol === "library" && it.collection !== "library") return false;
+      if (activeCol === "brands" && it.collection !== "brands") return false;
+      if (activeCol === "google-stitch" && it.collection !== "google-stitch") return false;
+      if (activeCol === "saved" && !(window.goarFirebase && window.goarFirebase.isBookmarked("design", it.slug))) return false;
+      if (activeType !== "all" && it.type !== activeType) return false;
+      if (activeMode !== "all") {
+        const tk = resolveTokens(it);
+        const ld = (it.lightDark || "").toLowerCase();
+        if (activeMode === "dark" && !tk.isDark && !(ld.split("/")[1] && ld.split("/")[1].includes("✓"))) return false;
+        if (activeMode === "light" && tk.isDark && !(ld.split("/")[0] && ld.split("/")[0].includes("✓"))) return false;
+        if (activeMode === "both" && ld.split("/").filter((p) => p.includes("✓")).length < 2) return false;
+      }
+      if (q) {
+        const hay = `${it.title} ${it.slug} ${it.type} ${it.era} ${it.description} ${(it.keywords || []).join(" ")} ${(it.fonts || []).join(" ")} ${(it.colors || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === "featured") {
+      list = list.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.collection === "brands" ? 0 : 1) - (b.collection === "brands" ? 0 : 1) || a.title.localeCompare(b.title));
+    } else if (sortBy === "brands-first") {
+      list = list.slice().sort((a, b) => (a.collection === "brands" ? 0 : 1) - (b.collection === "brands" ? 0 : 1) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.title.localeCompare(b.title));
+    } else if (sortBy === "styles-first") {
+      list = list.slice().sort((a, b) => (a.coverPath ? 0 : 1) - (b.coverPath ? 0 : 1) || a.title.localeCompare(b.title));
+    } else if (sortBy === "size") {
+      list = list.slice().sort((a, b) => (b.bytes || 0) - (a.bytes || 0));
+    } else {
+      list = list.slice().sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return list;
+  }
+
   function renderGrid() {
     const colMeta = COLLECTIONS.find((c) => c.id === activeCol) || COLLECTIONS[0];
     if (descEl) descEl.textContent = colMeta.desc;
 
-    // Toggle style-only selects neatly when viewing docs
+    // Show Spotlight Shelf only on unfiltered All view so search feels crisp and immediate
+    if (spotlightSection) {
+      spotlightSection.style.display = (activeCol === "all" && !query.trim() && activeType === "all" && activeMode === "all") ? "" : "none";
+    }
+
     const isDocs = activeCol === "docs";
     if (typeEl) typeEl.style.display = isDocs ? "none" : "";
     if (modeEl) modeEl.style.display = isDocs ? "none" : "";
     if (sortEl) sortEl.style.display = isDocs ? "none" : "";
+
+    gridEl.classList.toggle("density-compact", density === "compact");
 
     const filtered = getFilteredItems();
     const visible = filtered.slice(0, pageLimit);
 
     if (countEl) {
       countEl.textContent = isDocs
-        ? `Showing ${visible.length} of ${filtered.length} guides & docs`
-        : `Showing ${visible.length} of ${filtered.length} design systems`;
+        ? `Showing ${visible.length} of ${filtered.length} guides`
+        : `Showing ${visible.length} of ${filtered.length} real DESIGN.md files`;
     }
 
     if (!filtered.length) {
       gridEl.innerHTML = `
-        <div style="grid-column:1/-1;padding:48px 24px;text-align:center;border-radius:20px;background:var(--surface-container);border:1px solid var(--outline-variant)">
-          <strong style="font-size:16px;color:var(--on-bg)">No matching DESIGN.md entries found</strong>
-          <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try clearing your search, switching collection tabs, or saving favorites first.</p>
+        <div style="grid-column:1/-1;padding:56px 24px;text-align:center;border-radius:20px;background:var(--surface-container);border:1px solid var(--outline-variant)">
+          <strong style="font-size:16px;color:var(--on-bg)">No matching DESIGN.md specs found</strong>
+          <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Clear search or switch collections to explore all ${items.length} real design systems.</p>
         </div>
       `;
       if (loadMoreWrap) loadMoreWrap.hidden = true;
@@ -274,48 +306,15 @@
           </div>
           <h3 class="skill-card-title">${esc(d.title)}</h3>
           <div class="skill-card-slug">/${esc(d.slug)}.md</div>
-          <p class="skill-card-desc">${esc(d.description || "Extracted full reference documentation from designmd.app.")}</p>
+          <p class="skill-card-desc">${esc(d.description || "Extracted DESIGN.md guide.")}</p>
           <div class="skill-card-foot">
             <button type="button" class="skill-mini-btn" data-doc-copy-api="${esc(d.mdUrl)}">API URL</button>
-            <div class="skill-card-actions">
-              <button type="button" class="skill-mini-btn primary" data-doc-open="${esc(d.slug)}">Read Guide</button>
-            </div>
+            <button type="button" class="skill-mini-btn primary" data-doc-open="${esc(d.slug)}">Read Guide</button>
           </div>
         </article>
       `).join("");
     } else {
-      gridEl.innerHTML = visible.map((it) => {
-        const saved = window.goarFirebase && window.goarFirebase.isBookmarked("design", it.slug);
-        const kws = (it.keywords || []).slice(0, 4);
-        const fontTag = (it.fonts && it.fonts.length) ? it.fonts[0] : it.era;
-        return `
-          <article class="design-card">
-            ${renderVisualHeader(it)}
-            <div class="design-card-body">
-              <div class="design-card-meta">
-                <span>${esc(it.era)}</span>
-                <span>${esc(fontTag)} · ${Math.max(1, Math.round((it.bytes || 2000) / 1024))} KB</span>
-              </div>
-              <h3 class="design-card-title">${esc(it.title)}</h3>
-              <p class="design-card-desc">${esc(it.description)}</p>
-              ${kws.length ? `<div class="design-keyword-row">${kws.map((k) => `<span class="design-kw">${esc(k)}</span>`).join("")}</div>` : ""}
-              <div class="skill-card-foot">
-                <button type="button" class="skill-mini-btn ${saved ? "is-bookmarked" : ""}"
-                  data-bookmark-kind="design"
-                  data-bookmark-slug="${esc(it.slug)}"
-                  data-bookmark-title="${esc(it.title)}"
-                  data-bookmark-url="${esc(it.mdUrl)}">
-                  <span data-bm-label>${saved ? "Saved" : "Save"}</span>
-                </button>
-                <div class="skill-card-actions">
-                  <button type="button" class="skill-mini-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 12)} Copy</button>
-                  <button type="button" class="skill-mini-btn primary" data-design-open="${esc(it.slug)}">Inspect</button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      gridEl.innerHTML = visible.map((it) => renderCard(it, false)).join("");
     }
 
     if (loadMoreWrap) {
@@ -323,30 +322,89 @@
       loadMoreWrap.hidden = remaining <= 0;
       if (remaining > 0) {
         loadMoreBtn.textContent = `Load More (${Math.min(48, remaining)} of ${remaining} remaining)`;
-        loadMoreHint.textContent = `Displaying ${visible.length} of ${filtered.length} matching entries`;
+        loadMoreHint.textContent = `Showing ${visible.length} of ${filtered.length} real DESIGN.md specifications`;
       }
     }
   }
 
-  function renderModalPreviewPane(it) {
-    const pal = pickBrandColors(it.colors);
-    const heroHtml = it.coverPath
-      ? `<img src="${esc(it.coverPath)}" alt="${esc(it.title)}" class="design-modal-hero-img" />`
-      : `
-        <div class="design-live-specimen" style="background:${esc(pal.bg)};color:${esc(pal.fg)};border-color:color-mix(in srgb, ${esc(pal.fg)} 18%, transparent)">
-          <div style="font-family:var(--font-mono);font-size:11px;opacity:0.75;text-transform:uppercase;letter-spacing:0.08em">Extracted Production Brand Spec · DESIGN.md</div>
-          <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;line-height:1.08">${esc(it.title)}</div>
-          <div style="font-size:14px;opacity:0.84;max-width:580px;line-height:1.55">${esc(it.description)}</div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
-            <span style="padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;background:${esc(pal.accent)};color:${esc(pal.accentFg)}">Primary Action</span>
-            <span style="padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid currentColor;opacity:0.86">Secondary Token</span>
+  /* ── FLAGSHIP SPLIT-PANE STUDIO INSPECTOR ── */
+  function buildCssVars(it) {
+    const tk = resolveTokens(it);
+    const cols = (it.colors || []).map((c, i) => `  --palette-${i + 1}: ${c};`).join("\n");
+    const font = (it.fonts && it.fonts[0]) ? `'${it.fonts[0]}', system-ui, sans-serif` : "system-ui, -apple-system, sans-serif";
+    return `:root {\n  /* ${it.title} — Extracted from Goar Studio DESIGN.md API */\n  --bg: ${tk.bg};\n  --surface: ${tk.surface};\n  --ink: ${tk.fg};\n  --accent: ${tk.accent};\n  --on-accent: ${tk.accentFg};\n  --font-display: ${font};\n${cols}\n}`;
+  }
+
+  function renderStudioLeftPane(it) {
+    const tk = resolveTokens(it);
+    const hasArt = Boolean(it.coverPath);
+    const cleanName = it.title.replace(/\s*DESIGN\.md\s*$/i, "").trim();
+    const fontLabel = (it.fonts && it.fonts[0]) ? it.fonts[0] : "Geometric Sans";
+
+    const modeSwitch = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div class="ds-seg-tabs" style="padding:3px">
+          <button type="button" class="ds-seg-tab ${modalLeftMode === "sandbox" ? "active" : ""}" data-left-mode="sandbox" style="height:28px;font-size:11.5px">Live UI Sandbox</button>
+          ${hasArt ? `<button type="button" class="ds-seg-tab ${modalLeftMode === "artwork" ? "active" : ""}" data-left-mode="artwork" style="height:28px;font-size:11.5px">Preview Artwork</button>` : ""}
+        </div>
+        ${modalLeftMode === "sandbox" ? `
+          <div style="display:flex;align-items:center;gap:5px">
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--on-surface-variant)">Radius:</span>
+            ${["4px", "12px", "20px"].map((r) => `
+              <button type="button" class="ds-density-btn ${modalRadius === r ? "active" : ""}" data-sb-radius="${r}" style="height:26px;border:1px solid var(--outline-variant)">${r}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+
+    const stageHtml = (modalLeftMode === "artwork" && hasArt) ? `
+      <img src="${esc(it.coverPath)}" alt="${esc(it.title)}" class="design-modal-hero-img" style="max-height:340px" />
+    ` : `
+      <div class="ds-sandbox-frame" style="background:${esc(tk.bg)};color:${esc(tk.fg)};--sb-surface:${esc(tk.surface)};--sb-border:${esc(tk.border)};--sb-radius:${modalRadius}">
+        <div class="ds-sb-nav">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:10px;height:10px;border-radius:50%;background:${esc(tk.accent)};display:inline-block"></span>
+            <span>${esc(cleanName)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;opacity:0.75;font-size:11px">
+            <span>Product</span><span>Pricing</span>
+            <span style="padding:4px 10px;border-radius:${modalRadius};background:${esc(tk.accent)};color:${esc(tk.accentFg)};opacity:1;font-weight:700">Get Started</span>
           </div>
         </div>
-      `;
+        <div class="ds-sb-body">
+          <div>
+            <span style="display:inline-block;font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--sb-border);opacity:0.82;margin-bottom:8px">${esc(it.type)} · ${esc(it.era)}</span>
+            <div style="font-size:24px;font-weight:800;letter-spacing:-0.035em;line-height:1.1;margin-bottom:6px">${esc(cleanName)} Interface System</div>
+            <p style="margin:0;font-size:12.5px;line-height:1.55;opacity:0.78">${esc(it.whenToUse || it.description)}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" style="height:34px;padding:0 15px;border:none;border-radius:${modalRadius};background:${esc(tk.accent)};color:${esc(tk.accentFg)};font-size:12px;font-weight:700;cursor:default">Primary Action</button>
+            <button type="button" style="height:34px;padding:0 15px;border:1px solid var(--sb-border);border-radius:${modalRadius};background:var(--sb-surface);color:inherit;font-size:12px;font-weight:600;cursor:default">Secondary</button>
+          </div>
+          <div class="ds-sb-grid">
+            <div class="ds-sb-card">
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.65">TYPEFACE</div>
+              <div style="font-size:14px;font-weight:700;margin-top:3px">${esc(fontLabel)}</div>
+            </div>
+            <div class="ds-sb-card">
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.65">SURFACE · ACCENT</div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;margin-top:3px">${esc(tk.bg)} · ${esc(tk.accent)}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input type="text" class="ds-sb-input" value="https://api.goarxyz.com/v1/design-systems/md/${esc(it.slug)}.md" readonly />
+          </div>
+        </div>
+      </div>
+    `;
 
     const paletteHtml = (it.colors && it.colors.length) ? `
       <div>
-        <div class="design-token-section-title">Extracted Color Palette (Click Any Hex to Copy)</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span class="design-token-section-title" style="margin:0">Color Palette (Click Any Hex to Copy)</span>
+          <button type="button" class="skill-mini-btn" id="ds-copy-css-vars" style="font-size:11px">Copy :root CSS</button>
+        </div>
         <div class="design-palette-grid">
           ${it.colors.map((hex) => `
             <button type="button" class="design-palette-chip" data-copy-hex="${esc(hex)}" title="Copy ${esc(hex)}">
@@ -358,43 +416,59 @@
       </div>
     ` : "";
 
-    const specimenHtml = it.coverPath ? `
-      <div>
-        <div class="design-token-section-title">Live Token UI Specimen (Generated From Extracted DESIGN.md Hex Palette)</div>
-        <div class="design-live-specimen" style="background:${esc(pal.bg)};color:${esc(pal.fg)};border-color:color-mix(in srgb, ${esc(pal.fg)} 18%, transparent)">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <strong style="font-size:18px;letter-spacing:-0.025em">${esc(it.title)}</strong>
-            <span style="font-family:var(--font-mono);font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid currentColor;opacity:0.8">${esc(it.era)}</span>
-          </div>
-          <p style="margin:0;font-size:13.5px;line-height:1.55;opacity:0.84">${esc(it.whenToUse || it.description)}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <span style="padding:7px 15px;border-radius:10px;font-size:12px;font-weight:700;background:${esc(pal.accent)};color:${esc(pal.accentFg)}">Primary CTA · ${esc(pal.accent)}</span>
-            <span style="padding:7px 15px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid currentColor;opacity:0.82">Surface · ${esc(pal.bg)}</span>
-          </div>
+    const typoHtml = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:var(--surface-container);border:1px solid var(--outline-variant)">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:0.06em">Typography Specimen · ${esc((it.fonts || []).join(" · ") || "System Default")}</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;color:var(--on-bg);margin-top:2px">Aa Bb Cc · 0123456789</div>
         </div>
+        ${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Source ↗</a>` : ""}
       </div>
-    ` : "";
+    `;
 
-    const fontsHtml = (it.fonts && it.fonts.length) ? `
-      <div>
-        <div class="design-token-section-title">Detected Typefaces &amp; Keywords</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          ${it.fonts.map((f) => `<span class="skill-repo-badge" style="color:var(--on-bg)">Font: ${esc(f)}</span>`).join("")}
-          ${(it.keywords || []).map((k) => `<span class="design-kw">${esc(k)}</span>`).join("")}
-        </div>
-      </div>
-    ` : "";
-
-    modalPreview.innerHTML = `${heroHtml}${paletteHtml}${specimenHtml}${fontsHtml}`;
+    modalPreview.innerHTML = `${modeSwitch}${stageHtml}${paletteHtml}${typoHtml}`;
   }
 
-  function setModalTab(tab) {
-    activeModalTab = tab;
-    modalTabs.querySelectorAll("[data-design-tab]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.designTab === tab);
+  function renderStudioAgentPane(it) {
+    const url = it.mdUrl || `https://goarxyz.com/api/v1/design-systems/md/${it.slug}.md`;
+    const cards = [
+      {
+        title: "Google Stitch Prompt",
+        desc: "Paste into stitch.withgoogle.com to generate consumer screens following this exact DESIGN.md.",
+        code: `Design a clean, production-grade responsive web & mobile interface strictly adhering to the "${it.title}" DESIGN.md system.\nReference spec: ${url}\nColors: ${(it.colors || []).slice(0, 6).join(", ") || "See DESIGN.md"}.\nFonts: ${(it.fonts || []).join(", ") || "See DESIGN.md"}. Enforce high contrast, clean spacing rhythm, and zero generic templates.`
+      },
+      {
+        title: "Goar Studio Android (/design)",
+        desc: "Run directly inside Main Chat in Goar Studio v2.2.0.",
+        code: `/design ${it.slug} Build an interactive consumer web app using these exact tokens`
+      },
+      {
+        title: "Claude Code / Cursor / Codex CLI",
+        desc: "Download straight into your repository root as DESIGN.md.",
+        code: `curl -sL "${url}" -o DESIGN.md`
+      }
+    ];
+    modalAgentPane.innerHTML = cards.map((c, idx) => `
+      <div style="border-radius:14px;background:var(--surface-container);border:1px solid var(--outline-variant);overflow:hidden">
+        <div style="padding:11px 14px;border-bottom:1px solid var(--outline-variant);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div>
+            <strong style="font-size:13px;color:var(--on-bg)">${esc(c.title)}</strong>
+            <div style="font-size:11px;color:var(--on-surface-variant)">${esc(c.desc)}</div>
+          </div>
+          <button type="button" class="skill-mini-btn" data-copy-agent-idx="${idx}">Copy</button>
+        </div>
+        <pre class="open-api-code" style="border:none;border-radius:0;margin:0;padding:12px 14px;background:var(--bg)" data-agent-pre="${idx}">${esc(c.code)}</pre>
+      </div>
+    `).join("");
+  }
+
+  function setRightTab(tab) {
+    modalRightTab = tab;
+    modalTabs.querySelectorAll("[data-right-tab]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.rightTab === tab);
     });
-    modalPreview.hidden = tab !== "preview";
     modalCode.hidden = tab !== "raw";
+    modalAgentPane.hidden = tab !== "agent";
   }
 
   async function openDesignModal(slug) {
@@ -402,13 +476,14 @@
     if (!it) return;
     activeModalItem = { kind: "design", data: it };
     activeModalMd = "";
+    modalLeftMode = it.coverPath ? "artwork" : "sandbox";
+    modalRadius = "12px";
 
-    modalTitle.textContent = it.title;
-    modalMeta.textContent = `${it.type} · ${it.era} · ${it.lightDark || "Spec"} · ${Math.max(1, Math.round((it.bytes || 2000) / 1024))} KB`;
-    modalFootUrl.textContent = it.mdUrl;
+    modalTitle.textContent = it.title.replace(/\s*DESIGN\.md\s*$/i, "");
+    modalMeta.textContent = `${it.type} · ${it.era} · ${it.sourceRepo || "designmd.app"} · ${Math.max(1, Math.round((it.bytes || 2000) / 1024))} KB`;
+    modalPreview.style.display = "flex";
+    document.getElementById("ds-studio-split").style.gridTemplateColumns = "";
     modalTabs.style.display = "flex";
-
-    // Sync bookmark button attributes
     modalSaveBtn.style.display = "inline-flex";
     modalSaveBtn.dataset.bookmarkKind = "design";
     modalSaveBtn.dataset.bookmarkSlug = it.slug;
@@ -416,9 +491,11 @@
     modalSaveBtn.dataset.bookmarkUrl = it.mdUrl;
     window.goarFirebase && window.goarFirebase.refreshButtons();
 
-    renderModalPreviewPane(it);
-    modalCode.textContent = "Loading extracted DESIGN.md…";
-    setModalTab("preview");
+    renderStudioLeftPane(it);
+    renderStudioAgentPane(it);
+    setRightTab("raw");
+    modalCode.textContent = "Loading full DESIGN.md file…";
+    if (modalStats) modalStats.textContent = "";
 
     modalBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
@@ -428,6 +505,8 @@
       if (activeModalItem && activeModalItem.data.slug === it.slug) {
         activeModalMd = md;
         modalCode.textContent = md;
+        const lines = md.split("\n").length;
+        if (modalStats) modalStats.textContent = `${lines} lines · ${(md.length / 1024).toFixed(1)} KB`;
       }
     } catch (err) {
       modalCode.textContent = `Failed to load ${it.mdPath}: ${err.message}`;
@@ -441,12 +520,12 @@
     activeModalMd = "";
 
     modalTitle.textContent = doc.title;
-    modalMeta.textContent = `${SECTION_LABELS[doc.section] || doc.section} · Extracted from designmd.app`;
-    modalFootUrl.textContent = doc.mdUrl;
+    modalMeta.textContent = `${SECTION_LABELS[doc.section] || doc.section} · Extracted Reference Guide`;
+    modalPreview.style.display = "none";
+    document.getElementById("ds-studio-split").style.gridTemplateColumns = "1fr";
     modalTabs.style.display = "none";
     modalSaveBtn.style.display = "none";
-
-    modalPreview.hidden = true;
+    modalAgentPane.hidden = true;
     modalCode.hidden = false;
     modalCode.textContent = "Loading guide Markdown…";
 
@@ -469,27 +548,74 @@
     document.body.style.overflow = "";
   }
 
-  // Event listeners
-  if (colBar) {
-    colBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-design-col]");
-      if (!btn) return;
-      activeCol = btn.dataset.designCol;
-      pageLimit = 48;
-      renderCollectionTabs();
+  // Command-K / Slash shortcut to focus Hero Omnibox
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      searchEl && searchEl.focus();
+      searchEl && searchEl.select();
+    } else if (e.key === "Escape" && !modalBackdrop.hidden) {
+      closeModal();
+    }
+  });
+
+  // Quick search chips
+  document.getElementById("ds-quick-chips")?.addEventListener("click", (e) => {
+    const ch = e.target.closest("[data-quick-q]");
+    if (!ch || !searchEl) return;
+    searchEl.value = ch.dataset.quickQ;
+    query = ch.dataset.quickQ;
+    activeCol = "all";
+    pageLimit = 48;
+    renderCollectionTabs();
+    renderGrid();
+    document.querySelector(".ds-toolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("ds-jump-brands")?.addEventListener("click", () => {
+    activeCol = "brands";
+    pageLimit = 48;
+    renderCollectionTabs();
+    renderGrid();
+    document.querySelector(".ds-toolbar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Density toggle
+  document.querySelectorAll("[data-density]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      density = btn.dataset.density;
+      document.querySelectorAll("[data-density]").forEach((b) => b.classList.toggle("active", b.dataset.density === density));
       renderGrid();
     });
-  }
-  if (searchEl) searchEl.addEventListener("input", () => { query = searchEl.value; pageLimit = 48; renderGrid(); });
-  if (typeEl) typeEl.addEventListener("change", () => { activeType = typeEl.value; pageLimit = 48; renderGrid(); });
-  if (modeEl) modeEl.addEventListener("change", () => { activeMode = modeEl.value; pageLimit = 48; renderGrid(); });
-  if (sortEl) sortEl.addEventListener("change", () => { sortBy = sortEl.value; pageLimit = 48; renderGrid(); });
-  if (loadMoreBtn) loadMoreBtn.addEventListener("click", () => { pageLimit += 48; renderGrid(); });
+  });
 
-  gridEl.addEventListener("click", async (e) => {
+  // Collection & filter bindings
+  colBar?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-design-col]");
+    if (!btn) return;
+    activeCol = btn.dataset.designCol;
+    pageLimit = 48;
+    renderCollectionTabs();
+    renderGrid();
+  });
+  searchEl?.addEventListener("input", () => { query = searchEl.value; pageLimit = 48; renderGrid(); });
+  typeEl?.addEventListener("change", () => { activeType = typeEl.value; pageLimit = 48; renderGrid(); });
+  modeEl?.addEventListener("change", () => { activeMode = modeEl.value; pageLimit = 48; renderGrid(); });
+  sortEl?.addEventListener("change", () => { sortBy = sortEl.value; pageLimit = 48; renderGrid(); });
+  loadMoreBtn?.addEventListener("click", () => { pageLimit += 48; renderGrid(); });
+
+  // Unified card click handler (works on BOTH spotlight rail & main gallery!)
+  async function handleCardClick(e) {
+    const hexDot = e.target.closest("[data-quick-hex]");
+    if (hexDot) {
+      e.stopPropagation();
+      const h = hexDot.dataset.quickHex;
+      navigator.clipboard && navigator.clipboard.writeText(h).catch(() => {});
+      hexDot.title = `Copied ${h}!`;
+      return;
+    }
     const docOpen = e.target.closest("[data-doc-open]");
     if (docOpen) { openDocModal(docOpen.dataset.docOpen); return; }
-
     const docCopyApi = e.target.closest("[data-doc-copy-api]");
     if (docCopyApi) {
       navigator.clipboard && navigator.clipboard.writeText(docCopyApi.dataset.docCopyApi).catch(() => {});
@@ -497,59 +623,77 @@
       setTimeout(() => { docCopyApi.textContent = "API URL"; }, 1200);
       return;
     }
-
     const copyMdBtn = e.target.closest("[data-design-copy-md]");
     if (copyMdBtn) {
+      e.stopPropagation();
       const it = items.find((x) => x.slug === copyMdBtn.dataset.designCopyMd);
       if (!it) return;
       const prev = copyMdBtn.innerHTML;
-      copyMdBtn.textContent = "Fetching…";
+      copyMdBtn.textContent = "…";
       try {
         const md = await loadMarkdown(it.mdPath);
         await (navigator.clipboard && navigator.clipboard.writeText(md));
-        copyMdBtn.innerHTML = `${I("check", 12)} Copied`;
+        copyMdBtn.innerHTML = `${I("check", 11)} Copied`;
       } catch (_) {
-        copyMdBtn.textContent = "Open to Copy";
+        copyMdBtn.textContent = "Open";
       }
       setTimeout(() => { copyMdBtn.innerHTML = prev; }, 1400);
       return;
     }
-
     const openEl = e.target.closest("[data-design-open]");
-    if (openEl) {
-      openDesignModal(openEl.dataset.designOpen);
-    }
-  });
+    if (openEl) openDesignModal(openEl.dataset.designOpen);
+  }
+  gridEl?.addEventListener("click", handleCardClick);
+  spotlightRail?.addEventListener("click", handleCardClick);
 
-  modalPreview.addEventListener("click", (e) => {
+  // Modal internal interactive handlers
+  modalPreview?.addEventListener("click", (e) => {
+    if (!activeModalItem || activeModalItem.kind !== "design") return;
+    const lm = e.target.closest("[data-left-mode]");
+    if (lm) { modalLeftMode = lm.dataset.leftMode; renderStudioLeftPane(activeModalItem.data); return; }
+    const rb = e.target.closest("[data-sb-radius]");
+    if (rb) { modalRadius = rb.dataset.sbRadius; renderStudioLeftPane(activeModalItem.data); return; }
+    const cssBtn = e.target.closest("#ds-copy-css-vars");
+    if (cssBtn) {
+      navigator.clipboard && navigator.clipboard.writeText(buildCssVars(activeModalItem.data)).catch(() => {});
+      cssBtn.textContent = "Copied CSS!";
+      setTimeout(() => { cssBtn.textContent = "Copy :root CSS"; }, 1300);
+      return;
+    }
     const hexBtn = e.target.closest("[data-copy-hex]");
-    if (!hexBtn) return;
-    const hex = hexBtn.dataset.copyHex;
-    navigator.clipboard && navigator.clipboard.writeText(hex).catch(() => {});
-    const lbl = hexBtn.querySelector(".design-palette-hex");
-    if (lbl) {
-      lbl.textContent = "Copied!";
-      setTimeout(() => { lbl.textContent = hex; }, 1000);
+    if (hexBtn) {
+      const hex = hexBtn.dataset.copyHex;
+      navigator.clipboard && navigator.clipboard.writeText(hex).catch(() => {});
+      const lbl = hexBtn.querySelector(".design-palette-hex");
+      if (lbl) { lbl.textContent = "Copied!"; setTimeout(() => { lbl.textContent = hex; }, 1000); }
     }
   });
 
-  modalTabs.addEventListener("click", (e) => {
-    const tb = e.target.closest("[data-design-tab]");
-    if (tb) setModalTab(tb.dataset.designTab);
+  modalTabs?.addEventListener("click", (e) => {
+    const tb = e.target.closest("[data-right-tab]");
+    if (tb) setRightTab(tb.dataset.rightTab);
   });
 
-  document.getElementById("design-modal-close").addEventListener("click", closeModal);
-  modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modalBackdrop.hidden) closeModal(); });
+  modalAgentPane?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-copy-agent-idx]");
+    if (!btn) return;
+    const pre = modalAgentPane.querySelector(`[data-agent-pre="${btn.dataset.copyAgentIdx}"]`);
+    if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.textContent).catch(() => {});
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+  });
 
-  modalCopyApiBtn.addEventListener("click", () => {
+  document.getElementById("design-modal-close")?.addEventListener("click", closeModal);
+  modalBackdrop?.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+  modalCopyApiBtn?.addEventListener("click", () => {
     if (!activeModalItem) return;
     navigator.clipboard && navigator.clipboard.writeText(activeModalItem.data.mdUrl).catch(() => {});
     modalCopyApiBtn.textContent = "Copied URL!";
     setTimeout(() => { modalCopyApiBtn.textContent = "Copy API URL"; }, 1300);
   });
 
-  modalCopyBtn.addEventListener("click", async () => {
+  modalCopyBtn?.addEventListener("click", async () => {
     if (!activeModalItem) return;
     const text = activeModalMd || await loadMarkdown(activeModalItem.data.mdPath).catch(() => "");
     if (text && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
@@ -557,7 +701,7 @@
     setTimeout(() => { modalCopyBtn.textContent = "Copy DESIGN.md"; }, 1300);
   });
 
-  modalDlBtn.addEventListener("click", async () => {
+  modalDlBtn?.addEventListener("click", async () => {
     if (!activeModalItem) return;
     const text = activeModalMd || await loadMarkdown(activeModalItem.data.mdPath).catch(() => "");
     if (!text) return;
@@ -572,68 +716,51 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  // React to Firebase bookmark changes
-  if (window.goarFirebase) {
-    window.goarFirebase.subscribe(() => {
-      renderCollectionTabs();
-      if (activeCol === "saved") renderGrid();
-    });
-  }
-
-  /* ── Anatomy Spec Button + AI Agent Setup Switcher (designmd.app parity) ── */
-  document.getElementById("design-open-spec-doc")?.addEventListener("click", () => {
-    openDocModal("what-is-design-md");
-  });
+  // Bottom Anatomy & Google Stitch / Agent Setup Switcher
+  document.getElementById("design-open-spec-doc")?.addEventListener("click", () => openDocModal("what-is-design-md"));
 
   const AGENT_GUIDES = [
+    {
+      id: "stitch",
+      name: "Google Stitch",
+      sub: "Official DESIGN.md creator — paste tokens directly into Stitch UI generation",
+      docSlug: "what-is-design-md",
+      snippet: `# 1. Pick any of 892 specs above and click "Copy DESIGN.md"\n# 2. Paste into Google Stitch (stitch.withgoogle.com) or Stitch MCP:\nUse the attached DESIGN.md tokens for all surfaces, typography, spacing, and components.\n\n# Or pull Google Labs' own Atmospheric Glass reference via Goar Open API:\ncurl -sL https://goarxyz.com/api/v1/design-systems/md/stitch-atmospheric-glass.md -o DESIGN.md`
+    },
     {
       id: "goar",
       name: "Goar Studio",
       sub: "Built-in /design command & zero-key Open Hub REST API",
       docSlug: "what-is-design-md",
-      snippet: `# Inside Goar Studio Android (Main Chat)\n/design minimalism-swiss-style Build an analytics dashboard with dark/light toggle\n\n# Or connect the entire 806-spec API via Settings -> API Hub -> Quick Connect:\nhttps://goarxyz.com/api/v1/openapi.json`
+      snippet: `# Inside Goar Studio Android (Main Chat)\n/design brand-linear Build an analytics dashboard with dark/light toggle\n\n# Connect all 892 specs + 3,291 skills via API Hub -> Quick Connect:\nhttps://goarxyz.com/api/v1/openapi.json`
     },
     {
       id: "claude",
       name: "Claude Code",
-      sub: "Place DESIGN.md in repo root and reference in CLAUDE.md",
+      sub: "Save DESIGN.md at repo root and reference in CLAUDE.md",
       docSlug: "guides-claude-code",
-      snippet: `# Fetch any DESIGN.md straight into your project root\ncurl -sL https://goarxyz.com/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# Add to CLAUDE.md:\nRead DESIGN.md before creating or modifying any UI component, CSS token, or layout.`
+      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-apple.md -o DESIGN.md\n\n# In CLAUDE.md:\nAlways read DESIGN.md before authoring or refactoring any UI component.`
     },
     {
       id: "cursor",
       name: "Cursor",
-      sub: "Add .cursor/rules/design.mdc referencing DESIGN.md",
+      sub: "Reference @DESIGN.md inside .cursor/rules/design.mdc",
       docSlug: "guides-cursor",
-      snippet: `# 1. Save DESIGN.md at project root\ncurl -sL https://goarxyz.com/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n\n# 2. Create .cursor/rules/design.mdc (alwaysApply: true)\nAlways inspect @DESIGN.md and follow its exact hex colors, typography, radii, and Do's/Don'ts.`
-    },
-    {
-      id: "windsurf",
-      name: "Windsurf",
-      sub: "Wire DESIGN.md into .windsurfrules",
-      docSlug: "guides-windsurf",
-      snippet: `# .windsurfrules\nBefore writing any frontend HTML, CSS, React, or Compose code, read DESIGN.md at the workspace root and match all tokens strictly.`
+      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-stripe.md -o DESIGN.md\n\n# .cursor/rules/design.mdc (alwaysApply: true)\nFollow @DESIGN.md strictly for every color hex, font pairing, radius, and Do's/Don'ts.`
     },
     {
       id: "codex",
       name: "OpenAI Codex",
       sub: "Reference DESIGN.md from AGENTS.md",
       docSlug: "guides-codex",
-      snippet: `# AGENTS.md\n## Visual System\nRead DESIGN.md before generating UI. Enforce exact hex palette, font families, spacing scale, and component geometry.`
+      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# In AGENTS.md:\nRead DESIGN.md before generating UI and preserve every token verbatim.`
     },
     {
-      id: "cline",
-      name: "Cline / Aider",
-      sub: "Pass --read DESIGN.md or .clinerules",
-      docSlug: "guides-cline",
-      snippet: `# Aider CLI\naider --read DESIGN.md src/App.tsx\n\n# Cline (.clinerules)\nUse DESIGN.md as the single source of truth for all colors, typography, elevation, and spacing.`
-    },
-    {
-      id: "kiro",
-      name: "Kiro & Stitch",
-      sub: "Attach DESIGN.md as steering spec",
-      docSlug: "guides-kiro",
-      snippet: `# .kiro/steering/design.md (or Google Stitch prompt)\nFollow the attached DESIGN.md file for every surface color, contrast ratio, typographic scale, and interactive state.`
+      id: "windsurf",
+      name: "Windsurf / Cline",
+      sub: "Attach DESIGN.md to .windsurfrules or .clinerules",
+      docSlug: "guides-windsurf",
+      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n# Reference DESIGN.md in .windsurfrules or .clinerules.`
     }
   ];
 
@@ -674,6 +801,14 @@
     renderAgentSetup();
   }
 
+  if (window.goarFirebase) {
+    window.goarFirebase.subscribe(() => {
+      renderCollectionTabs();
+      if (activeCol === "saved") renderGrid();
+    });
+  }
+
+  renderSpotlight();
   renderCollectionTabs();
   renderGrid();
 })();

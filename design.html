@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DESIGN.md Library — 806 Visual Design Systems, Brands &amp; Guides · Goar Studio</title>
-  <meta name="description" content="Complete extracted DESIGN.md library from designmd.app inside Goar Studio: 759 visual styles with WebP previews, 47 real production brand design systems, and 37 AI tool guides &amp; comparisons — all exposed as a zero-key static REST API." />
+  <title>DESIGN.md Studio — 892 Real Design Systems, Global Brands &amp; Google Stitch Specs · Goar Studio</title>
+  <meta name="description" content="Explore, live-preview, and export 892 real DESIGN.md files: 127 iconic global brands (Apple, Linear, Stripe, Vercel, Airbnb, Figma, Notion, OpenAI, Claude), 759 visual styles with WebP covers, 6 Google Labs Stitch specs, and 37 agent guides — served via open REST API &amp; WebMCP." />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/website.css" />
+  <link rel="stylesheet" href="css/design-studio.css" />
 </head>
 <body>
 
@@ -38,84 +39,120 @@
 
   <main>
 
-    <!-- ══ DESIGN.MD HUB HERO ══ -->
-    <section class="skills-hero">
+    <!-- ══ FLAGSHIP EDITORIAL HERO ══ -->
+    <section class="ds-hero">
       <div class="site-container">
-        <div class="section-kicker">Full DESIGN.md Mirror · Extracted from designmd.app · Open Static REST API</div>
-        <h1 class="section-title" style="max-width:860px">806 visual design systems, brands &amp; guides — ready for any AI agent.</h1>
-        <p class="section-subtitle" style="max-width:780px">
-          Every visual style, WebP preview cover, production brand specification, AI agent integration guide, and comparison extracted directly from <strong>designmd.app</strong> into Goar Studio's monochrome hub. Inspect live color tokens &amp; previews, sync favorites with <strong>Firebase</strong>, or fetch any raw <code>DESIGN.md</code> straight from our public REST API.
-        </p>
+        <div class="ds-hero-inner">
+          <div class="ds-eyebrow">
+            <span class="ds-eyebrow-dot"></span>
+            <span>DESIGN.MD STUDIO · GOOGLE STITCH &amp; WEBMCP COMPATIBLE · OPEN REST API</span>
+          </div>
 
-        <div class="skills-kpi-row">
-          <div class="skills-kpi-card">
-            <div class="skills-kpi-val" id="kpi-design-total">806</div>
-            <div class="skills-kpi-lbl">Full DESIGN.md specs (styles + real brands)</div>
+          <h1 class="ds-hero-title">
+            Design systems for AI agents.<br />
+            <span>Crafted to ship.</span>
+          </h1>
+
+          <p class="ds-hero-sub">
+            Browse <strong>892 full DESIGN.md specifications</strong> uniting <strong>127 real global brands</strong> (Apple, Linear, Stripe, Airbnb, Vercel, Figma, Notion, Claude), <strong>759 curated visual styles</strong>, and <strong>official Google Labs Stitch specs</strong>. Live-test tokens in our sandbox or fetch any file via <code>api.goarxyz.com</code>.
+          </p>
+
+          <!-- Command-K Omnibox Search -->
+          <div class="ds-omnibox-wrap">
+            <label class="ds-omnibox" aria-label="Search 892 DESIGN.md specifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--on-surface-variant);flex-shrink:0"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+              <input id="design-search" type="search" placeholder="Search 892 DESIGN.md files — Apple, Linear, Stripe, Swiss, Glass, Bento, fonts, or #hex…" autocomplete="off" />
+              <span class="ds-kbd" aria-hidden="true">⌘K</span>
+            </label>
           </div>
-          <div class="skills-kpi-card">
-            <div class="skills-kpi-val" id="kpi-design-covers">759</div>
-            <div class="skills-kpi-lbl">Extracted self-hosted WebP style cover previews</div>
+
+          <div class="ds-quick-chips" id="ds-quick-chips" aria-label="Popular searches">
+            <button type="button" class="ds-quick-chip" data-quick-q="Apple">Apple</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Linear">Linear</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Stripe">Stripe</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Vercel">Vercel</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Figma">Figma</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Swiss">Swiss Style</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Atmospheric Glass">Google Stitch Glass</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Bento">Bento Grid</button>
+            <button type="button" class="ds-quick-chip" data-quick-q="Brutalism">Brutalism</button>
           </div>
-          <div class="skills-kpi-card">
-            <div class="skills-kpi-val" id="kpi-design-docs">37</div>
-            <div class="skills-kpi-lbl">AI tool guides, comparisons, playbooks &amp; articles</div>
+
+          <!-- Editorial Stat Ribbon -->
+          <div class="ds-stat-ribbon">
+            <span class="ds-stat-item"><strong id="kpi-design-total">892</strong> real DESIGN.md files</span>
+            <span class="ds-stat-item"><strong id="kpi-design-brands">127</strong> global brands</span>
+            <span class="ds-stat-item"><strong id="kpi-design-covers">759</strong> visual covers</span>
+            <span class="ds-stat-item"><strong id="kpi-design-docs">37</strong> agent guides</span>
+            <button type="button" class="ds-stat-action" id="design-copy-api-root">Copy REST API JSON</button>
+            <a href="_webmcp/manifest.json" target="_blank" rel="noopener noreferrer" class="ds-stat-action">WebMCP ↗</a>
           </div>
-          <div class="skills-kpi-card">
-            <div class="skills-kpi-val" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <span>REST API</span>
-              <button type="button" class="skill-mini-btn" id="design-copy-api-root" style="font-size:11px">Copy JSON URL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CURATED ICONIC GLOBAL BRANDS & GOOGLE STITCH SPOTLIGHT RAIL ══ -->
+    <section class="ds-spotlight-section" id="ds-spotlight-section">
+      <div class="site-container">
+        <div class="ds-section-bar">
+          <div>
+            <div class="ds-section-label">Curated Spotlight · Production Brands &amp; Google Labs Stitch</div>
+            <h2 class="ds-section-heading">Iconic design languages, extracted to Markdown</h2>
+          </div>
+          <button type="button" class="ds-stat-action" id="ds-jump-brands">View all 127 brands →</button>
+        </div>
+        <div id="ds-spotlight-rail" class="ds-spotlight-rail"></div>
+      </div>
+    </section>
+
+    <!-- ══ SLEEK STICKY FROSTED FILTER DOCK ══ -->
+    <section class="ds-toolbar" aria-label="Filter DESIGN.md Studio">
+      <div class="site-container">
+        <div class="ds-toolbar-row">
+          <div id="design-collection-bar" class="ds-seg-tabs" role="tablist" aria-label="Collections"></div>
+
+          <div class="ds-controls-right">
+            <select id="design-type-filter" class="ds-select" aria-label="Style category">
+              <option value="all">All Categories</option>
+            </select>
+
+            <select id="design-mode-filter" class="ds-select" aria-label="Surface theme mood">
+              <option value="all">Theme: All</option>
+              <option value="dark">Dark Surface</option>
+              <option value="light">Light Surface</option>
+              <option value="both">Full Dual Mode</option>
+            </select>
+
+            <select id="design-sort" class="ds-select" aria-label="Sort gallery">
+              <option value="featured">Sort: Featured</option>
+              <option value="brands-first">Sort: Global Brands</option>
+              <option value="styles-first">Sort: Visual Covers</option>
+              <option value="size">Sort: Richest Spec</option>
+              <option value="name">Sort: A → Z</option>
+            </select>
+
+            <div class="ds-density-toggle" role="group" aria-label="Grid density">
+              <button type="button" class="ds-density-btn active" data-density="comfortable" title="3-column gallery">3-Col</button>
+              <button type="button" class="ds-density-btn" data-density="compact" title="4-column compact grid">4-Col</button>
             </div>
-            <div class="skills-kpi-lbl"><code>/api/v1/design-systems/index.json</code> · Zero-Key CORS</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ STICKY SEARCH, COLLECTION & FILTER BAR ══ -->
-    <section class="skills-toolbar" aria-label="Filter DESIGN.md Library">
+    <!-- ══ MUSEUM-GRADE GALLERY GRID ══ -->
+    <section class="ds-gallery-body">
       <div class="site-container">
-        <div class="skills-toolbar-top">
-          <label class="skills-search-box" aria-label="Search DESIGN.md systems">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
-            <input id="design-search" type="search" placeholder="Search 806 design systems, brands (Stripe, Linear, Apple), styles (Swiss, Brutalism, Bento), fonts, hex, or guides…" autocomplete="off" />
-          </label>
-
-          <select id="design-type-filter" class="skills-select" aria-label="Filter by style category">
-            <option value="all">All Style Types</option>
-          </select>
-
-          <select id="design-mode-filter" class="skills-select" aria-label="Filter by Light or Dark support">
-            <option value="all">Light &amp; Dark: All</option>
-            <option value="both">Full Light + Dark</option>
-            <option value="dark">Dark-Ready</option>
-            <option value="light">Light-Ready</option>
-          </select>
-
-          <select id="design-sort" class="skills-select" aria-label="Sort design systems">
-            <option value="styles-first">Sort: Visual Styles First</option>
-            <option value="brands-first">Sort: Real Brands First</option>
-            <option value="name">Sort: A → Z</option>
-            <option value="size">Sort: Richest Spec First</option>
-          </select>
-        </div>
-
-        <div id="design-collection-bar" class="skills-cat-bar" role="tablist" aria-label="Design.md Collections"></div>
-      </div>
-    </section>
-
-    <!-- ══ VISUAL SHOWCASE GRID ══ -->
-    <section class="skills-directory-body">
-      <div class="site-container">
-        <div class="skills-cat-banner">
-          <p id="design-cat-desc" style="margin:0;font-size:14.5px;color:var(--on-surface-variant);max-width:740px">
-            Complete visual library extracted from designmd.app — click any card to inspect live color palettes, typography specimens, and the full copy-ready DESIGN.md file.
+        <div class="skills-cat-banner" style="margin-bottom:20px">
+          <p id="design-cat-desc" style="margin:0;font-size:14px;color:var(--on-surface-variant);max-width:740px">
+            Click any card to open the Split-Pane DESIGN.md Studio with live interactive UI sandbox, click-to-copy CSS tokens, and tailored prompts for Google Stitch, Goar Studio, Claude Code &amp; Cursor.
           </p>
           <span id="design-result-count" style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--on-surface-variant)">
-            Loading catalog…
+            Loading 892 systems…
           </span>
         </div>
 
-        <div id="design-grid" class="design-grid"></div>
+        <div id="design-grid" class="ds-gallery-grid"></div>
         <div id="design-load-more-wrap" class="load-more-wrap" hidden>
           <button type="button" id="design-load-more-btn" class="btn-secondary">Load More Design Systems</button>
           <span id="design-load-more-hint" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)"></span>
@@ -123,87 +160,76 @@
       </div>
     </section>
 
-    <!-- ══ ANATOMY OF A DESIGN.MD (From designmd.app — Styled in Goar Monochrome) ══ -->
-    <section class="site-section" style="border-top:1px solid var(--outline-variant);padding:68px 0">
+    <!-- ══ ANATOMY OF A DESIGN.MD (Canonical 8-Section Spec) ══ -->
+    <section class="site-section" style="border-top:1px solid var(--outline-variant);padding:72px 0">
       <div class="site-container">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:28px;align-items:start">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;align-items:start">
           <div>
-            <div class="section-kicker">Open DESIGN.md Standard · Official 8-Section Spec</div>
-            <h2 class="section-title" style="font-size:clamp(26px,3.2vw,38px);margin-bottom:14px">Anatomy of a DESIGN.md</h2>
-            <p class="section-subtitle" style="margin-bottom:20px">
-              Eight canonical sections combining structured YAML tokens with human-readable design rationale. Any AI coding agent reads one file before generating a single component — eliminating generic templates.
+            <div class="section-kicker">Open DESIGN.md Standard · Google Labs Specification</div>
+            <h2 class="section-title" style="font-size:clamp(28px,3.4vw,40px);margin-bottom:14px">One file gives every agent unmistakable taste.</h2>
+            <p class="section-subtitle" style="margin-bottom:22px">
+              A canonical <code>DESIGN.md</code> pairs structured YAML design tokens with concise Markdown rationale across 8 sections — readable natively by Google Stitch, Goar Studio, Claude Code, Cursor, Windsurf, and OpenAI Codex.
             </p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">1. Overview</strong><div class="skills-kpi-lbl">Visual theme &amp; brand voice</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">2. Colors</strong><div class="skills-kpi-lbl">Semantic hex roles &amp; contrast</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">3. Typography</strong><div class="skills-kpi-lbl">Display, body &amp; mono scale</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">4. Layout</strong><div class="skills-kpi-lbl">Grid, spacing &amp; rhythm</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">5. Elevation</strong><div class="skills-kpi-lbl">Depth, shadows &amp; borders</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">6. Shapes</strong><div class="skills-kpi-lbl">Corner radii &amp; geometry</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">7. Components</strong><div class="skills-kpi-lbl">Buttons, inputs, cards, nav</div></div>
-              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">8. Do's &amp; Don'ts</strong><div class="skills-kpi-lbl">Guardrails against drift</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px">
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">01 · Visual Theme</strong><div class="skills-kpi-lbl">Atmosphere &amp; brand voice</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">02 · Color Tokens</strong><div class="skills-kpi-lbl">Semantic hex roles &amp; contrast</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">03 · Typography</strong><div class="skills-kpi-lbl">Display, body &amp; mono scale</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">04 · Layout &amp; Grid</strong><div class="skills-kpi-lbl">Spacing rhythm &amp; breakpoints</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">05 · Elevation</strong><div class="skills-kpi-lbl">Depth, glass &amp; hairlines</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">06 · Shapes</strong><div class="skills-kpi-lbl">Corner radii &amp; geometry</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">07 · Components</strong><div class="skills-kpi-lbl">Buttons, inputs, nav &amp; cards</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">08 · Do's &amp; Don'ts</strong><div class="skills-kpi-lbl">Strict anti-drift guardrails</div></div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button type="button" class="btn-primary" id="design-open-spec-doc" style="height:40px;padding:0 18px;font-size:13px">Read Full DESIGN.md Spec →</button>
+              <button type="button" class="btn-primary" id="design-open-spec-doc" style="height:40px;padding:0 18px;font-size:13px">Read Official Spec Guide →</button>
               <a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="height:40px;padding:0 16px;font-size:13px">google-labs-code/design.md ↗</a>
             </div>
           </div>
 
           <div class="open-api-banner" style="margin-top:0">
             <div class="open-api-banner-head" style="padding:14px 18px">
-              <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--on-bg)">DESIGN.md · Canonical Structure</span>
-              <span class="api-zerokey-tag">YAML + Markdown</span>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--on-bg)">DESIGN.md · Live API Fetch &amp; Anatomy</span>
+              <span class="api-zerokey-tag">Zero-Key CDN</span>
             </div>
-            <pre class="open-api-code" style="border:none;border-radius:0;max-height:430px;padding:18px;background:var(--bg)">---
+            <pre class="open-api-code" style="border:none;border-radius:0;max-height:430px;padding:18px;background:var(--bg)"># Fetch any of 892 DESIGN.md specs directly into your project:
+curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-linear.md -o DESIGN.md
+
+# Or search live on Cloudflare Edge:
+curl -s "https://goarxyz.com/api/v1/search?q=apple&amp;type=design&amp;limit=5"
+
+---
 name: Architectural Monochrome
 colors:
-  primary: "#F4F4F6"
   surface: "#060608"
+  elevated: "#111115"
   on-surface: "#F4F4F6"
   outline: "#24242B"
 typography:
-  headline: { fontFamily: Outfit, fontSize: 2.25rem, fontWeight: 700 }
+  headline: { fontFamily: Outfit, fontSize: 2.5rem, fontWeight: 700 }
   body:     { fontFamily: Outfit, fontSize: 1rem, fontWeight: 400 }
-  mono:     { fontFamily: JetBrains Mono, fontSize: 0.85rem }
+  mono:     { fontFamily: JetBrains Mono, fontSize: 0.82rem }
 rounded: { sm: 8px, md: 16px, lg: 22px, full: 999px }
-spacing: { sm: 8px, md: 16px, lg: 32px }
----
-
-## Overview
-Architectural monochrome frosted-glass surface hierarchy with crisp hairlines.
-
-## Colors
-- **Surface** (`#060608`): Obsidian dark canvas
-- **Elevated** (`#111115`): Frosted containers &amp; inspector cards
-- **Ink** (`#F4F4F6`): High-contrast primary copy
-
-## Components
-- Buttons: Pill radius (`999px`), monochrome primary fill
-- Cards: `1px` neutral hairline border, zero decorative blobs
-
-## Do's and Don'ts
-- Do use semantic CSS tokens for dark/light parity
-- Don't mix conflicting corner radii or generic stock gradients</pre>
+---</pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ CONFIGURE DESIGN.MD WITH YOUR AI CODING AGENT ══ -->
-    <section class="site-section" style="border-top:1px solid var(--outline-variant);padding:64px 0 80px">
+    <!-- ══ CONFIGURE DESIGN.MD WITH GOOGLE STITCH & AI CODING AGENTS ══ -->
+    <section class="site-section" style="border-top:1px solid var(--outline-variant);padding:64px 0 84px">
       <div class="site-container">
-        <div class="section-kicker">Setup Guides · Works Across Every Agent</div>
-        <h2 class="section-title" style="font-size:clamp(26px,3.2vw,38px);margin-bottom:10px">Configure DESIGN.md with your AI coding agent</h2>
+        <div class="section-kicker">Workflow Integration · Google Stitch · Goar · Claude Code · Cursor · Codex</div>
+        <h2 class="section-title" style="font-size:clamp(26px,3.2vw,38px);margin-bottom:10px">Drop into any AI workflow in 10 seconds</h2>
         <p class="section-subtitle" style="margin-bottom:22px;max-width:740px">
-          Pick your coding agent for instant setup instructions or pull any of the 806 specs straight from Goar Studio's zero-key REST API.
+          Every specification in this gallery follows the open <code>DESIGN.md</code> format created by Google Labs Stitch and adopted across leading coding agents.
         </p>
 
         <div id="design-agent-tabs" class="skills-cat-bar" style="margin-bottom:16px" role="tablist"></div>
         <div class="open-api-banner" style="margin-top:0">
           <div class="open-api-banner-head" style="padding:14px 18px">
             <div>
-              <strong id="design-agent-title" style="font-size:15px;color:var(--on-bg)">Goar Studio</strong>
-              <span id="design-agent-sub" style="margin-left:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)">Inline /design command &amp; OpenAPI 3.1.0</span>
+              <strong id="design-agent-title" style="font-size:15px;color:var(--on-bg)">Google Stitch</strong>
+              <span id="design-agent-sub" style="margin-left:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)">Paste DESIGN.md directly into Stitch UI generation</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="skill-mini-btn" id="design-agent-copy">Copy Snippet</button>
@@ -217,38 +243,42 @@ Architectural monochrome frosted-glass surface hierarchy with crisp hairlines.
 
   </main>
 
-  <!-- ══ DUAL-TAB DESIGN.MD VISUAL INSPECTOR & RAW MARKDOWN MODAL ══ -->
-  <div id="design-modal-backdrop" class="skill-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="design-modal-title">
-    <div class="skill-modal design-modal">
-      <div class="skill-modal-head">
+  <!-- ══ FLAGSHIP SPLIT-PANE DESIGN.MD STUDIO INSPECTOR MODAL ══ -->
+  <div id="design-modal-backdrop" class="ds-studio-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="design-modal-title">
+    <div class="ds-studio-modal">
+      <div class="ds-studio-head">
         <div style="min-width:0">
-          <h2 id="design-modal-title" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">Design System</h2>
-          <div id="design-modal-meta" style="margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">type · era</div>
+          <h2 id="design-modal-title" style="margin:0;font-size:19px;font-weight:700;letter-spacing:-0.025em;color:var(--on-bg)">Design System</h2>
+          <div id="design-modal-meta" style="margin-top:3px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)">type · era</div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap">
           <button type="button" id="design-modal-save" class="skill-mini-btn" data-bookmark-kind="design" data-bookmark-slug="">
             <span data-bm-label>Save</span>
           </button>
-          <button id="design-modal-close" class="site-icon-circle" type="button" aria-label="Close DESIGN.md preview">
+          <button id="design-modal-copy-api" type="button" class="skill-mini-btn">Copy API URL</button>
+          <button id="design-modal-copy" type="button" class="skill-mini-btn">Copy DESIGN.md</button>
+          <button id="design-modal-dl" type="button" class="skill-mini-btn primary">Download .md</button>
+          <button id="design-modal-close" class="site-icon-circle" type="button" aria-label="Close DESIGN.md Studio">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
 
-      <div id="design-modal-tabs" class="fb-modal-tabs" role="tablist">
-        <button type="button" class="fb-tab-btn active" data-design-tab="preview">Visual Preview &amp; Tokens</button>
-        <button type="button" class="fb-tab-btn" data-design-tab="raw">Raw DESIGN.md</button>
-      </div>
+      <div class="ds-studio-split" id="ds-studio-split">
+        <!-- Left Pane: Live Interactive UI Sandbox + Artwork + Tokens -->
+        <div class="ds-studio-left" id="design-modal-preview"></div>
 
-      <div id="design-modal-preview" class="design-preview-pane"></div>
-      <pre id="design-modal-code" class="skill-modal-code" hidden></pre>
-
-      <div class="skill-modal-foot">
-        <span id="design-modal-foot-url" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px"></span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="design-modal-copy-api" type="button" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Copy API URL</button>
-          <button id="design-modal-copy" type="button" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Copy DESIGN.md</button>
-          <button id="design-modal-dl" type="button" class="btn-primary" style="height:36px;padding:0 15px;font-size:12px">Download .md</button>
+        <!-- Right Pane: Full Raw DESIGN.md + Tailored Agent Exporter -->
+        <div class="ds-studio-right">
+          <div class="ds-right-tabs" id="design-modal-tabs">
+            <div style="display:flex;gap:6px">
+              <button type="button" class="fb-tab-btn active" data-right-tab="raw">Full DESIGN.md</button>
+              <button type="button" class="fb-tab-btn" data-right-tab="agent">Use in Stitch / Agent</button>
+            </div>
+            <span id="design-modal-stats" style="font-family:var(--font-mono);font-size:11px;color:var(--on-surface-variant)"></span>
+          </div>
+          <pre id="design-modal-code" class="ds-code-scroll"></pre>
+          <div id="design-modal-agent-pane" class="ds-agent-pane" hidden></div>
         </div>
       </div>
     </div>
@@ -257,12 +287,13 @@ Architectural monochrome frosted-glass surface hierarchy with crisp hairlines.
   <!-- ══ FOOTER ══ -->
   <footer class="site-footer">
     <div class="site-container footer-bottom" style="border-top:none;padding-top:0">
-      <span>© 2026 Goar Studio · Full DESIGN.md Mirror (designmd.app attribution) · Zero-Key Static REST API</span>
+      <span>© 2026 Goar Studio · 892 DESIGN.md Specs (designmd.app, VoltAgent/awesome-design-md &amp; Google Labs Stitch attribution)</span>
       <div style="display:flex;gap:18px;flex-wrap:wrap">
         <a href="index.html" style="color:var(--on-surface-variant)">Platform</a>
         <a href="skills.html" style="color:var(--on-surface-variant)">Skills</a>
         <a href="apis.html" style="color:var(--on-surface-variant)">APIs &amp; MCP</a>
         <a href="api/v1/openapi.json" style="color:var(--on-surface-variant)">OpenAPI 3.1</a>
+        <a href="https://metrics.goarxyz.com/stats" target="_blank" rel="noopener noreferrer" style="color:var(--on-surface-variant)">Live Metrics ↗</a>
         <a href="privacy.html" style="color:var(--on-surface-variant)">Privacy</a>
       </div>
     </div>

@@ -7,14 +7,15 @@
   "counts": {
     "skills": 3291,
     "skillRepos": 18,
-    "designSystems": 806,
+    "designSystems": 892,
     "designStyles": 759,
     "designCovers": 759,
-    "designBrands": 47,
+    "designBrands": 127,
     "designDocs": 37,
     "apis": 186,
     "zeroKeyApis": 55,
-    "mcpServers": 31
+    "mcpServers": 31,
+    "googleStitchSpecs": 6
   },
   "endpoints": {
     "openapi": "https://goarxyz.com/api/v1/openapi.json",
@@ -31,7 +32,8 @@
     "edgeHealth": "https://api.goarxyz.com/v1/health",
     "edgeSearch": "https://api.goarxyz.com/v1/search?q={query}&type=all&limit=15",
     "liveMetricsStats": "https://metrics.goarxyz.com/stats",
-    "gtmFirstPartyProxy": "https://metrics.goarxyz.com/gtm.js?id={gtmId}"
+    "gtmFirstPartyProxy": "https://metrics.goarxyz.com/gtm.js?id={gtmId}",
+    "webmcpManifest": "https://goarxyz.com/_webmcp/manifest.json"
   },
   "apiSubdomain": "https://api.goarxyz.com",
   "metricsSubdomain": "https://metrics.goarxyz.com"
