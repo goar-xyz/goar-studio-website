@@ -121,6 +121,7 @@
     { id: "all", label: "All Visual Styles", count: () => items.length, desc: "All 759 visual DESIGN.md systems — every style includes its visual cover image, full DESIGN.md specification, and standalone live HTML specimen page." },
     { id: "light-styles", label: "Light Styles", count: () => items.filter((x) => !(x.tokens && x.tokens.isDark)).length, desc: "Crisp light-surface visual design aesthetics with cover previews and live HTML pages." },
     { id: "dark-styles", label: "Dark Styles", count: () => items.filter((x) => Boolean(x.tokens && x.tokens.isDark)).length, desc: "High-contrast dark-surface visual design aesthetics with cover previews and live HTML pages." },
+    { id: "saved", label: "Saved", count: () => items.filter((x) => window.goarAccount && window.goarAccount.isSaved("design", x.slug)).length, desc: "Your saved DESIGN.md systems — synced across Web & Android when signed in." },
     { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "37 practical reference guides and playbooks for authoring and applying DESIGN.md specs." }
   ];
 
@@ -174,6 +175,7 @@
           <div class="ds-hover-dock" style="justify-content:space-between">
             <a href="${esc(it.htmlPath || `api/v1/design-systems/html/${it.slug}.html`)}" target="_blank" rel="noopener" class="ds-dock-btn" onclick="event.stopPropagation()">HTML Page ↗</a>
             <div style="display:flex;gap:6px">
+              <button type="button" class="ds-dock-btn" data-bookmark-kind="design" data-bookmark-slug="${esc(it.slug)}" data-bookmark-title="${esc(it.title)}" data-bookmark-url="${esc(it.mdUrl)}"><span data-bookmark-label>Save</span></button>
               <button type="button" class="ds-dock-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 11)} MD</button>
               <button type="button" class="ds-dock-btn primary" data-design-open="${esc(it.slug)}">Inspect →</button>
             </div>
@@ -221,6 +223,7 @@
     let list = items.filter((it) => {
       if (activeCol === "light-styles" && (it.tokens && it.tokens.isDark)) return false;
       if (activeCol === "dark-styles" && !(it.tokens && it.tokens.isDark)) return false;
+      if (activeCol === "saved" && !(window.goarAccount && window.goarAccount.isSaved("design", it.slug))) return false;
             if (activeType !== "all" && it.type !== activeType) return false;
       if (activeMode !== "all") {
         const tk = resolveTokens(it);
@@ -306,6 +309,7 @@
       gridEl.innerHTML = visible.map((it) => renderCard(it, false)).join("");
     }
 
+    window.goarAccount && window.goarAccount.refreshButtons();
     if (loadMoreWrap) {
       const remaining = filtered.length - visible.length;
       loadMoreWrap.hidden = remaining <= 0;
@@ -797,4 +801,5 @@
   renderSpotlight();
   renderCollectionTabs();
   renderGrid();
+  window.goarAccount && window.goarAccount.subscribe(() => { renderCollectionTabs(); if (activeCol === "saved") renderGrid(); });
 })();

@@ -12,10 +12,11 @@
   <style>
     :root {
   --bg: #1F1633;
-  --surface: #141418;
-  --fg: #FFFFFF;
-  --accent: #79628C;
-  --accent-fg: #FFFFFF;
+  --surface: #141722;
+  --fg: #F4F4F6;
+  --accent: #C2EF4E;
+  --accent-2: #150F23;
+  --accent-fg: #0D0E12;
   --palette-1: #1F1633;
   --palette-2: #150F23;
   --palette-3: #FFFFFF;
@@ -24,42 +25,47 @@
   --palette-6: #79628C;
   --palette-7: #FFB287;
   --palette-8: #FA7FAA;
-      --border: rgba(255,255,255,0.14);
-      --muted: rgba(255,255,255,0.68);
+      --border: rgba(255,255,255,0.13);
+      --muted: rgba(244,244,246,0.70);
       --font-body: 'Rubik', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg); color: var(--fg);
+      background:
+        radial-gradient(ellipse 68% 46% at 15% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%),
+        radial-gradient(ellipse 58% 44% at 88% 8%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 58%),
+        var(--bg);
+      color: var(--fg);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       line-height: 1.55;
+      min-height: 100vh;
     }
     a { color: inherit; text-decoration: none; }
     .topbar {
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 14px 24px;
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; }
-    .brand img { width: 24px; height: 24px; object-fit: contain; }
+    .brand img { width: 26px; height: 26px; object-fit: contain; }
     .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
-      height: 36px; padding: 0 14px; border-radius: 10px;
+      height: 36px; padding: 0 14px; border-radius: 9px;
       font-size: 12.5px; font-weight: 600; cursor: pointer;
       border: 1px solid var(--border); background: var(--surface); color: var(--fg);
-      transition: transform 140ms ease, opacity 140ms ease;
+      transition: transform 140ms ease, border-color 140ms ease;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
     .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 38px 24px 72px; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 32px; align-items: center; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 36px; align-items: center; }
     @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
@@ -69,41 +75,42 @@
       margin-bottom: 16px;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    h1 { margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.038em; font-weight: 800; }
+    h1 { margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.03; letter-spacing: -0.042em; font-weight: 800; }
     .lead { margin: 0 0 22px; font-size: 16px; color: var(--muted); max-width: 56ch; }
     .kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
-    .kw { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; color: var(--muted); }
+    .kw { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; color: var(--muted); }
     .cover-frame {
-      border-radius: 20px; overflow: hidden;
+      border-radius: 18px; overflow: hidden;
       border: 1px solid var(--border); background: var(--surface);
-      box-shadow: 0 24px 60px -24px rgba(0,0,0,0.35);
+      box-shadow: 0 24px 60px -24px rgba(0,0,0,0.45);
     }
     .cover-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
-    .section { margin-top: 44px; }
-    .section-title { font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
-    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px; }
+    .section { margin-top: 46px; }
+    .section-title { font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
     .swatch {
       display: flex; align-items: center; gap: 9px; padding: 10px 12px;
-      border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
       cursor: pointer; font-family: var(--font-mono); font-size: 12px; text-align: left;
     }
-    .swatch-dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--border); flex-shrink: 0; }
+    .swatch:hover { border-color: var(--accent); }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
     .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     @media (max-width: 780px) { .demo-grid { grid-template-columns: 1fr; } }
     .card {
-      padding: 20px; border-radius: 16px;
+      padding: 22px; border-radius: 16px;
       border: 1px solid var(--border); background: var(--surface);
       display: flex; flex-direction: column; gap: 10px;
     }
-    .card h3 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+    .card h3 { margin: 0; font-size: 16.5px; letter-spacing: -0.02em; }
     .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .input {
-      width: 100%; height: 40px; padding: 0 12px; border-radius: 10px;
+      width: 100%; height: 40px; padding: 0 12px; border-radius: 9px;
       border: 1px solid var(--border); background: var(--bg); color: var(--fg);
-      font-family: var(--font-body); font-size: 13.5px;
+      font-family: var(--font-mono); font-size: 12.5px;
     }
     pre.md-box {
-      margin: 0; padding: 20px; border-radius: 16px;
+      margin: 0; padding: 22px; border-radius: 16px;
       border: 1px solid var(--border); background: var(--surface); color: var(--fg);
       font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
       overflow-x: auto; white-space: pre-wrap; max-height: 560px;
@@ -131,7 +138,7 @@
         <p class="lead">Sentry-inspired dark purple developer landing page. Ideal for monitoramento de erros, devops, ferramentas developer, observabilidade. AI-ready template.</p>
         <div class="kw-row"><span class="kw">sentry</span><span class="kw">purple</span><span class="kw">debugger</span><span class="kw">dark IDE</span><span class="kw">lime green</span><span class="kw">inset shadows</span><span class="kw">frosted glass</span><span class="kw">Rubik</span></div>
         <div class="actions">
-          <button type="button" class="btn primary" onclick="copyText(':root {\n  --bg: #1F1633;\n  --surface: #141418;\n  --fg: #FFFFFF;\n  --accent: #79628C;\n  --accent-fg: #FFFFFF;\n  --palette-1: #1F1633;\n  --palette-2: #150F23;\n  --palette-3: #FFFFFF;\n  --palette-4: #C2EF4E;\n  --palette-5: #6A5FC1;\n  --palette-6: #79628C;\n  --palette-7: #FFB287;\n  --palette-8: #FA7FAA;\n}', this)">Copy CSS Tokens</button>
+          <button type="button" class="btn primary" onclick="copyText(':root {\n  --bg: #1F1633;\n  --surface: #141722;\n  --fg: #F4F4F6;\n  --accent: #C2EF4E;\n  --accent-2: #150F23;\n  --accent-fg: #0D0E12;\n  --palette-1: #1F1633;\n  --palette-2: #150F23;\n  --palette-3: #FFFFFF;\n  --palette-4: #C2EF4E;\n  --palette-5: #6A5FC1;\n  --palette-6: #79628C;\n  --palette-7: #FFB287;\n  --palette-8: #FA7FAA;\n}', this)">Copy CSS Tokens</button>
           <a class="btn" href="../md/sentry-purple-debugger.md" target="_blank" rel="noopener">Raw Markdown ↗</a>
           <a class="btn" href="../covers/sentry-purple-debugger.webp" target="_blank" rel="noopener">Full Cover Image ↗</a>
         </div>
@@ -151,20 +158,20 @@
       <div class="demo-grid">
         <div class="card">
           <h3>Primary Surface &amp; CTA</h3>
-          <p>Demonstrating contrast, spacing rhythm, border hairlines, and accent elevation for Sentry Purple Debugger.</p>
+          <p>Contrast, spacing rhythm, hairline borders, and accent elevation derived from Sentry Purple Debugger.</p>
           <div style="margin-top:auto;display:flex;gap:8px;padding-top:6px">
             <button type="button" class="btn primary">Launch Action</button>
             <button type="button" class="btn">Secondary</button>
           </div>
         </div>
         <div class="card">
-          <h3>Interactive Form Input</h3>
-          <p>Clean focus state and surface separation tuned to this palette.</p>
-          <input class="input" type="text" value="/design sentry-purple-debugger" aria-label="Goar Studio command" />
+          <h3>Goar Studio Command</h3>
+          <p>Paste directly into Goar Studio chat or any coding agent.</p>
+          <input class="input" type="text" value="/design sentry-purple-debugger" readonly aria-label="Goar Studio command" />
         </div>
         <div class="card">
           <h3>Typography Specimen</h3>
-          <div style="font-size:24px;font-weight:800;letter-spacing:-0.03em">Aa Bb Cc 0123</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em">Aa Bb Cc 0123</div>
           <p>Rubik</p>
         </div>
       </div>

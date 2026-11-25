@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model — Goar Studio Companion Website (goar-aa17f)
+// Assumed Data Model — Goar Studio (goarxyz.com)
 // ===============================================================
 //
 // This security rules file assumes the following data structures:
@@ -28,6 +28,21 @@ rules_version = '2';
 //   - apiUrl: string (optional, 0..400 chars, empty, https:// URL, or safe relative path)
 //   - createdAt: timestamp (required, IMMUTABLE on update) - Bookmark creation timestamp
 //
+// Subdocument: users/{userId}/account/entitlement
+// Document ID: literal 'entitlement'
+// Access: Strictly owner read-only (request.auth.uid == userId).
+//         All client writes (create/update/delete) are denied; maintained exclusively
+//         server-side via Admin SDK / Stripe / Google Play webhooks so users can never
+//         self-grant Pro status or extra daily token credits.
+// Expected server-maintained fields (read-only to owner):
+//   - plan: string - Active plan tier (e.g., 'free', 'pro', 'team')
+//   - isPro: bool - Active Pro entitlement flag
+//   - dailyTokenAllowance: number - Daily managed token quota
+//   - tokensUsedToday: number - Server-tracked daily usage counter
+//   - billingProvider: string (optional) - Billing source ('stripe', 'google_play', 'none')
+//   - renewsAt: timestamp (optional) - Current subscription renewal/expiry timestamp
+//   - updatedAt: timestamp - Last webhook/server synchronization timestamp
+//
 // Collection: submissions
 // Document ID: {submissionId} (auto-generated or client-assigned)
 // Access: Authenticated users may create submissions attributed strictly to their own uid
@@ -41,6 +56,23 @@ rules_version = '2';
 //   - url: string (required, 10..400 chars, valid https:// URL) - Source/spec URL
 //   - description: string (optional, 0..600 chars) - Summary of the submission
 //   - status: string (required, must be 'pending' on create) - Moderation status
+//   - createdAt: timestamp (required, must equal request.time) - Server creation timestamp
+//
+// Collection: waitlist
+// Document ID: {entryId} (1..160 chars, auto-generated or client-assigned)
+// Access: Create-only Pro Early Access waitlist signups by authenticated users attributed
+//         strictly to their own uid with validated email and server timestamp
+//         (createdAt == request.time). Owner-only read (resource.data.uid == request.auth.uid);
+//         no public reads, no cross-user reads, and all client updates and deletes are denied.
+// Fields:
+//   - uid: string (required, must equal request.auth.uid) - Sign-up user Firebase Auth UID
+//   - email: string (required, 1..200 chars, valid email format) - Contact email (PII)
+//   - displayName: string (optional, 0..120 chars) - Optional display name
+//   - plan: string (optional, enum: ['pro', 'pro_monthly', 'pro_annual', 'team']) - Requested tier
+//   - platform: string (optional, enum: ['web', 'android', 'both']) - Target platform
+//   - source: string (optional, 0..60 chars) - Signup surface identifier
+//   - note: string (optional, 0..400 chars) - Optional user use-case note
+//   - status: string (optional, enum: ['pending', 'waiting']) - Initial waitlist status
 //   - createdAt: timestamp (required, must equal request.time) - Server creation timestamp
 //
 // Collection: public_stats
@@ -179,6 +211,35 @@ service cloud.firestore {
         data.createdAt is timestamp && data.createdAt == request.time;
     }
 
+    function isValidWaitlistId(entryId) {
+      return entryId is string &&
+        entryId.size() >= 1 &&
+        entryId.size() <= 160;
+    }
+
+    function isValidWaitlistEntry(data) {
+      return hasOnlyAllowedFields([
+          'uid', 'email', 'displayName', 'plan', 'platform', 'source', 'note', 'status', 'createdAt'
+        ]) &&
+        hasRequiredFields(['uid', 'email', 'createdAt']) &&
+        data.uid is string && data.uid == request.auth.uid &&
+        uidUnchanged() &&
+        data.email is string && data.email.size() <= 200 && isValidEmail(data.email) &&
+        (!('displayName' in data) ||
+          (data.displayName is string && data.displayName.size() <= 120)) &&
+        (!('plan' in data) ||
+          (data.plan is string && data.plan in ['pro', 'pro_monthly', 'pro_annual', 'team'])) &&
+        (!('platform' in data) ||
+          (data.platform is string && data.platform in ['web', 'android', 'both'])) &&
+        (!('source' in data) ||
+          (data.source is string && data.source.size() <= 60)) &&
+        (!('note' in data) ||
+          (data.note is string && data.note.size() <= 400)) &&
+        (!('status' in data) ||
+          (data.status is string && data.status in ['pending', 'waiting'])) &&
+        data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -187,7 +248,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isOwner(userId);
       allow create: if isOwner(userId) && isValidUser(request.resource.data);
-      allow update: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data) && uidNotModified();
       allow delete: if isOwner(userId);
 
       // 2. User saved bookmarks (Skills, Design.md systems, APIs, MCPs)
@@ -202,9 +263,17 @@ service cloud.firestore {
           areImmutableFieldsUnchanged(['createdAt']);
         allow delete: if isOwner(userId);
       }
+
+      // 3. Billing & Pro entitlement snapshot (owner read-only; server/webhook-maintained only)
+      match /account/entitlement {
+        allow read: if isOwner(userId);
+        allow create: if false;
+        allow update: if false;
+        allow delete: if false;
+      }
     }
 
-    // 3. Community catalog submissions (create-only by authenticated users, owner-read only)
+    // 4. Community catalog submissions (create-only by authenticated users, owner-read only)
     match /submissions/{submissionId} {
       allow read: if isDocOwner();
       allow create: if isAuthenticated() && isValidSubmission(request.resource.data);
@@ -212,13 +281,23 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 4. Public read-only catalog counters (non-PII, server-maintained)
+    // 5. Pro Early Access waitlist signups (create-only by authenticated owner, no public reads)
+    match /waitlist/{entryId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() &&
+        isValidWaitlistId(entryId) &&
+        isValidWaitlistEntry(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 6. Public read-only catalog counters (non-PII, server-maintained)
     match /public_stats/{docId} {
       allow read: if true;
       allow write: if false;
     }
 
-    // 5. Default deny-all fallback for all other collections and subcollections
+    // 7. Default deny-all fallback for all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;
     }

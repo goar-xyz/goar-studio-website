@@ -103,6 +103,7 @@
             <p class="skill-card-desc">${esc(m.summary)}</p>
             <div class="skill-card-foot" style="justify-content:flex-end">
               <div class="skill-card-actions">
+                <button type="button" class="skill-mini-btn" data-bookmark-kind="mcp" data-bookmark-slug="${esc(m.id)}" data-bookmark-title="${esc(m.name)}" data-bookmark-url="${esc(m.url)}"><span data-bookmark-label>Save</span></button>
                 <button type="button" class="skill-mini-btn" data-copy-text="${esc(m.url)}">${I("copy", 12)} Copy URL</button>
                 <button type="button" class="skill-mini-btn primary" data-inspect-mcp="${esc(m.id)}">Connect Info →</button>
               </div>
