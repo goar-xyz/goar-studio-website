@@ -1,0 +1,390 @@
+/* ============================================================================
+ * GOAR STUDIO — UNIFIED COMMERCIAL SHELL CONTROLLER (shell.js)
+ * Runs on ALL 11 pages:
+ *   1. Responsive Mobile Navigation Drawer (accessible, focus-safe)
+ *   2. Global ⌘K Command Palette + Live Cloudflare Edge Search (api.goarxyz.com)
+ *   3. Unified Quick-Search Chips ([data-quick-target])
+ *   4. Universal Copy-to-Clipboard Helper ([data-copy-value])
+ *   5. Smooth IntersectionObserver Scroll Reveals
+ * ============================================================================ */
+
+(function () {
+  const SITE_PAGES = [
+    { title: "Overview", sub: "Goar Studio homepage & ecosystem overview", href: "index.html", badge: "Home" },
+    { title: "Goar Studio for Android", sub: "v2.2.0 app showcase, offline Alpine 3.21, BYOK & privacy specs", href: "app.html", badge: "Android App" },
+    { title: "Interactive Device Simulator", sub: "1:1 hands-on 18-screen Android emulator with 4 live palettes", href: "simulator.html", badge: "Live Demo" },
+    { title: "DESIGN.md Studio", sub: "892 real DESIGN.md files · 127 global brands · 759 covers · Google Stitch", href: "design.html", badge: "892 Specs" },
+    { title: "Skills Hub", sub: "3,291 verified SKILL.md playbooks across 18 open-source repos", href: "skills.html", badge: "3,291 Skills" },
+    { title: "APIs & MCP Directory", sub: "186 curated REST APIs (55 zero-key) & 31 official MCP servers", href: "apis.html", badge: "217 Tools" },
+    { title: "Open API & Developers", sub: "api.goarxyz.com live console, OpenAPI 3.1.0, WebMCP & Edge Search", href: "developers.html", badge: "REST API" },
+    { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & Google Drive OAuth Limited Use", href: "privacy.html", badge: "Legal" },
+    { title: "Security & Data Deletion", sub: "Android Keystore AES-256-GCM, SSRF defense & 4-way instant wipe", href: "data-protection.html", badge: "Security" },
+    { title: "Terms of Service", sub: "100% creator ownership & BYOK workstation license", href: "terms.html", badge: "Legal" },
+    { title: "Open Source Licenses", sub: "SPDX notices, native C++ engines & repository attributions", href: "licenses.html", badge: "SPDX" }
+  ];
+
+  const esc = (s) => String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  function currentPageFile() {
+    const p = (location.pathname || "").split("/").pop();
+    return p && p.includes(".") ? p : (p ? `${p}.html` : "index.html");
+  }
+
+  /* ── 1. Inject & Wire Responsive Mobile Navigation Drawer ── */
+  function initMobileDrawer() {
+    const toggleBtn = document.querySelector('[data-action="toggle-mobile-nav"]');
+    if (!toggleBtn) return;
+
+    let backdrop = document.getElementById("goar-mobile-drawer");
+    if (!backdrop) {
+      const cur = currentPageFile();
+      const mkLink = (href, label, count) => {
+        const active = cur === href ? " active" : "";
+        return `<a href="${href}" class="cm-mobile-link${active}"><span>${label}</span>${count ? `<span class="cm-count">${count}</span>` : ""}</a>`;
+      };
+      backdrop = document.createElement("div");
+      backdrop.id = "goar-mobile-drawer";
+      backdrop.className = "cm-mobile-backdrop";
+      backdrop.hidden = true;
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-label", "Navigation menu");
+      backdrop.innerHTML = `
+        <div class="cm-mobile-sheet">
+          <div class="cm-mobile-head">
+            <a href="index.html" class="site-brand">
+              <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+              <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+              <span>Goar Studio</span>
+            </a>
+            <button type="button" class="site-icon-circle" data-mobile-close aria-label="Close navigation menu">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+
+          <div class="cm-mobile-nav-group">
+            <div class="cm-mobile-label">Product</div>
+            ${mkLink("index.html", "Overview")}
+            ${mkLink("app.html", "Android App", "v2.2.0")}
+            ${mkLink("simulator.html", "Live Simulator", "18 screens")}
+          </div>
+
+          <div class="cm-mobile-nav-group">
+            <div class="cm-mobile-label">Open Ecosystem</div>
+            ${mkLink("design.html", "DESIGN.md Studio", "892")}
+            ${mkLink("skills.html", "Skills Hub", "3,291")}
+            ${mkLink("apis.html", "APIs & MCP Directory", "217")}
+            ${mkLink("developers.html", "Open API & Developers", "v1")}
+          </div>
+
+          <div class="cm-mobile-nav-group">
+            <div class="cm-mobile-label">Trust &amp; Legal</div>
+            ${mkLink("privacy.html", "Privacy & Data Safety")}
+            ${mkLink("data-protection.html", "Security & Deletion")}
+            ${mkLink("terms.html", "Terms of Service")}
+            ${mkLink("licenses.html", "Open Source Licenses")}
+          </div>
+
+          <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--cm-hairline);display:flex;flex-direction:column;gap:8px">
+            <a href="simulator.html" class="btn-primary" style="width:100%">Launch Live Simulator →</a>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+    }
+
+    const open = () => {
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      toggleBtn.setAttribute("aria-expanded", "true");
+    };
+    const close = () => {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+      toggleBtn.setAttribute("aria-expanded", "false");
+    };
+
+    toggleBtn.addEventListener("click", open);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop || e.target.closest("[data-mobile-close]")) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hidden) close();
+    });
+  }
+
+  /* ── 2. Global ⌘K Command Palette & Live Cloudflare Edge Search ── */
+  function initCommandPalette() {
+    let backdrop = document.getElementById("goar-cmd-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "goar-cmd-backdrop";
+      backdrop.className = "cm-cmd-backdrop";
+      backdrop.hidden = true;
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-label", "Quick navigation and global edge search");
+      backdrop.innerHTML = `
+        <div class="cm-cmd-dialog">
+          <div class="cm-cmd-input-row">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--on-surface-variant);flex-shrink:0"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 892 DESIGN.md, 3,291 skills, 186 APIs &amp; 31 MCPs…" autocomplete="off" />
+            <span class="cm-kbd">ESC</span>
+          </div>
+          <div id="goar-cmd-body" class="cm-cmd-body"></div>
+          <div class="cm-cmd-foot">
+            <span>Powered by Cloudflare Edge · api.goarxyz.com/v1/search</span>
+            <span>Enter to open · Esc to close</span>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+    }
+
+    const inputEl = document.getElementById("goar-cmd-input");
+    const bodyEl = document.getElementById("goar-cmd-body");
+    let debounceTimer = null;
+    let reqCounter = 0;
+
+    function renderDefaultPages(filterQ) {
+      const q = (filterQ || "").trim().toLowerCase();
+      const matched = SITE_PAGES.filter((p) => !q || `${p.title} ${p.sub} ${p.badge}`.toLowerCase().includes(q));
+      if (!matched.length) return "";
+      return `
+        <div>
+          <div class="cm-cmd-group-title">Pages</div>
+          ${matched.map((p) => `
+            <a href="${p.href}" class="cm-cmd-item">
+              <div>
+                <div style="font-weight:600">${esc(p.title)}</div>
+                <div class="cm-cmd-item-sub">${esc(p.sub)}</div>
+              </div>
+              <span class="cm-cmd-badge">${esc(p.badge)}</span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    async function runSearch(rawQ) {
+      const q = rawQ.trim();
+      const pagesHtml = renderDefaultPages(q);
+      if (q.length < 2) {
+        bodyEl.innerHTML = pagesHtml;
+        return;
+      }
+
+      const myReq = ++reqCounter;
+      bodyEl.innerHTML = pagesHtml + `
+        <div style="padding:14px 12px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">
+          Searching Goar Edge API for “${esc(q)}”…
+        </div>
+      `;
+
+      try {
+        const res = await fetch(`https://api.goarxyz.com/v1/search?q=${encodeURIComponent(q)}&type=all&limit=5`);
+        if (myReq !== reqCounter) return;
+        if (!res.ok) throw new Error("Edge search unavailable");
+        const data = await res.json();
+        const r = data.results || {};
+        const blocks = [];
+        if (pagesHtml) blocks.push(pagesHtml);
+
+        if (r.designSystems && r.designSystems.length) {
+          blocks.push(`
+            <div>
+              <div class="cm-cmd-group-title">DESIGN.md Systems (${r.designSystems.length})</div>
+              ${r.designSystems.map((d) => `
+                <a href="design.html?q=${encodeURIComponent(d.title)}" class="cm-cmd-item">
+                  <div>
+                    <div style="font-weight:600">${esc(d.title)}</div>
+                    <div class="cm-cmd-item-sub">${esc(d.type || "Design System")} · ${esc(d.slug)}</div>
+                  </div>
+                  <span class="cm-cmd-badge">DESIGN.md</span>
+                </a>
+              `).join("")}
+            </div>
+          `);
+        }
+        if (r.skills && r.skills.length) {
+          blocks.push(`
+            <div>
+              <div class="cm-cmd-group-title">SKILL.md Playbooks (${r.skills.length})</div>
+              ${r.skills.map((s) => `
+                <a href="skills.html?q=${encodeURIComponent(s.title)}" class="cm-cmd-item">
+                  <div>
+                    <div style="font-weight:600">${esc(s.title)}</div>
+                    <div class="cm-cmd-item-sub">${esc(s.repo || "")} · ${esc((s.description || "").slice(0, 78))}</div>
+                  </div>
+                  <span class="cm-cmd-badge">SKILL.md</span>
+                </a>
+              `).join("")}
+            </div>
+          `);
+        }
+        if (r.apis && r.apis.length) {
+          blocks.push(`
+            <div>
+              <div class="cm-cmd-group-title">REST APIs (${r.apis.length})</div>
+              ${r.apis.map((a) => `
+                <a href="apis.html?q=${encodeURIComponent(a.name)}" class="cm-cmd-item">
+                  <div>
+                    <div style="font-weight:600">${esc(a.name)}</div>
+                    <div class="cm-cmd-item-sub">${esc(a.category || "")} · ${esc(a.baseUrl || a.domain || "")}</div>
+                  </div>
+                  <span class="cm-cmd-badge">${a.zeroKey ? "Zero-Key" : "API"}</span>
+                </a>
+              `).join("")}
+            </div>
+          `);
+        }
+        if (r.mcpServers && r.mcpServers.length) {
+          blocks.push(`
+            <div>
+              <div class="cm-cmd-group-title">Official MCP Servers (${r.mcpServers.length})</div>
+              ${r.mcpServers.map((m) => `
+                <a href="apis.html?q=${encodeURIComponent(m.name)}" class="cm-cmd-item">
+                  <div>
+                    <div style="font-weight:600">${esc(m.name)}</div>
+                    <div class="cm-cmd-item-sub">${esc(m.url || "")}</div>
+                  </div>
+                  <span class="cm-cmd-badge">MCP</span>
+                </a>
+              `).join("")}
+            </div>
+          `);
+        }
+
+        bodyEl.innerHTML = blocks.length
+          ? blocks.join("")
+          : `<div style="padding:28px 16px;text-align:center;color:var(--on-surface-variant);font-size:13.5px">No results matched “${esc(q)}”.</div>`;
+      } catch (_) {
+        if (myReq !== reqCounter) return;
+        bodyEl.innerHTML = pagesHtml || `<div style="padding:20px 12px;color:var(--on-surface-variant);font-size:13px">Search locally via the Design.md, Skills, or APIs pages.</div>`;
+      }
+    }
+
+    const open = () => {
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      inputEl.value = "";
+      bodyEl.innerHTML = renderDefaultPages("");
+      setTimeout(() => inputEl.focus(), 20);
+    };
+    const close = () => {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+    };
+
+    document.querySelectorAll('[data-action="open-cmd-palette"]').forEach((btn) => {
+      btn.addEventListener("click", open);
+    });
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    inputEl.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => runSearch(inputEl.value), 200);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hidden) {
+        close();
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        // If current page has a dedicated omnibox search input, focus it; otherwise open Global Palette
+        const pageSearch = document.getElementById("design-search") || document.getElementById("skills-search") || document.getElementById("apis-search");
+        e.preventDefault();
+        if (pageSearch && backdrop.hidden) {
+          pageSearch.focus();
+          pageSearch.select && pageSearch.select();
+        } else {
+          if (backdrop.hidden) open();
+          else close();
+        }
+      }
+    });
+  }
+
+  /* ── 3. Quick-Search Chips & URL ?q= Hydration ── */
+  function initQuickChipsAndQueryHydration() {
+    document.querySelectorAll("[data-quick-target][data-quick-q]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const target = document.getElementById(chip.dataset.quickTarget);
+        if (!target) return;
+        target.value = chip.dataset.quickQ;
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        target.focus();
+      });
+    });
+
+    const params = new URLSearchParams(location.search);
+    const qParam = params.get("q");
+    if (qParam) {
+      const target = document.getElementById("design-search") || document.getElementById("skills-search") || document.getElementById("apis-search");
+      if (target) {
+        setTimeout(() => {
+          target.value = qParam;
+          target.dispatchEvent(new Event("input", { bubbles: true }));
+        }, 60);
+      }
+    }
+  }
+
+  /* ── 4. Universal Copy Helper ([data-copy-value]) ── */
+  function initCopyHelpers() {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy-value]");
+      if (!btn) return;
+      const val = btn.dataset.copyValue;
+      if (!val) return;
+      navigator.clipboard && navigator.clipboard.writeText(val).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = prev; }, 1300);
+    });
+  }
+
+  /* ── 5. Universal Scroll Reveals ── */
+  function initReveals() {
+    const els = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("in-view"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) el.classList.add("in-view");
+      else io.observe(el);
+    });
+  }
+
+  function boot() {
+    initMobileDrawer();
+    initCommandPalette();
+    initQuickChipsAndQueryHydration();
+    initCopyHelpers();
+    initReveals();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

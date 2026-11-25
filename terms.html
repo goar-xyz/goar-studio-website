@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — Goar Studio</title>
-  <meta name="description" content="Official Terms of Service, 100% Creator Ownership guarantee, BYOK responsibility, and acceptable use terms for Goar Studio v2.1.0." />
+  <meta name="description" content="Official Terms of Service, 100% Creator Ownership guarantee, BYOK responsibility, and acceptable use terms for Goar Studio v2.2.0." />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/website.css" />
+  <link rel="stylesheet" href="css/commercial.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -16,34 +17,44 @@
         <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
         <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
         <span>Goar Studio</span>
+        <span class="site-brand-tag">v2.2</span>
       </a>
       <nav class="site-nav-links" aria-label="Primary">
-        <a href="index.html" class="site-nav-link">Platform</a>
+        <a href="app.html" class="site-nav-link">Android App</a>
+        <a href="simulator.html" class="site-nav-link">Simulator</a>
         <a href="design.html" class="site-nav-link">Design.md</a>
         <a href="skills.html" class="site-nav-link">Skills</a>
         <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
-        <a href="simulator.html" class="site-nav-link">Live App</a>
+        <a href="developers.html" class="site-nav-link">Open API</a>
       </nav>
       <div class="site-nav-actions">
+        <button type="button" class="cm-cmd-trigger" data-action="open-cmd-palette" aria-label="Search site and open API">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+          <span class="cm-cmd-text">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
         <span data-firebase-auth-slot></span>
         <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light">
           <span data-theme-toggle-icon></span>
         </button>
-        <a href="simulator.html" class="btn-primary">Try Live App</a>
+        <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Try Live App</a>
+        <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="legal-page-main">
     <div class="legal-page-header">
-      <div class="section-kicker">Commercial Workstation License · Goar Studio v2.1.0</div>
+      <div class="section-kicker">Commercial Workstation License · Goar Studio v2.2.0</div>
       <h1>Terms of Service</h1>
       <p style="margin:0;color:var(--on-surface-variant);font-size:15px">
         Software license terms, 100% creator intellectual property ownership, BYOK &amp; OAuth responsibilities, and acceptable use standards.
       </p>
       <div class="legal-meta-pills">
-        <span class="legal-meta-pill">Last Updated: November 22, 2026</span>
-        <span class="legal-meta-pill">Version 2.1.0 (Build 31)</span>
+        <span class="legal-meta-pill">Last Updated: November 25, 2026</span>
+        <span class="legal-meta-pill">Version 2.2.0</span>
         <span class="legal-meta-pill">Zero Royalties on Output</span>
       </div>
     </div>
@@ -107,14 +118,69 @@ You are responsible for all API keys, credentials, external integrations, automa
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-container footer-bottom" style="border-top:none;padding-top:0">
-      <span>© 2026 Goar Studio (goarxyz.com) · All Rights Reserved</span>
-      <div style="display:flex;gap:18px;flex-wrap:wrap">
-        <a href="privacy.html" style="color:var(--on-surface-variant)">Privacy &amp; Data Safety</a>
-        <a href="terms.html" style="color:var(--on-bg);font-weight:600">Terms of Service</a>
-        <a href="data-protection.html" style="color:var(--on-surface-variant)">Security &amp; Data Deletion</a>
-        <a href="licenses.html" style="color:var(--on-surface-variant)">Licenses</a>
+  <footer class="cm-footer">
+    <div class="site-container">
+      <div class="cm-footer-grid">
+        <div>
+          <a href="index.html" class="site-brand">
+            <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+            <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+            <span>Goar Studio</span>
+          </a>
+          <p class="cm-footer-brand-desc">
+            Own your intelligence. Keep your data. Local-first Android AI studio and open Cloudflare Edge ecosystem.
+          </p>
+          <a href="https://api.goarxyz.com/v1/health" target="_blank" rel="noopener noreferrer" class="cm-status-pill">
+            <span class="cm-live-dot"></span>
+            <span>All Edge Services Operational</span>
+          </a>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="app.html">Android App (v2.2)</a></li>
+            <li><a href="simulator.html">Live Simulator</a></li>
+            <li><a href="app.html#architecture">Local-First Architecture</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="design.html">DESIGN.md Studio (892)</a></li>
+            <li><a href="skills.html">Skills Hub (3,291)</a></li>
+            <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
+            <li><a href="design.html?q=Google%20Stitch">Google Stitch Specs</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="developers.html">Open API Portal</a></li>
+            <li><a href="api/v1/openapi.json">OpenAPI 3.1.0 Schema</a></li>
+            <li><a href="_webmcp/manifest.json">WebMCP Manifest</a></li>
+            <li><a href="llms.txt">llms.txt Discovery</a></li>
+            <li><a href="https://metrics.goarxyz.com/stats" target="_blank" rel="noopener noreferrer">Edge Telemetry ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Trust &amp; Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy &amp; Data Safety</a></li>
+            <li><a href="data-protection.html">Security &amp; Deletion</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="licenses.html">Open Source Licenses</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cm-footer-bottom">
+        <span>© 2026 Goar Studio (goarxyz.com) · Package <code>com.aistudio.goarstudio.kxrqvn</code></span>
+        <span>Support: <a href="mailto:admin@goarxyz.com">admin@goarxyz.com</a> · <a href="mailto:goarcontact@m.kuku.lu">goarcontact@m.kuku.lu</a></span>
       </div>
     </div>
   </footer>
@@ -122,6 +188,7 @@ You are responsible for all API keys, credentials, external integrations, automa
   <script src="js/goar-icons.js"></script>
   <script src="js/site.js"></script>
   <script src="js/firebase-app.js"></script>
+  <script src="js/shell.js"></script>
   <script>window.goarInitTheme();</script>
   <script src="js/analytics.js"></script>
 </body>

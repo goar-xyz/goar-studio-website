@@ -41,7 +41,7 @@
       id: 'slash',
       label: '12 Slash Commands',
       dot: 'var(--m-cmp-sparkle)',
-      caption: '<strong>Inline Agent Command Palette (v2.2.0):</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (806 DESIGN.md specs), <code>/skill</code> (3,291 playbooks), <code>/subagent</code>, <code>/drop</code>, <code>/plan</code> &amp; <code>/compact</code>.'
+      caption: '<strong>Inline Agent Command Palette (v2.2.0):</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (892 DESIGN.md specs), <code>/skill</code> (3,291 playbooks), <code>/subagent</code>, <code>/drop</code>, <code>/plan</code> &amp; <code>/compact</code>.'
     },
     {
       id: 'voice',
@@ -518,6 +518,183 @@
     if (legalBody) showLegalTab('privacy_policy');
 
     /* ── 7. Activate Scroll Reveals ── */
+    initScrollReveals();
+  };
+
+  /* ============================================================================
+   * COMMERCIAL HOMEPAGE CONTROLLER (index.html — Single Interactive Hero Rig)
+   * ============================================================================ */
+  window.goarInitHome = function () {
+    const I = window.goarIcon;
+    let heroSim = null;
+    const heroMount = document.getElementById('goar-hero-phone');
+
+    function syncTheme(nextTheme) {
+      applyTheme(nextTheme);
+      if (heroSim) heroSim.render();
+      renderHomeBrands();
+    }
+
+    if (heroMount && window.GoarAppSimulator) {
+      heroSim = new window.GoarAppSimulator(heroMount, {
+        onThemeSync: syncTheme
+      });
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => heroSim && heroSim.setVisible(e.isIntersecting));
+        }, { threshold: 0.1 });
+        io.observe(heroMount);
+      }
+    }
+
+    const demoTabs = document.querySelectorAll('[data-hero-demo]');
+    demoTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.heroDemo;
+        demoTabs.forEach((b) => b.classList.toggle('active', b === btn));
+        if (heroSim) heroSim.navigateToDemo(id);
+      });
+    });
+
+    const brandGrid = document.getElementById('home-brands-grid');
+    function renderHomeBrands() {
+      if (!brandGrid) return;
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      brandGrid.innerHTML = WELL_KNOWN_BRANDS.map((b) => {
+        const col = (b.accent === '#F4F4F6' && !isDark) ? '#0B0B0E' : b.accent;
+        return `
+          <div class="cm-logo-cell">
+            ${I(b.icon, 18, col)}
+            <span>${b.name}</span>
+          </div>
+        `;
+      }).join('');
+    }
+    renderHomeBrands();
+
+    window.goarInitTheme(() => {
+      if (heroSim) heroSim.render();
+      renderHomeBrands();
+    });
+
+    initScrollReveals();
+  };
+
+  /* ============================================================================
+   * DEDICATED ANDROID APP SHOWCASE CONTROLLER (app.html — 4-Mode Interactive Rig)
+   * ============================================================================ */
+  window.goarInitAppPage = function () {
+    const D = window.GOAR_DATA;
+    const I = window.goarIcon;
+    let appSim = null;
+
+    const mount = document.getElementById('goar-app-showcase');
+    const hudBar = document.getElementById('app-showcase-hud');
+    const hudStatus = document.getElementById('app-showcase-status');
+    const hudToggle = document.getElementById('app-showcase-toggle');
+    const modeBtns = Array.from(document.querySelectorAll('[data-app-mode]'));
+
+    function syncTheme(nextTheme) {
+      applyTheme(nextTheme);
+      if (appSim) appSim.render();
+    }
+
+    function updateHud(st) {
+      if (!hudBar) return;
+      const playing = Boolean(st && st.playing);
+      hudBar.classList.toggle('is-interactive', !playing);
+      if (hudStatus) {
+        hudStatus.textContent = playing
+          ? 'Playing live demo · Tap phone to take over'
+          : 'Interactive · You control this phone';
+      }
+      if (hudToggle) {
+        hudToggle.innerHTML = playing
+          ? `${I('pause', 12)} Pause`
+          : `${I('play', 12)} Replay Demo`;
+      }
+    }
+
+    if (mount && window.GoarAppSimulator) {
+      appSim = new window.GoarAppSimulator(mount, {
+        initialClip: 'clip_ask',
+        autoPlay: true,
+        onThemeSync: syncTheme,
+        onClipStateChange: updateHud
+      });
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => appSim && appSim.setVisible(e.isIntersecting));
+        }, { threshold: 0.12 });
+        io.observe(mount);
+      }
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const clipId = btn.dataset.appMode;
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (appSim) {
+          appSim.stopClip();
+          if (typeof appSim._primeClipFirstFrame === 'function') {
+            appSim._primeClipFirstFrame(clipId);
+          }
+          appSim.render();
+          appSim.startClip(clipId, 0);
+        }
+      });
+    });
+
+    if (hudToggle) {
+      hudToggle.addEventListener('click', () => {
+        if (!appSim) return;
+        if (appSim._clipPlaying) appSim.pauseClip(true);
+        else appSim.resumeClip();
+      });
+    }
+
+    const palBtns = document.querySelectorAll('[data-site-palette]');
+    palBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pal = btn.dataset.sitePalette;
+        palBtns.forEach((b) => b.classList.toggle('active', b.dataset.sitePalette === pal));
+        if (appSim) {
+          appSim.state.paletteStyle = pal;
+          appSim.render();
+        }
+      });
+    });
+
+    const ecoWrap = document.getElementById('eco-pills-wrap');
+    const ecoTabBtns = document.querySelectorAll('[data-eco-tab]');
+    function renderEcoTab(kind) {
+      if (!ecoWrap || !D) return;
+      ecoTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.ecoTab === kind));
+      if (kind === 'providers') {
+        ecoWrap.innerHTML = D.PROVIDERS_SHOWCASE.map((p) =>
+          `<span class="eco-pill">${I(p.icon, 16, 'var(--on-bg)')} ${p.name}</span>`
+        ).join('');
+      } else if (kind === 'runtime') {
+        ecoWrap.innerHTML = D.RUNTIME_STACK_SHOWCASE.map((d) =>
+          `<span class="eco-pill">${I(d.icon, 16, 'var(--accent-emerald)')} ${d.name}</span>`
+        ).join('');
+      } else {
+        ecoWrap.innerHTML = D.MCP_SHOWCASE.map((m) =>
+          `<span class="eco-pill">${I(m.icon, 16, 'var(--accent-cobalt)')} ${m.name}</span>`
+        ).join('');
+      }
+    }
+    ecoTabBtns.forEach((btn) => btn.addEventListener('click', () => renderEcoTab(btn.dataset.ecoTab)));
+    if (ecoWrap) renderEcoTab('providers');
+
+    window.goarInitTheme(() => {
+      if (appSim) appSim.render();
+    });
+
     initScrollReveals();
   };
 

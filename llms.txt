@@ -1,22 +1,32 @@
-# Goar Studio Open Hub & REST API
+# Goar Studio — Local-First Android AI Studio & Open Edge REST API
 
-> Architectural monochrome local-first AI studio, open DESIGN.md mirror, mega SKILL.md registry, and zero-key REST API hosted on GitHub Pages.
+> Architectural monochrome local-first AI studio for Android (v2.2.0), flagship DESIGN.md Studio (892 real specs), Skills Hub (3,291 playbooks), curated APIs & MCPs (186 APIs + 31 MCP servers), and zero-key public REST API hosted on Cloudflare Edge (`goarxyz.com` · `api.goarxyz.com` · `metrics.goarxyz.com`).
 
-## Live Open REST API (CORS-Enabled, Zero API Key Required)
-- Root Manifest: https://goarxyz.com/api/v1/index.json
-- OpenAPI 3.1.0 Schema: https://goarxyz.com/api/v1/openapi.json
-- 3,291 Agent Skills Index (incl. sickn33/agentic-awesome-skills): https://goarxyz.com/api/v1/skills/index.json
-- Individual Skill Markdown: https://goarxyz.com/api/v1/skills/md/{slug}.md
-- 806 DESIGN.md Visual Systems & Brands (Full designmd.app Mirror): https://goarxyz.com/api/v1/design-systems/index.json
-- Individual DESIGN.md Spec: https://goarxyz.com/api/v1/design-systems/md/{slug}.md
-- Individual WebP Visual Cover: https://goarxyz.com/api/v1/design-systems/covers/{slug}.webp
-- 37 DESIGN.md Integration Guides, Comparisons & Blog: https://goarxyz.com/api/v1/design-systems/docs.json
-- 186 Curated REST APIs (55 Zero-Key Instant): https://goarxyz.com/api/v1/apis/index.json
-- 31 Official MCP Servers: https://goarxyz.com/api/v1/mcp/index.json
+## Live Open REST API (Cloudflare Edge · CORS * · Zero API Key Required)
+- Root Manifest: https://api.goarxyz.com/v1/index.json
+- OpenAPI 3.1.0 Schema: https://api.goarxyz.com/v1/openapi.json
+- Live Edge Health: https://api.goarxyz.com/v1/health
+- Live Edge Search: https://api.goarxyz.com/v1/search?q={query}&type=all&limit=15
+- WebMCP Discovery Manifest: https://goarxyz.com/_webmcp/manifest.json
+- 892 DESIGN.md Specifications (127 Global Brands + 759 Visual Styles + 6 Google Stitch Specs): https://api.goarxyz.com/v1/design-systems/index.json
+- Individual DESIGN.md Spec: https://api.goarxyz.com/v1/design-systems/md/{slug}.md
+- Individual WebP Visual Cover: https://api.goarxyz.com/v1/design-systems/covers/{slug}.webp
+- 37 DESIGN.md Integration Guides, Comparisons & Blog: https://api.goarxyz.com/v1/design-systems/docs.json
+- 3,291 Agent Skills Index (18 repos incl. sickn33/agentic-awesome-skills): https://api.goarxyz.com/v1/skills/index.json
+- Individual Skill Markdown: https://api.goarxyz.com/v1/skills/md/{slug}.md
+- 186 Curated REST APIs (55 Zero-Key Instant): https://api.goarxyz.com/v1/apis/index.json
+- 31 Official MCP Servers: https://api.goarxyz.com/v1/mcp/index.json
+- First-Party Edge Telemetry Stats: https://metrics.goarxyz.com/stats
 
-## Web Pages
-- Platform & Interactive Demos: https://goarxyz.com/index.html
-- Full DESIGN.md Library: https://goarxyz.com/design.html
-- 3,291+ Skills Hub: https://goarxyz.com/skills.html
-- APIs, Official MCPs & Live Open API Explorer: https://goarxyz.com/apis.html
-- Interactive Device Simulator: https://goarxyz.com/simulator.html
+## Dedicated Web Pages
+- Overview: https://goarxyz.com/
+- Android App Showcase (v2.2): https://goarxyz.com/app.html
+- Interactive 18-Screen Device Simulator: https://goarxyz.com/simulator.html
+- DESIGN.md Studio (892 Specs): https://goarxyz.com/design.html
+- Skills Hub (3,291 Playbooks): https://goarxyz.com/skills.html
+- APIs & Official MCP Directory (217 Integrations): https://goarxyz.com/apis.html
+- Open API & Developer Portal: https://goarxyz.com/developers.html
+- Privacy & Google Play Data Safety: https://goarxyz.com/privacy.html
+- Security Architecture & Data Deletion: https://goarxyz.com/data-protection.html
+- Terms of Service: https://goarxyz.com/terms.html
+- Open Source Licenses: https://goarxyz.com/licenses.html

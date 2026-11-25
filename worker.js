@@ -4,7 +4,7 @@
  *   - https://api.goarxyz.com/v1/*  -> seamless alias for /api/v1/*
  *   - GET /api/v1/health            -> live edge status & datacenter (colo)
  *   - GET /api/v1/search?q=...      -> real-time edge search across 3,291 skills,
- *                                      806 DESIGN.md specs, 186 APIs & 31 MCPs!
+ *                                      892 DESIGN.md specs, 186 APIs & 31 MCPs!
  * ============================================================================ */
 
 const CORS_HEADERS = {

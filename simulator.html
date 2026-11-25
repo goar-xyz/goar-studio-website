@@ -3,121 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive 1:1 Device Simulator (v2.2.0) — Goar Studio</title>
-  <meta name="description" content="Experience Goar Studio v2.2.0 (Build 34) directly in your browser. Interactive recreation featuring the persistent Session Media Drawer, unified inline chat for media/apps/games, parallel subagents, 1-Box Quick Connect API &amp; OAuth 2.1 MCP Hub, Offline Alpine 3.21 Terminal, SmartCookieWeb Browser, and 4 live palettes." />
+  <title>Interactive Device Simulator (v2.2) — Goar Studio</title>
+  <meta name="description" content="Hands-on 1:1 browser simulator for Goar Studio v2.2.0 on Android: explore all 18 screens, persistent Session Media Drawer, unified inline slash commands, 1-Box Quick Connect API &amp; MCP Hub, offline Alpine 3.21 terminal, SmartCookieWeb, and 4 live palettes." />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/simulator.css" />
   <link rel="stylesheet" href="css/website.css" />
-  <style>
-    .sim-studio-layout {
-      min-height: calc(100vh - 65px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 400px;
-      gap: 44px;
-      align-items: center;
-      padding: 32px 32px 48px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .sim-side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    @media (max-width: 960px) {
-      .sim-studio-layout {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        padding: 20px 20px 44px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/commercial.css" />
 </head>
 <body>
-  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR ══ -->
+
+  <!-- ══ UNIFIED COMMERCIAL TOP BAR ══ -->
   <header class="site-nav">
     <div class="site-container site-nav-inner">
       <a href="index.html" class="site-brand">
         <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
         <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
         <span>Goar Studio</span>
+        <span class="site-brand-tag">v2.2</span>
       </a>
       <nav class="site-nav-links" aria-label="Primary">
-        <a href="index.html" class="site-nav-link">Platform</a>
+        <a href="app.html" class="site-nav-link">Android App</a>
+        <a href="simulator.html" class="site-nav-link active">Simulator</a>
         <a href="design.html" class="site-nav-link">Design.md</a>
         <a href="skills.html" class="site-nav-link">Skills</a>
         <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
-        <a href="simulator.html" class="site-nav-link active">Live App</a>
+        <a href="developers.html" class="site-nav-link">Open API</a>
       </nav>
       <div class="site-nav-actions">
+        <button type="button" class="cm-cmd-trigger" data-action="open-cmd-palette" aria-label="Search site and open API">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+          <span class="cm-cmd-text">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
         <span data-firebase-auth-slot></span>
-        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light">
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
           <span data-theme-toggle-icon></span>
         </button>
-        <a href="apis.html" class="btn-secondary">Open API Hub</a>
+        <a href="app.html" class="btn-secondary site-nav-cta-desktop">App Overview</a>
+        <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="sim-studio-layout">
-    <aside class="sim-side-panel">
-      <div>
-        <div class="section-kicker">Updated Live Device Simulator · Goar Studio v2.2.0 (Build 34)</div>
-        <h1 style="margin:0 0 10px;font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-0.038em;line-height:1.06">
-          Unified chat, persistent Media Drawer &amp; 1-Box Quick Connect.
-        </h1>
-        <p style="margin:0;color:var(--on-surface-variant);font-size:15.5px;line-height:1.62">
-          Experience our streamlined v2.2.0 Android architecture directly in your browser: media generation, live app/3D game building, and parallel subagents work inline right inside Main Chat — with every generated artifact pinned to the persistent <strong>Session Media Drawer</strong> in the top bar, plus <strong>1-Box Quick Connect</strong> for MCP &amp; OpenAPI 3.1.0 endpoints.
-        </p>
-      </div>
+  <main>
+    <section class="site-container">
+      <div class="cm-sim-layout">
+        <aside class="cm-sim-controls">
+          <div>
+            <div class="cm-eyebrow" style="margin-bottom:14px">
+              <span class="cm-live-dot"></span>
+              <span>Interactive Device Lab · Goar Studio v2.2.0 (18 Screens)</span>
+            </div>
+            <h1 class="cm-h1 cm-h1-sub" style="font-size:clamp(30px,3.6vw,44px);margin-bottom:12px">
+              Test every Android screen live in your browser.
+            </h1>
+            <p class="cm-sub" style="max-width:600px">
+              Interact directly with the phone or jump to any of the 18 v2.2.0 screens below — including the persistent <strong>Session Media Drawer</strong>, inline <code>/imagine</code> &amp; <code>/build</code> commands, <strong>1-Box Quick Connect</strong>, and offline <strong>Alpine 3.21</strong>.
+            </p>
+          </div>
 
-      <div class="sandbox-deck" style="padding:22px;gap:14px">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-          <span style="font-size:12px;font-family:var(--font-mono);font-weight:600;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:0.06em">Jump to Any of 18 Screens</span>
-          <div class="palette-pills" role="group" aria-label="GoarPaletteStyle switcher">
-            <button class="palette-pill-btn active" type="button" data-site-palette="MONOCHROME"><span class="palette-pill-dot" style="background:var(--on-bg)"></span>Mono</button>
-            <button class="palette-pill-btn" type="button" data-site-palette="CHAMPAGNE"><span class="palette-pill-dot" style="background:#E59A69"></span>Terracotta</button>
-            <button class="palette-pill-btn" type="button" data-site-palette="COBALT"><span class="palette-pill-dot" style="background:#3B82F6"></span>Cobalt</button>
-            <button class="palette-pill-btn" type="button" data-site-palette="TINTED"><span class="palette-pill-dot" style="background:#10B981"></span>Tinted</button>
+          <div class="cm-panel" style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <span class="cm-kicker" style="margin:0">Screen Navigator &amp; Live Palette</span>
+              <div class="palette-pills" role="group" aria-label="GoarPaletteStyle switcher">
+                <button class="palette-pill-btn active" type="button" data-site-palette="MONOCHROME"><span class="palette-pill-dot" style="background:var(--on-bg)"></span>Mono</button>
+                <button class="palette-pill-btn" type="button" data-site-palette="CHAMPAGNE"><span class="palette-pill-dot" style="background:#E59A69"></span>Terracotta</button>
+                <button class="palette-pill-btn" type="button" data-site-palette="COBALT"><span class="palette-pill-dot" style="background:#3B82F6"></span>Cobalt</button>
+                <button class="palette-pill-btn" type="button" data-site-palette="TINTED"><span class="palette-pill-dot" style="background:#10B981"></span>Tinted</button>
+              </div>
+            </div>
+            <div id="tour-chips" class="tour-chips" style="margin-bottom:2px"></div>
+            <div id="tour-caption" class="tour-caption-box" style="margin-bottom:0"></div>
+          </div>
+
+          <div class="sandbox-tips">
+            <div class="sandbox-tip">
+              <strong>Session Media Drawer</strong>
+              Tap <strong>Media Drawer</strong> in the phone’s top bar to inspect images, Veo videos, audio, and runnable HTML5 apps pinned to your session.
+            </div>
+            <div class="sandbox-tip">
+              <strong>Inline /imagine, /build &amp; /design</strong>
+              Try the starter pills or type <code>/imagine</code>, <code>/build</code>, <code>/design</code> (892 specs), or <code>/subagent</code> directly in chat.
+            </div>
+            <div class="sandbox-tip">
+              <strong>1-Box Quick Connect &amp; MCP</strong>
+              Open <strong>Quick Connect &amp; MCP</strong> to paste any MCP URL or <code>openapi.json</code> and toggle OAuth 2.1 PKCE servers.
+            </div>
+            <div class="sandbox-tip">
+              <strong>Files Bar &amp; Offline Alpine 3.21</strong>
+              Open <strong>File Browser</strong> to switch between Local, Alpine 3.21 (try <code>neofetch</code>), SSH, Network Tools, and App Screen.
+            </div>
+          </div>
+        </aside>
+
+        <div class="cm-app-phone-sticky">
+          <div class="goar-device-bezel">
+            <div id="goar-sim-mount" style="width:100%;height:100%"></div>
           </div>
         </div>
-        <div id="tour-chips" class="tour-chips" style="margin-bottom:4px"></div>
-        <div id="tour-caption" class="tour-caption-box" style="margin-bottom:0"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ BALANCED 5-COLUMN COMMERCIAL FOOTER ══ -->
+  <footer class="cm-footer">
+    <div class="site-container">
+      <div class="cm-footer-grid">
+        <div>
+          <a href="index.html" class="site-brand">
+            <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+            <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+            <span>Goar Studio</span>
+          </a>
+          <p class="cm-footer-brand-desc">
+            Own your intelligence. Keep your data. Local-first Android AI studio and open Cloudflare Edge ecosystem.
+          </p>
+          <a href="https://api.goarxyz.com/v1/health" target="_blank" rel="noopener noreferrer" class="cm-status-pill">
+            <span class="cm-live-dot"></span>
+            <span>All Edge Services Operational</span>
+          </a>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="app.html">Android App (v2.2)</a></li>
+            <li><a href="simulator.html">Live Simulator</a></li>
+            <li><a href="app.html#architecture">Local-First Architecture</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="design.html">DESIGN.md Studio (892)</a></li>
+            <li><a href="skills.html">Skills Hub (3,291)</a></li>
+            <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
+            <li><a href="design.html?q=Google%20Stitch">Google Stitch Specs</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="developers.html">Open API Portal</a></li>
+            <li><a href="api/v1/openapi.json">OpenAPI 3.1.0 Schema</a></li>
+            <li><a href="_webmcp/manifest.json">WebMCP Manifest</a></li>
+            <li><a href="llms.txt">llms.txt Discovery</a></li>
+            <li><a href="https://metrics.goarxyz.com/stats" target="_blank" rel="noopener noreferrer">Edge Telemetry ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Trust &amp; Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy &amp; Data Safety</a></li>
+            <li><a href="data-protection.html">Security &amp; Deletion</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="licenses.html">Open Source Licenses</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="sandbox-tips">
-        <div class="sandbox-tip">
-          <strong>Session Media Drawer</strong>
-          Tap <strong>Media Drawer</strong> in the phone's top bar to inspect images, Veo videos, audio &amp; runnable HTML5 apps pinned to your chat session.
-        </div>
-        <div class="sandbox-tip">
-          <strong>Inline /imagine, /build &amp; /design</strong>
-          Try the starter pills or type <code>/imagine</code>, <code>/build</code>, <code>/design</code>, or <code>/subagent</code> directly in chat to see tools execute live.
-        </div>
-        <div class="sandbox-tip">
-          <strong>1-Box Quick Connect &amp; Zero-Key APIs</strong>
-          Open <strong>Quick Connect &amp; MCP</strong> to paste any MCP URL or <code>openapi.json</code> and toggle OAuth 2.1 PKCE servers.
-        </div>
-        <div class="sandbox-tip">
-          <strong>Streamlined Files &amp; Alpine 3.21</strong>
-          Open <strong>File Browser</strong> to switch between Local, Alpine 3.21, SSH, Terminal (<code>neofetch</code>), Network Tools &amp; Apps.
-        </div>
-      </div>
-    </aside>
-
-    <div class="goar-phone-stage goar-sim-fullscreen">
-      <div class="goar-device-bezel">
-        <div id="goar-sim-mount" style="width:100%;height:100%"></div>
+      <div class="cm-footer-bottom">
+        <span>© 2026 Goar Studio (goarxyz.com) · Package <code>com.aistudio.goarstudio.kxrqvn</code></span>
+        <span>Support: <a href="mailto:admin@goarxyz.com">admin@goarxyz.com</a> · <a href="mailto:goarcontact@m.kuku.lu">goarcontact@m.kuku.lu</a></span>
       </div>
     </div>
-  </main>
+  </footer>
 
   <script src="js/goar-icons.js"></script>
   <script src="js/mock-data.js"></script>
   <script src="js/app-simulator.js"></script>
   <script src="js/site.js"></script>
   <script src="js/firebase-app.js"></script>
+  <script src="js/shell.js"></script>
   <script>window.goarInitLanding();</script>
   <script src="js/analytics.js"></script>
 </body>
