@@ -16,7 +16,12 @@
   <meta name="twitter:title" content="APIs &amp; Official MCP Directory — 186 REST APIs &amp; 31 MCP Servers · Goar Studio" />
   <meta name="twitter:description" content="Explore and test 186 curated REST APIs (including 55 zero-key instant endpoints) and 31 official Streamable HTTP &amp; SSE MCP servers with OAuth 2.1 PKCE support." />
   <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png" />
-  <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#060608" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/website.css" />
   <link rel="stylesheet" href="css/commercial.css" />
@@ -27,8 +32,8 @@
   <header class="site-nav">
     <div class="site-container site-nav-inner">
       <a href="index.html" class="site-brand">
-        <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
-        <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+        <img src="assets/goar-logo.svg" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+        <img src="assets/goar-logo-dark.svg" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
         <span>Goar Studio</span>
         <span class="site-brand-tag">v2.2</span>
       </a>
@@ -151,9 +156,12 @@
   <div id="api-modal-backdrop" class="skill-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
     <div class="skill-modal design-modal">
       <div class="skill-modal-head">
-        <div style="min-width:0">
-          <h2 id="api-modal-title" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">API Inspector</h2>
-          <div id="api-modal-meta" style="margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">category · auth</div>
+        <div class="api-modal-head-left">
+          <span id="api-modal-icon"></span>
+          <div style="min-width:0">
+            <h2 id="api-modal-title" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">API Inspector</h2>
+            <div id="api-modal-meta" style="margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">category · auth</div>
+          </div>
         </div>
         <button id="api-modal-close" class="site-icon-circle" type="button" aria-label="Close API inspector">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -164,7 +172,7 @@
         <div>
           <div class="design-token-section-title">Endpoint / Live Test Request URL</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input id="api-tester-url" type="url" class="fb-input" style="flex:1;min-width:240px;font-family:var(--font-mono);font-size:12px" />
+            <input id="api-tester-url" type="url" class="fb-input" style="flex:1;min-width:min(100%, 220px);font-family:var(--font-mono);font-size:12px" />
             <button id="api-tester-send" type="button" class="btn-primary" style="height:42px;padding:0 18px;font-size:13px">Send Live GET →</button>
           </div>
           <div id="api-tester-status" style="margin-top:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)"></div>
@@ -197,8 +205,8 @@
       <div class="cm-footer-grid">
         <div>
           <a href="index.html" class="site-brand">
-            <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
-            <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+            <img src="assets/goar-logo.svg" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+            <img src="assets/goar-logo-dark.svg" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
             <span>Goar Studio</span>
           </a>
           <p class="cm-footer-brand-desc">
@@ -217,6 +225,7 @@
             <li><a href="app.html">Android App (v2.2)</a></li>
             <li><a href="simulator.html">Live Simulator</a></li>
             <li><a href="app.html#architecture">Local-First Architecture</a></li>
+            <li><a href="index.html#brand">Brand &amp; Press Kit</a></li>
           </ul>
         </div>
 
@@ -260,6 +269,7 @@
   </footer>
 
   <script src="js/goar-icons.js"></script>
+  <script src="js/api-icons.js"></script>
   <script src="js/apis-catalog.js"></script>
   <script src="js/site.js"></script>
   <script src="js/firebase-app.js"></script>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="goarBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14141A"/>
+      <stop offset="100%" stop-color="#060608"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#goarBg)" stroke="rgba(244,244,246,0.14)" stroke-width="6"/>
+  <g transform="translate(56 56) scale(0.78125)">
+    <path fill="#F4F4F6" d="M 348 64 L 164 64 L 64 164 L 64 348 L 164 448 L 348 448 L 448 348 L 448 232 L 246 232 L 246 290 L 390 290 L 390 324 L 324 390 L 188 390 L 122 324 L 122 188 L 188 122 L 324 122 L 368 166 L 448 166 L 348 64 Z"/>
+    <path fill="#A1A1AA" d="M 246 232 L 304 232 L 246 290 Z"/>
+  </g>
+</svg>

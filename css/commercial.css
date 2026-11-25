@@ -31,6 +31,34 @@
 }
 
 /* ── Focus Accessibility & Selection Polish ── */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.cm-hero-split > *,
+.cm-app-rig > *,
+.cm-sim-layout > *,
+.cm-bento-2x2 > *,
+.cm-grid-3 > *,
+.cm-grid-4 > *,
+.cm-media-grid > *,
+.open-api-banner-grid > *,
+.legal-layout > *,
+.ds-studio-split > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.compare-wrap,
+.legal-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 ::selection {
   background: var(--primary);
   color: var(--on-primary);
@@ -1234,16 +1262,6 @@
   }
 }
 
-@media (max-width: 480px) {
-  .cm-footer-grid {
-    grid-template-columns: 1fr;
-  }
-  .cm-hero-meta-strip {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-}
-
 /* ============================================================================
  * 11. ARCHITECTURAL MOTION, CARD SPOTLIGHT & STUDIO MEDIA GALLERY
  * ============================================================================ */
@@ -1393,7 +1411,449 @@
   }
 }
 @media (max-width: 640px) {
+  .site-container,
+  .legal-page-main {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .site-nav-inner {
+    height: 58px;
+    gap: 8px;
+  }
+  .site-brand {
+    font-size: 14.5px;
+    gap: 7px;
+  }
+  .site-brand img {
+    width: 21px;
+    height: 21px;
+  }
+  .site-nav-actions {
+    gap: 5px;
+  }
+  .cm-cmd-trigger {
+    display: none !important;
+  }
+  .fb-nav-pill {
+    height: 34px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 11.5px;
+    max-width: 108px;
+    overflow: hidden;
+  }
+  .fb-nav-pill span:not(.fb-dot):not(.fb-nav-count) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .site-icon-circle,
+  .cm-mobile-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Hero & Typography Mobile Calibration */
+  .cm-hero,
+  .ds-hero {
+    padding: 40px 0 32px;
+  }
+  .cm-eyebrow,
+  .ds-eyebrow {
+    font-size: 10px;
+    padding: 5px 11px;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+  .cm-h1,
+  .cm-h1-sub,
+  .ds-hero-title {
+    font-size: clamp(30px, 8.2vw, 44px);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+  .cm-h2 {
+    font-size: clamp(23px, 6.4vw, 32px);
+  }
+  .cm-lead,
+  .ds-hero-sub {
+    font-size: 14.5px;
+    line-height: 1.58;
+    margin-bottom: 22px;
+  }
+  .cm-cta-row {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cm-cta-row .btn-primary,
+  .cm-cta-row .btn-secondary {
+    width: 100%;
+    height: 46px;
+    font-size: 14px;
+  }
+  .cm-omnibox,
+  .ds-omnibox {
+    height: 46px;
+    padding: 0 12px 0 14px;
+    border-radius: 13px;
+  }
+  .cm-omnibox input,
+  .ds-omnibox input {
+    font-size: 14px;
+  }
+  .cm-kbd,
+  .ds-kbd {
+    display: none;
+  }
+  .cm-quick-chips,
+  .ds-quick-chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cm-quick-chips::-webkit-scrollbar,
+  .ds-quick-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .cm-quick-chip,
+  .ds-quick-chip {
+    flex-shrink: 0;
+  }
+  .cm-stat-ribbon,
+  .ds-stat-ribbon {
+    gap: 8px 14px;
+    padding-top: 16px;
+  }
+
+  /* Mobile Phone Simulator Scaling (Fits 320px–430px with Zero Clipping!) */
+  .cm-device-stage,
+  .cm-app-phone-sticky,
+  .goar-phone-stage {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .cm-device-switcher {
+    max-width: 100%;
+    padding: 3px;
+    gap: 2px;
+  }
+  .cm-device-tab {
+    font-size: 11.5px;
+    padding: 6px 10px;
+  }
+  .goar-device-bezel,
+  .goar-sim-fullscreen .goar-device-bezel {
+    width: min(374px, calc(100vw - 32px)) !important;
+    height: min(670px, 76svh) !important;
+    min-height: 540px !important;
+    border-radius: 34px !important;
+    padding: 7px !important;
+    margin: 0 auto;
+  }
+  .goar-device-bezel::before,
+  .goar-device-bezel::after {
+    display: none;
+  }
+  .goar-app-viewport {
+    border-radius: 27px !important;
+  }
+  .clip-hud-bar {
+    width: min(374px, calc(100vw - 32px)) !important;
+    max-width: 100%;
+  }
+
+  /* Mobile Directory Toolbars: Unstick & Horizontal Swipeable Tabs */
+  .cm-dir-toolbar,
+  .ds-toolbar {
+    position: static !important;
+    padding: 12px 0;
+  }
+  .cm-dir-toolbar-row,
+  .ds-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .skills-cat-bar,
+  .ds-seg-tabs {
+    display: flex;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .skills-cat-bar::-webkit-scrollbar,
+  .ds-seg-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .skills-cat-btn,
+  .ds-seg-tab {
+    flex-shrink: 0;
+  }
+  .cm-dir-selects,
+  .ds-controls-right {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  .cm-select,
+  .ds-select {
+    width: 100%;
+    min-width: 0;
+  }
+  .ds-density-toggle {
+    display: none !important;
+  }
+  .ds-spotlight-rail {
+    grid-auto-columns: minmax(248px, 82vw) !important;
+  }
+
+  /* Cards, Modals & Developer Console Mobile Fit */
+  .cm-pillar-card,
+  .cm-spec-card,
+  .cm-panel,
+  .cm-mode-item {
+    padding: 20px 18px;
+  }
   .cm-media-grid {
+    grid-template-columns: 1fr;
+  }
+  .open-api-banner-head {
+    padding: 14px 16px;
+  }
+  .open-api-endpoints,
+  .open-api-console {
+    padding: 12px 14px;
+  }
+  .open-api-ep-btn > span:last-child {
+    display: none;
+  }
+  .cm-dev-search-bar {
+    flex-direction: column;
+  }
+  .cm-dev-search-bar input,
+  .cm-dev-search-bar select,
+  .cm-dev-search-bar button {
+    width: 100%;
+  }
+  .ds-studio-head,
+  .skill-modal-head {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-modal-backdrop {
+    padding: 8px;
+  }
+  .skill-modal {
+    max-height: 92svh;
+    border-radius: 18px;
+  }
+  .skill-modal-foot,
+  .design-preview-pane {
+    padding: 14px 16px;
+  }
+  .cm-cmd-backdrop {
+    padding: 6vh 12px 12px;
+  }
+  .legal-page-main {
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+  .legal-page-header h1 {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+  .ds-sb-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .cm-sim-layout {
+    padding: 24px 0 48px;
+    gap: 28px;
+  }
+  .cm-footer {
+    padding: 48px 0 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cm-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .cm-hero-meta-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+  }
+  .cm-meta-stat strong {
+    font-size: 15.5px;
+  }
+  .cm-meta-stat span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .fb-nav-pill {
+    min-width: 34px;
+    padding: 0 9px;
+    justify-content: center;
+  }
+  .fb-nav-pill .fb-nav-text-hide-xs {
+    display: none;
+  }
+}
+
+/* ── Brand Identity & API Icon Styles ── */
+.api-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+.api-card-title-meta {
+  min-width: 0;
+  flex: 1;
+}
+.api-card-title-meta .skill-card-title {
+  margin: 0;
+  line-height: 1.25;
+}
+.api-card-host {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.api-icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--surface-high);
+  border: 1px solid var(--cm-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--cm-spec-inset);
+  color: var(--on-bg);
+}
+.api-icon-tile.is-brand-goar {
+  background: #060608;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+[data-theme="light"] .api-icon-tile.is-brand-goar {
+  background: #0B0B0E;
+  border-color: rgba(11, 11, 14, 0.16);
+}
+.api-icon-tile img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+.api-icon-tile.is-favicon img {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+}
+.api-icon-tile.is-svg svg {
+  display: block;
+}
+/* Ensure white/light vector brand marks invert cleanly in Alabaster Light mode */
+[data-theme="light"] .api-icon-tile.is-light-invert svg {
+  filter: brightness(0.14);
+}
+.api-icon-tile .api-icon-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--on-bg);
+}
+.api-icon-tile.fallback-active img {
+  display: none;
+}
+.api-icon-tile.fallback-active .api-icon-fallback {
+  display: inline-flex;
+}
+.api-modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Brand Press & Identity Strip */
+.cm-brand-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.cm-brand-swatch-stage {
+  height: 112px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--cm-hairline);
+}
+.cm-brand-swatch-stage.dark {
+  background: #060608;
+  color: #F4F4F6;
+}
+.cm-brand-swatch-stage.light {
+  background: #FAFAFB;
+  color: #0B0B0E;
+}
+.cm-brand-colors-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.cm-brand-chip {
+  border-radius: 10px;
+  border: 1px solid var(--cm-hairline);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface-container);
+  text-align: left;
+  padding: 0;
+}
+.cm-brand-chip-bar {
+  height: 36px;
+  width: 100%;
+}
+.cm-brand-chip-lbl {
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--on-bg);
+  display: block;
+}
+@media (max-width: 900px) {
+  .cm-brand-kit-grid {
     grid-template-columns: 1fr;
   }
 }

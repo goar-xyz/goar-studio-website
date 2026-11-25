@@ -57,14 +57,22 @@
         <div class="cm-mobile-sheet">
           <div class="cm-mobile-head">
             <a href="index.html" class="site-brand">
-              <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
-              <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+              <img src="assets/goar-logo.svg" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+              <img src="assets/goar-logo-dark.svg" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
               <span>Goar Studio</span>
             </a>
             <button type="button" class="site-icon-circle" data-mobile-close aria-label="Close navigation menu">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
+
+          <button type="button" class="btn-secondary" style="width:100%;justify-content:space-between;padding:0 14px" data-mobile-search>
+            <span style="display:inline-flex;align-items:center;gap:8px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+              <span>Search Site &amp; Open API…</span>
+            </span>
+            <span class="cm-count" style="font-family:var(--font-mono);font-size:11px;opacity:0.7">Edge</span>
+          </button>
 
           <div class="cm-mobile-nav-group">
             <div class="cm-mobile-label">Product</div>
@@ -111,6 +119,12 @@
 
     toggleBtn.addEventListener("click", open);
     backdrop.addEventListener("click", (e) => {
+      if (e.target.closest("[data-mobile-search]")) {
+        close();
+        const cmdBtn = document.querySelector('[data-action="open-cmd-palette"]');
+        if (cmdBtn) cmdBtn.click();
+        return;
+      }
       if (e.target === backdrop || e.target.closest("[data-mobile-close]")) close();
     });
     document.addEventListener("keydown", (e) => {
@@ -345,9 +359,10 @@
       const val = btn.dataset.copyValue;
       if (!val) return;
       navigator.clipboard && navigator.clipboard.writeText(val).catch(() => {});
-      const prev = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = prev; }, 1300);
+      const target = btn.querySelector("[data-copy-label]") || btn;
+      const prev = target.textContent;
+      target.textContent = "Copied!";
+      setTimeout(() => { target.textContent = prev; }, 1300);
     });
   }
 

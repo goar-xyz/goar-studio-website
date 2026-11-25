@@ -2914,3 +2914,41 @@
   border-color: color-mix(in srgb, var(--on-surface) 40%, transparent);
 }
 
+/* ── Narrow Mobile Viewport Calibration Inside Simulator (320px–420px phones) ── */
+@media (max-width: 440px) {
+  .g-composer-card {
+    padding: 8px 8px 6px 10px;
+    border-radius: 22px;
+  }
+  .g-control-pill {
+    gap: 1px;
+    padding: 2px;
+    min-width: 0;
+  }
+  .g-control-well {
+    width: 30px;
+    height: 30px;
+  }
+  .g-model-pill-btn {
+    padding: 0 7px;
+    gap: 4px;
+    max-width: 122px;
+  }
+  .g-model-pill-label {
+    font-size: 11.5px;
+    max-width: 78px;
+  }
+  .g-send-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .g-topbar {
+    padding: 4px 6px;
+  }
+  .g-topbar-circle-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+

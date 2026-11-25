@@ -342,8 +342,8 @@
       slot.innerHTML = `
         <button type="button" class="fb-nav-pill ${state.user ? "is-signed-in" : ""}" data-action="open-firebase-modal" title="Firebase Auth & Cloud Bookmarks (${count} saved)">
           <span class="fb-dot ${dotClass}"></span>
-          <span>${esc(label)}</span>
-          ${count > 0 && state.user ? `<span class="fb-nav-count">${count}</span>` : ""}
+          <span class="fb-nav-text-hide-xs">${esc(label)}</span>
+          ${count > 0 ? `<span class="fb-nav-count">${count}</span>` : ""}
         </button>
       `;
     });

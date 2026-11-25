@@ -9,6 +9,8 @@
 
   const hub = window.GOAR_APIS_HUB;
   const I = window.goarIcon || (() => "");
+  const renderIcon = window.goarRenderApiIcon || (() => "");
+  const resolveHost = window.goarResolveApiHost || (() => "");
   if (!hub) return;
 
   const esc = (s) => String(s || "")
@@ -83,6 +85,7 @@
       }
       gridEl.innerHTML = list.map((m) => {
         const saved = window.goarFirebase && window.goarFirebase.isBookmarked("mcp", m.id);
+        const host = resolveHost(m) || "localhost";
         return `
           <article class="skill-card">
             <div class="skill-card-head">
@@ -91,7 +94,13 @@
                 ? `<span class="api-zerokey-tag">Zero-Key MCP</span>`
                 : (m.oauth21 ? `<span class="api-auth-tag">OAuth 2.1 PKCE</span>` : `<span class="api-auth-tag">Bearer / Token</span>`)}
             </div>
-            <h3 class="skill-card-title">${esc(m.name)}</h3>
+            <div class="api-card-title-row">
+              ${renderIcon(m, "mcp")}
+              <div class="api-card-title-meta">
+                <h3 class="skill-card-title">${esc(m.name)}</h3>
+                <div class="api-card-host">${esc(host)}</div>
+              </div>
+            </div>
             <div class="api-url-line" title="${esc(m.url)}">${esc(m.url)}</div>
             <p class="skill-card-desc">${esc(m.summary)}</p>
             <div class="skill-card-foot">
@@ -152,6 +161,7 @@
     const apiCards = list.map((a) => {
       const saved = window.goarFirebase && window.goarFirebase.isBookmarked("api", a.id);
       const canTest = Boolean(a.sampleUrl);
+      const host = resolveHost(a) || a.domain || "";
       return `
         <article class="skill-card">
           <div class="skill-card-head">
@@ -160,7 +170,13 @@
               ? `<span class="api-zerokey-tag">Zero-Key</span>`
               : `<span class="api-auth-tag">${esc(a.authType || "API Key")}</span>`}
           </div>
-          <h3 class="skill-card-title">${esc(a.name)}</h3>
+          <div class="api-card-title-row">
+            ${renderIcon(a, "api")}
+            <div class="api-card-title-meta">
+              <h3 class="skill-card-title">${esc(a.name)}</h3>
+              <div class="api-card-host">${esc(host)}</div>
+            </div>
+          </div>
           <div class="api-url-line" title="${esc(a.baseUrl || a.domain)}">${esc(a.baseUrl || a.domain)}</div>
           <p class="skill-card-desc">${esc(a.description)}</p>
           <div class="skill-card-foot">
@@ -186,7 +202,13 @@
           <span class="api-mcp-tag">MCP · ${esc(m.transport)}</span>
           <span class="api-auth-tag">${m.zeroKey ? "Zero-Key" : "OAuth 2.1"}</span>
         </div>
-        <h3 class="skill-card-title">${esc(m.name)}</h3>
+        <div class="api-card-title-row">
+          ${renderIcon(m, "mcp")}
+          <div class="api-card-title-meta">
+            <h3 class="skill-card-title">${esc(m.name)}</h3>
+            <div class="api-card-host">${esc(resolveHost(m) || "localhost")}</div>
+          </div>
+        </div>
         <div class="api-url-line">${esc(m.url)}</div>
         <p class="skill-card-desc">${esc(m.summary)}</p>
         <div class="skill-card-foot">
@@ -201,6 +223,7 @@
 
   /* ── Live In-Browser API Tester Modal ── */
   const modalBackdrop = document.getElementById("api-modal-backdrop");
+  const modalIcon = document.getElementById("api-modal-icon");
   const modalTitle = document.getElementById("api-modal-title");
   const modalMeta = document.getElementById("api-modal-meta");
   const testerUrl = document.getElementById("api-tester-url");
@@ -233,6 +256,7 @@
 
   function openApiModal(apiObj) {
     if (!modalBackdrop) return;
+    if (modalIcon) modalIcon.innerHTML = renderIcon(apiObj, "api", 22);
     modalTitle.textContent = apiObj.name;
     modalMeta.textContent = `${apiObj.category} · ${apiObj.authType}${apiObj.inGoarApp ? " · Built into Goar Android" : ""}`;
     const targetUrl = apiObj.sampleUrl || apiObj.baseUrl || `https://${apiObj.domain}`;
@@ -268,6 +292,7 @@
 
   function openMcpModal(mcpObj) {
     if (!modalBackdrop) return;
+    if (modalIcon) modalIcon.innerHTML = renderIcon(mcpObj, "mcp", 22);
     modalTitle.textContent = mcpObj.name;
     modalMeta.textContent = `MCP Server · ${mcpObj.transport} · ${mcpObj.zeroKey ? "Zero-Key" : (mcpObj.oauth21 ? "OAuth 2.1 PKCE" : "Bearer Token")}`;
     testerUrl.value = mcpObj.url;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <g>
+    <path fill="#0B0B0E" d="M 348 64 L 164 64 L 64 164 L 64 348 L 164 448 L 348 448 L 448 348 L 448 232 L 246 232 L 246 290 L 390 290 L 390 324 L 324 390 L 188 390 L 122 324 L 122 188 L 188 122 L 324 122 L 368 166 L 448 166 L 348 64 Z"/>
+    <path fill="#52525B" d="M 246 232 L 304 232 L 246 290 Z"/>
+  </g>
+</svg>
