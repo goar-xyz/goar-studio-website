@@ -15,6 +15,7 @@
 (function () {
   const METRICS_ORIGIN = "https://metrics.goarxyz.com";
   const DEFAULT_CF_TOKEN = "f17ba046de5441f68cc3bdeb44d5e652";
+  const DEFAULT_GA4_ID = "G-0LSX2P657V";
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
@@ -62,7 +63,7 @@
   function bootFirstPartyTags(cfg) {
     const conf = Object.assign({
       gtmId: "",
-      ga4Id: "",
+      ga4Id: DEFAULT_GA4_ID,
       cfBeaconToken: DEFAULT_CF_TOKEN,
       firstPartyHost: METRICS_ORIGIN
     }, cfg || {}, window.GOAR_METRICS_CONFIG || {});

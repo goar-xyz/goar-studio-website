@@ -12,13 +12,16 @@
 
 (function () {
   const DEFAULT_FIREBASE_CONFIG = {
-    apiKey: "AIzaSyA2vRl4LEVNJmEciqGG9dueF7Jxoc_9yH4",
-    authDomain: "goar-aa17f.firebaseapp.com",
-    projectId: "goar-aa17f",
-    storageBucket: "goar-aa17f.firebasestorage.app",
-    messagingSenderId: "71516802846",
-    appId: "1:71516802846:web:goarstudiowebsite"
+    apiKey: "AIzaSyDS4gjANvPa4YrPqwyu2WVMKCh-LKxWY-4",
+    authDomain: "gen-lang-client-0394515538.firebaseapp.com",
+    databaseURL: "https://gen-lang-client-0394515538-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "gen-lang-client-0394515538",
+    storageBucket: "gen-lang-client-0394515538.firebasestorage.app",
+    messagingSenderId: "643070442465",
+    appId: "1:643070442465:web:e34c1ee5dd34f37da970a0",
+    measurementId: "G-0LSX2P657V"
   };
+  const FIRESTORE_DB_ID = "ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7";
 
   const LOCAL_BOOKMARKS_KEY = "goar_hub_bookmarks_v1";
   const SDK_VER = "11.6.0";
@@ -95,7 +98,7 @@
       const cfg = Object.assign({}, DEFAULT_FIREBASE_CONFIG, window.GOAR_FIREBASE_CONFIG || {});
       const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
       const auth = authMod.getAuth(app);
-      const db = fsMod.getFirestore(app);
+      const db = fsMod.getFirestore(app, FIRESTORE_DB_ID);
 
       state.app = app;
       state.auth = auth;
@@ -239,10 +242,10 @@
   function formatAuthError(err) {
     const code = (err && err.code) || "";
     if (code === "auth/unauthorized-domain") {
-      return "Add this domain (goar-xyz.github.io) in Firebase Console → Authentication → Settings → Authorized domains.";
+      return "Add goarxyz.com in Firebase Console → Authentication → Settings → Authorized domains.";
     }
     if (code === "auth/operation-not-allowed") {
-      return "Enable this sign-in provider in Firebase Console → Authentication → Sign-in method (project goar-aa17f).";
+      return "Enable this sign-in provider in Firebase Console → Authentication → Sign-in method (project gen-lang-client-0394515538).";
     }
     if (code === "auth/popup-closed-by-user") {
       return "Sign-in popup was closed before completing.";
@@ -372,7 +375,7 @@
           <div>
             <h2 style="margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">Goar Cloud Sync · Firebase</h2>
             <div id="fb-modal-sub" style="margin-top:4px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)">
-              Project goar-aa17f · Auth &amp; Firestore Bookmarks
+              Project gen-lang-client-0394515538 · Auth &amp; Firestore Bookmarks
             </div>
           </div>
           <button type="button" class="site-icon-circle" id="fb-modal-close" aria-label="Close Cloud Sync">

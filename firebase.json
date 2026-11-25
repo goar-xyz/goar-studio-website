@@ -1,5 +1,6 @@
 {
   "firestore": {
+    "database": "ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7",
     "rules": "firestore.rules"
   },
   "hosting": {
@@ -7,6 +8,14 @@
     "ignore": [
       "firebase.json",
       "firestore.rules",
+      "wrangler.jsonc",
+      "worker.js",
+      "README.md",
+      "_headers",
+      ".assetsignore",
+      ".nojekyll",
+      ".git/**",
+      ".github/**",
       "**/.*",
       "**/node_modules/**"
     ],
@@ -15,7 +24,21 @@
         "source": "/api/**",
         "headers": [
           { "key": "Access-Control-Allow-Origin", "value": "*" },
-          { "key": "Cache-Control", "value": "public, max-age=300" }
+          { "key": "Cache-Control", "value": "public, max-age=600" }
+        ]
+      },
+      {
+        "source": "/api/v1/design-systems/covers/**",
+        "headers": [
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Cache-Control", "value": "public, max-age=604800, immutable" }
+        ]
+      },
+      {
+        "source": "/llms.txt",
+        "headers": [
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Cache-Control", "value": "public, max-age=600" }
         ]
       }
     ]
