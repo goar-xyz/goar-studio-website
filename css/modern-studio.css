@@ -685,9 +685,17 @@ h1, h2, h3, h4,
 .ds-select,
 .cm-select,
 .ds-density-toggle {
-  background: var(--cm-card-bg) !important;
+  background-color: var(--cm-card-bg) !important;
   border: 1px solid var(--cm-hairline-strong) !important;
   color: var(--on-bg) !important;
+}
+
+select.ds-select,
+select.cm-select {
+  height: 40px !important;
+  padding: 0 32px 0 12px !important;
+  line-height: 38px !important;
+  vertical-align: middle;
 }
 
 /* ── Crisp Badges, Action Buttons & Code Blocks ── */
@@ -938,10 +946,22 @@ h1, h2, h3, h4,
   border-top-color: var(--cm-hairline) !important;
 }
 
+/* ── Instant Editorial Crispness (never leave anchor-jumped sections dim) ── */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* ── Mobile Calibration ── */
 @media (max-width: 640px) {
   .cm-device-stage {
     padding: 14px 10px 16px;
     border-radius: 22px;
+    overflow: hidden;
+  }
+  .cm-device-stage .goar-device-bezel {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
   }
 }
