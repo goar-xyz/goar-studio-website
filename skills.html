@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub Skills Hub — 98 Curated SKILL.md Playbooks for Goar Studio</title>
-  <meta name="description" content="Explore and import 98 verified open-source SKILL.md playbooks for Goar Studio v2.1.0 from Anthropic, Superpowers, Matt Pocock, Vercel, shadcn/ui, Trail of Bits, Hugging Face, Cloudflare, Supabase, Expo, and Stripe." />
+  <title>GitHub Skills Hub — 3,291 Verified SKILL.md Playbooks for Goar Studio</title>
+  <meta name="description" content="Explore, search, bookmark with Firebase, and import 3,291 verified open-source SKILL.md playbooks from sickn33/agentic-awesome-skills, Anthropic, Superpowers, Vercel, Cloudflare, Supabase, Trail of Bits, Hugging Face, Expo, Stripe, and Goar Core." />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/website.css" />
 </head>
 <body>
 
-  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR (Identical Across All Pages) ══ -->
+  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR ══ -->
   <header class="site-nav">
     <div class="site-container site-nav-inner">
       <a href="index.html" class="site-brand">
@@ -21,12 +21,13 @@
       </a>
       <nav class="site-nav-links" aria-label="Primary">
         <a href="index.html" class="site-nav-link">Platform</a>
-        <a href="skills.html" class="site-nav-link active">Skills Hub</a>
+        <a href="design.html" class="site-nav-link">Design.md</a>
+        <a href="skills.html" class="site-nav-link active">Skills</a>
+        <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
         <a href="simulator.html" class="site-nav-link">Live App</a>
-        <a href="privacy.html" class="site-nav-link">Privacy</a>
-        <a href="terms.html" class="site-nav-link">Legal</a>
       </nav>
       <div class="site-nav-actions">
+        <span data-firebase-auth-slot></span>
         <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
           <span data-theme-toggle-icon></span>
         </button>
@@ -40,28 +41,31 @@
     <!-- ══ SKILLS HUB HERO ══ -->
     <section class="skills-hero">
       <div class="site-container">
-        <div class="section-kicker">Portable Agent Skills · Open SKILL.md Directory</div>
-        <h1 class="section-title" style="max-width:820px">The best open-source GitHub skills, organized for Goar Studio.</h1>
-        <p class="section-subtitle" style="max-width:740px">
-          Every skill below is imported directly from verified open-source GitHub repositories and Goar Studio v2.1.0's built-in catalog. Inspect the full <code>SKILL.md</code> instructions, copy in one click, or download <code>.md</code> straight into <strong>Settings → Skills &amp; Tools</strong>.
+        <div class="section-kicker">Portable Agent Skills · 3,291 SKILL.md Playbooks · Open Static REST API</div>
+        <h1 class="section-title" style="max-width:860px">3,291 verified open-source SKILL.md playbooks — searchable &amp; API-ready.</h1>
+        <p class="section-subtitle" style="max-width:780px">
+          Uniting <strong>sickn33/agentic-awesome-skills</strong>, <strong>Anthropic</strong>, <strong>Vercel</strong>, <strong>Cloudflare</strong>, <strong>Trail of Bits</strong>, <strong>Superpowers</strong>, and <strong>Goar Claude SDK Core</strong>. Inspect any full <code>SKILL.md</code> on demand, sync favorites via <strong>Firebase</strong>, or fetch any playbook straight from <code>/api/v1/skills/md/{slug}.md</code>.
         </p>
 
         <div class="skills-kpi-row">
           <div class="skills-kpi-card">
-            <div class="skills-kpi-val" id="kpi-total-skills">98</div>
-            <div class="skills-kpi-lbl">Verified SKILL.md playbooks ready to import</div>
+            <div class="skills-kpi-val" id="kpi-total-skills">3,291</div>
+            <div class="skills-kpi-lbl">Verified SKILL.md playbooks ready to import or fetch</div>
           </div>
           <div class="skills-kpi-card">
-            <div class="skills-kpi-val" id="kpi-total-repos">12</div>
-            <div class="skills-kpi-lbl">Top GitHub repos (Anthropic, Superpowers, Vercel, Trail of Bits…)</div>
+            <div class="skills-kpi-val" id="kpi-total-repos">18</div>
+            <div class="skills-kpi-lbl">Open-source repos incl. agentic-awesome-skills &amp; Anthropic</div>
           </div>
           <div class="skills-kpi-card">
-            <div class="skills-kpi-val">16 Built-In</div>
-            <div class="skills-kpi-lbl">Pre-installed in Goar v2.1.0 incl. NVIDIA NIM, CUDA &amp; NeMo</div>
+            <div class="skills-kpi-val" id="kpi-bundled-skills">Built-In</div>
+            <div class="skills-kpi-lbl">Goar Claude SDK Core skills pre-bundled inside the APK</div>
           </div>
           <div class="skills-kpi-card">
-            <div class="skills-kpi-val">100% Portable</div>
-            <div class="skills-kpi-lbl">Standard YAML frontmatter · Works in Goar, Claude Code &amp; Codex</div>
+            <div class="skills-kpi-val" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>REST API</span>
+              <button type="button" class="skill-mini-btn" id="skills-copy-api-root" style="font-size:11px">Copy JSON URL</button>
+            </div>
+            <div class="skills-kpi-lbl"><code>/api/v1/skills/index.json</code> · Zero-Key CORS</div>
           </div>
         </div>
       </div>
@@ -73,7 +77,7 @@
         <div class="skills-toolbar-top">
           <label class="skills-search-box" aria-label="Search skills">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
-            <input id="skills-search" type="search" placeholder="Search 98 skills by name, workflow, framework, or GitHub repo (e.g. tdd, react, nvidia, stripe, audit)…" autocomplete="off" />
+            <input id="skills-search" type="search" placeholder="Search 3,291 skills by name, framework, workflow, or repo (e.g. react, firebase, mcp, security, python, design)…" autocomplete="off" />
           </label>
 
           <select id="skills-repo-filter" class="skills-select" aria-label="Filter by GitHub repository">
@@ -81,7 +85,7 @@
           </select>
 
           <select id="skills-sort" class="skills-select" aria-label="Sort skills">
-            <option value="featured">Sort: Category &amp; Featured</option>
+            <option value="featured">Sort: Featured &amp; Goar Core First</option>
             <option value="stars">Sort: Most GitHub Stars</option>
             <option value="bundled">Sort: Goar Built-In First</option>
             <option value="name">Sort: A → Z</option>
@@ -97,14 +101,18 @@
       <div class="site-container">
         <div class="skills-cat-banner">
           <p id="skills-cat-desc" style="margin:0;font-size:14.5px;color:var(--on-surface-variant);max-width:740px">
-            Complete curated directory of bundled Goar Studio v2.1.0 skills and verified open-source GitHub SKILL.md playbooks.
+            Complete Goar Studio SKILL.md directory uniting bundled Goar Core skills, official vendor repos, and sickn33/agentic-awesome-skills.
           </p>
           <span id="skills-result-count" style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--on-surface-variant)">
-            Showing 98 of 98 skills
+            Loading skills…
           </span>
         </div>
 
         <div id="skills-grid" class="skills-grid"></div>
+        <div id="skills-load-more-wrap" class="load-more-wrap" hidden>
+          <button type="button" id="skills-load-more-btn" class="btn-secondary">Load More Skills</button>
+          <span id="skills-load-more-hint" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)"></span>
+        </div>
       </div>
     </section>
 
@@ -114,21 +122,27 @@
   <div id="skill-modal-backdrop" class="skill-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
     <div class="skill-modal">
       <div class="skill-modal-head">
-        <div>
+        <div style="min-width:0">
           <h2 id="skill-modal-title" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">Skill Name</h2>
           <div id="skill-modal-meta" style="margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">repo · license</div>
         </div>
-        <button id="skill-modal-close" class="site-icon-circle" type="button" aria-label="Close skill preview">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <button type="button" id="skill-modal-save" class="skill-mini-btn" data-bookmark-kind="skill" data-bookmark-slug="">
+            <span data-bm-label>Save</span>
+          </button>
+          <button id="skill-modal-close" class="site-icon-circle" type="button" aria-label="Close skill preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
       </div>
       <pre id="skill-modal-code" class="skill-modal-code"></pre>
       <div class="skill-modal-foot">
-        <span style="font-size:12.5px;color:var(--on-surface-variant)">Import into Goar Studio via <strong>Settings → Skills &amp; Tools → Import .md</strong> or invoke with <code>/skill</code>.</span>
+        <span id="skill-modal-api-label" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px"></span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a id="skill-modal-gh" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="height:36px;padding:0 14px;font-size:12.5px">View on GitHub ↗</a>
-          <button id="skill-modal-copy" type="button" class="btn-secondary" style="height:36px;padding:0 14px;font-size:12.5px">Copy SKILL.md</button>
-          <button id="skill-modal-dl" type="button" class="btn-primary" style="height:36px;padding:0 16px;font-size:12.5px">Download .md</button>
+          <a id="skill-modal-gh" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Source ↗</a>
+          <button id="skill-modal-copy-api" type="button" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Copy API URL</button>
+          <button id="skill-modal-copy" type="button" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Copy SKILL.md</button>
+          <button id="skill-modal-dl" type="button" class="btn-primary" style="height:36px;padding:0 15px;font-size:12px">Download .md</button>
         </div>
       </div>
     </div>
@@ -137,13 +151,13 @@
   <!-- ══ FOOTER ══ -->
   <footer class="site-footer">
     <div class="site-container footer-bottom" style="border-top:none;padding-top:0">
-      <span>© 2026 Goar Studio (goarxyz.com) · 98 Verified Open-Source SKILL.md Playbooks</span>
+      <span>© 2026 Goar Studio (goarxyz.com) · 3,291 Verified Open-Source SKILL.md Playbooks · Zero-Key Static API</span>
       <div style="display:flex;gap:18px;flex-wrap:wrap">
         <a href="index.html" style="color:var(--on-surface-variant)">Platform</a>
+        <a href="design.html" style="color:var(--on-surface-variant)">Design.md</a>
+        <a href="apis.html" style="color:var(--on-surface-variant)">APIs &amp; MCP</a>
         <a href="simulator.html" style="color:var(--on-surface-variant)">Live App</a>
         <a href="privacy.html" style="color:var(--on-surface-variant)">Privacy</a>
-        <a href="terms.html" style="color:var(--on-surface-variant)">Terms</a>
-        <a href="licenses.html" style="color:var(--on-surface-variant)">Licenses</a>
       </div>
     </div>
   </footer>
@@ -151,6 +165,7 @@
   <script src="js/goar-icons.js"></script>
   <script src="js/skills-catalog.js"></script>
   <script src="js/site.js"></script>
+  <script src="js/firebase-app.js"></script>
   <script>window.goarInitSkillsHub();</script>
 </body>
 </html>

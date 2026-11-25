@@ -1,0 +1,226 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Goar Studio Companion Website (goar-aa17f)
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: users
+// Document ID: {userId} (must match request.auth.uid)
+// Access: Strictly owner-only read/create/update/delete (contains PII: email).
+// Fields:
+//   - displayName: string (optional, 0..120 chars) - User display name
+//   - email: string (optional, 0..200 chars, empty or valid email format) - User email (PII)
+//   - photoURL: string (optional, 0..500 chars, empty or valid https:// URL) - Avatar URL
+//   - theme: string (optional, enum: ['dark', 'light']) - Synced website theme preference
+//   - updatedAt: timestamp (required) - Last profile synchronization timestamp
+//
+// Subcollection: users/{userId}/bookmarks
+// Document ID: {bookmarkId} (1..160 chars)
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId).
+//         Parent existence check is intentionally omitted so newly signed-in users can
+//         subscribe to and save bookmarks without profile-creation race conditions.
+// Fields:
+//   - kind: string (required, enum: ['skill', 'design', 'api', 'mcp']) - Catalog item type
+//   - slug: string (required, 1..120 chars) - Canonical catalog item slug
+//   - title: string (required, 1..160 chars) - Display title of saved item
+//   - apiUrl: string (optional, 0..400 chars, empty, https:// URL, or safe relative path)
+//   - createdAt: timestamp (required, IMMUTABLE on update) - Bookmark creation timestamp
+//
+// Collection: submissions
+// Document ID: {submissionId} (auto-generated or client-assigned)
+// Access: Authenticated users may create submissions attributed strictly to their own uid
+//         with status == 'pending' and server timestamp (createdAt == request.time).
+//         Users may read only their own submissions (resource.data.uid == request.auth.uid).
+//         Client updates and deletes are denied (moderation occurs via Admin SDK only).
+// Fields:
+//   - uid: string (required, must equal request.auth.uid) - Submitter Firebase Auth UID
+//   - kind: string (required, enum: ['skill', 'design', 'api', 'mcp']) - Catalog category
+//   - title: string (required, 2..120 chars) - Proposed catalog entry title
+//   - url: string (required, 10..400 chars, valid https:// URL) - Source/spec URL
+//   - description: string (optional, 0..600 chars) - Summary of the submission
+//   - status: string (required, must be 'pending' on create) - Moderation status
+//   - createdAt: timestamp (required, must equal request.time) - Server creation timestamp
+//
+// Collection: public_stats
+// Document ID: {docId} (e.g., 'catalog')
+// Access: Explicitly public read-only catalog counters (no PII).
+//         All client writes (create/update/delete) are denied (maintained server-side).
+//
+// All other paths: Explicitly denied by root default-deny fallback.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path-scoped resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user owns an existing document via its uid field
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // Verify uid field matches the authenticated caller on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate that all required fields exist in the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains ONLY allowed fields (no schema pollution)
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields are not added, removed, or modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate standard email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate HTTPS URL format (blocks http://, javascript:, data:, whitespace, and bare https://)
+    function isValidHttpsUrl(url) {
+      return url is string &&
+        url.size() >= 10 &&
+        url.matches("^https://[^\\s/]+\\.[^\\s]+$");
+    }
+
+    // Validate bookmark apiUrl: empty, HTTPS URL, or safe relative path (no protocol-relative or '..')
+    function isValidBookmarkApiUrl(url) {
+      return url is string &&
+        url.size() <= 400 &&
+        (url.size() == 0 ||
+          isValidHttpsUrl(url) ||
+          (url.matches("^/[a-zA-Z0-9._@-][a-zA-Z0-9._@/+?=&%#-]*$") && !url.matches(".*\\.\\..*")) ||
+          (url.matches("^(\\./)?[a-zA-Z0-9_@-][a-zA-Z0-9._@/+?=&%#-]*$") && !url.matches(".*\\.\\..*")));
+    }
+
+    // Validate catalog item kind enum
+    function isValidCatalogKind(kind) {
+      return kind is string && kind in ['skill', 'design', 'api', 'mcp'];
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields(['displayName', 'email', 'photoURL', 'theme', 'updatedAt']) &&
+        hasRequiredFields(['updatedAt']) &&
+        data.updatedAt is timestamp &&
+        (!('displayName' in data) ||
+          (data.displayName is string && data.displayName.size() <= 120)) &&
+        (!('email' in data) ||
+          (data.email is string && data.email.size() <= 200 &&
+            (data.email.size() == 0 || isValidEmail(data.email)))) &&
+        (!('photoURL' in data) ||
+          (data.photoURL is string && data.photoURL.size() <= 500 &&
+            (data.photoURL.size() == 0 || isValidHttpsUrl(data.photoURL)))) &&
+        (!('theme' in data) ||
+          (data.theme is string && data.theme in ['dark', 'light']));
+    }
+
+    function isValidBookmarkId(bookmarkId) {
+      return bookmarkId is string &&
+        bookmarkId.size() >= 1 &&
+        bookmarkId.size() <= 160;
+    }
+
+    function isValidBookmark(data) {
+      return hasOnlyAllowedFields(['kind', 'slug', 'title', 'apiUrl', 'createdAt']) &&
+        hasRequiredFields(['kind', 'slug', 'title', 'createdAt']) &&
+        isValidCatalogKind(data.kind) &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        (!('apiUrl' in data) || isValidBookmarkApiUrl(data.apiUrl)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSubmission(data) {
+      return hasOnlyAllowedFields(['uid', 'kind', 'title', 'url', 'description', 'status', 'createdAt']) &&
+        hasRequiredFields(['uid', 'kind', 'title', 'url', 'status', 'createdAt']) &&
+        data.uid is string && data.uid == request.auth.uid &&
+        uidUnchanged() &&
+        isValidCatalogKind(data.kind) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        isValidHttpsUrl(data.url) && data.url.size() <= 400 &&
+        (!('description' in data) ||
+          (data.description is string && data.description.size() <= 600)) &&
+        data.status is string && data.status == 'pending' &&
+        data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. User profiles (contains PII — strictly owner-only access)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data);
+      allow delete: if isOwner(userId);
+
+      // 2. User saved bookmarks (Skills, Design.md systems, APIs, MCPs)
+      match /bookmarks/{bookmarkId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidBookmarkId(bookmarkId) &&
+          isValidBookmark(request.resource.data);
+        allow update: if isOwner(userId) &&
+          isValidBookmarkId(bookmarkId) &&
+          isValidBookmark(request.resource.data) &&
+          areImmutableFieldsUnchanged(['createdAt']);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // 3. Community catalog submissions (create-only by authenticated users, owner-read only)
+    match /submissions/{submissionId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() && isValidSubmission(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 4. Public read-only catalog counters (non-PII, server-maintained)
+    match /public_stats/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 5. Default deny-all fallback for all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

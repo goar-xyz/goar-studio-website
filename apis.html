@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIs, Official MCPs &amp; Open Hub REST API — Goar Studio</title>
+  <meta name="description" content="Explore 186 curated REST APIs (55 zero-key instant), 31 official Streamable HTTP &amp; SSE MCP servers, and use the Goar Studio website itself as a public zero-key OpenAPI 3.1.0 REST API." />
+  <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
+  <link rel="stylesheet" href="css/goar-design-system.css" />
+  <link rel="stylesheet" href="css/website.css" />
+</head>
+<body>
+
+  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR ══ -->
+  <header class="site-nav">
+    <div class="site-container site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+        <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+        <span>Goar Studio</span>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary">
+        <a href="index.html" class="site-nav-link">Platform</a>
+        <a href="design.html" class="site-nav-link">Design.md</a>
+        <a href="skills.html" class="site-nav-link">Skills</a>
+        <a href="apis.html" class="site-nav-link active">APIs &amp; MCP</a>
+        <a href="simulator.html" class="site-nav-link">Live App</a>
+      </nav>
+      <div class="site-nav-actions">
+        <span data-firebase-auth-slot></span>
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
+          <span data-theme-toggle-icon></span>
+        </button>
+        <a href="simulator.html" class="btn-primary">Try Live App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ HERO & LIVE SELF-HOSTED OPEN API WORKBENCH ══ -->
+    <section class="skills-hero">
+      <div class="site-container">
+        <div class="section-kicker">Open Hub REST API · 186 Curated APIs · 31 Official MCP Servers</div>
+        <h1 class="section-title" style="max-width:860px">One open API directory — plus use this site itself as a live REST API.</h1>
+        <p class="section-subtitle" style="max-width:780px">
+          Connect <strong>186 REST APIs</strong> (including <strong>55 zero-key public APIs</strong> you can test live right here) and <strong>31 official Streamable HTTP &amp; SSE MCP servers</strong>, or point Goar Studio, Postman, Claude, or any app straight at our GitHub Pages <strong>OpenAPI 3.1.0</strong> schema.
+        </p>
+
+        <div class="skills-kpi-row">
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" id="kpi-api-total">186</div>
+            <div class="skills-kpi-lbl">Curated REST APIs across 13 real-world domains</div>
+          </div>
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" id="kpi-api-zerokey">55</div>
+            <div class="skills-kpi-lbl">Zero-Key Instant APIs (test live in-browser)</div>
+          </div>
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" id="kpi-mcp-total">31</div>
+            <div class="skills-kpi-lbl">Official MCP servers (OAuth 2.1 PKCE + Zero-Key)</div>
+          </div>
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>OpenAPI 3.1</span>
+              <button type="button" class="skill-mini-btn" id="copy-openapi-url" style="font-size:11px">Copy Schema</button>
+            </div>
+            <div class="skills-kpi-lbl">1-tap import into Goar Studio Quick Connect or Postman</div>
+          </div>
+        </div>
+
+        <!-- ── LIVE "USE THIS SITE AS AN API" INTERACTIVE CONSOLE ── -->
+        <div class="open-api-banner">
+          <div class="open-api-banner-head">
+            <div>
+              <div style="font-size:16px;font-weight:700;color:var(--on-bg)">Use This Website Directly as a Public Open REST API</div>
+              <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);margin-top:3px">
+                Base URL: https://goar-xyz.github.io/goar-studio-website · Zero Auth · CORS * · Global Fastly CDN
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="api/v1/openapi.json" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Open openapi.json ↗</a>
+              <a href="llms.txt" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Open llms.txt ↗</a>
+              <button type="button" class="skill-mini-btn primary" data-action="open-firebase-modal" data-fb-open-tab="submit">+ Submit API / MCP</button>
+            </div>
+          </div>
+
+          <div class="open-api-banner-grid">
+            <div class="open-api-endpoints" id="hub-endpoints-list"></div>
+            <div class="open-api-console">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <span id="hub-console-label" style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--on-bg)">GET /api/v1/index.json</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="skill-mini-btn" id="hub-copy-curl">Copy cURL</button>
+                  <button type="button" class="skill-mini-btn" id="hub-copy-fetch">Copy fetch()</button>
+                  <button type="button" class="skill-mini-btn primary" id="hub-run-live">Run Live →</button>
+                </div>
+              </div>
+              <pre id="hub-console-snippet" class="open-api-code"></pre>
+              <div id="hub-console-meta" style="font-family:var(--font-mono);font-size:11px;color:var(--on-surface-variant)">Click "Run Live →" to inspect the live response from this site's static API.</div>
+              <pre id="hub-console-output" class="open-api-code" hidden></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ STICKY FILTER TOOLBAR ══ -->
+    <section class="skills-toolbar" aria-label="Filter APIs and MCP Servers">
+      <div class="site-container">
+        <div class="skills-toolbar-top">
+          <label class="skills-search-box" aria-label="Search APIs and MCP servers">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+            <input id="apis-search" type="search" placeholder="Search 186 APIs &amp; 31 MCP servers by name, domain, category, auth, or endpoint (e.g. weather, stripe, github, mcp, crypto)…" autocomplete="off" />
+          </label>
+
+          <select id="apis-cat-filter" class="skills-select" aria-label="Filter by API category">
+            <option value="all">All Categories</option>
+          </select>
+
+          <select id="apis-sort" class="skills-select" aria-label="Sort APIs">
+            <option value="zerokey-first">Sort: Zero-Key Instant First</option>
+            <option value="goar-first">Sort: Built Into Goar App First</option>
+            <option value="name">Sort: A → Z</option>
+          </select>
+        </div>
+
+        <div id="apis-mode-bar" class="skills-cat-bar" role="tablist" aria-label="API & MCP Directory Views"></div>
+      </div>
+    </section>
+
+    <!-- ══ DIRECTORY GRID ══ -->
+    <section class="skills-directory-body">
+      <div class="site-container">
+        <div class="skills-cat-banner">
+          <p id="apis-cat-desc" style="margin:0;font-size:14.5px;color:var(--on-surface-variant);max-width:740px">
+            Every API &amp; MCP server below is indexed inside <code>/api/v1/apis/index.json</code> and <code>/api/v1/mcp/index.json</code>. Zero-key APIs include live in-browser testing.
+          </p>
+          <span id="apis-result-count" style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--on-surface-variant)">
+            Loading directory…
+          </span>
+        </div>
+
+        <div id="apis-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ LIVE IN-BROWSER API TESTER & CONNECTOR INSPECTOR MODAL ══ -->
+  <div id="api-modal-backdrop" class="skill-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+    <div class="skill-modal design-modal">
+      <div class="skill-modal-head">
+        <div style="min-width:0">
+          <h2 id="api-modal-title" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">API Inspector</h2>
+          <div id="api-modal-meta" style="margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">category · auth</div>
+        </div>
+        <button id="api-modal-close" class="site-icon-circle" type="button" aria-label="Close API inspector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="design-preview-pane">
+        <div>
+          <div class="design-token-section-title">Endpoint / Live Test Request URL</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="api-tester-url" type="url" class="fb-input" style="flex:1;min-width:240px;font-family:var(--font-mono);font-size:12px" />
+            <button id="api-tester-send" type="button" class="btn-primary" style="height:42px;padding:0 18px;font-size:13px">Send Live GET →</button>
+          </div>
+          <div id="api-tester-status" style="margin-top:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)"></div>
+        </div>
+
+        <div id="api-modal-ops-wrap" hidden>
+          <div class="design-token-section-title">Built-In Goar Operations</div>
+          <div id="api-modal-ops" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+
+        <div>
+          <div class="design-token-section-title">Live Response / cURL Preview</div>
+          <pre id="api-tester-output" class="open-api-code" style="max-height:300px"></pre>
+        </div>
+      </div>
+
+      <div class="skill-modal-foot">
+        <span style="font-size:12px;color:var(--on-surface-variant)">Paste any URL or OpenAPI spec into Goar Android → <strong>API Hub Quick Connect</strong>.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="api-modal-copy-curl" type="button" class="btn-secondary" style="height:36px;padding:0 14px;font-size:12px">Copy cURL</button>
+          <button id="api-modal-copy-url" type="button" class="btn-primary" style="height:36px;padding:0 15px;font-size:12px">Copy Endpoint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="site-container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 Goar Studio · 186 Curated REST APIs · 31 Official MCP Servers · OpenAPI 3.1.0 Hub</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="index.html" style="color:var(--on-surface-variant)">Platform</a>
+        <a href="design.html" style="color:var(--on-surface-variant)">Design.md</a>
+        <a href="skills.html" style="color:var(--on-surface-variant)">Skills</a>
+        <a href="api/v1/index.json" style="color:var(--on-surface-variant)">API Manifest</a>
+        <a href="privacy.html" style="color:var(--on-surface-variant)">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/goar-icons.js"></script>
+  <script src="js/apis-catalog.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/firebase-app.js"></script>
+  <script src="js/apis-hub.js"></script>
+</body>
+</html>

@@ -15,9 +15,21 @@
   const TOUR_STOPS = [
     {
       id: 'welcome',
-      label: 'Ask · Home',
+      label: 'Unified Chat Home',
       dot: 'var(--m-top-ask)',
-      caption: '<strong>Architectural Monochrome v2.1.0:</strong> Boxless top drawer &amp; edit icons, centered <code>[ Ask | Imagine | Build ]</code> segmented capsule pill, radial zinc watermark aura, and 3 starter pills (<code>Summarize</code>, <code>Write code</code>, <code>Brainstorm</code>).'
+      caption: '<strong>Architectural Monochrome v2.2.0:</strong> Pure obsidian dark &amp; alabaster light, streamlined side drawer, persistent <strong>Session Media Drawer</strong> pill right in the top bar, and direct agent chat for media, apps, games &amp; subagents.'
+    },
+    {
+      id: 'media-drawer',
+      label: 'Media Drawer',
+      dot: 'var(--m-top-imagine)',
+      caption: '<strong>NEW · Persistent Session Media Drawer:</strong> Images, Veo videos, audio clips, and inline-built interactive web/3D apps stay pinned to the chat session even when you click away — zero separate studio screens needed.'
+    },
+    {
+      id: 'subagents',
+      label: 'Subagent Swarm',
+      dot: 'var(--m-drw-newchat)',
+      caption: '<strong>Autonomy Core &amp; Parallel Subagents:</strong> Dispatch tool-enabled on-device subagents backed by a persistent Task Ledger, loop-breaker, and Python micro-tool forging via <code>/subagent</code>.'
     },
     {
       id: 'chat-thinking',
@@ -27,9 +39,9 @@
     },
     {
       id: 'slash',
-      label: '10 Slash Commands',
+      label: '12 Slash Commands',
       dot: 'var(--m-cmp-sparkle)',
-      caption: '<strong>Vibe Command Palette (v2.1.0):</strong> Type <code>/</code> for 10 commands including <code>/drop</code> (Autonomous Product Drop), <code>/skill</code>, <code>/subagent</code>, <code>/plan</code>, <code>/build</code>, and <code>/compact</code>.'
+      caption: '<strong>Inline Agent Command Palette (v2.2.0):</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (806 DESIGN.md specs), <code>/skill</code> (3,291 playbooks), <code>/subagent</code>, <code>/drop</code>, <code>/plan</code> &amp; <code>/compact</code>.'
     },
     {
       id: 'voice',
@@ -38,52 +50,46 @@
       caption: '<strong>Static-Until-Talking Fluid Blob:</strong> Hold the round 6-bar voice button (or tap the orb now) to cycle silent pearl → emerald Listening → plum Thinking → azure Speaking backed by <code>whisper.cpp</code>.'
     },
     {
+      id: 'oauth',
+      label: 'Quick Connect & MCP',
+      dot: 'var(--m-set-apihub)',
+      caption: '<strong>1-Box Auto-Detect + 55 Zero-Key APIs &amp; 31 Official MCPs:</strong> Paste any MCP URL, <code>openapi.json</code> (including this site!), or API key — plus 1-tap OAuth 2.1 PKCE for GitHub, Cloudflare, Vercel, Supabase, Stripe &amp; Notion.'
+    },
+    {
       id: 'imagine',
-      label: 'Imagine Studio',
+      label: 'Media Viewer',
       dot: 'var(--m-top-imagine)',
-      caption: '<strong>On-Device &amp; Cloud Media Studio:</strong> Switch Coral Video / Amber Image / Cyan Audio across Goar On-Device Creative Engine, Veo 3.1, Kling, FLUX.1, NVIDIA NIM, Imagen 3, and Eleven v3.'
+      caption: '<strong>Full-Screen Media Preview:</strong> Tap any image, Veo 3.1 video, or Eleven v3 audio artifact inside the Session Media Drawer to inspect, animate, or attach as reference.'
     },
     {
       id: 'build',
-      label: 'Build & 3D IDE',
+      label: 'Live App View',
       dot: 'var(--m-top-build)',
-      caption: '<strong>Self-Healing Web &amp; 3D Game Studio:</strong> Toggle <code>Preview | Code</code> on live HTML5/Canvas &amp; Three.js templates, auto-validate runtime DOM/JS errors, or sync via Google Drive.'
+      caption: '<strong>Self-Healing Web &amp; 3D Game Runtime:</strong> Launch any inline-generated HTML5/Canvas or Three.js 3D app from the Session Media Drawer and toggle <code>Preview | Code</code> live.'
     },
     {
       id: 'apphub',
       label: 'App Screen',
       dot: 'var(--accent-cobalt)',
-      caption: '<strong>NEW · Full-Screen App Screen Hub:</strong> 3-column squircle app launcher with <code>Build | Import | Terminal</code> chips, built-in Palette Icon Studio, and multi-resolution <code>.ICO</code> export.'
-    },
-    {
-      id: 'agents',
-      label: '6 SOUL.md Agents',
-      dot: 'var(--m-drw-newchat)',
-      caption: '<strong>Inline Composer Agents Sheet:</strong> Tap the composer Agents icon to deploy <code>@goar</code>, <code>@architect</code>, <code>@aegis</code>, <code>@quant</code>, <code>@atlas</code>, and <code>@muse</code> with dedicated memory &amp; skills.'
+      caption: '<strong>Squircle App Launcher:</strong> Launch built or imported ZIP apps directly from the Files bar, customize icon palettes, and export multi-resolution <code>.ICO</code> packages.'
     },
     {
       id: 'network',
       label: 'Network Tools',
       dot: 'var(--m-drw-network)',
-      caption: '<strong>Streamlined 3-Tab Recon &amp; Traffic Suite:</strong> Unified Target Lookup (DNS/TLS/HTTP/Passive/ASN/Shodan CVEs), /24 LAN Scan with 1-tap inspect, Live HTTP Traffic Inspector, and inline Goar AI analysis.'
-    },
-    {
-      id: 'oauth',
-      label: 'OAuth 2.1 Hub',
-      dot: 'var(--m-set-apihub)',
-      caption: '<strong>48 Native Connectors &amp; OAuth 2.1 PKCE:</strong> One-tap device-native sign-in for Google Drive/Gmail/Calendar, GitHub, Cloudflare, Vercel, Supabase, Stripe, Notion, Linear &amp; Figma.'
+      caption: '<strong>3-Tab Recon &amp; Traffic Suite (via Files Bar):</strong> Target Lookup (DNS/TLS/HTTP/Passive/ASN/Shodan CVEs), /24 LAN Scan, Live HTTP Traffic Inspector, and inline Goar AI analysis.'
     },
     {
       id: 'terminal',
       label: 'Alpine 3.21 Shell',
       dot: 'var(--m-drw-terminal)',
-      caption: '<strong>Offline APK-Bundled Alpine Linux 3.21:</strong> SHA-256 verified 3.7 MB minirootfs (BusyBox + musl libc, zero external binary downloads) + SSH/SFTP. Try typing <code>neofetch</code>, <code>ls</code>, or <code>uname -a</code>!'
+      caption: '<strong>Offline APK-Bundled Alpine Linux 3.21:</strong> SHA-256 verified 3.7 MB minirootfs (BusyBox + musl libc) + SSH/SFTP, directly accessible from the Files bar. Try typing <code>neofetch</code> or <code>uname -a</code>!'
     },
     {
       id: 'files',
       label: 'File Browser',
       dot: 'var(--m-drw-files)',
-      caption: '<strong>Multi-Source Workspace Explorer:</strong> Browse and edit files across Local Workspace, Alpine 3.21 PRoot, and SSH hosts — exposed cleanly to Android Files via <code>DocumentsProvider</code>.'
+      caption: '<strong>Unified Multi-Source Workspace Hub:</strong> Local Workspace, Alpine 3.21 PRoot, SSH hosts, plus 1-tap chips for Terminal, Network Tools, and Apps.'
     },
     {
       id: 'docs',
@@ -107,13 +113,13 @@
       id: 'settings',
       label: 'Tiered Settings',
       dot: 'var(--m-drw-settings)',
-      caption: '<strong>Exact v2.1.0 Settings Hierarchy:</strong> Quick <code>Auto | Light | Dark</code> switcher, Model card, boxless monochrome rows (<code>Models &amp; Voice</code>, <code>Assistant</code>, <code>General &amp; Privacy</code>), collapsible <code>Advanced</code>, and 4 Palettes.'
+      caption: '<strong>Tiered v2.2.0 Settings:</strong> Quick <code>Auto | Light | Dark</code> switcher, Model card, 1-Box Quick Connect API Hub, 3,291 Skills &amp; Tools, collapsible <code>Advanced</code>, and 4 Palettes.'
     },
     {
       id: 'about',
       label: 'About & Legal',
       dot: 'var(--m-set-about)',
-      caption: '<strong>Built-In Transparency (v2.1.0 Build 31):</strong> Inspect package verification, support desk routing, and read verbatim Privacy Policy, Terms of Service, License, and Data Protection notices.'
+      caption: '<strong>Built-In Transparency (v2.2.0 Build 34):</strong> Inspect package verification, support desk routing, and read verbatim Privacy Policy, Terms of Service, License, and Data Protection notices.'
     }
   ];
 
@@ -516,7 +522,7 @@
   };
 
   /* ============================================================================
-   * GITHUB SKILLS HUB CONTROLLER (skills.html — 98+ Real Imported SKILL.md Files)
+   * GITHUB SKILLS HUB CONTROLLER (skills.html — 3,291+ Lazy-Loaded SKILL.md API)
    * ============================================================================ */
   window.goarInitSkillsHub = function () {
     window.goarInitTheme();
@@ -527,6 +533,18 @@
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const fmtStars = (n) => n ? (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n)) : '';
 
+    const mdCache = new Map();
+    async function getSkillMarkdown(skill) {
+      if (skill.markdown) return skill.markdown;
+      const path = skill.mdPath || (`api/v1/skills/md/${skill.slug}.md`);
+      if (mdCache.has(path)) return mdCache.get(path);
+      const res = await fetch(path);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      mdCache.set(path, txt);
+      return txt;
+    }
+
     const catBar = document.getElementById('skills-cat-bar');
     const gridEl = document.getElementById('skills-grid');
     const searchEl = document.getElementById('skills-search');
@@ -536,35 +554,63 @@
     const catDescEl = document.getElementById('skills-cat-desc');
     const totalEl = document.getElementById('kpi-total-skills');
     const reposEl = document.getElementById('kpi-total-repos');
+    const bundledEl = document.getElementById('kpi-bundled-skills');
+    const loadMoreWrap = document.getElementById('skills-load-more-wrap');
+    const loadMoreBtn = document.getElementById('skills-load-more-btn');
+    const loadMoreHint = document.getElementById('skills-load-more-hint');
     const modalBackdrop = document.getElementById('skill-modal-backdrop');
+    const modalSaveBtn = document.getElementById('skill-modal-save');
+    const modalApiLabel = document.getElementById('skill-modal-api-label');
+    const modalCopyApiBtn = document.getElementById('skill-modal-copy-api');
 
-    if (totalEl) totalEl.textContent = String(hub.totalCount);
-    if (reposEl) reposEl.textContent = String(hub.repoCount);
+    if (totalEl) totalEl.textContent = Number(hub.totalCount || hub.skills.length).toLocaleString();
+    if (reposEl) reposEl.textContent = String(hub.repoCount || 18);
+    if (bundledEl) bundledEl.textContent = `${hub.bundledCount || hub.skills.filter(s => s.bundled).length} Built-In`;
+
+    const copyRootBtn = document.getElementById('skills-copy-api-root');
+    if (copyRootBtn) {
+      copyRootBtn.addEventListener('click', () => {
+        const u = 'https://goar-xyz.github.io/goar-studio-website/api/v1/skills/index.json';
+        navigator.clipboard && navigator.clipboard.writeText(u).catch(() => {});
+        copyRootBtn.textContent = 'Copied!';
+        setTimeout(() => { copyRootBtn.textContent = 'Copy JSON URL'; }, 1300);
+      });
+    }
 
     let activeCat = 'all';
     let query = '';
     let repoFilter = 'all';
     let sortBy = 'featured';
+    let pageLimit = 48;
     let modalSkill = null;
+    let modalSkillMd = '';
 
-    // Populate repo dropdown
+    // Populate repo dropdown with counts
     if (repoFilterEl) {
-      const repos = Array.from(new Set(hub.skills.map(s => s.repo)));
+      const repoCounts = new Map();
+      hub.skills.forEach(s => repoCounts.set(s.repo, (repoCounts.get(s.repo) || 0) + 1));
+      const repos = Array.from(repoCounts.keys()).sort((a, b) => (repoCounts.get(b) || 0) - (repoCounts.get(a) || 0));
       repoFilterEl.innerHTML = `<option value="all">All Repositories (${repos.length})</option>` +
-        repos.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+        repos.map(r => `<option value="${esc(r)}">${esc(r)} (${repoCounts.get(r)})</option>`).join('');
     }
 
     function catCount(catId) {
       if (catId === 'all') return hub.skills.length;
+      if (catId === 'saved') {
+        return window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter(b => b.kind === 'skill').length : 0;
+      }
       return hub.skills.filter(s => s.category === catId).length;
     }
 
     function renderCats() {
       if (!catBar) return;
-      catBar.innerHTML = hub.categories.map(c => `
+      const cats = hub.categories.concat([
+        { id: 'saved', label: 'Saved (Firebase)', desc: 'Your saved SKILL.md playbooks synced locally and via Firebase Cloud Firestore.' }
+      ]);
+      catBar.innerHTML = cats.map(c => `
         <button class="skills-cat-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">
           <span>${esc(c.label)}</span>
-          <span class="skills-cat-count">${catCount(c.id)}</span>
+          <span class="skills-cat-count">${catCount(c.id).toLocaleString()}</span>
         </button>
       `).join('');
     }
@@ -572,7 +618,11 @@
     function getFiltered() {
       const q = query.trim().toLowerCase();
       let list = hub.skills.filter(s => {
-        if (activeCat !== 'all' && s.category !== activeCat) return false;
+        if (activeCat === 'saved') {
+          if (!window.goarFirebase || !window.goarFirebase.isBookmarked('skill', s.slug)) return false;
+        } else if (activeCat !== 'all' && s.category !== activeCat) {
+          return false;
+        }
         if (repoFilter !== 'all' && s.repo !== repoFilter) return false;
         if (q) {
           const hay = `${s.title} ${s.slug} ${s.description} ${s.repo} ${s.category}`.toLowerCase();
@@ -581,17 +631,19 @@
         return true;
       });
       if (sortBy === 'stars') {
-        list = list.slice().sort((a, b) => (b.stars || 999999) - (a.stars || 999999));
+        list = list.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0) || a.title.localeCompare(b.title));
       } else if (sortBy === 'name') {
         list = list.slice().sort((a, b) => a.title.localeCompare(b.title));
       } else if (sortBy === 'bundled') {
-        list = list.slice().sort((a, b) => (b.bundled ? 1 : 0) - (a.bundled ? 1 : 0));
+        list = list.slice().sort((a, b) => (b.bundled ? 1 : 0) - (a.bundled ? 1 : 0) || a.title.localeCompare(b.title));
       }
       return list;
     }
 
-    function downloadSkill(skill) {
-      const blob = new Blob([skill.markdown], { type: 'text/markdown;charset=utf-8' });
+    async function downloadSkill(skill) {
+      const md = (modalSkill && modalSkill.slug === skill.slug && modalSkillMd) ? modalSkillMd : await getSkillMarkdown(skill).catch(() => '');
+      if (!md) return;
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -602,27 +654,51 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function copySkill(skill, btnEl) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(skill.markdown).catch(() => {});
+    async function copySkill(skill, btnEl) {
+      const prev = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) btnEl.textContent = 'Fetching…';
+      try {
+        const md = (modalSkill && modalSkill.slug === skill.slug && modalSkillMd) ? modalSkillMd : await getSkillMarkdown(skill);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(md).catch(() => {});
+        }
+        if (btnEl) btnEl.innerHTML = `${I('check', 13)} Copied`;
+      } catch (_) {
+        if (btnEl) btnEl.textContent = 'Retry';
       }
-      if (btnEl) {
-        const prev = btnEl.innerHTML;
-        btnEl.innerHTML = `${I('check', 13)} Copied`;
-        setTimeout(() => { btnEl.innerHTML = prev; }, 1400);
-      }
+      if (btnEl) setTimeout(() => { btnEl.innerHTML = prev; }, 1400);
     }
 
-    function openModal(skill) {
+    async function openModal(skill) {
       modalSkill = skill;
+      modalSkillMd = '';
       if (!modalBackdrop) return;
+      const apiUrl = skill.mdUrl || skill.apiMdUrl || `https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/${skill.slug}.md`;
       document.getElementById('skill-modal-title').textContent = skill.title;
-      document.getElementById('skill-modal-meta').textContent = `${skill.repo} · ${skill.license}${skill.stars ? ' · ★ ' + fmtStars(skill.stars) : ' · Bundled in Goar v2.1.0'}`;
-      document.getElementById('skill-modal-code').textContent = skill.markdown;
+      document.getElementById('skill-modal-meta').textContent = `${skill.repo} · ${skill.license}${skill.stars ? ' · ★ ' + fmtStars(skill.stars) : ' · Bundled in Goar Core'}`;
+      document.getElementById('skill-modal-code').textContent = 'Loading raw SKILL.md from static API…';
+      if (modalApiLabel) modalApiLabel.textContent = apiUrl;
       const ghLink = document.getElementById('skill-modal-gh');
-      if (ghLink) ghLink.setAttribute('href', skill.sourceUrl);
+      if (ghLink) ghLink.setAttribute('href', skill.sourceUrl || apiUrl);
+      if (modalSaveBtn) {
+        modalSaveBtn.dataset.bookmarkKind = 'skill';
+        modalSaveBtn.dataset.bookmarkSlug = skill.slug;
+        modalSaveBtn.dataset.bookmarkTitle = skill.title;
+        modalSaveBtn.dataset.bookmarkUrl = apiUrl;
+        window.goarFirebase && window.goarFirebase.refreshButtons();
+      }
       modalBackdrop.hidden = false;
       document.body.style.overflow = 'hidden';
+
+      try {
+        const md = await getSkillMarkdown(skill);
+        if (modalSkill && modalSkill.slug === skill.slug) {
+          modalSkillMd = md;
+          document.getElementById('skill-modal-code').textContent = md;
+        }
+      } catch (err) {
+        document.getElementById('skill-modal-code').textContent = `Could not load ${skill.mdPath || skill.slug}: ${err.message}`;
+      }
     }
 
     function closeModal() {
@@ -633,43 +709,64 @@
 
     function renderGrid() {
       const items = getFiltered();
-      const catObj = hub.categories.find(c => c.id === activeCat) || hub.categories[0];
-      if (catDescEl) catDescEl.textContent = catObj.desc;
-      if (countLabel) countLabel.textContent = `Showing ${items.length} of ${hub.totalCount} skills`;
+      const visible = items.slice(0, pageLimit);
+      const catObj = activeCat === 'saved'
+        ? { desc: 'Your saved SKILL.md playbooks synced locally and via Firebase Cloud Firestore.' }
+        : (hub.categories.find(c => c.id === activeCat) || hub.categories[0]);
+      if (catDescEl && catObj) catDescEl.textContent = catObj.desc;
+      if (countLabel) countLabel.textContent = `Showing ${visible.length.toLocaleString()} of ${items.length.toLocaleString()} matching skills (${Number(hub.totalCount || hub.skills.length).toLocaleString()} total)`;
       if (!gridEl) return;
 
       if (!items.length) {
         gridEl.innerHTML = `
           <div style="grid-column:1/-1;padding:48px 24px;text-align:center;border-radius:20px;background:var(--surface-container);border:1px solid var(--outline-variant)">
             <strong style="font-size:16px">No matching skills found</strong>
-            <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try clearing your search or choosing another GitHub repository.</p>
+            <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try clearing your search or choosing another repository.</p>
           </div>
         `;
+        if (loadMoreWrap) loadMoreWrap.hidden = true;
         return;
       }
 
-      gridEl.innerHTML = items.map(s => `
-        <article class="skill-card">
-          <div class="skill-card-head">
-            <span class="skill-repo-badge" title="${esc(s.repo)}">${esc(s.repo)}</span>
-            ${s.bundled
-              ? `<span class="skill-bundled-tag">Built-In v2.1</span>`
-              : `<span class="skill-stars-tag">★ ${fmtStars(s.stars)}</span>`}
-          </div>
-          <h3 class="skill-card-title">${esc(s.title)}</h3>
-          <div class="skill-card-slug">/${esc(s.slug)} · ${esc(s.license)}</div>
-          <p class="skill-card-desc">${esc(s.description)}</p>
-          <div class="skill-card-foot">
-            <a class="skill-mini-btn" href="${esc(s.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="View source on GitHub">
-              ${I('ic_mcp_github', 13)} Source
-            </a>
-            <div class="skill-card-actions">
-              <button class="skill-mini-btn" type="button" data-skill-copy="${esc(s.id)}">${I('copy', 13)} Copy</button>
-              <button class="skill-mini-btn primary" type="button" data-skill-view="${esc(s.id)}">Inspect</button>
+      gridEl.innerHTML = visible.map(s => {
+        const saved = window.goarFirebase && window.goarFirebase.isBookmarked('skill', s.slug);
+        const apiUrl = s.mdUrl || s.apiMdUrl || `https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/${s.slug}.md`;
+        return `
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-repo-badge" title="${esc(s.repo)}">${esc(s.repo)}</span>
+              ${s.bundled
+                ? `<span class="skill-bundled-tag">Goar Core</span>`
+                : (s.stars ? `<span class="skill-stars-tag">★ ${fmtStars(s.stars)}</span>` : `<span class="api-auth-tag">Open Skill</span>`)}
             </div>
-          </div>
-        </article>
-      `).join('');
+            <h3 class="skill-card-title">${esc(s.title)}</h3>
+            <div class="skill-card-slug">/${esc(s.slug)} · ${esc(s.license || 'MIT')}</div>
+            <p class="skill-card-desc">${esc(s.description)}</p>
+            <div class="skill-card-foot">
+              <button type="button" class="skill-mini-btn ${saved ? 'is-bookmarked' : ''}"
+                data-bookmark-kind="skill"
+                data-bookmark-slug="${esc(s.slug)}"
+                data-bookmark-title="${esc(s.title)}"
+                data-bookmark-url="${esc(apiUrl)}">
+                <span data-bm-label>${saved ? 'Saved' : 'Save'}</span>
+              </button>
+              <div class="skill-card-actions">
+                <button class="skill-mini-btn" type="button" data-skill-copy="${esc(s.slug)}">${I('copy', 12)} Copy</button>
+                <button class="skill-mini-btn primary" type="button" data-skill-view="${esc(s.slug)}">Inspect</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (loadMoreWrap) {
+        const remaining = items.length - visible.length;
+        loadMoreWrap.hidden = remaining <= 0;
+        if (remaining > 0) {
+          loadMoreBtn.textContent = `Load More (${Math.min(48, remaining)} of ${remaining.toLocaleString()} remaining)`;
+          loadMoreHint.textContent = `Showing ${visible.length.toLocaleString()} of ${items.length.toLocaleString()} skills`;
+        }
+      }
     }
 
     if (catBar) {
@@ -677,25 +774,27 @@
         const btn = e.target.closest('[data-cat]');
         if (!btn) return;
         activeCat = btn.dataset.cat;
+        pageLimit = 48;
         renderCats();
         renderGrid();
       });
     }
-    if (searchEl) searchEl.addEventListener('input', () => { query = searchEl.value; renderGrid(); });
-    if (repoFilterEl) repoFilterEl.addEventListener('change', () => { repoFilter = repoFilterEl.value; renderGrid(); });
-    if (sortEl) sortEl.addEventListener('change', () => { sortBy = sortEl.value; renderGrid(); });
+    if (searchEl) searchEl.addEventListener('input', () => { query = searchEl.value; pageLimit = 48; renderGrid(); });
+    if (repoFilterEl) repoFilterEl.addEventListener('change', () => { repoFilter = repoFilterEl.value; pageLimit = 48; renderGrid(); });
+    if (sortEl) sortEl.addEventListener('change', () => { sortBy = sortEl.value; pageLimit = 48; renderGrid(); });
+    if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => { pageLimit += 48; renderGrid(); });
 
     if (gridEl) {
       gridEl.addEventListener('click', e => {
         const vBtn = e.target.closest('[data-skill-view]');
         if (vBtn) {
-          const sk = hub.skills.find(x => x.id === vBtn.dataset.skillView);
+          const sk = hub.skills.find(x => x.slug === vBtn.dataset.skillView);
           if (sk) openModal(sk);
           return;
         }
         const cBtn = e.target.closest('[data-skill-copy]');
         if (cBtn) {
-          const sk = hub.skills.find(x => x.id === cBtn.dataset.skillCopy);
+          const sk = hub.skills.find(x => x.slug === cBtn.dataset.skillCopy);
           if (sk) copySkill(sk, cBtn);
         }
       });
@@ -712,7 +811,23 @@
     }
     if (copyModalBtn) copyModalBtn.addEventListener('click', () => { if (modalSkill) copySkill(modalSkill, copyModalBtn); });
     if (dlModalBtn) dlModalBtn.addEventListener('click', () => { if (modalSkill) downloadSkill(modalSkill); });
+    if (modalCopyApiBtn) {
+      modalCopyApiBtn.addEventListener('click', () => {
+        if (!modalSkill) return;
+        const apiUrl = modalSkill.mdUrl || modalSkill.apiMdUrl || `https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/${modalSkill.slug}.md`;
+        navigator.clipboard && navigator.clipboard.writeText(apiUrl).catch(() => {});
+        modalCopyApiBtn.textContent = 'Copied URL!';
+        setTimeout(() => { modalCopyApiBtn.textContent = 'Copy API URL'; }, 1300);
+      });
+    }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    if (window.goarFirebase) {
+      window.goarFirebase.subscribe(() => {
+        renderCats();
+        if (activeCat === 'saved') renderGrid();
+      });
+    }
 
     renderCats();
     renderGrid();

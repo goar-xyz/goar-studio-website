@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive 1:1 App Simulator — Goar Studio</title>
-  <meta name="description" content="Experience Goar Studio v2.1.0 (Build 31) directly in your browser. Entirely mocked, 1-to-1 interactive recreation of Ask, Imagine, Build, App Screen, Agents, 3-Tab Network Tools, OAuth 2.1 Hub, Offline Alpine 3.21 Terminal, SmartCookieWeb Browser, Revise Docs, Tasks, Voice Orb, and Tiered Settings." />
+  <title>Interactive 1:1 Device Simulator (v2.2.0) — Goar Studio</title>
+  <meta name="description" content="Experience Goar Studio v2.2.0 (Build 34) directly in your browser. Interactive recreation featuring the persistent Session Media Drawer, unified inline chat for media/apps/games, parallel subagents, 1-Box Quick Connect API &amp; OAuth 2.1 MCP Hub, Offline Alpine 3.21 Terminal, SmartCookieWeb Browser, and 4 live palettes." />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/simulator.css" />
@@ -35,7 +35,7 @@
   </style>
 </head>
 <body>
-  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR (Identical Across All Pages) ══ -->
+  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR ══ -->
   <header class="site-nav">
     <div class="site-container site-nav-inner">
       <a href="index.html" class="site-brand">
@@ -45,16 +45,17 @@
       </a>
       <nav class="site-nav-links" aria-label="Primary">
         <a href="index.html" class="site-nav-link">Platform</a>
-        <a href="skills.html" class="site-nav-link">Skills Hub</a>
+        <a href="design.html" class="site-nav-link">Design.md</a>
+        <a href="skills.html" class="site-nav-link">Skills</a>
+        <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
         <a href="simulator.html" class="site-nav-link active">Live App</a>
-        <a href="privacy.html" class="site-nav-link">Privacy</a>
-        <a href="terms.html" class="site-nav-link">Legal</a>
       </nav>
       <div class="site-nav-actions">
+        <span data-firebase-auth-slot></span>
         <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light">
           <span data-theme-toggle-icon></span>
         </button>
-        <a href="skills.html" class="btn-secondary">98 GitHub Skills</a>
+        <a href="apis.html" class="btn-secondary">Open API Hub</a>
       </div>
     </div>
   </header>
@@ -62,18 +63,18 @@
   <main class="sim-studio-layout">
     <aside class="sim-side-panel">
       <div>
-        <div class="section-kicker">100% Mocked · 1-to-1 App Recreation (v2.1.0 Build 31)</div>
+        <div class="section-kicker">Updated Live Device Simulator · Goar Studio v2.2.0 (Build 34)</div>
         <h1 style="margin:0 0 10px;font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-0.038em;line-height:1.06">
-          Explore every screen of Goar Studio v2.1.0.
+          Unified chat, persistent Media Drawer &amp; 1-Box Quick Connect.
         </h1>
         <p style="margin:0;color:var(--on-surface-variant);font-size:15.5px;line-height:1.62">
-          Built directly from the Jetpack Compose source (<code>8b8e678</code>): architectural monochrome obsidian &amp; alabaster palette, boxless chrome, <code>[ Ask | Imagine | Build ]</code> segmented pill, App Screen squircle hub, inline Agents sheet, 3-tab Network Tools, OAuth 2.1 Hub, offline Alpine 3.21 terminal, and 4 live accent palettes.
+          Experience our streamlined v2.2.0 Android architecture directly in your browser: media generation, live app/3D game building, and parallel subagents work inline right inside Main Chat — with every generated artifact pinned to the persistent <strong>Session Media Drawer</strong> in the top bar, plus <strong>1-Box Quick Connect</strong> for MCP &amp; OpenAPI 3.1.0 endpoints.
         </p>
       </div>
 
       <div class="sandbox-deck" style="padding:22px;gap:14px">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-          <span style="font-size:12px;font-family:var(--font-mono);font-weight:600;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:0.06em">Jump to Any of 17 Screens</span>
+          <span style="font-size:12px;font-family:var(--font-mono);font-weight:600;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:0.06em">Jump to Any of 18 Screens</span>
           <div class="palette-pills" role="group" aria-label="GoarPaletteStyle switcher">
             <button class="palette-pill-btn active" type="button" data-site-palette="MONOCHROME"><span class="palette-pill-dot" style="background:var(--on-bg)"></span>Mono</button>
             <button class="palette-pill-btn" type="button" data-site-palette="CHAMPAGNE"><span class="palette-pill-dot" style="background:#E59A69"></span>Terracotta</button>
@@ -87,20 +88,20 @@
 
       <div class="sandbox-tips">
         <div class="sandbox-tip">
-          <strong>Slash Commands &amp; Starter Pills</strong>
-          Tap <code>Summarize</code> / <code>Write code</code> on Ask Home, or type <code>/</code> for all 10 commands including <code>/drop</code>.
+          <strong>Session Media Drawer</strong>
+          Tap <strong>Media Drawer</strong> in the phone's top bar to inspect images, Veo videos, audio &amp; runnable HTML5 apps pinned to your chat session.
         </div>
         <div class="sandbox-tip">
-          <strong>App Screen &amp; .ICO Studio</strong>
-          Open <strong>App Screen</strong> to customize squircle app palettes or tap any app tile to launch its live canvas.
+          <strong>Inline /imagine, /build &amp; /design</strong>
+          Try the starter pills or type <code>/imagine</code>, <code>/build</code>, <code>/design</code>, or <code>/subagent</code> directly in chat to see tools execute live.
         </div>
         <div class="sandbox-tip">
-          <strong>Offline Alpine 3.21 Shell</strong>
-          Switch to <strong>Alpine 3.21 Shell</strong> and type <code>neofetch</code>, <code>uname -a</code>, <code>ls</code>, or <code>ps</code>.
+          <strong>1-Box Quick Connect &amp; Zero-Key APIs</strong>
+          Open <strong>Quick Connect &amp; MCP</strong> to paste any MCP URL or <code>openapi.json</code> and toggle OAuth 2.1 PKCE servers.
         </div>
         <div class="sandbox-tip">
-          <strong>3-Tab Network &amp; OAuth 2.1</strong>
-          Audit Target Lookup / LAN Scan / Live Traffic in <strong>Network Tools</strong> and toggle sign-in in <strong>OAuth 2.1 Hub</strong>.
+          <strong>Streamlined Files &amp; Alpine 3.21</strong>
+          Open <strong>File Browser</strong> to switch between Local, Alpine 3.21, SSH, Terminal (<code>neofetch</code>), Network Tools &amp; Apps.
         </div>
       </div>
     </aside>
@@ -116,6 +117,7 @@
   <script src="js/mock-data.js"></script>
   <script src="js/app-simulator.js"></script>
   <script src="js/site.js"></script>
+  <script src="js/firebase-app.js"></script>
   <script>window.goarInitLanding();</script>
 </body>
 </html>

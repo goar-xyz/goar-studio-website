@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DESIGN.md Library — 806 Visual Design Systems, Brands &amp; Guides · Goar Studio</title>
+  <meta name="description" content="Complete extracted DESIGN.md library from designmd.app inside Goar Studio: 759 visual styles with WebP previews, 47 real production brand design systems, and 37 AI tool guides &amp; comparisons — all exposed as a zero-key static REST API." />
+  <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
+  <link rel="stylesheet" href="css/goar-design-system.css" />
+  <link rel="stylesheet" href="css/website.css" />
+</head>
+<body>
+
+  <!-- ══ ARCHITECTURAL MONOCHROME TOP BAR ══ -->
+  <header class="site-nav">
+    <div class="site-container site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <img src="assets/ic_goar_mark.png" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+        <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+        <span>Goar Studio</span>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary">
+        <a href="index.html" class="site-nav-link">Platform</a>
+        <a href="design.html" class="site-nav-link active">Design.md</a>
+        <a href="skills.html" class="site-nav-link">Skills</a>
+        <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
+        <a href="simulator.html" class="site-nav-link">Live App</a>
+      </nav>
+      <div class="site-nav-actions">
+        <span data-firebase-auth-slot></span>
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
+          <span data-theme-toggle-icon></span>
+        </button>
+        <a href="simulator.html" class="btn-primary">Try Live App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ DESIGN.MD HUB HERO ══ -->
+    <section class="skills-hero">
+      <div class="site-container">
+        <div class="section-kicker">Full DESIGN.md Mirror · Extracted from designmd.app · Open Static REST API</div>
+        <h1 class="section-title" style="max-width:860px">806 visual design systems, brands &amp; guides — ready for any AI agent.</h1>
+        <p class="section-subtitle" style="max-width:780px">
+          Every visual style, WebP preview cover, production brand specification, AI agent integration guide, and comparison extracted directly from <strong>designmd.app</strong> into Goar Studio's monochrome hub. Inspect live color tokens &amp; previews, sync favorites with <strong>Firebase</strong>, or fetch any raw <code>DESIGN.md</code> straight from our public REST API.
+        </p>
+
+        <div class="skills-kpi-row">
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" id="kpi-design-total">806</div>
+            <div class="skills-kpi-lbl">Full DESIGN.md specs (styles + real brands)</div>
+          </div>
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" id="kpi-design-covers">759</div>
+            <div class="skills-kpi-lbl">Extracted self-hosted WebP style cover previews</div>
+          </div>
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" id="kpi-design-docs">37</div>
+            <div class="skills-kpi-lbl">AI tool guides, comparisons, playbooks &amp; articles</div>
+          </div>
+          <div class="skills-kpi-card">
+            <div class="skills-kpi-val" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>REST API</span>
+              <button type="button" class="skill-mini-btn" id="design-copy-api-root" style="font-size:11px">Copy JSON URL</button>
+            </div>
+            <div class="skills-kpi-lbl"><code>/api/v1/design-systems/index.json</code> · Zero-Key CORS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ STICKY SEARCH, COLLECTION & FILTER BAR ══ -->
+    <section class="skills-toolbar" aria-label="Filter DESIGN.md Library">
+      <div class="site-container">
+        <div class="skills-toolbar-top">
+          <label class="skills-search-box" aria-label="Search DESIGN.md systems">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+            <input id="design-search" type="search" placeholder="Search 806 design systems, brands (Stripe, Linear, Apple), styles (Swiss, Brutalism, Bento), fonts, hex, or guides…" autocomplete="off" />
+          </label>
+
+          <select id="design-type-filter" class="skills-select" aria-label="Filter by style category">
+            <option value="all">All Style Types</option>
+          </select>
+
+          <select id="design-mode-filter" class="skills-select" aria-label="Filter by Light or Dark support">
+            <option value="all">Light &amp; Dark: All</option>
+            <option value="both">Full Light + Dark</option>
+            <option value="dark">Dark-Ready</option>
+            <option value="light">Light-Ready</option>
+          </select>
+
+          <select id="design-sort" class="skills-select" aria-label="Sort design systems">
+            <option value="styles-first">Sort: Visual Styles First</option>
+            <option value="brands-first">Sort: Real Brands First</option>
+            <option value="name">Sort: A → Z</option>
+            <option value="size">Sort: Richest Spec First</option>
+          </select>
+        </div>
+
+        <div id="design-collection-bar" class="skills-cat-bar" role="tablist" aria-label="Design.md Collections"></div>
+      </div>
+    </section>
+
+    <!-- ══ VISUAL SHOWCASE GRID ══ -->
+    <section class="skills-directory-body">
+      <div class="site-container">
+        <div class="skills-cat-banner">
+          <p id="design-cat-desc" style="margin:0;font-size:14.5px;color:var(--on-surface-variant);max-width:740px">
+            Complete visual library extracted from designmd.app — click any card to inspect live color palettes, typography specimens, and the full copy-ready DESIGN.md file.
+          </p>
+          <span id="design-result-count" style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--on-surface-variant)">
+            Loading catalog…
+          </span>
+        </div>
+
+        <div id="design-grid" class="design-grid"></div>
+        <div id="design-load-more-wrap" class="load-more-wrap" hidden>
+          <button type="button" id="design-load-more-btn" class="btn-secondary">Load More Design Systems</button>
+          <span id="design-load-more-hint" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ DUAL-TAB DESIGN.MD VISUAL INSPECTOR & RAW MARKDOWN MODAL ══ -->
+  <div id="design-modal-backdrop" class="skill-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="design-modal-title">
+    <div class="skill-modal design-modal">
+      <div class="skill-modal-head">
+        <div style="min-width:0">
+          <h2 id="design-modal-title" style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--on-bg)">Design System</h2>
+          <div id="design-modal-meta" style="margin-top:4px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">type · era</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <button type="button" id="design-modal-save" class="skill-mini-btn" data-bookmark-kind="design" data-bookmark-slug="">
+            <span data-bm-label>Save</span>
+          </button>
+          <button id="design-modal-close" class="site-icon-circle" type="button" aria-label="Close DESIGN.md preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="design-modal-tabs" class="fb-modal-tabs" role="tablist">
+        <button type="button" class="fb-tab-btn active" data-design-tab="preview">Visual Preview &amp; Tokens</button>
+        <button type="button" class="fb-tab-btn" data-design-tab="raw">Raw DESIGN.md</button>
+      </div>
+
+      <div id="design-modal-preview" class="design-preview-pane"></div>
+      <pre id="design-modal-code" class="skill-modal-code" hidden></pre>
+
+      <div class="skill-modal-foot">
+        <span id="design-modal-foot-url" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="design-modal-copy-api" type="button" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Copy API URL</button>
+          <button id="design-modal-copy" type="button" class="btn-secondary" style="height:36px;padding:0 13px;font-size:12px">Copy DESIGN.md</button>
+          <button id="design-modal-dl" type="button" class="btn-primary" style="height:36px;padding:0 15px;font-size:12px">Download .md</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="site-container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 Goar Studio · Full DESIGN.md Mirror (designmd.app attribution) · Zero-Key Static REST API</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="index.html" style="color:var(--on-surface-variant)">Platform</a>
+        <a href="skills.html" style="color:var(--on-surface-variant)">Skills</a>
+        <a href="apis.html" style="color:var(--on-surface-variant)">APIs &amp; MCP</a>
+        <a href="api/v1/openapi.json" style="color:var(--on-surface-variant)">OpenAPI 3.1</a>
+        <a href="privacy.html" style="color:var(--on-surface-variant)">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/goar-icons.js"></script>
+  <script src="js/design-catalog.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/firebase-app.js"></script>
+  <script src="js/design-hub.js"></script>
+</body>
+</html>

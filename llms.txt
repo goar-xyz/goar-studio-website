@@ -1,0 +1,22 @@
+# Goar Studio Open Hub & REST API
+
+> Architectural monochrome local-first AI studio, open DESIGN.md mirror, mega SKILL.md registry, and zero-key REST API hosted on GitHub Pages.
+
+## Live Open REST API (CORS-Enabled, Zero API Key Required)
+- Root Manifest: https://goar-xyz.github.io/goar-studio-website/api/v1/index.json
+- OpenAPI 3.1.0 Schema: https://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json
+- 3,291 Agent Skills Index (incl. sickn33/agentic-awesome-skills): https://goar-xyz.github.io/goar-studio-website/api/v1/skills/index.json
+- Individual Skill Markdown: https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/{slug}.md
+- 806 DESIGN.md Visual Systems & Brands (Full designmd.app Mirror): https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/index.json
+- Individual DESIGN.md Spec: https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/{slug}.md
+- Individual WebP Visual Cover: https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/covers/{slug}.webp
+- 37 DESIGN.md Integration Guides, Comparisons & Blog: https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/docs.json
+- 186 Curated REST APIs (55 Zero-Key Instant): https://goar-xyz.github.io/goar-studio-website/api/v1/apis/index.json
+- 31 Official MCP Servers: https://goar-xyz.github.io/goar-studio-website/api/v1/mcp/index.json
+
+## Web Pages
+- Platform & Interactive Demos: https://goar-xyz.github.io/goar-studio-website/index.html
+- Full DESIGN.md Library: https://goar-xyz.github.io/goar-studio-website/design.html
+- 3,291+ Skills Hub: https://goar-xyz.github.io/goar-studio-website/skills.html
+- APIs, Official MCPs & Live Open API Explorer: https://goar-xyz.github.io/goar-studio-website/apis.html
+- Interactive Device Simulator: https://goar-xyz.github.io/goar-studio-website/simulator.html

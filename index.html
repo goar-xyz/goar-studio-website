@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Goar Studio — Own Your Intelligence. Keep Your Data.</title>
-  <meta name="description" content="Goar Studio v2.1.0 for Android. Architectural monochrome local-first AI workstation uniting 18+ providers, 48 OAuth 2.1 &amp; MCP connectors, 98 curated GitHub skills, self-healing Web &amp; 3D Game IDE, App Screen hub, Imagine studio, offline Alpine 3.21 PRoot, and 3-tab Network Tools." />
+  <meta name="description" content="Goar Studio v2.2.0 for Android &amp; Open Hub API. Architectural monochrome local-first AI workstation uniting 3,291 SKILL.md playbooks (incl. agentic-awesome-skills), 806 DESIGN.md visual design systems, 186 REST APIs, 31 Official MCP servers, persistent Session Media Drawer, offline Alpine 3.21 PRoot, and Firebase Cloud Sync." />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/simulator.css" />
@@ -22,12 +22,13 @@
       </a>
       <nav class="site-nav-links" aria-label="Primary">
         <a href="index.html" class="site-nav-link active">Platform</a>
-        <a href="skills.html" class="site-nav-link">Skills Hub</a>
+        <a href="design.html" class="site-nav-link">Design.md</a>
+        <a href="skills.html" class="site-nav-link">Skills</a>
+        <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
         <a href="simulator.html" class="site-nav-link">Live App</a>
-        <a href="privacy.html" class="site-nav-link">Privacy</a>
-        <a href="terms.html" class="site-nav-link">Legal</a>
       </nav>
       <div class="site-nav-actions">
+        <span data-firebase-auth-slot></span>
         <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
           <span data-theme-toggle-icon></span>
         </button>
@@ -44,7 +45,7 @@
         <div class="hero-inner reveal in-view">
           <div class="hero-motto-pill">
             <span class="hero-motto-dot"></span>
-            <span><strong>Goar Studio v2.1.0</strong> · Build 31 · Local-First Android AI Workstation</span>
+            <span><strong>Goar Studio v2.2.0</strong> · Local-First AI Studio · Open Hub REST API &amp; Firebase Sync</span>
           </div>
 
           <h1 class="hero-slogan">
@@ -53,31 +54,32 @@
           </h1>
 
           <p class="hero-who-we-are">
-            <strong>Goar Studio</strong> is the independent local-first Android workbench that unites <strong>18+ AI providers</strong>, <strong>48 native OAuth 2.1 &amp; MCP connectors</strong>, a self-healing <strong>Web &amp; 3D Game IDE</strong>, <strong>App Screen</strong> launcher, <strong>Imagine</strong> media studio, <strong>offline Alpine Linux 3.21</strong>, and <strong>3-tab Network Tools</strong> — zero cloud proxies, zero Ad-ID.
+            <strong>Goar Studio</strong> unites a pure-monochrome local-first Android AI workbench (unified chat, persistent <strong>Session Media Drawer</strong>, parallel subagents &amp; offline Alpine 3.21) with an open <strong>GitHub Pages REST API</strong> hosting <strong>806 DESIGN.md systems</strong>, <strong>3,291 SKILL.md playbooks</strong>, <strong>186 REST APIs</strong> &amp; <strong>31 Official MCPs</strong>.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#scenario-ask" class="btn-primary btn-lg">Watch Live Interactive Demos</a>
-            <a href="skills.html" class="btn-secondary btn-lg">Browse 98 GitHub Skills →</a>
-            <a href="#interactive-sandbox" class="btn-secondary btn-lg">17-Screen Sandbox</a>
+            <a href="design.html" class="btn-primary btn-lg">Explore 806 DESIGN.md Library →</a>
+            <a href="skills.html" class="btn-secondary btn-lg">3,291 Skills Hub</a>
+            <a href="apis.html" class="btn-secondary btn-lg">186 APIs · MCP · Open API</a>
+            <a href="simulator.html" class="btn-secondary btn-lg">v2.2.0 Simulator</a>
           </div>
 
           <div class="hero-value-strip">
             <div class="hero-value-item">
               <span class="hero-value-dot" style="background:var(--accent-cobalt)"></span>
-              <span><strong>Zero Proxies</strong> · Direct TLS 1.3 + AES-256-GCM</span>
+              <span><strong>806 DESIGN.md</strong> · 759 WebP Covers + 47 Brands + 37 Guides</span>
             </div>
             <div class="hero-value-item">
               <span class="hero-value-dot" style="background:var(--accent-emerald)"></span>
-              <span><strong>Offline C++</strong> · llama.cpp · whisper.cpp · Alpine 3.21</span>
+              <span><strong>3,291 Skills</strong> · agentic-awesome-skills + Anthropic + Goar Core</span>
             </div>
             <div class="hero-value-item">
               <span class="hero-value-dot" style="background:var(--accent-amber)"></span>
-              <span><strong>48 Connectors</strong> · OAuth 2.1 PKCE + Google Drive Sync</span>
+              <span><strong>186 APIs &amp; 31 MCPs</strong> · 55 Zero-Key + OpenAPI 3.1.0 Site API</span>
             </div>
             <div class="hero-value-item">
               <span class="hero-value-dot" style="background:var(--accent-cyan)"></span>
-              <span><strong>Google Play Ready</strong> · Zero Ad-ID &amp; Zero DCL</span>
+              <span><strong>Firebase Cloud Sync</strong> · Auth &amp; Firestore Saved Library</span>
             </div>
           </div>
         </div>
@@ -119,8 +121,8 @@
                 <div class="scenario-stat-lbl">Cloud BYOK + offline GGUF models in one unified picker</div>
               </div>
               <div class="scenario-stat-card">
-                <div class="scenario-stat-val">98 Curated Skills</div>
-                <div class="scenario-stat-lbl">16 bundled playbooks + <a href="skills.html" style="color:var(--on-bg);text-decoration:underline">GitHub SKILL.md imports</a></div>
+                <div class="scenario-stat-val">3,291 Skills + 806 DESIGN.md</div>
+                <div class="scenario-stat-lbl"><a href="skills.html" style="color:var(--on-bg);text-decoration:underline">Skills Hub</a> · <a href="design.html" style="color:var(--on-bg);text-decoration:underline">Design.md Library</a> · <a href="apis.html" style="color:var(--on-bg);text-decoration:underline">Open API</a></div>
               </div>
             </div>
 
@@ -606,7 +608,9 @@
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <a href="simulator.html" class="btn-primary">Open Dedicated Full-Screen Simulator →</a>
-                <a href="skills.html" class="btn-secondary">Browse 98 GitHub Skills</a>
+                <a href="design.html" class="btn-secondary">806 DESIGN.md Library</a>
+                <a href="skills.html" class="btn-secondary">3,291 Skills Hub</a>
+                <a href="apis.html" class="btn-secondary">186 APIs &amp; OpenAPI 3.1</a>
               </div>
             </div>
           </div>
@@ -663,14 +667,15 @@
           <img src="assets/ic_goar_mark.png" alt="Goar Studio" width="36" height="36" class="goar-mark-img goar-mark-dark-only" />
           <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" width="36" height="36" class="goar-mark-img goar-mark-light-only" />
         </div>
-        <h2 class="section-title">Your AI workstation belongs on your device.</h2>
+        <h2 class="section-title">Your AI workstation &amp; open API hub — zero lock-in.</h2>
         <p class="section-subtitle" style="margin-bottom:28px">
-          Test every v2.1.0 screen interactively, browse 98 ready-to-import GitHub skills, or review our full Google Play Data Safety &amp; cryptographic compliance docs.
+          Test every v2.2.0 screen interactively, browse 806 DESIGN.md visual systems, import from 3,291 open-source skills, or connect any app to our public OpenAPI 3.1.0 REST API.
         </p>
         <div class="hero-cta-row" style="margin-bottom:0">
-          <a href="simulator.html" class="btn-primary btn-lg">Launch 17-Screen Interactive App</a>
-          <a href="skills.html" class="btn-secondary btn-lg">Browse 98 GitHub Skills</a>
-          <a href="privacy.html" class="btn-secondary btn-lg">Privacy &amp; Data Safety</a>
+          <a href="simulator.html" class="btn-primary btn-lg">Launch v2.2.0 Live Simulator</a>
+          <a href="design.html" class="btn-secondary btn-lg">806 DESIGN.md Library</a>
+          <a href="skills.html" class="btn-secondary btn-lg">3,291 Skills Hub</a>
+          <a href="apis.html" class="btn-secondary btn-lg">186 APIs &amp; Open API</a>
         </div>
       </div>
     </section>
@@ -706,12 +711,13 @@
         </div>
 
         <div class="footer-col">
-          <h4>Tools &amp; Hub</h4>
+          <h4>Open Hub &amp; API</h4>
           <ul>
-            <li><a href="skills.html">98 GitHub Skills Hub</a></li>
-            <li><a href="simulator.html">17-Screen Live Simulator</a></li>
-            <li><a href="#why-goar">Why Goar Studio</a></li>
-            <li><a href="#ecosystem">48 Native &amp; OAuth Connectors</a></li>
+            <li><a href="design.html">806 DESIGN.md Library</a></li>
+            <li><a href="skills.html">3,291 Skills Hub</a></li>
+            <li><a href="apis.html">186 APIs &amp; 31 MCP Servers</a></li>
+            <li><a href="api/v1/openapi.json">OpenAPI 3.1.0 Schema</a></li>
+            <li><a href="simulator.html">v2.2.0 Live Simulator</a></li>
           </ul>
         </div>
 
@@ -737,6 +743,7 @@
   <script src="js/mock-data.js"></script>
   <script src="js/app-simulator.js"></script>
   <script src="js/site.js"></script>
+  <script src="js/firebase-app.js"></script>
   <script>window.goarInitLanding();</script>
 </body>
 </html>

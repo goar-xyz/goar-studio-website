@@ -1,0 +1,32 @@
+{
+  "name": "Goar Studio Open API",
+  "version": "1.1.0",
+  "baseUrl": "https://goar-xyz.github.io/goar-studio-website",
+  "cors": "public-read (*)",
+  "generatedAt": "2026-11-25T03:22:19Z",
+  "counts": {
+    "skills": 3291,
+    "skillRepos": 18,
+    "designSystems": 806,
+    "designStyles": 759,
+    "designCovers": 759,
+    "designBrands": 47,
+    "designDocs": 37,
+    "apis": 186,
+    "zeroKeyApis": 55,
+    "mcpServers": 31
+  },
+  "endpoints": {
+    "openapi": "https://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json",
+    "skillsIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/skills/index.json",
+    "skillMarkdownTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/{slug}.md",
+    "designSystemsIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/index.json",
+    "designSystemMarkdownTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/{slug}.md",
+    "designSystemCoverTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/covers/{slug}.webp",
+    "designSystemDocsIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/docs.json",
+    "designSystemDocMarkdownTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/docs/{slug}.md",
+    "apisIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/apis/index.json",
+    "mcpIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/mcp/index.json",
+    "llmsTxt": "https://goar-xyz.github.io/goar-studio-website/llms.txt"
+  }
+}

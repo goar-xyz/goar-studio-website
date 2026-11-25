@@ -149,7 +149,9 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
     { command: '/subagent', args: '[role:] <task>', desc: 'Deploy an isolated background subagent for a task', icon: 'account_tree', light: '#D9480F', dark: '#FF854D', template: '/subagent ' },
     { command: '/plan', args: '<goal>', desc: 'Plan step-by-step before making changes', icon: 'map', light: '#5F3DC4', dark: '#A388FF', template: '/plan ' },
     { command: '/mode', args: '<ask|smart|auto>', desc: 'Switch execution mode', icon: 'tune', light: '#C2255C', dark: '#FF6B9D', template: '/mode ' },
-    { command: '/build', args: '<app idea>', desc: 'Build a self-healing web app or 3D game', icon: 'apps', light: '#C99700', dark: '#FFD43B', template: '/build ' },
+    { command: '/build', args: '<app or 3D game>', desc: 'Build a self-healing web app or 3D game inline in chat', icon: 'apps', light: '#C99700', dark: '#FFD43B', template: '/build ' },
+    { command: '/imagine', args: '<image|video|audio>', desc: 'Generate media inline & pin to Session Media Drawer', icon: 'image', light: '#9D174D', dark: '#F472B6', template: '/imagine ' },
+    { command: '/design', args: '<style or brand>', desc: 'Apply any of 806 DESIGN.md visual systems from Goar Hub API', icon: 'ic_set_palette', light: '#0F766E', dark: '#2DD4BF', template: '/design ' },
     { command: '/drop', args: '<product | $price>', desc: 'Autonomous Drop: Store + Stripe + 1:1/9:16 Ads + 7-Day Socials', icon: 'ic_goar_sparkle', light: '#E65100', dark: '#FF9800', template: '/drop ' },
     { command: '/compact', args: '', desc: 'Summarize context to free token space', icon: 'compress', light: '#1864AB', dark: '#5AA8FF', instant: true, template: '/compact' },
     { command: '/clear', args: '', desc: 'Start a new conversation', icon: 'clean', light: '#B02A37', dark: '#E84A5F', instant: true, template: '/clear' },
@@ -567,7 +569,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
       title: 'Assistant',
       items: [
         { key: 'appearance', title: 'Appearance', desc: 'Theme, 4 Color & Accent Styles, and fonts', icon: 'ic_set_palette', colorVar: '--m-set-appearance' },
-        { key: 'skills', title: 'Skills & Tools', desc: '16 bundled playbooks + GitHub SKILL.md import', icon: 'ic_set_skills', colorVar: '--m-set-skills' },
+        { key: 'skills', title: 'Skills & Tools', desc: '3,291 SKILL.md playbooks + 806 DESIGN.md via Open Hub API', icon: 'ic_set_skills', colorVar: '--m-set-skills' },
         { key: 'prompts', title: 'System Prompts', desc: 'Reusable personas and custom templates', icon: 'ic_set_file', colorVar: '--m-set-prompts' },
         { key: 'memory', title: 'Memory', desc: 'Saved facts, active context, and agent recall', icon: 'ic_set_database', colorVar: '--m-set-memory' },
         { key: 'websearch', title: 'Web Search', desc: 'Tavily, Brave, Serper, Kagi, or SearXNG', icon: 'ic_nav_browser', colorVar: '--m-set-websearch' }
@@ -576,11 +578,11 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     {
       title: 'General & Privacy',
       items: [
-        { key: 'api_hub', title: 'API Hub & OAuth 2.1', desc: '48 native connectors · 1-tap OAuth 2.1 PKCE sign-in', icon: 'gsgs_actions_publish_data', colorVar: '--m-set-apihub' },
+        { key: 'api_hub', title: 'API Hub & Quick Connect', desc: '1-Box Auto-Detect · 55 Zero-Key APIs + 31 Official OAuth 2.1 MCPs', icon: 'gsgs_actions_publish_data', colorVar: '--m-set-apihub' },
         { key: 'security', title: 'Security & App Lock', desc: 'App Integrity Shield, PIN, biometrics & Keystore', icon: 'ic_set_lock', colorVar: '--m-set-security' },
         { key: 'datacontrol', title: 'Data & Backups', desc: 'Encrypted ZIP export, ChatGPT/Claude import & wipe', icon: 'ic_set_archive', colorVar: '--m-set-datacontrol' },
         { key: 'language', title: 'Language', desc: 'Select app display language', icon: 'ic_set_languages', colorVar: '--m-set-language' },
-        { key: 'about', title: 'About & Legal', desc: 'Version 2.1.0 (Build 31), guide, support & licenses', icon: 'ic_set_info', colorVar: '--m-set-about' }
+        { key: 'about', title: 'About & Legal', desc: 'Version 2.2.0 (Build 34), Open Hub API, support & licenses', icon: 'ic_set_info', colorVar: '--m-set-about' }
       ]
     }
   ];
@@ -618,6 +620,15 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
       { ip: '192.168.1.42', host: 'goar-pixel9', vendor: 'Local Android Host', ports: '8080 (WebUI)', ms: 1 }
     ]
   };
+
+  /* ── Persistent Session Media Drawer Items (SessionMediaStore.kt v2.2.0) ── */
+  const SESSION_MEDIA_ITEMS = [
+    { id: 'sm_1', kind: 'image', title: 'Obsidian Monolith Study', model: 'FLUX.1 Schnell', badge: 'IMAGE', grad: 'linear-gradient(135deg,#18181B,#3F3F46 55%,#2563EB)', prompt: 'Architectural obsidian monolith in soft volumetric mist' },
+    { id: 'sm_2', kind: 'app', title: 'Fourier Epicycles App', model: 'Inline Agent Build', badge: 'LIVE APP', slug: 'fourier-drawing', grad: 'linear-gradient(135deg,#0F172A,#1D4ED8 60%,#06B6D4)' },
+    { id: 'sm_3', kind: 'video', title: 'Kinetic Glass Sweep 1080p', model: 'Veo 3.1 Fast', badge: 'VIDEO', grad: 'linear-gradient(135deg,#1E1B4B,#9D174D 60%,#EA580C)', prompt: 'Slow cinematic camera orbit over dark glass sculpture' },
+    { id: 'sm_4', kind: 'app', title: 'N-Body Orbital Gravity', model: 'Inline 2D Physics', badge: 'GAME', slug: 'gravity-sim', grad: 'linear-gradient(135deg,#052E16,#15803D 55%,#0E7490)' },
+    { id: 'sm_5', kind: 'audio', title: 'Morning Briefing Voice', model: 'Eleven v3 / Local TTS', badge: 'AUDIO', grad: 'linear-gradient(135deg,#312E81,#7C3AED 55%,#EC4899)', prompt: 'Crisp studio voice narration of daily digest' }
+  ];
 
   /* ── App Screen / App Hub Squircle Catalog (AppHubScreen.kt @ 8b8e678) ── */
   const APP_HUB_APPS = [
@@ -745,6 +756,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     SETTINGS_GROUPS,
     SETTINGS_ADVANCED_ITEMS,
     NETWORK_RECON,
+    SESSION_MEDIA_ITEMS,
     APP_HUB_APPS,
     PROVIDERS_SHOWCASE,
     RUNTIME_STACK_SHOWCASE,

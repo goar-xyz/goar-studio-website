@@ -661,13 +661,22 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         tasks: JSON.parse(JSON.stringify(D.TASKS)),
         calMonthOffset: 0,
 
-        // Settings & v2.1.0 (@ 8b8e678) Palette / Network / OAuth / AppHub / Agents Sheet state
+        // Settings & v2.2.0 Session Media Drawer / Quick Connect / Palette / Network / OAuth / AppHub state
         paletteStyle: 'MONOCHROME', // MONOCHROME | CHAMPAGNE | COBALT | TINTED
         settingsSearch: '',
         settingsSubpage: null, // null | appearance | provider | skills | api_hub | sandbox | datacontrol | about
         settingsAdvancedOpen: false,
         drawerToolsExpanded: true,
         agentsSheetOpen: false,
+        mediaDrawerOpen: false,
+        mediaDrawerFilter: 'all', // all | image | video | audio | app
+        sessionMedia: JSON.parse(JSON.stringify(D.SESSION_MEDIA_ITEMS || [])),
+        quickConnectInput: '',
+        quickConnected: [
+          { name: 'Goar Studio Open Hub API', kind: 'OpenAPI 3.1.0', url: 'https://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json' },
+          { name: 'Context7 Live Docs', kind: 'Zero-Key MCP', url: 'https://mcp.context7.com/mcp' },
+          { name: 'DeepWiki Repo Intel', kind: 'Zero-Key MCP', url: 'https://mcp.deepwiki.com/mcp' }
+        ],
         legalModalKey: null,
         networkTab: 'lookup', // lookup | lan | traffic
         oauthConnected: { Google: true, GitHub: true, Cloudflare: true, Notion: false, Linear: false, Vercel: false, Supabase: false, Stripe: false, Figma: false },
@@ -1095,6 +1104,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     navigateToDemo(demoId) {
       this.closePopovers();
       this.state.drawerOpen = false;
+      this.state.mediaDrawerOpen = false;
       this.state.voiceOpen = false;
       this.state.settingsSubpage = null;
       this.state.legalModalKey = null;
@@ -1104,6 +1114,17 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           this.state.screen = 'ask';
           this.state.activeConvId = null;
           this.state.draft = '';
+          break;
+        case 'media-drawer':
+          this.state.screen = 'ask';
+          this.state.activeConvId = 'conv_arch';
+          this.state.mediaDrawerOpen = true;
+          this.state.mediaDrawerFilter = 'all';
+          break;
+        case 'subagents':
+          this.state.screen = 'ask';
+          this.state.activeConvId = null;
+          this.state.draft = '/subagent Audit our API & generate a dashboard app';
           break;
         case 'chat-thinking':
           this.state.screen = 'ask';
@@ -1239,6 +1260,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       else if (s.screen === 'settings') bodyHtml = this._renderSettingsScreen();
 
       const drawerHtml = s.drawerOpen ? this._renderDrawer() : '';
+      const mediaDrawerHtml = s.mediaDrawerOpen ? this._renderMediaDrawer() : '';
       const agentsHtml = s.agentsSheetOpen ? this._renderAgentsSheet() : '';
       const voiceHtml = s.voiceOpen ? this._renderVoiceOverlay() : '';
       const pipHtml = s.pipOpen ? this._renderManusPip() : '';
@@ -1263,6 +1285,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             ${bodyHtml}
             ${pipHtml}
             ${drawerHtml}
+            ${mediaDrawerHtml}
             ${agentsHtml}
             ${voiceHtml}
             ${snackHtml}
@@ -1276,30 +1299,98 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       this._startAnimations();
     }
 
-    /* ── MainTopHeaderBar.kt v2.1.0 (Boxless monochrome chrome + MainTopTabSegmentedPill) ── */
+    /* ── MainTopHeaderBar.kt v2.2.0 (Unified Chat Header + Persistent Session Media Drawer Pill) ── */
     _renderMainTopHeaderBar(activeTab) {
+      const s = this.state;
       const rightIcon = activeTab === 'imagine' ? 'refresh' : 'edit';
       const rightLabel = activeTab === 'ask' ? 'New Chat' : activeTab === 'imagine' ? 'Attach Reference' : 'New App';
       const drawerGlyph = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>';
+      const mediaCount = (s.sessionMedia && s.sessionMedia.length) || 0;
+
+      // On Main Chat (v2.2.0): Imagine, App Builder & Game Studio work directly through the agent,
+      // with generated artifacts pinned in the persistent Session Media Drawer right in the top bar!
+      const centerControl = activeTab === 'ask' ? `
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="g-media-pill-btn ${s.mediaDrawerOpen ? 'active' : ''}" data-action="toggle-media-drawer" title="Persistent Session Media Drawer (Images, Videos, Audio & Built Apps)">
+            ${I('image', 14, 'var(--icon-chrome)')}
+            <span>Media Drawer</span>
+            <span class="g-media-pill-badge">${mediaCount}</span>
+          </button>
+          <button class="g-media-pill-btn" data-action="drawer-nav" data-dest="files" title="Workspace Files, Terminal & Network" style="padding:0 9px">
+            ${I('ic_nav_files', 14, 'var(--icon-chrome)')}
+          </button>
+        </div>
+      ` : `
+        <div class="g-topbar-tabs" role="tablist">
+          <button class="g-topbar-tab ${activeTab === 'ask' ? 'active' : ''}" data-tab="ask" data-action="switch-tab">
+            <span class="g-topbar-tab-label">Chat</span>
+          </button>
+          <button class="g-topbar-tab ${activeTab === 'imagine' ? 'active' : ''}" data-tab="imagine" data-action="switch-tab">
+            <span class="g-topbar-tab-label">Media</span>
+          </button>
+          <button class="g-topbar-tab ${activeTab === 'build' ? 'active' : ''}" data-tab="build" data-action="switch-tab">
+            <span class="g-topbar-tab-label">App View</span>
+          </button>
+        </div>
+      `;
+
       return `
         <div class="g-topbar">
           <button class="g-topbar-circle-btn" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
             ${drawerGlyph}
           </button>
-          <div class="g-topbar-tabs" role="tablist">
-            <button class="g-topbar-tab ${activeTab === 'ask' ? 'active' : ''}" data-tab="ask" data-action="switch-tab">
-              <span class="g-topbar-tab-label">Ask</span>
-            </button>
-            <button class="g-topbar-tab ${activeTab === 'imagine' ? 'active' : ''}" data-tab="imagine" data-action="switch-tab">
-              <span class="g-topbar-tab-label">Imagine</span>
-            </button>
-            <button class="g-topbar-tab ${activeTab === 'build' ? 'active' : ''}" data-tab="build" data-action="switch-tab">
-              <span class="g-topbar-tab-label">Build</span>
-            </button>
-          </div>
+          ${centerControl}
           <button class="g-topbar-circle-btn" data-action="top-right-action" title="${rightLabel}" aria-label="${rightLabel}" style="color:var(--icon-chrome)">
             ${I(rightIcon, 19, 'var(--icon-chrome)')}
           </button>
+        </div>
+      `;
+    }
+
+    /* ── Persistent Session Media Drawer Sheet (SessionMediaDrawer.kt v2.2.0) ── */
+    _renderMediaDrawer() {
+      const s = this.state;
+      const items = (s.sessionMedia || []).filter(it => s.mediaDrawerFilter === 'all' || it.kind === s.mediaDrawerFilter);
+      const filters = [
+        ['all', 'All'], ['image', 'Images'], ['video', 'Video'], ['audio', 'Audio'], ['app', 'Live Apps']
+      ];
+      return `
+        <div class="g-agents-sheet-overlay" data-action="close-media-drawer">
+          <div class="g-agents-sheet" style="max-height:78%" data-stop-prop="1">
+            <div class="g-agents-sheet-handle"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px">
+              <div>
+                <div style="font-size:15px;font-weight:700">Session Media Drawer (${(s.sessionMedia || []).length})</div>
+                <div style="font-size:11px;color:var(--on-surface-variant)">Pinned to this chat session · Stays in sync across screens</div>
+              </div>
+              <button class="g-drawer-close-btn" data-action="close-media-drawer">${I('close', 18)}</button>
+            </div>
+            <div class="g-chip-scroll" style="padding:2px 0">
+              ${filters.map(([k, lbl]) => `
+                <button class="g-engine-chip ${s.mediaDrawerFilter === k ? 'active' : ''}" data-action="media-filter" data-mfilter="${k}">${lbl}</button>
+              `).join('')}
+            </div>
+            <div class="g-agents-sheet-scroll">
+              <div class="g-media-drawer-grid">
+                ${items.map(it => `
+                  <button class="g-media-tile" data-action="media-open-item" data-mid="${esc(it.id)}">
+                    <div class="g-media-tile-thumb" style="background:${it.grad}">
+                      <span>${esc(it.badge)}</span>
+                      <span>${it.kind === 'app' ? 'RUN ↗' : 'VIEW'}</span>
+                    </div>
+                    <div class="g-media-tile-meta">
+                      <div class="g-media-tile-title">${esc(it.title)}</div>
+                      <div class="g-media-tile-sub">${esc(it.model)}</div>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="g-bot-toolbar" style="margin-top:6px">
+              <button class="g-bot-action-btn primary" data-action="media-quick-prompt" data-prompt="/imagine Obsidian glass neon prism in rain">${I('image', 14)} Gen Media in Chat</button>
+              <button class="g-bot-action-btn" data-action="media-quick-prompt" data-prompt="/build Interactive Pomodoro Timer">${I('apps', 14)} Build App in Chat</button>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -1316,9 +1407,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" width="76" height="76" class="goar-mark-img goar-mark-light-only"/>
             </div>
             <div class="g-welcome-pills">
-              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="Summarize this into clear, direct key points: ">Summarize</button>
-              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="Help me write clean, well-structured code for: ">Write code</button>
-              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="Give me 5 sharp, practical ideas for: ">Brainstorm</button>
+              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="/imagine Obsidian monolith in soft mist">Generate Media</button>
+              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="/build Interactive Pomodoro Timer">Build Live App</button>
+              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="/subagent Audit APIs &amp; synthesize briefing">Run Subagents</button>
             </div>
           </div>
         `;
@@ -1676,27 +1767,15 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           ${s.drawerToolsExpanded ? `
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
               ${dIcon('ic_nav_files', '--m-drw-files')}
-              <div><div style="font-weight:600">Files</div><div style="font-size:11px;color:var(--on-surface-variant)">Files, notes, terminal &amp; PDFs</div></div>
+              <div><div style="font-weight:600">Files &amp; Workspace</div><div style="font-size:11px;color:var(--on-surface-variant)">Local, Alpine 3.21, Terminal, Apps &amp; Network</div></div>
             </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="browser">
               ${dIcon('ic_nav_browser', '--m-drw-browser')}
-              <div><div style="font-weight:600">Browse</div><div style="font-size:11px;color:var(--on-surface-variant)">Web browsing &amp; live research</div></div>
+              <div><div style="font-weight:600">Browse</div><div style="font-size:11px;color:var(--on-surface-variant)">SmartCookieWeb privacy browser &amp; PiP</div></div>
             </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
               ${dIcon('calendar', '--m-drw-calendar')}
-              <div><div style="font-weight:600">Calendar &amp; Tasks</div><div style="font-size:11px;color:var(--on-surface-variant)">Schedule, reminders &amp; automations</div></div>
-            </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="apphub">
-              ${dIcon('apps', '--m-top-build')}
-              <div><div style="font-weight:600">App Screen</div><div style="font-size:11px;color:var(--on-surface-variant)">Squircle apps, games &amp; .ICO studio</div></div>
-            </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="audit">
-              ${dIcon('gsgs_actions_shield_check', '--m-drw-network')}
-              <div><div style="font-weight:600">Network Tools</div><div style="font-size:11px;color:var(--on-surface-variant)">Target recon, LAN scan &amp; live traffic</div></div>
-            </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="terminal">
-              ${dIcon('ic_alpine_linux', '--m-drw-terminal')}
-              <div><div style="font-weight:600">Linux Terminal</div><div style="font-size:11px;color:var(--on-surface-variant)">Offline Alpine 3.21 PRoot &amp; SSH</div></div>
+              <div><div style="font-weight:600">Calendar &amp; Tasks</div><div style="font-size:11px;color:var(--on-surface-variant)">Schedules, Watchtower &amp; Morning Digest</div></div>
             </button>
           ` : ''}
           <div style="height:1px;background:var(--outline-variant);opacity:.65;margin:8px 4px"></div>
@@ -2132,6 +2211,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               ${I(src.icon, 14)} ${src.label}
             </button>
           `).join('')}
+          <button class="g-engine-chip" data-action="drawer-nav" data-dest="terminal" style="display:inline-flex;align-items:center;gap:5px">${I('ic_nav_terminal', 13)} Terminal</button>
+          <button class="g-engine-chip" data-action="drawer-nav" data-dest="audit" style="display:inline-flex;align-items:center;gap:5px">${I('gsgs_actions_shield_check', 13)} Network</button>
+          <button class="g-engine-chip" data-action="drawer-nav" data-dest="apphub" style="display:inline-flex;align-items:center;gap:5px">${I('apps', 13)} Apps</button>
         </div>
         ${activeFile ? `
           <div style="flex:1;display:flex;flex-direction:column;min-height:0;padding:0 12px 12px">
@@ -2611,10 +2693,33 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       return `
         <div class="g-settings-header">
           <button class="g-circ-back" data-action="settings-back">${I('chevron_left', 22)}</button>
-          <div class="g-settings-large-title">OAuth 2.1 &amp; MCP Hub</div>
+          <div class="g-settings-large-title">API Hub &amp; MCP</div>
         </div>
         <div class="g-scroll-body">
-          <div class="g-settings-group-title">One-Tap Consumer Sign-In (RFC 7636 PKCE · Zero Key Copy-Paste)</div>
+          <div class="g-settings-group-title">1-Box Auto-Detect Quick Connect (MCP · OpenAPI · Key)</div>
+          <div class="g-quick-connect-box">
+            <input type="text" data-el="g-quick-connect-input" value="${esc(s.quickConnectInput || '')}" placeholder="Paste MCP URL, openapi.json, or API key…" />
+            <button class="g-hero-mini-btn" style="background:var(--primary);color:var(--on-primary);border-color:var(--primary)" data-action="quick-connect-go">Connect</button>
+          </div>
+          <div style="font-size:11px;color:var(--on-surface-variant);margin-top:-4px;margin-bottom:4px">
+            55 Zero-Key Public APIs active automatically (Weather, Crypto, FX, arXiv, Wikipedia, OSM, GitHub &amp; Goar Hub API).
+          </div>
+
+          <div class="g-settings-group-title">Active Zero-Key &amp; OpenAPI Connections (${s.quickConnected.length})</div>
+          <div class="goar-split-stack">
+            ${s.quickConnected.map(q => `
+              <div class="goar-split-card g-settings-row" style="cursor:default">
+                ${I('gsgs_actions_connector', 18, 'var(--accent-emerald)')}
+                <div style="flex:1;min-width:0">
+                  <div class="g-settings-row-title">${esc(q.name)}</div>
+                  <div class="g-settings-row-desc" style="font-family:var(--font-mono);font-size:10.5px">${esc(q.url)}</div>
+                </div>
+                <span style="font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:color-mix(in srgb, var(--accent-emerald) 16%, transparent);color:var(--accent-emerald)">${esc(q.kind)}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="g-settings-group-title">One-Tap OAuth 2.1 PKCE MCP Connectors</div>
           <div class="goar-split-stack">
             ${connectors.map(c => {
               const on = !!s.oauthConnected[c.name];
@@ -2647,7 +2752,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               <img src="assets/ic_goar_mark_black.png" width="52" height="52" class="goar-mark-img goar-mark-light-only"/>
             </div>
             <div style="font-size:19px;font-weight:700;margin-top:10px">Goar Studio</div>
-            <div style="font-size:13px;color:var(--on-surface-variant)">Version 2.1.0 (Build 31)</div>
+            <div style="font-size:13px;color:var(--on-surface-variant)">Version 2.2.0 (Build 34)</div>
           </div>
 
           <div>
@@ -3532,6 +3637,58 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             this.state.legalModalKey = null;
             this.render();
             break;
+          case 'toggle-media-drawer':
+            this.closePopovers();
+            this.state.mediaDrawerOpen = !this.state.mediaDrawerOpen;
+            this.render();
+            break;
+          case 'close-media-drawer':
+            this.state.mediaDrawerOpen = false;
+            this.render();
+            break;
+          case 'media-filter':
+            this.state.mediaDrawerFilter = btn.dataset.mfilter;
+            this.render();
+            break;
+          case 'media-open-item': {
+            const it = (this.state.sessionMedia || []).find(x => x.id === btn.dataset.mid);
+            if (!it) break;
+            this.state.mediaDrawerOpen = false;
+            if (it.kind === 'app') {
+              this.state.screen = 'build';
+              this.state.builderPane = 'preview';
+              if (it.slug) this._ensureBuilderTemplate(it.slug);
+              this.showSnackbar(`Opened live app '${it.title}'`);
+            } else {
+              this.state.screen = 'imagine';
+              this.state.imagineMode = it.kind;
+              this._createMockImagineAsset(it.title, it.kind);
+              this.showSnackbar(`Viewing '${it.title}' from Session Media Drawer`);
+            }
+            break;
+          }
+          case 'media-quick-prompt':
+            this.state.mediaDrawerOpen = false;
+            this.state.screen = 'ask';
+            this._executeSlashCommand(btn.dataset.prompt || '/imagine Monochrome glass sculpture');
+            break;
+          case 'quick-connect-go': {
+            const inp = this.mountEl.querySelector('[data-el="g-quick-connect-input"]');
+            const val = ((inp && inp.value) || this.state.quickConnectInput || '').trim();
+            if (!val) {
+              this.showSnackbar('Paste an MCP URL, openapi.json link, or API key');
+              break;
+            }
+            const isMcp = val.includes('mcp') || val.includes('/sse');
+            const isSpec = val.includes('openapi') || val.endsWith('.json') || val.endsWith('.yaml');
+            const kind = isMcp ? 'MCP Server' : (isSpec ? 'OpenAPI 3.1' : 'API Key');
+            let label = val;
+            try { label = new URL(val).hostname.replace(/^www\./, ''); } catch (_) { label = val.slice(0, 18) + '…'; }
+            this.state.quickConnected.unshift({ name: label, kind, url: val.slice(0, 64) });
+            this.state.quickConnectInput = '';
+            this.showSnackbar(`Auto-detected ${kind} → Connected '${label}'`);
+            break;
+          }
         }
       });
     }
@@ -3597,12 +3754,40 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       } else if (lower === '/compact') {
         this._runCompact();
       } else if (lower === '/help') {
-        this._sendMockChatMessage('/help', `### Goar Vibe Slash Commands (v2.1.0)\n- \`/skill <name>\` — Attach any of the 16 bundled \`SKILL.md\` playbooks (incl. NVIDIA NIM, CUDA & NeMo)\n- \`/subagent <task>\` — Spawn an isolated background worker\n- \`/plan <goal>\` — Step-by-step architecture plan before tool calls\n- \`/mode <ask|smart|auto>\` — Switch autonomy guardrail\n- \`/build <idea>\` — Generate a self-healing live web app or Three.js 3D game in Build Studio\n- \`/drop <product | $price>\` — Launch an autonomous Stripe/Gumroad/Vercel commerce drop\n- \`/compact\` — Reclaim context window budget`);
+        this._sendMockChatMessage('/help', `### Goar Studio v2.2.0 Inline Commands\n- \`/imagine <prompt>\` — Generate image, video, or audio inline & pin to **Session Media Drawer**\n- \`/build <idea>\` — Generate a self-healing web app or 3D game inline & pin to **Session Media Drawer**\n- \`/design <style>\` — Fetch any of **806 DESIGN.md** visual specs from Goar Hub API\n- \`/skill <name>\` — Attach any of **3,291 SKILL.md** playbooks (incl. agentic-awesome-skills)\n- \`/subagent <task>\` — Spawn parallel tool-enabled on-device subagents backed by a Task Ledger\n- \`/drop <product | $price>\` — Autonomous Stripe + Vercel commerce drop\n- \`/compact\` — Reclaim context window budget`);
       } else if (lower.startsWith('/build ')) {
         const idea = cmd.slice(7).trim();
-        this.state.screen = 'build';
-        this._createBuilderProject(idea.slice(0, 24), generateCustomMiniApp(idea));
-        this.showSnackbar(`Switched to Build Studio · Created '${idea.slice(0, 20)}'`);
+        const slug = idea.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 22) || 'custom-app';
+        this._createBuilderProject(idea.slice(0, 24), generateCustomMiniApp(idea), slug);
+        this.state.sessionMedia.unshift({
+          id: 'sm_' + Date.now(),
+          kind: 'app',
+          title: idea.slice(0, 28),
+          model: 'Inline Agent Build',
+          badge: 'LIVE APP',
+          slug,
+          grad: 'linear-gradient(135deg,#0F172A,#2563EB 55%,#10B981)'
+        });
+        this.state.screen = 'ask';
+        this._sendMockChatMessage(cmd, `### Built Live App Inline · Pinned to Session Media Drawer\n\nI generated **${idea}** directly inside Main Chat and pinned it to your persistent **Session Media Drawer** (tap **Media Drawer** in the top bar anytime to run it full-screen!).\n\n- **Runtime**: Self-contained HTML5/Canvas verified with zero DOM errors\n- **Persistence**: Stays attached to this session even when you navigate away`);
+      } else if (lower.startsWith('/imagine ')) {
+        const prompt = cmd.slice(9).trim() || 'Architectural obsidian prism in soft fog';
+        this.state.sessionMedia.unshift({
+          id: 'sm_' + Date.now(),
+          kind: 'image',
+          title: prompt.slice(0, 28),
+          model: 'FLUX.1 Schnell (Inline)',
+          badge: 'IMAGE',
+          prompt,
+          grad: 'linear-gradient(135deg,#18181B,#52525B 55%,#7C3AED)'
+        });
+        this._sendMockChatMessage(cmd, `### Generated Media Inline · Saved to Session Media Drawer\n\nRendered **"${prompt}"** via \`generate_image\` directly from Main Chat — no separate Imagine screen required.\n\n- **Asset**: Pinned to **Media Drawer (${this.state.sessionMedia.length})** in the top bar\n- **Follow-up**: Ask me to animate it with Veo 3.1 or edit lighting inline.`);
+      } else if (lower.startsWith('/design ')) {
+        const style = cmd.slice(8).trim() || 'Minimalism & Swiss Style';
+        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Hub API\n\nFetched **${style}** from \`/api/v1/design-systems/index.json\` (806 total visual styles & brands imported from designmd.app).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
+      } else if (lower.startsWith('/subagent ')) {
+        const task = cmd.slice(10).trim();
+        this._sendMockChatMessage(cmd, `### Parallel Subagent Swarm Completed\n\nDispatched **2 tool-enabled subagents** via \`fan_out_tasks\` with shared persistent \`TaskLedger\`:\n\n- **Subagent 1 (API Researcher)**: Queried Zero-Key Open Hub APIs (\`/api/v1/index.json\`, GitHub, OpenAlex) — verified live payloads\n- **Subagent 2 (Builder & Verifier)**: Synthesized deliverable for **"${task}"** with loop-breaker & exit-code checks\n\nEverything is verified and ready in your workspace.`);
       } else {
         this._sendMockChatMessage(cmd);
       }

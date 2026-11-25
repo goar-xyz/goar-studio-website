@@ -1,0 +1,169 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Goar Studio Open Hub API",
+    "version": "1.1.0",
+    "description": "Public zero-key static REST API served from GitHub Pages providing instant access to 3,291 SKILL.md agent playbooks (including sickn33/agentic-awesome-skills, Anthropic, Vercel & Goar Core), 806 DESIGN.md visual design systems + 759 WebP covers + 37 guides from designmd.app, 186 curated REST APIs (55 zero-key), and 31 official MCP servers."
+  },
+  "servers": [
+    {
+      "url": "https://goar-xyz.github.io/goar-studio-website",
+      "description": "GitHub Pages Global CDN"
+    }
+  ],
+  "paths": {
+    "/api/v1/index.json": {
+      "get": {
+        "operationId": "get_hub_manifest",
+        "summary": "Get root API discovery manifest and live catalog counts",
+        "responses": {
+          "200": {
+            "description": "Root JSON manifest"
+          }
+        }
+      }
+    },
+    "/api/v1/skills/index.json": {
+      "get": {
+        "operationId": "list_skills",
+        "summary": "List all 3,291 curated SKILL.md playbooks with categories and raw Markdown URLs",
+        "responses": {
+          "200": {
+            "description": "JSON list of skills"
+          }
+        }
+      }
+    },
+    "/api/v1/skills/md/{slug}.md": {
+      "get": {
+        "operationId": "get_skill_markdown",
+        "summary": "Fetch the full raw SKILL.md playbook by slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Skill slug from /api/v1/skills/index.json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Raw SKILL.md Markdown"
+          }
+        }
+      }
+    },
+    "/api/v1/design-systems/index.json": {
+      "get": {
+        "operationId": "list_design_systems",
+        "summary": "List all 806 DESIGN.md visual systems & brand specs with colors, fonts, eras, and keywords",
+        "responses": {
+          "200": {
+            "description": "JSON index of DESIGN.md systems"
+          }
+        }
+      }
+    },
+    "/api/v1/design-systems/md/{slug}.md": {
+      "get": {
+        "operationId": "get_design_md",
+        "summary": "Fetch the complete DESIGN.md visual specification by slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Design system slug (e.g. minimalism-swiss-style or brand-linear)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Raw DESIGN.md Markdown"
+          }
+        }
+      }
+    },
+    "/api/v1/design-systems/covers/{slug}.webp": {
+      "get": {
+        "operationId": "get_design_cover_image",
+        "summary": "Fetch the WebP visual style preview cover for a library DESIGN.md system",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Library style slug (e.g. minimalism-swiss-style)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "WebP preview image"
+          }
+        }
+      }
+    },
+    "/api/v1/apis/index.json": {
+      "get": {
+        "operationId": "list_apis",
+        "summary": "List all 186 curated REST APIs (55 zero-key instant) with endpoints and sample test URLs",
+        "responses": {
+          "200": {
+            "description": "JSON directory of APIs"
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/index.json": {
+      "get": {
+        "operationId": "list_mcp_servers",
+        "summary": "List all 31 Official Streamable HTTP & SSE Model Context Protocol servers",
+        "responses": {
+          "200": {
+            "description": "JSON directory of MCP servers"
+          }
+        }
+      }
+    },
+    "/api/v1/design-systems/docs.json": {
+      "get": {
+        "operationId": "list_design_md_docs",
+        "summary": "List all 37 extracted designmd.app integration guides, comparisons, playbooks, and blog articles",
+        "responses": {
+          "200": {
+            "description": "JSON index of designmd.app site documentation"
+          }
+        }
+      }
+    },
+    "/api/v1/design-systems/docs/{slug}.md": {
+      "get": {
+        "operationId": "get_design_md_doc",
+        "summary": "Fetch a designmd.app integration guide, comparison, or article as raw Markdown",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Raw Markdown guide"
+          }
+        }
+      }
+    }
+  }
+}
