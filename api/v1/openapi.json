@@ -79,7 +79,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Design system slug (e.g. minimalism-swiss-style or brand-linear)"
+            "description": "Design system slug (e.g. minimalism-swiss-style or brand-vercel)"
           }
         ],
         "responses": {

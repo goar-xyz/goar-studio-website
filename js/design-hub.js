@@ -112,7 +112,7 @@
   const COLLECTIONS = [
     { id: "all", label: "All Systems", count: () => items.length, desc: "All 806 extracted DESIGN.md files from designmd.app — 759 visual styles with WebP previews + 47 real production brand systems." },
     { id: "library", label: "Visual Styles", count: () => hub.styleCount || items.filter((x) => x.collection === "library").length, desc: "759 curated visual UI aesthetics with extracted WebP preview covers, hex color tokens, typography, and copy-ready DESIGN.md files." },
-    { id: "brands", label: "Real Brands", count: () => hub.brandCount || items.filter((x) => x.collection === "brands").length, desc: "47 real-world production brand design systems (Stripe, Linear, Vercel, Apple, Airbnb, Notion, Figma, Spotify & more) rendered with live extracted brand tokens." },
+    { id: "brands", label: "Real Brands", count: () => hub.brandCount || items.filter((x) => x.collection === "brands").length, desc: "47 real-world production brand design systems (Vercel, Resend, Clerk, Atlassian, Mintlify, Nuxt, Nubank, Financial Times & more) rendered with live extracted brand tokens." },
     { id: "docs", label: "Guides, Comparisons & Blog", count: () => docs.length, desc: "Complete extracted designmd.app documentation: What is DESIGN.md, 12 AI coding tool guides (Claude Code, Cursor, Codex, Aider, Cline, Windsurf), comparisons, playbooks & articles." },
     { id: "saved", label: "Saved (Firebase)", count: () => (window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter((b) => b.kind === "design").length : 0), desc: "Your personal DESIGN.md library synced locally and via Firebase Cloud Firestore." }
   ];
