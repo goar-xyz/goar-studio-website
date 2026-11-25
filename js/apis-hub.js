@@ -46,7 +46,7 @@
     { path: "api/v1/skills/index.json", label: "3,291 SKILL.md Playbooks Index" },
     { path: "api/v1/design-systems/index.json", label: "892 DESIGN.md Systems + 127 Brands + Covers" },
     { path: "api/v1/design-systems/docs.json", label: "37 DESIGN.md Guides, Comparisons & Blog" },
-    { path: "api/v1/design-systems/md/brand-linear.md", label: "Sample Raw DESIGN.md (Linear)" },
+    { path: "api/v1/design-systems/md/brand-linear-app.md", label: "Sample Raw DESIGN.md (Linear)" },
     { path: "_webmcp/manifest.json", label: "WebMCP Discovery Manifest" },
     { path: "api/v1/apis/index.json", label: "186 Curated REST APIs Directory" },
     { path: "api/v1/mcp/index.json", label: "31 Official MCP Servers Directory" },
