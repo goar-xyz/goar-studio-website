@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open API &amp; Developer Portal — api.goarxyz.com · Goar Studio</title>
-  <meta name="description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 892 DESIGN.md specs, 3,291 SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
+  <meta name="description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 86 curated DESIGN.md specs, 172 curated SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
   <link rel="canonical" href="https://goarxyz.com/developers" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Goar Studio" />
   <meta property="og:title" content="Open API &amp; Developer Portal — api.goarxyz.com · Goar Studio" />
-  <meta property="og:description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 892 DESIGN.md specs, 3,291 SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
+  <meta property="og:description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 86 curated DESIGN.md specs, 172 curated SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
   <meta property="og:url" content="https://goarxyz.com/developers" />
   <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Open API &amp; Developer Portal — api.goarxyz.com · Goar Studio" />
-  <meta name="twitter:description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 892 DESIGN.md specs, 3,291 SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
+  <meta name="twitter:description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 86 curated DESIGN.md specs, 172 curated SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
   <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#060608" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=2.2.5" />
-  <link rel="stylesheet" href="css/website.css?v=2.2.5" />
-  <link rel="stylesheet" href="css/commercial.css?v=2.2.5" />
+  <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/website.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=3.0.0" />
 </head>
 <body>
 
@@ -51,8 +52,7 @@
           <span class="cm-cmd-text">Search</span>
           <kbd>⌘K</kbd>
         </button>
-        <span data-firebase-auth-slot></span>
-        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode">
           <span data-theme-toggle-icon></span>
         </button>
         <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Try Live App</a>
@@ -80,7 +80,7 @@
           </h1>
 
           <p class="cm-lead">
-            Query <strong>892 DESIGN.md specs</strong>, <strong>3,291 SKILL.md playbooks</strong>, <strong>186 REST APIs</strong>, and <strong>31 official MCP servers</strong> directly from our global Cloudflare Edge API — zero API keys, full CORS, OpenAPI 3.1.0, and WebMCP discovery.
+            Query <strong>86 curated DESIGN.md specs</strong>, <strong>172 curated SKILL.md playbooks</strong>, <strong>186 REST APIs</strong>, and <strong>31 official MCP servers</strong> directly from our global Cloudflare Edge API — zero API keys, full CORS, OpenAPI 3.1.0, and WebMCP discovery.
           </p>
 
           <div class="cm-cta-row" style="margin-bottom:28px">
@@ -108,7 +108,6 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a href="api/v1/index.json" target="_blank" rel="noopener noreferrer" class="btn-secondary">index.json ↗</a>
-            <button type="button" class="btn-secondary" data-action="open-firebase-modal" data-fb-open-tab="submit">+ Submit Resource</button>
           </div>
         </div>
 
@@ -155,7 +154,7 @@
             <h2 class="cm-h2">Live Cloudflare Edge Search Playground.</h2>
           </div>
           <p class="cm-sub">
-            Run a real query across all 892 DESIGN.md specs, 3,291 skills, 186 APIs, and 31 MCP servers in a single millisecond-fast edge request.
+            Run a real query across all 86 curated DESIGN.md specs, 172 curated skills, 186 APIs, and 31 MCP servers in a single millisecond-fast edge request.
           </p>
         </div>
 
@@ -164,8 +163,8 @@
             <input id="dev-search-q" type="text" value="linear" placeholder="Query (e.g. apple, linear, react, stripe, weather)…" aria-label="Edge search query" />
             <select id="dev-search-type" class="cm-select" style="height:44px" aria-label="Resource type">
               <option value="all">type=all</option>
-              <option value="design">type=design (892)</option>
-              <option value="skills">type=skills (3,291)</option>
+              <option value="design">type=design (86)</option>
+              <option value="skills">type=skills (172)</option>
               <option value="apis">type=apis (186)</option>
               <option value="mcp">type=mcp (31)</option>
             </select>
@@ -268,8 +267,8 @@
         <div class="cm-footer-col">
           <h4>Ecosystem</h4>
           <ul>
-            <li><a href="design.html">DESIGN.md Studio (892)</a></li>
-            <li><a href="skills.html">Skills Hub (3,291)</a></li>
+            <li><a href="design.html">DESIGN.md Studio (86)</a></li>
+            <li><a href="skills.html">Skills Hub (172)</a></li>
             <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
             <li><a href="design.html?q=Google%20Stitch">Google Stitch Specs</a></li>
           </ul>
@@ -304,12 +303,11 @@
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=2.2.5"></script>
-  <script src="js/site.js?v=2.2.5"></script>
-  <script src="js/firebase-app.js?v=2.2.5"></script>
-  <script src="js/shell.js?v=2.2.5"></script>
-  <script src="js/motion.js?v=2.2.5"></script>
-  <script src="js/developers-hub.js?v=2.2.5"></script>
-  <script src="js/analytics.js?v=2.2.5"></script>
+  <script src="js/goar-icons.js?v=3.0.0"></script>
+  <script src="js/site.js?v=3.0.0"></script>
+  <script src="js/shell.js?v=3.0.0"></script>
+  <script src="js/motion.js?v=3.0.0"></script>
+  <script src="js/developers-hub.js?v=3.0.0"></script>
+  <script src="js/analytics.js?v=3.0.0"></script>
 </body>
 </html>

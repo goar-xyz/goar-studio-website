@@ -83,8 +83,8 @@
 
           <div class="cm-mobile-nav-group">
             <div class="cm-mobile-label">Open Ecosystem</div>
-            ${mkLink("design.html", "DESIGN.md Studio", "892")}
-            ${mkLink("skills.html", "Skills Hub", "3,291")}
+            ${mkLink("design.html", "DESIGN.md Studio", "86")}
+            ${mkLink("skills.html", "Curated Skills", "172")}
             ${mkLink("apis.html", "APIs & MCP Directory", "217")}
             ${mkLink("developers.html", "Open API & Developers", "v1")}
           </div>

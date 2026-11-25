@@ -1,13 +1,13 @@
 {
   "name": "Goar Studio",
   "short_name": "Goar Studio",
-  "description": "Local-first AI Studio for Android & Open Cloudflare Edge Ecosystem — 892 DESIGN.md specs, 3,291 SKILL.md playbooks, 186 REST APIs, and 31 official MCP servers.",
+  "description": "Local-first AI Studio for Android & Open Cloudflare Edge Ecosystem — 86 curated DESIGN.md specs, 172 vetted SKILL.md playbooks, 186 REST APIs, and 31 official MCP servers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#060608",
-  "theme_color": "#060608",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F97316",
   "categories": ["developer", "productivity", "utilities"],
   "icons": [
     {

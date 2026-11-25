@@ -1,7 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <g>
-    <path fill="#F4F4F6" d="M 348 64 L 164 64 L 64 164 L 64 348 L 164 448 L 348 448 L 448 348 L 448 232 L 246 232 L 246 290 L 390 290 L 390 324 L 324 390 L 188 390 L 122 324 L 122 188 L 188 122 L 324 122 L 368 166 L 448 166 L 348 64 Z"/>
-    <path fill="#A1A1AA" d="M 246 232 L 304 232 L 246 290 Z"/>
-  </g>
+  <defs>
+    <linearGradient id="goarBg" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A2F"/>
+      <stop offset="52%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="goarSheen" x1="256" y1="0" x2="256" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#goarBg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#goarSheen)"/>
+  <path d="M188 112 L324 112 L404 192 L344 192 L302 150 L210 150 L150 210 L150 302 L210 362 L302 362 L362 302 L362 276 L256 276 L256 232 L404 232 L404 324 L324 404 L188 404 L108 324 L108 192 Z" fill="#FFFFFF"/>
 </svg>

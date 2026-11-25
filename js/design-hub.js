@@ -55,10 +55,10 @@
 
   // Live Hero Stats
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
-  setTxt("kpi-design-total", hub.totalCount || items.length);
+  setTxt("kpi-design-total", hub.totalSystems || items.length);
   setTxt("kpi-design-brands", hub.brandCount || items.filter((x) => x.collection === "brands").length);
-  setTxt("kpi-design-covers", hub.coverCount || items.filter((x) => x.coverPath).length);
-  setTxt("kpi-design-docs", hub.docCount || docs.length);
+  setTxt("kpi-design-covers", hub.stitchCount || items.filter((x) => x.collection === "google-stitch").length);
+  setTxt("kpi-design-docs", hub.totalDocs || docs.length);
 
   const rootCopyBtn = document.getElementById("design-copy-api-root");
   if (rootCopyBtn) {
@@ -118,12 +118,10 @@
   }
 
   const COLLECTIONS = [
-    { id: "all", label: "All Specs", count: () => items.length, desc: "All 892 real DESIGN.md files — global brands, visual aesthetics & Google Labs Stitch references." },
-    { id: "brands", label: "Global Brands", count: () => items.filter((x) => x.collection === "brands").length, desc: "127 production brand design systems (Apple, Linear, Stripe, Airbnb, Vercel, Figma, Notion, Spotify, OpenAI, Claude, Supabase & more)." },
-    { id: "library", label: "Visual Styles", count: () => items.filter((x) => x.collection === "library").length, desc: "759 curated visual UI aesthetics with self-hosted WebP preview covers, hex palettes, and typography scales." },
-    { id: "google-stitch", label: "Google Stitch", count: () => items.filter((x) => x.collection === "google-stitch").length, desc: "Official Google Labs Stitch reference DESIGN.md templates & taste specifications." },
-    { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "37 extracted guides, comparisons (vs Cursor Rules, Figma Tokens, Tailwind), playbooks & editorial articles." },
-    { id: "saved", label: "Saved", count: () => (window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter((b) => b.kind === "design").length : 0), desc: "Your personal DESIGN.md collection synced via Firebase Cloud Firestore." }
+    { id: "all", label: "All Curated", count: () => items.length, desc: "86 curated, production-grade DESIGN.md specifications — iconic global tech brands and official Google Stitch specs." },
+    { id: "brands", label: "Global Brands", count: () => items.filter((x) => x.collection === "brands").length, desc: "80 vetted production brand design systems (Apple, Stripe, Linear, Vercel, Figma, Notion, Claude, Cursor, Supabase, Airbnb & more)." },
+    { id: "google-stitch", label: "Google Stitch", count: () => items.filter((x) => x.collection === "google-stitch").length, desc: "6 official Google Labs Stitch reference DESIGN.md specifications & authoring guides." },
+    { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "Clean reference guides, comparisons, and practical playbooks for using DESIGN.md with AI coding agents." }
   ];
 
   const SECTION_LABELS = {
@@ -174,17 +172,10 @@
         <div class="ds-card-stage" data-design-open="${esc(it.slug)}">
           ${visualInner}
           <span class="ds-stage-tag">${esc(tagText)}</span>
-          <div class="ds-hover-dock">
-            <button type="button" class="ds-dock-btn ${saved ? "is-bookmarked" : ""}"
-              data-bookmark-kind="design"
-              data-bookmark-slug="${esc(it.slug)}"
-              data-bookmark-title="${esc(it.title)}"
-              data-bookmark-url="${esc(it.mdUrl)}">
-              <span data-bm-label>${saved ? "Saved" : "Save"}</span>
-            </button>
-            <div style="display:flex;gap:5px">
-              <button type="button" class="ds-dock-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 11)} Copy</button>
-              <button type="button" class="ds-dock-btn primary" data-design-open="${esc(it.slug)}">Studio</button>
+          <div class="ds-hover-dock" style="justify-content:flex-end">
+            <div style="display:flex;gap:6px">
+              <button type="button" class="ds-dock-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 11)} Copy MD</button>
+              <button type="button" class="ds-dock-btn primary" data-design-open="${esc(it.slug)}">Open Studio →</button>
             </div>
           </div>
         </div>

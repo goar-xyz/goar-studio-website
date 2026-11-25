@@ -179,20 +179,20 @@
 
   function getSavedTheme() {
     try {
-      return localStorage.getItem('goar_site_theme') || 'dark';
+      return localStorage.getItem('goar_site_theme_v2') || 'light';
     } catch (_) {
-      return 'dark';
+      return 'light';
     }
   }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('goar_site_theme', theme); } catch (_) {}
+    try { localStorage.setItem('goar_site_theme_v2', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-toggle-icon]').forEach(el => {
       el.innerHTML = window.goarIcon(theme === 'dark' ? 'sun' : 'moon', 17);
     });
     document.querySelectorAll('[data-theme-toggle-label]').forEach(el => {
-      el.textContent = theme === 'dark' ? 'Alabaster Light' : 'Obsidian Dark';
+      el.textContent = theme === 'dark' ? 'Light Mode' : 'Slate Dark';
     });
   }
 
@@ -773,17 +773,14 @@
 
     function catCount(catId) {
       if (catId === 'all') return hub.skills.length;
-      if (catId === 'saved') {
-        return window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter(b => b.kind === 'skill').length : 0;
-      }
       return hub.skills.filter(s => s.category === catId).length;
     }
 
     function renderCats() {
       if (!catBar) return;
-      const cats = hub.categories.concat([
-        { id: 'saved', label: 'Saved (Firebase)', desc: 'Your saved SKILL.md playbooks synced locally and via Firebase Cloud Firestore.' }
-      ]);
+      const cats = [
+        { id: 'all', label: 'All Curated', desc: 'All verified official vendor and Goar Studio SKILL.md playbooks — hand-vetted for quality.' }
+      ].concat(hub.categories.filter(c => c.id !== 'all'));
       catBar.innerHTML = cats.map(c => `
         <button class="skills-cat-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">
           <span>${esc(c.label)}</span>
@@ -795,9 +792,7 @@
     function getFiltered() {
       const q = query.trim().toLowerCase();
       let list = hub.skills.filter(s => {
-        if (activeCat === 'saved') {
-          if (!window.goarFirebase || !window.goarFirebase.isBookmarked('skill', s.slug)) return false;
-        } else if (activeCat !== 'all' && s.category !== activeCat) {
+        if (activeCat !== 'all' && s.category !== activeCat) {
           return false;
         }
         if (repoFilter !== 'all' && s.repo !== repoFilter) return false;
@@ -906,7 +901,6 @@
       }
 
       gridEl.innerHTML = visible.map(s => {
-        const saved = window.goarFirebase && window.goarFirebase.isBookmarked('skill', s.slug);
         const apiUrl = s.mdUrl || s.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${s.slug}.md`;
         return `
           <article class="skill-card">
@@ -914,22 +908,15 @@
               <span class="skill-repo-badge" title="${esc(s.repo)}">${esc(s.repo)}</span>
               ${s.bundled
                 ? `<span class="skill-bundled-tag">Goar Core</span>`
-                : (s.stars ? `<span class="skill-stars-tag">★ ${fmtStars(s.stars)}</span>` : `<span class="api-auth-tag">Open Skill</span>`)}
+                : (s.stars ? `<span class="skill-stars-tag">★ ${fmtStars(s.stars)}</span>` : `<span class="api-auth-tag">Verified Skill</span>`)}
             </div>
             <h3 class="skill-card-title">${esc(s.title)}</h3>
             <div class="skill-card-slug">/${esc(s.slug)} · ${esc(s.license || 'MIT')}</div>
             <p class="skill-card-desc">${esc(s.description)}</p>
-            <div class="skill-card-foot">
-              <button type="button" class="skill-mini-btn ${saved ? 'is-bookmarked' : ''}"
-                data-bookmark-kind="skill"
-                data-bookmark-slug="${esc(s.slug)}"
-                data-bookmark-title="${esc(s.title)}"
-                data-bookmark-url="${esc(apiUrl)}">
-                <span data-bm-label>${saved ? 'Saved' : 'Save'}</span>
-              </button>
+            <div class="skill-card-foot" style="justify-content:flex-end">
               <div class="skill-card-actions">
                 <button class="skill-mini-btn" type="button" data-skill-copy="${esc(s.slug)}">${I('copy', 12)} Copy</button>
-                <button class="skill-mini-btn primary" type="button" data-skill-view="${esc(s.slug)}">Inspect</button>
+                <button class="skill-mini-btn primary" type="button" data-skill-view="${esc(s.slug)}">Inspect →</button>
               </div>
             </div>
           </article>

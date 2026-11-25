@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,12 +20,13 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#060608" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#FAFAFB" media="(prefers-color-scheme: light)" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=2.2.5" />
-  <link rel="stylesheet" href="css/simulator.css?v=2.2.5" />
-  <link rel="stylesheet" href="css/website.css?v=2.2.5" />
-  <link rel="stylesheet" href="css/commercial.css?v=2.2.5" />
+  <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/simulator.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/website.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=3.0.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=3.0.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Goar Studio for Android","applicationCategory":"DeveloperApplication","operatingSystem":"Android 10+","softwareVersion":"2.2.0","identifier":"com.aistudio.goarstudio.kxrqvn","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png","description":"Local-first Android AI studio featuring multi-model BYOK chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, SmartCookieWeb Privacy Shield, 1-Box Quick Connect OAuth 2.1, and Android Keystore AES-256-GCM encryption.","publisher":{"@type":"Organization","name":"Goar Studio","url":"https://goarxyz.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -55,8 +56,7 @@
           <span class="cm-cmd-text">Search</span>
           <kbd>⌘K</kbd>
         </button>
-        <span data-firebase-auth-slot></span>
-        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Obsidian Dark or Alabaster Light" title="Toggle Obsidian Dark / Alabaster Light">
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode">
           <span data-theme-toggle-icon></span>
         </button>
         <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Try Live App</a>
@@ -130,7 +130,7 @@
                 Switch between Claude, GPT, Gemini, NVIDIA NIM, DeepSeek, or offline <code>llama.cpp</code> GGUF models with collapsible reasoning blocks, tool execution timelines, and a persistent Session Media Drawer.
               </p>
               <ul class="cm-mode-bullets">
-                <li><strong>12 Inline Slash Commands:</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (892 specs), <code>/skill</code> (3,291 playbooks), <code>/subagent</code> &amp; <code>/drop</code>.</li>
+                <li><strong>12 Inline Slash Commands:</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (86 specs), <code>/skill</code> (172 vetted playbooks), <code>/subagent</code> &amp; <code>/drop</code>.</li>
                 <li><strong>Session Media Drawer:</strong> Generated images, videos, audio, and runnable apps stay pinned to your active chat thread.</li>
                 <li><strong>1-Box Quick Connect:</strong> Paste any MCP server URL, OpenAPI 3.1 schema, or API key directly into Settings.</li>
               </ul>
@@ -365,7 +365,7 @@
               </tr>
               <tr>
                 <td class="compare-cap">Open Skills &amp; DESIGN.md Hub<span>Portable Markdown specs &amp; open Cloudflare REST API</span></td>
-                <td class="col-goar"><span class="cmp-yes">✓ 3,291 Skills + 892 DESIGN.md</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ 172 Skills + 86 curated DESIGN.md</span></td>
                 <td><span class="cmp-no">✕ Proprietary prompts</span></td>
                 <td><span class="cmp-partial">◐ Closed templates</span></td>
               </tr>
@@ -394,7 +394,7 @@
           <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--cm-hairline);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
             <span style="font-size:13.5px;color:var(--on-surface-variant)">Want to inspect every API, MCP server, or agent skill directly?</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a href="skills.html" class="btn-secondary">3,291 Skills Hub →</a>
+              <a href="skills.html" class="btn-secondary">172 Skills Hub →</a>
               <a href="apis.html" class="btn-secondary">186 APIs &amp; 31 MCPs →</a>
             </div>
           </div>
@@ -451,8 +451,8 @@
         <div class="cm-footer-col">
           <h4>Ecosystem</h4>
           <ul>
-            <li><a href="design.html">DESIGN.md Studio (892)</a></li>
-            <li><a href="skills.html">Skills Hub (3,291)</a></li>
+            <li><a href="design.html">DESIGN.md Studio (86)</a></li>
+            <li><a href="skills.html">Skills Hub (172)</a></li>
             <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
             <li><a href="design.html?q=Google%20Stitch">Google Stitch Specs</a></li>
           </ul>
@@ -487,14 +487,13 @@
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=2.2.5"></script>
-  <script src="js/mock-data.js?v=2.2.5"></script>
-  <script src="js/app-simulator.js?v=2.2.5"></script>
-  <script src="js/site.js?v=2.2.5"></script>
-  <script src="js/firebase-app.js?v=2.2.5"></script>
-  <script src="js/shell.js?v=2.2.5"></script>
-  <script src="js/motion.js?v=2.2.5"></script>
+  <script src="js/goar-icons.js?v=3.0.0"></script>
+  <script src="js/mock-data.js?v=3.0.0"></script>
+  <script src="js/app-simulator.js?v=3.0.0"></script>
+  <script src="js/site.js?v=3.0.0"></script>
+  <script src="js/shell.js?v=3.0.0"></script>
+  <script src="js/motion.js?v=3.0.0"></script>
   <script>window.goarInitAppPage();</script>
-  <script src="js/analytics.js?v=2.2.5"></script>
+  <script src="js/analytics.js?v=3.0.0"></script>
 </body>
 </html>

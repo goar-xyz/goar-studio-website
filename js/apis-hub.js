@@ -54,8 +54,7 @@
     { id: "all", label: "All REST APIs", count: () => apis.length, desc: "All 186 curated REST APIs spanning AI & LLMs, Science, Finance, Geo, Cloud, DevOps, Security, Design & Socials." },
     { id: "zerokey", label: "Zero-Key Instant", count: () => apis.filter((a) => a.zeroKey).length, desc: "55 zero-key public APIs that work immediately with zero credentials — click Test Live on any card to execute live requests." },
     { id: "mcp", label: "Official MCPs", count: () => mcps.length, desc: "31 official Model Context Protocol servers (Streamable HTTP & SSE) supporting OAuth 2.1 PKCE and zero-key live docs." },
-    { id: "goar", label: "Built Into Goar", count: () => apis.filter((a) => a.inGoarApp).length, desc: "Pre-wired native connectors already compiled into Goar Studio Android’s PluginConnectorsCatalog." },
-    { id: "saved", label: "Saved", count: () => (window.goarFirebase ? window.goarFirebase.getState().bookmarks.filter((b) => b.kind === "api" || b.kind === "mcp").length : 0), desc: "Your bookmarked APIs & MCP servers synced via Firebase Cloud Firestore." }
+    { id: "goar", label: "Built Into Goar", count: () => apis.filter((a) => a.inGoarApp).length, desc: "Pre-wired native connectors already compiled into Goar Studio Android." }
   ];
 
   function renderModeTabs() {
@@ -103,17 +102,10 @@
             </div>
             <div class="api-url-line" title="${esc(m.url)}">${esc(m.url)}</div>
             <p class="skill-card-desc">${esc(m.summary)}</p>
-            <div class="skill-card-foot">
-              <button type="button" class="skill-mini-btn ${saved ? "is-bookmarked" : ""}"
-                data-bookmark-kind="mcp"
-                data-bookmark-slug="${esc(m.id)}"
-                data-bookmark-title="${esc(m.name)}"
-                data-bookmark-url="${esc(m.url)}">
-                <span data-bm-label>${saved ? "Saved" : "Save"}</span>
-              </button>
+            <div class="skill-card-foot" style="justify-content:flex-end">
               <div class="skill-card-actions">
                 <button type="button" class="skill-mini-btn" data-copy-text="${esc(m.url)}">${I("copy", 12)} Copy URL</button>
-                <button type="button" class="skill-mini-btn primary" data-inspect-mcp="${esc(m.id)}">Connect Info</button>
+                <button type="button" class="skill-mini-btn primary" data-inspect-mcp="${esc(m.id)}">Connect Info →</button>
               </div>
             </div>
           </article>
@@ -179,17 +171,10 @@
           </div>
           <div class="api-url-line" title="${esc(a.baseUrl || a.domain)}">${esc(a.baseUrl || a.domain)}</div>
           <p class="skill-card-desc">${esc(a.description)}</p>
-          <div class="skill-card-foot">
-            <button type="button" class="skill-mini-btn ${saved ? "is-bookmarked" : ""}"
-              data-bookmark-kind="api"
-              data-bookmark-slug="${esc(a.id)}"
-              data-bookmark-title="${esc(a.name)}"
-              data-bookmark-url="${esc(a.sampleUrl || a.baseUrl || "")}">
-              <span data-bm-label>${saved ? "Saved" : "Save"}</span>
-            </button>
+          <div class="skill-card-foot" style="justify-content:flex-end">
             <div class="skill-card-actions">
-              <button type="button" class="skill-mini-btn" data-copy-text="${esc(a.sampleUrl || a.baseUrl)}">${I("copy", 12)} URL</button>
-              <button type="button" class="skill-mini-btn primary" data-inspect-api="${esc(a.id)}">${canTest ? "Test Live →" : "Inspect"}</button>
+              <button type="button" class="skill-mini-btn" data-copy-text="${esc(a.sampleUrl || a.baseUrl)}">${I("copy", 12)} Copy URL</button>
+              <button type="button" class="skill-mini-btn primary" data-inspect-api="${esc(a.id)}">${canTest ? "Test Live →" : "Inspect →"}</button>
             </div>
           </div>
         </article>

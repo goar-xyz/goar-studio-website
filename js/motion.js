@@ -79,9 +79,9 @@
       t += 0.006;
       ctx.clearRect(0, 0, width, height);
 
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      const ink = isLight ? "11, 11, 14" : "244, 244, 246";
-      const accent = isLight ? "37, 99, 235" : "59, 130, 246";
+      const isLight = document.documentElement.getAttribute("data-theme") !== "dark";
+      const ink = isLight ? "15, 23, 42" : "248, 250, 252";
+      const accent = isLight ? "249, 115, 22" : "251, 146, 60";
 
       // Subtle architectural orbital hairline arc
       const cx = width * (pointer.active ? 0.5 + (pointer.x - 0.5) * 0.05 : 0.5);
