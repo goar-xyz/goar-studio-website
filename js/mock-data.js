@@ -554,10 +554,10 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     }
   ];
 
-  /* ── Tiered Settings Catalog (SettingsScreen.kt @ 8b8e678 verbatim strings.xml) ── */
+  /* ── Clean 5-Group Settings Architecture (1:1 Mirror of SettingsScreen.kt) ── */
   const SETTINGS_GROUPS = [
     {
-      title: 'Models & Voice',
+      title: 'AI & Models',
       items: [
         { key: 'provider', title: 'Providers & API Keys', desc: 'Cloud endpoints, API keys, and local hosts', icon: 'ic_set_cloud', colorVar: '--m-set-provider' },
         { key: 'models', title: 'Models', desc: 'Sync catalogs, set defaults, and add custom IDs', icon: 'ic_set_boxes', colorVar: '--m-set-models' },
@@ -566,39 +566,48 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
       ]
     },
     {
-      title: 'Assistant',
+      title: 'Assistant & Skills',
       items: [
-        { key: 'appearance', title: 'Appearance', desc: 'Theme, 4 Color & Accent Styles, and fonts', icon: 'ic_set_palette', colorVar: '--m-set-appearance' },
-        { key: 'skills', title: 'Skills & Tools', desc: '3,291 SKILL.md playbooks + 806 DESIGN.md via Open Hub API', icon: 'ic_set_skills', colorVar: '--m-set-skills' },
-        { key: 'prompts', title: 'System Prompts', desc: 'Reusable personas and custom templates', icon: 'ic_set_file', colorVar: '--m-set-prompts' },
+        { key: 'skills', title: 'Skills & Tools', desc: '3,291 SKILL.md playbooks + 892 DESIGN.md via Open API', icon: 'ic_set_skills', colorVar: '--m-set-skills' },
+        { key: 'prompts', title: 'System Prompts', desc: 'Edit active agent instructions and persona templates', icon: 'ic_set_file', colorVar: '--m-set-prompts' },
         { key: 'memory', title: 'Memory', desc: 'Saved facts, active context, and agent recall', icon: 'ic_set_database', colorVar: '--m-set-memory' },
         { key: 'websearch', title: 'Web Search', desc: 'Tavily, Brave, Serper, Kagi, or SearXNG', icon: 'ic_nav_browser', colorVar: '--m-set-websearch' }
       ]
     },
     {
-      title: 'General & Privacy',
+      title: 'Accounts & Connections',
       items: [
-        { key: 'api_hub', title: 'API Hub & Quick Connect', desc: '1-Box Auto-Detect · 55 Zero-Key APIs + 31 Official OAuth 2.1 MCPs', icon: 'gsgs_actions_publish_data', colorVar: '--m-set-apihub' },
+        { key: 'api_hub', title: 'API Hub & Quick Connect', desc: '1-Box Auto-Detect · 55 Zero-Key APIs + 31 Official MCPs', icon: 'gsgs_actions_publish_data', colorVar: '--m-set-apihub' },
+        { key: 'email', title: 'Email & Campaigns', desc: 'IMAP inbox, SMTP sender, and mailing lists', icon: 'ic_set_email', colorVar: '--m-set-email' },
+        { key: 'payments', title: 'Payments & Cards', desc: 'Encrypted card vault and Stripe/PayPal ops', icon: 'gsgs_actions_card', colorVar: '--m-set-payments' }
+      ]
+    },
+    {
+      title: 'Workspace & Automation',
+      items: [
+        { key: 'sandbox', title: 'Sandbox Manager', desc: 'Bundled offline Alpine Linux 3.21 (SHA-256 verified, 3.7 MB)', icon: 'ic_alpine_linux', colorVar: '--m-set-sandbox' },
+        { key: 'shell', title: 'Shell & SSH', desc: 'Remote SSH hosts, atomic JNI transfers & VT100 shell', icon: 'ic_nav_terminal', colorVar: '--m-set-shell' },
+        { key: 'automation', title: 'Automation & Digests', desc: 'Schedules, exact alarms, and Watchtower alerts', icon: 'ic_set_timer', colorVar: '--m-set-automation' }
+      ]
+    },
+    {
+      title: 'App & Privacy',
+      items: [
+        { key: 'appearance', title: 'Appearance', desc: 'Theme, 4 Color & Accent Styles, and fonts', icon: 'ic_set_palette', colorVar: '--m-set-appearance' },
+        { key: 'language', title: 'Language', desc: 'Select app display language', icon: 'ic_set_languages', colorVar: '--m-set-language' },
         { key: 'security', title: 'Security & App Lock', desc: 'App Integrity Shield, PIN, biometrics & Keystore', icon: 'ic_set_lock', colorVar: '--m-set-security' },
         { key: 'datacontrol', title: 'Data & Backups', desc: 'Encrypted ZIP export, ChatGPT/Claude import & wipe', icon: 'ic_set_archive', colorVar: '--m-set-datacontrol' },
-        { key: 'language', title: 'Language', desc: 'Select app display language', icon: 'ic_set_languages', colorVar: '--m-set-language' },
-        { key: 'about', title: 'About & Legal', desc: 'Version 2.2.0 (Build 34), Open Hub API, support & licenses', icon: 'ic_set_info', colorVar: '--m-set-about' }
+        { key: 'about', title: 'About & Legal', desc: 'Version 2.2.0, Open Edge API, support & licenses', icon: 'ic_set_info', colorVar: '--m-set-about' }
       ]
     }
   ];
 
   const SETTINGS_ADVANCED_ITEMS = [
-    { key: 'sandbox', title: 'Sandbox Manager', desc: 'Bundled offline Alpine Linux 3.21 (SHA-256 verified, 3.7 MB)', icon: 'ic_alpine_linux', colorVar: '--m-set-sandbox' },
-    { key: 'shell', title: 'Shell & SSH', desc: 'Remote SSH hosts, atomic JNI transfers & VT100 shell', icon: 'ic_nav_terminal', colorVar: '--m-set-shell' },
-    { key: 'mcp', title: 'MCP Servers (OAuth 2.1)', desc: '48 native OpenAPI, Google Drive & MCP tool servers', icon: 'gsgs_actions_connector', colorVar: '--m-set-mcp' },
     { key: 'generation', title: 'Model Parameters', desc: 'Temperature, top-p, max tokens, and reasoning defaults', icon: 'ic_set_sliders', colorVar: '--m-set-generation' },
     { key: 'context', title: 'Context & Compaction', desc: 'Context window budget, compaction & token telemetry', icon: 'ic_set_book', colorVar: '--m-set-context' },
     { key: 'titlegen', title: 'Title Generation', desc: 'Automatic chat titling model and prompt rules', icon: 'ic_set_sparkles', colorVar: '--m-set-titlegen' },
     { key: 'search', title: 'Conversation Search', desc: 'Keyword & semantic RAG conversation search', icon: 'ic_set_search', colorVar: '--m-set-search' },
-    { key: 'automation', title: 'Automation & Digests', desc: 'Schedules, exact alarms, and Watchtower alerts', icon: 'ic_set_timer', colorVar: '--m-set-automation' },
-    { key: 'email', title: 'Email & Campaigns', desc: 'IMAP inbox, SMTP sender, and mailing lists', icon: 'ic_set_email', colorVar: '--m-set-email' },
-    { key: 'payments', title: 'Payments & Cards', desc: 'Encrypted card vault and Stripe/PayPal ops', icon: 'gsgs_actions_card', colorVar: '--m-set-payments' },
-    { key: 'audit', title: 'Network', desc: 'Inspect live HTTP requests, WebView traffic, and DNS/TLS audits', icon: 'gsgs_actions_shield_check', colorVar: '--m-set-audit' },
+    { key: 'audit', title: 'Network Tools', desc: 'Inspect live HTTP requests, WebView traffic, and DNS/TLS audits', icon: 'gsgs_actions_shield_check', colorVar: '--m-set-audit' },
     { key: 'proxy', title: 'Proxy', desc: 'HTTP/SOCKS proxy routing and bypass rules', icon: 'ic_set_server', colorVar: '--m-set-proxy' },
     { key: 'webui', title: 'WebUI & Phone SDK', desc: 'Companion browser server and Android phone tools', icon: 'devices', colorVar: '--m-set-webui' }
   ];
@@ -621,13 +630,13 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     ]
   };
 
-  /* ── Persistent Session Media Drawer Items (SessionMediaStore.kt v2.2.0) ── */
+  /* ── Persistent Session Media Drawer Items (SessionMediaStore.kt v2.2.0 · Bespoke Studio Media) ── */
   const SESSION_MEDIA_ITEMS = [
-    { id: 'sm_1', kind: 'image', title: 'Obsidian Monolith Study', model: 'FLUX.1 Schnell', badge: 'IMAGE', grad: 'linear-gradient(135deg,#18181B,#3F3F46 55%,#2563EB)', prompt: 'Architectural obsidian monolith in soft volumetric mist' },
-    { id: 'sm_2', kind: 'app', title: 'Fourier Epicycles App', model: 'Inline Agent Build', badge: 'LIVE APP', slug: 'fourier-drawing', grad: 'linear-gradient(135deg,#0F172A,#1D4ED8 60%,#06B6D4)' },
-    { id: 'sm_3', kind: 'video', title: 'Kinetic Glass Sweep 1080p', model: 'Veo 3.1 Fast', badge: 'VIDEO', grad: 'linear-gradient(135deg,#1E1B4B,#9D174D 60%,#EA580C)', prompt: 'Slow cinematic camera orbit over dark glass sculpture' },
-    { id: 'sm_4', kind: 'app', title: 'N-Body Orbital Gravity', model: 'Inline 2D Physics', badge: 'GAME', slug: 'gravity-sim', grad: 'linear-gradient(135deg,#052E16,#15803D 55%,#0E7490)' },
-    { id: 'sm_5', kind: 'audio', title: 'Morning Briefing Voice', model: 'Eleven v3 / Local TTS', badge: 'AUDIO', grad: 'linear-gradient(135deg,#312E81,#7C3AED 55%,#EC4899)', prompt: 'Crisp studio voice narration of daily digest' }
+    { id: 'sm_1', kind: 'image', title: 'Obsidian Monolith Study', model: 'FLUX.1 Schnell · 16:9', badge: 'IMAGE', image: 'assets/media/obsidian-monolith.webp', grad: 'linear-gradient(135deg,#111116,#272730)', prompt: 'Faceted matte obsidian monolith on dark slate in volumetric mist, bone-white architectural rim light' },
+    { id: 'sm_3', kind: 'video', title: 'Rain Pavilion Dusk 1080p', model: 'Veo 3.1 · 10s HDR', badge: 'VIDEO', duration: '0:10', image: 'assets/media/veo-pavilion.webp', grad: 'linear-gradient(135deg,#0C1829,#1E3A5F)', prompt: 'Slow cinematic dolly under dark concrete pavilion overlooking rain-rippled obsidian reflecting pool at dusk' },
+    { id: 'sm_2', kind: 'app', title: 'Fourier Epicycles Studio', model: 'Inline Agent Build', badge: 'LIVE APP', slug: 'fourier-drawing', image: 'assets/media/fourier-app.webp', grad: 'linear-gradient(135deg,#0B111A,#0E7490)' },
+    { id: 'sm_4', kind: 'app', title: '3D Orbital Gravity Lab', model: 'Three.js WebGL', badge: '3D GAME', slug: 'solar-system-3d', image: 'assets/media/orbital-3d.webp', grad: 'linear-gradient(135deg,#090B12,#1D4ED8)' },
+    { id: 'sm_5', kind: 'audio', title: 'Executive Briefing Voice', model: 'Eleven v3 · Alloy', badge: 'AUDIO', duration: '0:18', grad: 'linear-gradient(135deg,#14141B,#272734)', prompt: 'Calm studio narration summarizing architecture telemetry & release status' }
   ];
 
   /* ── App Screen / App Hub Squircle Catalog (AppHubScreen.kt @ 8b8e678) ── */

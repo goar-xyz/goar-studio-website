@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goarxyz.com/sitemap.xml

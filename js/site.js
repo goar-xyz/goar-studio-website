@@ -17,13 +17,13 @@
       id: 'welcome',
       label: 'Unified Chat Home',
       dot: 'var(--m-top-ask)',
-      caption: '<strong>Architectural Monochrome v2.2.0:</strong> Pure obsidian dark &amp; alabaster light, streamlined side drawer, persistent <strong>Session Media Drawer</strong> pill right in the top bar, and direct agent chat for media, apps, games &amp; subagents.'
+      caption: '<strong>1:1 ChatWelcome &amp; ChatTopBar (v2.2.0):</strong> Calm monochrome canvas (“It all starts with an idea.”), centered <strong>Goar</strong> wordmark, top-right <strong>Session Media badge</strong>, and editable <strong>System Prompt</strong> right inside the ⋮ menu.'
     },
     {
       id: 'media-drawer',
       label: 'Media Drawer',
       dot: 'var(--m-top-imagine)',
-      caption: '<strong>NEW · Persistent Session Media Drawer:</strong> Images, Veo videos, audio clips, and inline-built interactive web/3D apps stay pinned to the chat session even when you click away — zero separate studio screens needed.'
+      caption: '<strong>Session Media Inline Dock &amp; Drawer:</strong> Real generated studio photography, animated <strong>Veo 3.1 1080p</strong> cinema playback, <strong>Eleven v3</strong> equalizer audio, and runnable 3D/Web apps pinned persistently to your chat.'
     },
     {
       id: 'subagents',

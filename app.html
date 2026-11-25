@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Goar Studio for Android (v2.2) — Local-First AI Studio, 3D Web IDE &amp; Offline Linux</title>
   <meta name="description" content="Explore Goar Studio v2.2.0 for Android: unified multi-model chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, SmartCookieWeb Privacy Shield, 1-Box Quick Connect OAuth 2.1, and hardware Android Keystore encryption." />
+  <link rel="canonical" href="https://goarxyz.com/app" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Goar Studio" />
+  <meta property="og:title" content="Goar Studio for Android (v2.2) — Local-First AI Studio, 3D Web IDE &amp; Offline Linux" />
+  <meta property="og:description" content="Explore Goar Studio v2.2.0 for Android: unified multi-model chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, SmartCookieWeb Privacy Shield, 1-Box Quick Connect OAuth 2.1, and hardware Android Keystore encryption." />
+  <meta property="og:url" content="https://goarxyz.com/app" />
+  <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Goar Studio for Android (v2.2) — Local-First AI Studio, 3D Web IDE &amp; Offline Linux" />
+  <meta name="twitter:description" content="Explore Goar Studio v2.2.0 for Android: unified multi-model chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, SmartCookieWeb Privacy Shield, 1-Box Quick Connect OAuth 2.1, and hardware Android Keystore encryption." />
+  <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png" />
   <link rel="icon" type="image/png" href="assets/ic_goar_mark.png" />
   <link rel="stylesheet" href="css/goar-design-system.css" />
   <link rel="stylesheet" href="css/simulator.css" />
@@ -182,8 +193,67 @@
       </div>
     </section>
 
+    <!-- ══ BESPOKE STUDIO MEDIA & INLINE ARTIFACTS SHOWCASE ══ -->
+    <section class="cm-section cm-section-band">
+      <div class="site-container">
+        <div class="cm-section-head reveal">
+          <div>
+            <div class="cm-kicker">Session Media Pipeline · Inline Generation &amp; Live Playback</div>
+            <h2 class="cm-h2">Created in chat. Pinned to your session.</h2>
+          </div>
+          <a href="simulator.html" class="btn-secondary">Inspect in Simulator →</a>
+        </div>
+
+        <div class="cm-media-grid reveal reveal-delay-1">
+          <a href="simulator.html" class="cm-media-card">
+            <div class="cm-media-frame">
+              <img src="assets/media/obsidian-monolith.webp" alt="Obsidian Monolith Study rendered via FLUX.1" loading="lazy" />
+              <span class="cm-media-badge">IMAGE · FLUX.1</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>Obsidian Monolith Study</h3>
+              <p>Generated inline via <code>/imagine</code> and pinned directly into Session Media for instant remix or Veo animation.</p>
+            </div>
+          </a>
+
+          <a href="simulator.html" class="cm-media-card">
+            <div class="cm-media-frame is-cinema">
+              <img src="assets/media/veo-pavilion.webp" alt="Rain Pavilion Dusk 1080p cinema preview rendered via Veo 3.1" loading="lazy" />
+              <span class="cm-media-badge">VIDEO · VEO 3.1 HDR</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>Rain Pavilion Dusk 1080p</h3>
+              <p>Image-to-video synthesis played inside the full-screen HDR media viewer with zero external player apps.</p>
+            </div>
+          </a>
+
+          <a href="simulator.html" class="cm-media-card">
+            <div class="cm-media-frame">
+              <img src="assets/media/fourier-app.webp" alt="Fourier Epicycles Studio interactive web app" loading="lazy" />
+              <span class="cm-media-badge">LIVE APP · BUILD IDE</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>Fourier Epicycles Studio</h3>
+              <p>Self-healing HTML5 &amp; Canvas app compiled on-device with live Preview | Code editing and ZIP export.</p>
+            </div>
+          </a>
+
+          <a href="simulator.html" class="cm-media-card">
+            <div class="cm-media-frame">
+              <img src="assets/media/orbital-3d.webp" alt="3D Orbital Gravity Lab built with Three.js WebGL" loading="lazy" />
+              <span class="cm-media-badge">3D GAME · THREE.JS</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>3D Orbital Gravity Lab</h3>
+              <p>Interactive WebGL physics sandbox launched from App Screen with custom squircle icons and <code>.ICO</code> studio.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ══ HARDWARE & RUNTIME ARCHITECTURE (Balanced 3×2 Grid) ══ -->
-    <section id="architecture" class="cm-section cm-section-band">
+    <section id="architecture" class="cm-section">
       <div class="site-container">
         <div class="cm-section-head reveal">
           <div>
@@ -414,6 +484,7 @@
   <script src="js/site.js"></script>
   <script src="js/firebase-app.js"></script>
   <script src="js/shell.js"></script>
+  <script src="js/motion.js"></script>
   <script>window.goarInitAppPage();</script>
   <script src="js/analytics.js"></script>
 </body>

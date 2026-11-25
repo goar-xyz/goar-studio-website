@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://goarxyz.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://goarxyz.com/app</loc><priority>0.95</priority></url>
+  <url><loc>https://goarxyz.com/simulator</loc><priority>0.90</priority></url>
+  <url><loc>https://goarxyz.com/design</loc><priority>0.95</priority></url>
+  <url><loc>https://goarxyz.com/skills</loc><priority>0.90</priority></url>
+  <url><loc>https://goarxyz.com/apis</loc><priority>0.90</priority></url>
+  <url><loc>https://goarxyz.com/developers</loc><priority>0.90</priority></url>
+  <url><loc>https://goarxyz.com/privacy</loc><priority>0.50</priority></url>
+  <url><loc>https://goarxyz.com/data-protection</loc><priority>0.50</priority></url>
+  <url><loc>https://goarxyz.com/terms</loc><priority>0.50</priority></url>
+  <url><loc>https://goarxyz.com/licenses</loc><priority>0.40</priority></url>
+</urlset>

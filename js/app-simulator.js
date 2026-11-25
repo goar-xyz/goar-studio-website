@@ -268,82 +268,61 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     clip_imagine: {
       steps: [
         {
-          id: 'image',
-          label: 'FLUX Image',
-          duration: 4600,
+          id: 'session-media-sheet',
+          label: 'Session Media',
+          duration: 5600,
           play: async function (sim, v) {
             sim.closePopovers();
             sim.state.drawerOpen = false;
+            sim.state.mediaLightboxId = null;
+            sim.state.systemPromptOpen = false;
             sim.state.voiceOpen = false;
-            sim.state.screen = 'imagine';
-            sim.state.imagineMode = 'image';
-            sim.state.imagineRefAttached = false;
-            sim.state.imaginePrompt = '';
-            sim._ensureImagineDemoAsset('image', 'Obsidian studio sculpture in mist');
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_arch';
+            sim.state.mediaDrawerOpen = false;
             sim.render();
-            await v.wait(750);
-            await v.tap('[data-action="imagine-cycle-aspect"]');
-            await v.wait(950);
-            await v.tap('[data-action="imagine-cycle-aspect"]');
-            await v.wait(1100);
-          }
-        },
-        {
-          id: 'video',
-          label: 'Veo 3.1 + Ref',
-          duration: 5400,
-          play: async function (sim, v) {
-            sim.closePopovers();
-            sim.state.screen = 'imagine';
-            sim.state.imagineMode = 'image';
-            sim.state.imagineRefAttached = false;
-            sim.state.imaginePrompt = '';
-            sim.render();
-            await v.wait(350);
-            await v.tap('[data-action="imagine-mode"][data-imode="video"]');
             await v.wait(550);
-            await v.tap('[data-action="imagine-ref"]');
-            await v.wait(650);
-            await v.typeDraft('imagine', 'Drone sweep over obsidian monolith', 38);
-            await v.wait(320);
-            await v.tap('[data-action="primary-send"]');
+            await v.tap('[data-action="toggle-media-drawer"]');
             await v.wait(1500);
+            await v.tap('[data-action="media-open-item"][data-mid="sm_1"]');
+            await v.wait(2100);
           }
         },
         {
-          id: 'providers',
-          label: 'Model Switcher',
-          duration: 4400,
+          id: 'veo-cinema',
+          label: 'Veo 3.1 1080p',
+          duration: 6200,
           play: async function (sim, v) {
             sim.closePopovers();
-            sim.state.screen = 'imagine';
-            sim.state.imagineMode = 'video';
+            sim.state.drawerOpen = false;
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_arch';
+            sim.state.mediaDrawerOpen = false;
+            sim.state.mediaLightboxId = 'sm_3';
+            sim.state.cinemaPaused = false;
             sim.render();
-            await v.wait(350);
-            await v.tap('[data-action="imagine-toggle-model"]');
-            await v.wait(1350);
-            await v.tap('[data-action="imagine-pick-model"]');
-            await v.wait(1200);
+            await v.wait(2600);
+            await v.tap('[data-action="toggle-cinema-play"]');
+            await v.wait(900);
+            await v.tap('[data-action="toggle-cinema-play"]');
+            await v.wait(1900);
           }
         },
         {
-          id: 'audio',
+          id: 'eleven-audio',
           label: 'Eleven v3 Audio',
-          duration: 4600,
+          duration: 4800,
           play: async function (sim, v) {
             sim.closePopovers();
-            sim.state.screen = 'imagine';
-            sim.state.imagineMode = 'video';
+            sim.state.mediaLightboxId = null;
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_arch';
+            sim.state.mediaDrawerOpen = true;
+            sim.state.mediaDrawerFilter = 'all';
             sim.render();
-            await v.wait(350);
-            await v.tap('[data-action="imagine-mode"][data-imode="audio"]');
-            sim._ensureImagineDemoAsset('audio', 'Studio ambient voice narration');
-            sim.render();
-            await v.wait(950);
-            await v.tap('[data-action="imagine-cycle-voice"]');
-            await v.wait(1100);
-            await v.tap('[data-action="imagine-cycle-voice"]');
-            await v.wait(1100);
+            await v.wait(650);
+            await v.tap('[data-action="media-open-item"][data-mid="sm_5"]');
+            await v.wait(2400);
           }
         }
       ]
@@ -351,8 +330,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     clip_agents_voice: {
       steps: [
         {
-          id: 'agents',
-          label: '6 SOUL.md Agents',
+          id: 'sysprompt',
+          label: 'System Prompt',
           duration: 5400,
           play: async function (sim, v) {
             sim.closePopovers();
@@ -360,15 +339,19 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             sim.state.activeConvId = null;
             sim.state.voiceOpen = false;
             sim.state.drawerOpen = false;
-            sim.state.agentsSheetOpen = false;
+            sim.state.mediaDrawerOpen = false;
+            sim.state.mediaLightboxId = null;
+            sim.state.systemPromptOpen = false;
             sim.render();
-            await v.wait(420);
-            await v.tap('[data-action="composer-agents"]');
-            await v.wait(900);
-            await v.scrollEl('.g-agents-sheet-scroll', 120, 750);
-            await v.wait(600);
-            await v.tap('[data-action="open-bot"][data-bot="architect"]');
-            await v.wait(1000);
+            await v.wait(480);
+            await v.tap('[data-action="toggle-top-more"]');
+            await v.wait(750);
+            await v.tap('[data-action="open-sysprompt"]');
+            await v.wait(1050);
+            await v.tap('[data-action="sysprompt-preset"][data-preset="architect"]');
+            await v.wait(950);
+            await v.tap('[data-action="save-sysprompt"]');
+            await v.wait(850);
           }
         },
         {
@@ -668,8 +651,15 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         settingsAdvancedOpen: false,
         drawerToolsExpanded: true,
         agentsSheetOpen: false,
+        topMoreOpen: false,
+        systemPromptOpen: false,
+        systemPromptText: 'You are Goar — an autonomous, high-signal local-first engineering & creative operator. Plan cleanly, verify every tool call, and ship zero-placeholder output.',
+        mediaDockCollapsed: false,
         mediaDrawerOpen: false,
         mediaDrawerFilter: 'all', // all | image | video | audio | app
+        mediaLightboxId: null,
+        cinemaPaused: false,
+        playingAudioId: null,
         sessionMedia: JSON.parse(JSON.stringify(D.SESSION_MEDIA_ITEMS || [])),
         quickConnectInput: '',
         quickConnected: [
@@ -719,13 +709,16 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         this.state.builderPane = 'preview';
         this._ensureBuilderTemplate('fourier-drawing');
       } else if (clipId === 'clip_imagine') {
-        this.state.screen = 'imagine';
-        this.state.imagineMode = 'image';
-        this._ensureImagineDemoAsset('image', 'Obsidian studio sculpture in mist');
+        this.state.screen = 'ask';
+        this.state.activeConvId = 'conv_arch';
+        this.state.mediaDrawerOpen = true;
+        this.state.mediaLightboxId = null;
       } else if (clipId === 'clip_agents_voice') {
         this.state.screen = 'ask';
-        this.state.drawerOpen = true;
-        this.state.drawerTab = 'bots';
+        this.state.activeConvId = null;
+        this.state.drawerOpen = false;
+        this.state.mediaDrawerOpen = false;
+        this.state.mediaLightboxId = null;
       } else if (clipId === 'clip_workspaces') {
         this.state.screen = 'terminal';
       }
@@ -1105,6 +1098,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       this.closePopovers();
       this.state.drawerOpen = false;
       this.state.mediaDrawerOpen = false;
+      this.state.mediaLightboxId = null;
+      this.state.systemPromptOpen = false;
       this.state.voiceOpen = false;
       this.state.settingsSubpage = null;
       this.state.legalModalKey = null;
@@ -1218,6 +1213,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
     closePopovers() {
       this.state.popover = null;
+      this.state.topMoreOpen = false;
       this.state.imagineModelOpen = false;
       this.state.docFileMenu = false;
     }
@@ -1261,6 +1257,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
       const drawerHtml = s.drawerOpen ? this._renderDrawer() : '';
       const mediaDrawerHtml = s.mediaDrawerOpen ? this._renderMediaDrawer() : '';
+      const mediaLightboxHtml = s.mediaLightboxId ? this._renderMediaLightbox() : '';
+      const sysPromptHtml = s.systemPromptOpen ? this._renderSystemPromptSheet() : '';
       const agentsHtml = s.agentsSheetOpen ? this._renderAgentsSheet() : '';
       const voiceHtml = s.voiceOpen ? this._renderVoiceOverlay() : '';
       const pipHtml = s.pipOpen ? this._renderManusPip() : '';
@@ -1286,6 +1284,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             ${pipHtml}
             ${drawerHtml}
             ${mediaDrawerHtml}
+            ${mediaLightboxHtml}
+            ${sysPromptHtml}
             ${agentsHtml}
             ${voiceHtml}
             ${snackHtml}
@@ -1299,47 +1299,84 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       this._startAnimations();
     }
 
-    /* ── MainTopHeaderBar.kt v2.2.0 (Unified Chat Header + Persistent Session Media Drawer Pill) ── */
+    /* ── ChatTopBar.kt 1:1 Mirror (Left Drawer · Center "Goar"/Title · Right Media Badge + New Chat + Kebab) ── */
     _renderMainTopHeaderBar(activeTab) {
       const s = this.state;
-      const rightIcon = activeTab === 'imagine' ? 'refresh' : 'edit';
-      const rightLabel = activeTab === 'ask' ? 'New Chat' : activeTab === 'imagine' ? 'Attach Reference' : 'New App';
       const drawerGlyph = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>';
       const mediaCount = (s.sessionMedia && s.sessionMedia.length) || 0;
 
-      // On Main Chat (v2.2.0): Imagine, App Builder & Game Studio work directly through the agent,
-      // with generated artifacts pinned in the persistent Session Media Drawer right in the top bar!
-      const centerControl = activeTab === 'ask' ? `
-        <div style="display:flex;align-items:center;gap:6px">
-          <button class="g-media-pill-btn ${s.mediaDrawerOpen ? 'active' : ''}" data-action="toggle-media-drawer" title="Persistent Session Media Drawer (Images, Videos, Audio & Built Apps)">
-            ${I('image', 14, 'var(--icon-chrome)')}
-            <span>Media Drawer</span>
-            <span class="g-media-pill-badge">${mediaCount}</span>
-          </button>
-          <button class="g-media-pill-btn" data-action="drawer-nav" data-dest="files" title="Workspace Files, Terminal & Network" style="padding:0 9px">
-            ${I('ic_nav_files', 14, 'var(--icon-chrome)')}
-          </button>
-        </div>
-      ` : `
-        <div class="g-topbar-tabs" role="tablist">
-          <button class="g-topbar-tab ${activeTab === 'ask' ? 'active' : ''}" data-tab="ask" data-action="switch-tab">
-            <span class="g-topbar-tab-label">Chat</span>
-          </button>
-          <button class="g-topbar-tab ${activeTab === 'imagine' ? 'active' : ''}" data-tab="imagine" data-action="switch-tab">
-            <span class="g-topbar-tab-label">Media</span>
-          </button>
-          <button class="g-topbar-tab ${activeTab === 'build' ? 'active' : ''}" data-tab="build" data-action="switch-tab">
-            <span class="g-topbar-tab-label">App View</span>
-          </button>
-        </div>
-      `;
+      if (activeTab === 'ask') {
+        const conv = this.getCurrentConv();
+        const isNewChat = !conv;
+        const centerTitle = isNewChat ? 'Goar' : (conv.title || 'Goar');
+        const moreMenu = s.topMoreOpen ? `
+          <div class="g-topbar-dropdown" data-stop-prop="1">
+            ${!isNewChat ? `
+              <button class="g-topbar-drop-item" data-action="top-menu-search">
+                ${I('search', 16, 'var(--on-surface-variant)')}
+                <span>Search in Chat</span>
+              </button>
+            ` : ''}
+            <button class="g-topbar-drop-item" data-action="open-sysprompt">
+              ${I('ic_goar_brain', 16, 'var(--on-surface-variant)')}
+              <span>System Prompt</span>
+            </button>
+            ${!isNewChat ? `
+              <button class="g-topbar-drop-item" data-action="fork-msg">
+                ${I('ic_nav_fork', 16, 'var(--on-surface-variant)')}
+                <span>Fork Conversation</span>
+              </button>
+              <button class="g-topbar-drop-item" data-action="top-menu-share">
+                ${I('share', 16, 'var(--on-surface-variant)')}
+                <span>Share Thread</span>
+              </button>
+            ` : ''}
+          </div>
+        ` : '';
 
+        return `
+          <div class="g-topbar">
+            <button class="g-topbar-circle-btn" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
+              ${drawerGlyph}
+            </button>
+            <div class="g-topbar-center-title">${esc(centerTitle)}</div>
+            <div class="g-topbar-right-group">
+              <button class="g-topbar-circle-btn g-topbar-media-btn" data-action="toggle-media-drawer" title="Session Media" aria-label="Session Media" style="color:var(--icon-chrome)">
+                ${I('image', 19, 'var(--icon-chrome)')}
+                ${mediaCount > 0 ? `<span class="g-topbar-media-badge">${mediaCount > 99 ? '99' : mediaCount}</span>` : ''}
+              </button>
+              ${!isNewChat ? `
+                <button class="g-topbar-circle-btn" data-action="top-right-action" title="New Chat" aria-label="New Chat" style="color:var(--icon-chrome)">
+                  ${I('edit', 19, 'var(--icon-chrome)')}
+                </button>
+              ` : ''}
+              <button class="g-topbar-circle-btn" data-action="toggle-top-more" title="Options" aria-label="Options" style="color:var(--icon-chrome)">
+                ${I('ic_goar_kebab', 19, 'var(--icon-chrome)')}
+              </button>
+              ${moreMenu}
+            </div>
+          </div>
+        `;
+      }
+
+      const rightIcon = activeTab === 'imagine' ? 'refresh' : 'edit';
+      const rightLabel = activeTab === 'imagine' ? 'Attach Reference' : 'New App';
       return `
         <div class="g-topbar">
           <button class="g-topbar-circle-btn" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
             ${drawerGlyph}
           </button>
-          ${centerControl}
+          <div class="g-topbar-tabs" role="tablist">
+            <button class="g-topbar-tab ${activeTab === 'ask' ? 'active' : ''}" data-tab="ask" data-action="switch-tab">
+              <span class="g-topbar-tab-label">Chat</span>
+            </button>
+            <button class="g-topbar-tab ${activeTab === 'imagine' ? 'active' : ''}" data-tab="imagine" data-action="switch-tab">
+              <span class="g-topbar-tab-label">Media</span>
+            </button>
+            <button class="g-topbar-tab ${activeTab === 'build' ? 'active' : ''}" data-tab="build" data-action="switch-tab">
+              <span class="g-topbar-tab-label">App View</span>
+            </button>
+          </div>
           <button class="g-topbar-circle-btn" data-action="top-right-action" title="${rightLabel}" aria-label="${rightLabel}" style="color:var(--icon-chrome)">
             ${I(rightIcon, 19, 'var(--icon-chrome)')}
           </button>
@@ -1347,21 +1384,84 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Persistent Session Media Drawer Sheet (SessionMediaDrawer.kt v2.2.0) ── */
+    /* ── Persistent Session Media Inline Dock (1:1 Mirror of SessionMediaInlineDock in SessionMediaDrawer.kt) ── */
+    _renderSessionMediaInlineDock() {
+      const s = this.state;
+      const items = s.sessionMedia || [];
+      if (!items.length) return '';
+      return `
+        <div class="g-media-inline-dock">
+          <div class="g-media-dock-head">
+            <button type="button" class="g-media-dock-title-btn" data-action="toggle-media-drawer">
+              ${I('image', 14, 'var(--on-surface)')}
+              <span>Session Media</span>
+              <span class="g-media-dock-count">${items.length}</span>
+            </button>
+            <div class="g-media-dock-actions">
+              <button type="button" class="g-media-dock-icon-btn" data-action="toggle-media-drawer" title="Open full Session Media Drawer">
+                ${I('ic_goar_maximize', 13)}
+              </button>
+              <button type="button" class="g-media-dock-icon-btn" data-action="toggle-media-dock" title="${s.mediaDockCollapsed ? 'Expand media strip' : 'Collapse media strip'}">
+                ${I(s.mediaDockCollapsed ? 'chevron_up' : 'chevron_down', 15)}
+              </button>
+            </div>
+          </div>
+          ${!s.mediaDockCollapsed ? `
+            <div class="g-media-dock-row">
+              ${items.map(it => {
+                if (it.kind === 'image' && it.image) {
+                  return `
+                    <button type="button" class="g-media-dock-chip img-only" data-action="media-open-item" data-mid="${esc(it.id)}" title="${esc(it.title)}">
+                      <img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />
+                    </button>
+                  `;
+                }
+                const isPlaying = it.kind === 'audio' && s.playingAudioId === it.id;
+                const thumbInner = it.image
+                  ? `<img src="${esc(it.image)}" alt="" loading="lazy" />`
+                  : (it.kind === 'audio'
+                    ? `<span class="g-audio-bars ${isPlaying ? 'playing' : ''}"><span></span><span></span><span></span><span></span></span>`
+                    : I(it.kind === 'video' ? 'movie' : 'apps', 15, 'var(--on-surface)'));
+                return `
+                  <button type="button" class="g-media-dock-chip" data-action="media-open-item" data-mid="${esc(it.id)}">
+                    <span class="g-media-dock-thumb-mini">${thumbInner}</span>
+                    <span class="g-media-dock-meta">
+                      <strong>${esc(it.title)}</strong>
+                      <span>${isPlaying ? 'Playing… ' + esc(it.duration || '0:18') : esc(it.model)}</span>
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ── Persistent Session Media Drawer Sheet (1:1 Mirror of SessionMediaDrawerSheet.kt) ── */
     _renderMediaDrawer() {
       const s = this.state;
-      const items = (s.sessionMedia || []).filter(it => s.mediaDrawerFilter === 'all' || it.kind === s.mediaDrawerFilter);
+      const allItems = s.sessionMedia || [];
+      const items = allItems.filter(it => s.mediaDrawerFilter === 'all' || it.kind === s.mediaDrawerFilter);
+      const countKind = (k) => k === 'all' ? allItems.length : allItems.filter(x => x.kind === k).length;
       const filters = [
-        ['all', 'All'], ['image', 'Images'], ['video', 'Video'], ['audio', 'Audio'], ['app', 'Live Apps']
+        ['all', `All (${countKind('all')})`],
+        ['image', `Image (${countKind('image')})`],
+        ['video', `Video (${countKind('video')})`],
+        ['audio', `Audio (${countKind('audio')})`],
+        ['app', `Live Apps (${countKind('app')})`]
       ];
       return `
         <div class="g-agents-sheet-overlay" data-action="close-media-drawer">
-          <div class="g-agents-sheet" style="max-height:78%" data-stop-prop="1">
+          <div class="g-agents-sheet" style="max-height:80%" data-stop-prop="1">
             <div class="g-agents-sheet-handle"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px">
               <div>
-                <div style="font-size:15px;font-weight:700">Session Media Drawer (${(s.sessionMedia || []).length})</div>
-                <div style="font-size:11px;color:var(--on-surface-variant)">Pinned to this chat session · Stays in sync across screens</div>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <span style="font-size:15.5px;font-weight:700">Session Media</span>
+                  <span class="g-media-dock-count">${allItems.length}</span>
+                </div>
+                <div style="font-size:11px;color:var(--on-surface-variant);margin-top:2px">Everything created in this chat stays synced to this session</div>
               </div>
               <button class="g-drawer-close-btn" data-action="close-media-drawer">${I('close', 18)}</button>
             </div>
@@ -1372,18 +1472,35 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             </div>
             <div class="g-agents-sheet-scroll">
               <div class="g-media-drawer-grid">
-                ${items.map(it => `
-                  <button class="g-media-tile" data-action="media-open-item" data-mid="${esc(it.id)}">
-                    <div class="g-media-tile-thumb" style="background:${it.grad}">
-                      <span>${esc(it.badge)}</span>
-                      <span>${it.kind === 'app' ? 'RUN ↗' : 'VIEW'}</span>
+                ${items.map(it => {
+                  const isPlaying = it.kind === 'audio' && s.playingAudioId === it.id;
+                  return `
+                    <div class="g-media-tile">
+                      <div class="g-media-tile-thumb" style="background:${it.grad};cursor:pointer" data-action="media-open-item" data-mid="${esc(it.id)}">
+                        ${it.image ? `<img class="g-media-tile-img" src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />` : ''}
+                        <div class="g-media-tile-scrim"></div>
+                        ${it.kind === 'audio' ? `
+                          <div style="position:relative;z-index:2;margin:auto;display:flex;flex-direction:column;align-items:center;gap:6px">
+                            <span class="g-audio-bars ${isPlaying ? 'playing' : ''}" style="height:22px"><span></span><span></span><span></span><span></span><span></span></span>
+                            <span style="font-family:var(--font-mono);font-size:10px;color:#F4F4F6;opacity:0.85">${isPlaying ? 'PLAYING · ' : ''}${esc(it.duration || '0:18')}</span>
+                          </div>
+                        ` : ''}
+                        <div class="g-media-tile-badges">
+                          <span class="g-media-tile-pill">${esc(it.badge)}</span>
+                          <span class="g-media-tile-pill">${it.kind === 'video' ? '▶ ' + esc(it.duration || '0:10') : (it.kind === 'app' ? 'RUN ↗' : (it.kind === 'audio' ? (isPlaying ? 'PAUSE' : 'PLAY') : 'VIEW'))}</span>
+                        </div>
+                      </div>
+                      <div class="g-media-tile-meta">
+                        <div class="g-media-tile-title">${esc(it.title)}</div>
+                        <div class="g-media-tile-sub">${esc(it.model)}</div>
+                      </div>
+                      <div class="g-media-tile-actions-row">
+                        <button type="button" class="g-media-card-action primary" data-action="media-open-item" data-mid="${esc(it.id)}">${it.kind === 'app' ? 'Launch' : (it.kind === 'audio' ? (isPlaying ? 'Pause' : 'Play') : (it.kind === 'video' ? 'Play HD' : 'Inspect'))}</button>
+                        <button type="button" class="g-media-card-action" data-action="media-remix-item" data-mid="${esc(it.id)}">Remix</button>
+                      </div>
                     </div>
-                    <div class="g-media-tile-meta">
-                      <div class="g-media-tile-title">${esc(it.title)}</div>
-                      <div class="g-media-tile-sub">${esc(it.model)}</div>
-                    </div>
-                  </button>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             </div>
             <div class="g-bot-toolbar" style="margin-top:6px">
@@ -1395,22 +1512,102 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Screen 1: Ask (ChatApp + ChatWelcome + MessageList + ChatBottomBar) ── */
+    /* ── Full-Screen Animated Media & Veo 3.1 Cinema Player Lightbox ── */
+    _renderMediaLightbox() {
+      const s = this.state;
+      const it = (s.sessionMedia || []).find(x => x.id === s.mediaLightboxId);
+      if (!it) return '';
+      const isVideo = it.kind === 'video';
+      const pausedCls = s.cinemaPaused ? ' paused' : '';
+      return `
+        <div class="g-media-lightbox" data-stop-prop="1">
+          <div class="g-lightbox-head">
+            <div style="min-width:0">
+              <div style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:#A1A1AA">${esc(it.model)}</div>
+            </div>
+            <button type="button" class="g-topbar-circle-btn" style="color:#F4F4F6;background:rgba(255,255,255,0.1)" data-action="close-media-lightbox" aria-label="Close viewer">
+              ${I('close', 18, '#F4F4F6')}
+            </button>
+          </div>
+
+          <div class="g-cinema-stage">
+            <img class="g-cinema-img${isVideo ? ' kenburns' + pausedCls : ''}" src="${esc(it.image || 'assets/media/obsidian-monolith.webp')}" alt="${esc(it.title)}" />
+            ${isVideo ? `<div class="g-cinema-rain${pausedCls}"></div>` : ''}
+            <div style="position:absolute;top:10px;left:10px;display:flex;gap:6px">
+              <span class="g-media-tile-pill">${isVideo ? 'VEO 3.1 · 1080p HDR' : 'FLUX.1 · RAW STUDIO'}</span>
+              ${isVideo && !s.cinemaPaused ? `<span class="g-media-tile-pill" style="border-color:rgba(16,185,129,0.5);color:#34D399">● PLAYING</span>` : ''}
+            </div>
+            ${isVideo ? `
+              <div class="g-cinema-hud">
+                <button type="button" class="g-cinema-playbtn" data-action="toggle-cinema-play" aria-label="${s.cinemaPaused ? 'Play' : 'Pause'}">
+                  ${I(s.cinemaPaused ? 'play' : 'pause', 14, '#060608')}
+                </button>
+                <div class="g-cinema-track">
+                  <div class="g-cinema-fill${pausedCls}"></div>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:10.5px;color:#D4D4D8">${esc(it.duration || '0:10')}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          ${it.prompt ? `
+            <div style="margin-top:14px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);font-size:12px;line-height:1.5;color:#D4D4D8">
+              <div style="font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:#A1A1AA;margin-bottom:4px">Prompt</div>
+              ${esc(it.prompt)}
+            </div>
+          ` : ''}
+
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button type="button" class="g-bot-action-btn primary" style="flex:1" data-action="media-remix-item" data-mid="${esc(it.id)}">Remix in Chat</button>
+            ${!isVideo ? `<button type="button" class="g-bot-action-btn" style="flex:1;color:#F4F4F6;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.16)" data-action="lightbox-animate-veo">Animate w/ Veo 3.1</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ── System Prompt Quick Editor Sheet (Reachable directly from TopBar ⋮ Menu) ── */
+    _renderSystemPromptSheet() {
+      const s = this.state;
+      return `
+        <div class="g-agents-sheet-overlay" data-action="close-sysprompt">
+          <div class="g-agents-sheet" style="max-height:76%" data-stop-prop="1">
+            <div class="g-agents-sheet-handle"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px">
+              <div>
+                <div style="font-size:15.5px;font-weight:700">System Prompt</div>
+                <div style="font-size:11px;color:var(--on-surface-variant)">Active agent instructions · Applies immediately to this thread</div>
+              </div>
+              <button class="g-drawer-close-btn" data-action="close-sysprompt">${I('close', 18)}</button>
+            </div>
+            <div class="g-chip-scroll" style="padding:2px 0">
+              <button type="button" class="g-engine-chip" data-action="sysprompt-preset" data-preset="operator">Lead Operator</button>
+              <button type="button" class="g-engine-chip" data-action="sysprompt-preset" data-preset="architect">Staff Architect</button>
+              <button type="button" class="g-engine-chip" data-action="sysprompt-preset" data-preset="concise">Ultra-Concise</button>
+            </div>
+            <textarea class="g-sysprompt-textarea" data-el="g-sysprompt-input">${esc(s.systemPromptText)}</textarea>
+            <div class="g-bot-toolbar">
+              <button type="button" class="g-bot-action-btn primary" data-action="save-sysprompt">Save System Prompt</button>
+              <button type="button" class="g-bot-action-btn" data-action="close-sysprompt">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ── Screen 1: Ask (1:1 Mirror of ChatApp + ChatWelcome + MessageList + SessionMediaInlineDock + ChatBottomBar) ── */
     _renderAskScreen() {
       const conv = this.getCurrentConv();
       let centerHtml = '';
       if (!conv) {
         centerHtml = `
-          <div class="g-chat-welcome">
-            <div class="g-welcome-aura">
-              <img src="assets/ic_goar_mark.png" alt="Goar Studio" width="76" height="76" class="goar-mark-img goar-mark-dark-only"/>
-              <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" width="76" height="76" class="goar-mark-img goar-mark-light-only"/>
+          <div class="g-welcome-monolith">
+            <div class="g-welcome-logo-stage">
+              <img src="assets/ic_goar_mark.png" alt="Goar Studio" width="90" height="90" class="goar-mark-img goar-mark-dark-only"/>
+              <img src="assets/ic_goar_mark_black.png" alt="Goar Studio" width="90" height="90" class="goar-mark-img goar-mark-light-only"/>
             </div>
-            <div class="g-welcome-pills">
-              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="/imagine Obsidian monolith in soft mist">Generate Media</button>
-              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="/build Interactive Pomodoro Timer">Build Live App</button>
-              <button class="g-welcome-pill" data-action="welcome-pill" data-prompt="/subagent Audit APIs &amp; synthesize briefing">Run Subagents</button>
-            </div>
+            <div class="g-welcome-hairline"></div>
+            <p class="g-welcome-quote">It all starts with an idea.</p>
           </div>
         `;
       } else {
@@ -1461,9 +1658,12 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         centerHtml = `<div class="g-messages-scroll" data-el="g-msg-scroll">${msgsHtml}</div>`;
       }
 
+      const inlineDockHtml = conv ? this._renderSessionMediaInlineDock() : '';
+
       return `
         ${this._renderMainTopHeaderBar('ask')}
         ${centerHtml}
+        ${inlineDockHtml}
         ${this._renderComposer({
           placeholder: 'Ask Goar',
           value: this.state.draft,
@@ -1545,9 +1745,6 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               <div class="g-control-pill">
                 <button class="g-control-well" data-action="toggle-pop" data-pop="attach" title="Add attachment">
                   ${I('ic_goar_plus', 17, 'var(--icon-chrome)')}
-                </button>
-                <button class="g-composer-agents-btn ${s.activeConvId && s.activeConvId.startsWith('bot_conv_') ? 'active' : ''}" data-action="composer-agents" title="Agents">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M8.5 13h.01M15.5 13h.01M9 16.5h6"/></svg>
                 </button>
                 <button class="g-model-pill-btn" data-action="toggle-pop" data-pop="model" title="Select model">
                   ${I(model.icon, 14, 'var(--icon-primary)')}
@@ -1750,7 +1947,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       return '';
     }
 
-    /* ── Navigation Drawer (ChatDrawerContent.kt @ 8b8e678 — Exact Boxless Monochrome Drawer) ── */
+    /* ── Navigation Drawer (1:1 Mirror of ChatDrawerContent.kt — Exact MODULES + HISTORY + Settings) ── */
     _renderDrawer() {
       const s = this.state;
       const q = s.drawerSearch.trim().toLowerCase();
@@ -1761,21 +1958,29 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const contentHtml = `
         ${!q ? `
           <button class="g-drawer-section-toggle" data-action="drawer-toggle-tools">
-            <span>WORKSPACE</span>
+            <span>MODULES</span>
             ${I(s.drawerToolsExpanded ? 'chevron_up' : 'chevron_down', 16, 'var(--on-surface-variant)')}
           </button>
           ${s.drawerToolsExpanded ? `
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
-              ${dIcon('ic_nav_files', '--m-drw-files')}
-              <div><div style="font-weight:600">Files &amp; Workspace</div><div style="font-size:11px;color:var(--on-surface-variant)">Local, Alpine 3.21, Terminal, Apps &amp; Network</div></div>
-            </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="browser">
               ${dIcon('ic_nav_browser', '--m-drw-browser')}
-              <div><div style="font-weight:600">Browse</div><div style="font-size:11px;color:var(--on-surface-variant)">SmartCookieWeb privacy browser &amp; PiP</div></div>
+              <div><div style="font-weight:600">Studio Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">SmartCookieWeb shield &amp; live DevTools</div></div>
+            </button>
+            <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
+              ${dIcon('ic_nav_files', '--m-drw-files')}
+              <div><div style="font-weight:600">File Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">Local, Alpine 3.21, Terminal &amp; App Screen</div></div>
             </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
               ${dIcon('calendar', '--m-drw-calendar')}
-              <div><div style="font-weight:600">Calendar &amp; Tasks</div><div style="font-size:11px;color:var(--on-surface-variant)">Schedules, Watchtower &amp; Morning Digest</div></div>
+              <div><div style="font-weight:600">Calendar</div><div style="font-size:11px;color:var(--on-surface-variant)">Scheduled automation &amp; briefings</div></div>
+            </button>
+            <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
+              ${dIcon('ic_nav_tasks', '--m-drw-tasks')}
+              <div><div style="font-weight:600">Tasks</div><div style="font-size:11px;color:var(--on-surface-variant)">Watchtower monitors &amp; Morning Digest</div></div>
+            </button>
+            <button class="g-drawer-row" data-action="drawer-nav" data-dest="audit">
+              ${dIcon('gsgs_actions_shield_check', '--m-drw-network')}
+              <div><div style="font-weight:600">Network Tools</div><div style="font-size:11px;color:var(--on-surface-variant)">Target Lookup, /24 LAN Scan &amp; Live Traffic</div></div>
             </button>
           ` : ''}
           <div style="height:1px;background:var(--outline-variant);opacity:.65;margin:8px 4px"></div>
@@ -1794,7 +1999,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             <div class="g-drawer-header">
               <img src="assets/ic_goar_mark.png" alt="" width="22" height="22" class="goar-mark-img goar-mark-dark-only"/>
               <img src="assets/ic_goar_mark_black.png" alt="" width="22" height="22" class="goar-mark-img goar-mark-light-only"/>
-              <span class="g-drawer-header-title">Goar Studio</span>
+              <span class="g-drawer-header-title">Goar</span>
               <button class="g-drawer-close-btn" data-action="drawer-nav" data-dest="new-chat" aria-label="New chat" title="New chat">
                 ${I('edit', 18, 'var(--icon-chrome)')}
               </button>
@@ -3127,7 +3332,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
         const btn = e.target.closest('[data-action]');
         if (!btn) {
-          if (this.state.popover || this.state.imagineModelOpen) {
+          if (this.state.popover || this.state.topMoreOpen || this.state.imagineModelOpen) {
             this.closePopovers();
             this.render();
           }
@@ -3637,12 +3842,57 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             this.state.legalModalKey = null;
             this.render();
             break;
+          case 'toggle-top-more':
+            this.state.popover = null;
+            this.state.topMoreOpen = !this.state.topMoreOpen;
+            this.render();
+            break;
+          case 'top-menu-search':
+            this.state.topMoreOpen = false;
+            this.showSnackbar('In-thread search active (Ctrl+F / keyword filter)');
+            break;
+          case 'top-menu-share':
+            this.state.topMoreOpen = false;
+            this.showSnackbar('Exported clean Markdown share snapshot');
+            break;
+          case 'open-sysprompt':
+            this.state.topMoreOpen = false;
+            this.state.systemPromptOpen = true;
+            this.render();
+            break;
+          case 'close-sysprompt':
+            if (e.target.closest('[data-stop-prop]') && !e.target.closest('button')) return;
+            this.state.systemPromptOpen = false;
+            this.render();
+            break;
+          case 'sysprompt-preset': {
+            const presets = {
+              operator: 'You are Goar — an autonomous, high-signal local-first engineering & creative operator. Plan cleanly, verify every tool call, and ship zero-placeholder output.',
+              architect: 'Act as a Principal Systems & UI Architect. Enforce strict monochrome design tokens, zero bloat, verified exit codes, and production security invariants.',
+              concise: 'Respond with extreme precision and zero filler. Lead with the exact answer, command, or diff.'
+            };
+            this.state.systemPromptText = presets[btn.dataset.preset] || presets.operator;
+            this.render();
+            break;
+          }
+          case 'save-sysprompt': {
+            const ta = this.mountEl.querySelector('[data-el="g-sysprompt-input"]');
+            if (ta) this.state.systemPromptText = ta.value;
+            this.state.systemPromptOpen = false;
+            this.showSnackbar('System prompt updated for active session');
+            break;
+          }
+          case 'toggle-media-dock':
+            this.state.mediaDockCollapsed = !this.state.mediaDockCollapsed;
+            this.render();
+            break;
           case 'toggle-media-drawer':
             this.closePopovers();
             this.state.mediaDrawerOpen = !this.state.mediaDrawerOpen;
             this.render();
             break;
           case 'close-media-drawer':
+            if (e.target.closest('[data-stop-prop]') && !e.target.closest('button')) return;
             this.state.mediaDrawerOpen = false;
             this.render();
             break;
@@ -3653,24 +3903,53 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           case 'media-open-item': {
             const it = (this.state.sessionMedia || []).find(x => x.id === btn.dataset.mid);
             if (!it) break;
-            this.state.mediaDrawerOpen = false;
             if (it.kind === 'app') {
+              this.state.mediaDrawerOpen = false;
               this.state.screen = 'build';
               this.state.builderPane = 'preview';
               if (it.slug) this._ensureBuilderTemplate(it.slug);
-              this.showSnackbar(`Opened live app '${it.title}'`);
+              this.showSnackbar(`Launched '${it.title}' live`);
+            } else if (it.kind === 'audio') {
+              this.state.playingAudioId = this.state.playingAudioId === it.id ? null : it.id;
+              this.showSnackbar(this.state.playingAudioId ? `Playing '${it.title}' (Eleven v3)` : 'Audio paused');
             } else {
-              this.state.screen = 'imagine';
-              this.state.imagineMode = it.kind;
-              this._createMockImagineAsset(it.title, it.kind);
-              this.showSnackbar(`Viewing '${it.title}' from Session Media Drawer`);
+              this.state.mediaDrawerOpen = false;
+              this.state.mediaLightboxId = it.id;
+              this.state.cinemaPaused = false;
+              this.render();
             }
+            break;
+          }
+          case 'close-media-lightbox':
+            this.state.mediaLightboxId = null;
+            this.render();
+            break;
+          case 'toggle-cinema-play':
+            this.state.cinemaPaused = !this.state.cinemaPaused;
+            this.render();
+            break;
+          case 'lightbox-animate-veo':
+            this.state.mediaLightboxId = 'sm_3';
+            this.state.cinemaPaused = false;
+            this.showSnackbar('Animated frame with Veo 3.1 1080p HDR');
+            break;
+          case 'media-remix-item': {
+            const it = (this.state.sessionMedia || []).find(x => x.id === btn.dataset.mid);
+            this.state.mediaDrawerOpen = false;
+            this.state.mediaLightboxId = null;
+            this.state.screen = 'ask';
+            if (it) {
+              this.state.draft = it.kind === 'app'
+                ? `/build Improve '${it.title}' with interactive controls: `
+                : `/imagine Variation of '${it.title}' in golden dusk lighting`;
+            }
+            this.render();
             break;
           }
           case 'media-quick-prompt':
             this.state.mediaDrawerOpen = false;
             this.state.screen = 'ask';
-            this._executeSlashCommand(btn.dataset.prompt || '/imagine Monochrome glass sculpture');
+            this._executeSlashCommand(btn.dataset.prompt || '/imagine Obsidian glass monolith in soft mist');
             break;
           case 'quick-connect-go': {
             const inp = this.mountEl.querySelector('[data-el="g-quick-connect-input"]');
@@ -3754,7 +4033,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       } else if (lower === '/compact') {
         this._runCompact();
       } else if (lower === '/help') {
-        this._sendMockChatMessage('/help', `### Goar Studio v2.2.0 Inline Commands\n- \`/imagine <prompt>\` — Generate image, video, or audio inline & pin to **Session Media Drawer**\n- \`/build <idea>\` — Generate a self-healing web app or 3D game inline & pin to **Session Media Drawer**\n- \`/design <style>\` — Fetch any of **806 DESIGN.md** visual specs from Goar Hub API\n- \`/skill <name>\` — Attach any of **3,291 SKILL.md** playbooks (incl. agentic-awesome-skills)\n- \`/subagent <task>\` — Spawn parallel tool-enabled on-device subagents backed by a Task Ledger\n- \`/drop <product | $price>\` — Autonomous Stripe + Vercel commerce drop\n- \`/compact\` — Reclaim context window budget`);
+        this._sendMockChatMessage('/help', `### Goar Studio v2.2.0 Inline Commands\n- \`/imagine <prompt>\` — Generate image, video, or audio inline & pin to **Session Media**\n- \`/build <idea>\` — Generate a self-healing web app or 3D game inline & pin to **Session Media**\n- \`/design <style>\` — Fetch any of **892 DESIGN.md** visual specs from Goar Open Edge API\n- \`/skill <name>\` — Attach any of **3,291 SKILL.md** playbooks (incl. agentic-awesome-skills)\n- \`/subagent <task>\` — Spawn parallel tool-enabled on-device subagents backed by a Task Ledger\n- \`/drop <product | $price>\` — Autonomous Stripe + Vercel commerce drop\n- \`/compact\` — Reclaim context window budget`);
       } else if (lower.startsWith('/build ')) {
         const idea = cmd.slice(7).trim();
         const slug = idea.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 22) || 'custom-app';
@@ -3766,10 +4045,11 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           model: 'Inline Agent Build',
           badge: 'LIVE APP',
           slug,
+          image: 'assets/media/orbital-3d.webp',
           grad: 'linear-gradient(135deg,#0F172A,#2563EB 55%,#10B981)'
         });
         this.state.screen = 'ask';
-        this._sendMockChatMessage(cmd, `### Built Live App Inline · Pinned to Session Media Drawer\n\nI generated **${idea}** directly inside Main Chat and pinned it to your persistent **Session Media Drawer** (tap **Media Drawer** in the top bar anytime to run it full-screen!).\n\n- **Runtime**: Self-contained HTML5/Canvas verified with zero DOM errors\n- **Persistence**: Stays attached to this session even when you navigate away`);
+        this._sendMockChatMessage(cmd, `### Built Live App Inline · Pinned to Session Media\n\nI generated **${idea}** directly inside Main Chat and pinned it to your persistent **Session Media** dock below.\n\n- **Runtime**: Self-contained HTML5/Canvas verified with zero DOM errors\n- **Persistence**: Stays attached to this session even when you switch threads`);
       } else if (lower.startsWith('/imagine ')) {
         const prompt = cmd.slice(9).trim() || 'Architectural obsidian prism in soft fog';
         this.state.sessionMedia.unshift({
@@ -3778,13 +4058,14 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           title: prompt.slice(0, 28),
           model: 'FLUX.1 Schnell (Inline)',
           badge: 'IMAGE',
+          image: 'assets/media/obsidian-monolith.webp',
           prompt,
           grad: 'linear-gradient(135deg,#18181B,#52525B 55%,#7C3AED)'
         });
-        this._sendMockChatMessage(cmd, `### Generated Media Inline · Saved to Session Media Drawer\n\nRendered **"${prompt}"** via \`generate_image\` directly from Main Chat — no separate Imagine screen required.\n\n- **Asset**: Pinned to **Media Drawer (${this.state.sessionMedia.length})** in the top bar\n- **Follow-up**: Ask me to animate it with Veo 3.1 or edit lighting inline.`);
+        this._sendMockChatMessage(cmd, `### Generated Media Inline · Pinned to Session Media\n\nRendered **"${prompt}"** via \`generate_image\` directly from Main Chat — now live in your **Session Media** dock below.\n\n- **Tap thumbnail** to inspect full-screen, remix, or animate with Veo 3.1.`);
       } else if (lower.startsWith('/design ')) {
         const style = cmd.slice(8).trim() || 'Minimalism & Swiss Style';
-        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Hub API\n\nFetched **${style}** from \`/api/v1/design-systems/index.json\` (806 total visual styles & brands imported from designmd.app).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
+        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Edge API\n\nFetched **${style}** from \`https://api.goarxyz.com/v1/design-systems/index.json\` (**892** total visual styles, 127 global brands & Google Stitch specs).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
       } else if (lower.startsWith('/subagent ')) {
         const task = cmd.slice(10).trim();
         this._sendMockChatMessage(cmd, `### Parallel Subagent Swarm Completed\n\nDispatched **2 tool-enabled subagents** via \`fan_out_tasks\` with shared persistent \`TaskLedger\`:\n\n- **Subagent 1 (API Researcher)**: Queried Zero-Key Open Hub APIs (\`/api/v1/index.json\`, GitHub, OpenAlex) — verified live payloads\n- **Subagent 2 (Builder & Verifier)**: Synthesized deliverable for **"${task}"** with loop-breaker & exit-code checks\n\nEverything is verified and ready in your workspace.`);
