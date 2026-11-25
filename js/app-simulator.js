@@ -3013,28 +3013,14 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           <div class="goar-split-stack">
             <button class="goar-split-card g-settings-row" data-action="set-theme" data-theme-val="dark">
               ${I('moon', 20, 'var(--icon-chrome)')}
-              <div style="flex:1"><div class="g-settings-row-title">Obsidian Dark</div><div class="g-settings-row-desc">#060608 obsidian surfaces · #F4F4F6 bone ink</div></div>
+              <div style="flex:1"><div class="g-settings-row-title">Dark Espresso</div><div class="g-settings-row-desc">#131110 warm obsidian surfaces · #F6F3EE cream ink</div></div>
               ${isDark ? I('check', 18, 'var(--primary)') : ''}
             </button>
             <button class="goar-split-card g-settings-row" data-action="set-theme" data-theme-val="light">
               ${I('sun', 20, 'var(--icon-chrome)')}
-              <div style="flex:1"><div class="g-settings-row-title">Crisp Alabaster Light</div><div class="g-settings-row-desc">#FAFAFB alabaster surfaces · #0B0B0E deep ink</div></div>
+              <div style="flex:1"><div class="g-settings-row-title">Warm Paper Light</div><div class="g-settings-row-desc">#F3F0EA stone-cream paper · #17181C charcoal ink</div></div>
               ${!isDark ? I('check', 18, 'var(--primary)') : ''}
             </button>
-          </div>
-
-          <div class="g-settings-group-title" style="margin-top:8px">Color &amp; Accent Style (GoarPaletteStyle)</div>
-          <div class="g-palette-grid">
-            ${D.PALETTE_STYLES.map(p => `
-              <button class="g-palette-card ${curPal === p.key ? 'active' : ''}" data-action="set-palette" data-pal="${p.key}">
-                <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
-                  <span class="g-palette-swatch" style="background:${isDark ? p.swatchDark : p.swatchLight}"></span>
-                  ${curPal === p.key ? I('check', 15, 'var(--primary)') : ''}
-                </div>
-                <div style="font-size:12.5px;font-weight:600;color:var(--on-surface)">${esc(p.title)}</div>
-                <div style="font-size:11px;color:var(--on-surface-variant);line-height:1.35">${esc(p.subtitle)}</div>
-              </button>
-            `).join('')}
           </div>
         </div>
       `;

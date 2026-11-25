@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interactive Device Simulator (v2.2) — Goar Studio</title>
-  <meta name="description" content="Hands-on 1:1 browser simulator for Goar Studio v2.2.0 on Android: explore all 18 screens, persistent Session Media Drawer, unified inline slash commands, 1-Box Quick Connect API &amp; MCP Hub, offline Alpine 3.21 terminal, Private Studio Browser, and 4 live palettes." />
+  <meta name="description" content="Hands-on interactive browser simulator for Goar Studio on Android. Tap, swipe, type commands, open the drawer, and explore the app directly inside the device." />
   <link rel="canonical" href="https://goarxyz.com/simulator" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Goar Studio" />
-  <meta property="og:title" content="Interactive Device Simulator (v2.2) — Goar Studio" />
-  <meta property="og:description" content="Hands-on 1:1 browser simulator for Goar Studio v2.2.0 on Android: explore all 18 screens, persistent Session Media Drawer, unified inline slash commands, 1-Box Quick Connect API &amp; MCP Hub, offline Alpine 3.21 terminal, Private Studio Browser, and 4 live palettes." />
+  <meta property="og:title" content="Interactive Device Simulator — Goar Studio" />
+  <meta property="og:description" content="Hands-on interactive browser simulator for Goar Studio on Android. Tap, swipe, type commands, open the drawer, and explore the app directly inside the device." />
   <meta property="og:url" content="https://goarxyz.com/simulator" />
   <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Interactive Device Simulator (v2.2) — Goar Studio" />
-  <meta name="twitter:description" content="Hands-on 1:1 browser simulator for Goar Studio v2.2.0 on Android: explore all 18 screens, persistent Session Media Drawer, unified inline slash commands, 1-Box Quick Connect API &amp; MCP Hub, offline Alpine 3.21 terminal, Private Studio Browser, and 4 live palettes." />
+  <meta name="twitter:title" content="Interactive Device Simulator — Goar Studio" />
+  <meta name="twitter:description" content="Hands-on interactive browser simulator for Goar Studio on Android. Tap, swipe, type commands, open the drawer, and explore the app directly inside the device." />
   <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
@@ -67,62 +67,10 @@
     </div>
   </header>
 
-  <main>
-    <section class="site-container">
-      <div class="cm-sim-layout">
-        <aside class="cm-sim-controls">
-          <div>
-            <div class="cm-eyebrow" style="margin-bottom:14px">
-              <span class="cm-live-dot"></span>
-              <span>Interactive Device Lab · Goar Studio v2.2.0 (18 Screens)</span>
-            </div>
-            <h1 class="cm-h1 cm-h1-sub" style="font-size:clamp(30px,3.6vw,44px);margin-bottom:12px">
-              Test every Android screen live in your browser.
-            </h1>
-            <p class="cm-sub" style="max-width:600px">
-              Interact directly with the phone or jump to any of the 18 v2.2.0 screens below — including the persistent <strong>Session Media Drawer</strong>, inline <code>/imagine</code> &amp; <code>/build</code> commands, <strong>1-Box Quick Connect</strong>, and offline <strong>Alpine 3.21</strong>.
-            </p>
-          </div>
-
-          <div class="cm-panel" style="display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-              <span class="cm-kicker" style="margin:0">Screen Navigator &amp; Live Palette</span>
-              <div class="palette-pills" role="group" aria-label="GoarPaletteStyle switcher">
-                <button class="palette-pill-btn active" type="button" data-site-palette="MONOCHROME"><span class="palette-pill-dot" style="background:var(--on-bg)"></span>Mono</button>
-                <button class="palette-pill-btn" type="button" data-site-palette="CHAMPAGNE"><span class="palette-pill-dot" style="background:#E59A69"></span>Terracotta</button>
-                <button class="palette-pill-btn" type="button" data-site-palette="COBALT"><span class="palette-pill-dot" style="background:#3B82F6"></span>Cobalt</button>
-                <button class="palette-pill-btn" type="button" data-site-palette="TINTED"><span class="palette-pill-dot" style="background:#10B981"></span>Tinted</button>
-              </div>
-            </div>
-            <div id="tour-chips" class="tour-chips" style="margin-bottom:2px"></div>
-            <div id="tour-caption" class="tour-caption-box" style="margin-bottom:0"></div>
-          </div>
-
-          <div class="sandbox-tips">
-            <div class="sandbox-tip">
-              <strong>Top Bar &amp; System Prompt (⋮)</strong>
-              Tap the top-right <strong>⋮</strong> menu to edit the active <strong>System Prompt</strong> anytime, or tap the <strong>Media badge</strong> to open all session artifacts.
-            </div>
-            <div class="sandbox-tip">
-              <strong>Live Session Media &amp; Veo 3.1</strong>
-              Open <strong>Media Drawer</strong> to inspect bespoke studio renders, watch the animated <strong>Veo 3.1 1080p</strong> player, play Eleven v3 audio, or launch apps.
-            </div>
-            <div class="sandbox-tip">
-              <strong>1-Box Quick Connect &amp; MCP</strong>
-              Open <strong>Quick Connect &amp; MCP</strong> to paste any MCP URL or <code>openapi.json</code> and toggle OAuth 2.1 PKCE servers.
-            </div>
-            <div class="sandbox-tip">
-              <strong>Drawer Modules &amp; Alpine 3.21</strong>
-              Slide open the left drawer for <strong>Studio Browser</strong>, <strong>File Browser</strong>, <strong>Calendar</strong>, <strong>Tasks</strong>, <strong>Network Tools</strong> &amp; <strong>Alpine 3.21</strong>.
-            </div>
-          </div>
-        </aside>
-
-        <div class="cm-app-phone-sticky">
-          <div class="goar-device-bezel">
-            <div id="goar-sim-mount" style="width:100%;height:100%"></div>
-          </div>
-        </div>
+  <main class="goar-sim-fullscreen">
+    <section class="site-container" style="min-height:calc(100vh - 96px);display:flex;align-items:center;justify-content:center;padding-top:24px;padding-bottom:48px">
+      <div class="goar-device-bezel" style="margin:0 auto">
+        <div id="goar-sim-mount" style="width:100%;height:100%"></div>
       </div>
     </section>
   </main>
@@ -197,7 +145,7 @@
 
   <script src="js/goar-icons.js?v=5.1.0"></script>
   <script src="js/mock-data.js?v=5.1.0"></script>
-  <script src="js/app-simulator.js?v=5.1.0"></script>
+  <script src="js/app-simulator.js?v=5.3.0"></script>
   <script src="js/site.js?v=5.1.0"></script>
   <script src="js/shell.js?v=5.1.0"></script>
   <script src="js/motion.js?v=5.1.0"></script>
