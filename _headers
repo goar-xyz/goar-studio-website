@@ -1,0 +1,18 @@
+# Cloudflare Pages Headers — Goar Studio Open Hub & Static REST API
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/api/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=600
+
+/api/v1/design-systems/covers/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800, immutable
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=600

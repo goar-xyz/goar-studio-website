@@ -580,6 +580,100 @@
     });
   }
 
+  /* ── Anatomy Spec Button + AI Agent Setup Switcher (designmd.app parity) ── */
+  document.getElementById("design-open-spec-doc")?.addEventListener("click", () => {
+    openDocModal("what-is-design-md");
+  });
+
+  const AGENT_GUIDES = [
+    {
+      id: "goar",
+      name: "Goar Studio",
+      sub: "Built-in /design command & zero-key Open Hub REST API",
+      docSlug: "what-is-design-md",
+      snippet: `# Inside Goar Studio Android (Main Chat)\n/design minimalism-swiss-style Build an analytics dashboard with dark/light toggle\n\n# Or connect the entire 806-spec API via Settings -> API Hub -> Quick Connect:\nhttps://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json`
+    },
+    {
+      id: "claude",
+      name: "Claude Code",
+      sub: "Place DESIGN.md in repo root and reference in CLAUDE.md",
+      docSlug: "guides-claude-code",
+      snippet: `# Fetch any DESIGN.md straight into your project root\ncurl -sL https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# Add to CLAUDE.md:\nRead DESIGN.md before creating or modifying any UI component, CSS token, or layout.`
+    },
+    {
+      id: "cursor",
+      name: "Cursor",
+      sub: "Add .cursor/rules/design.mdc referencing DESIGN.md",
+      docSlug: "guides-cursor",
+      snippet: `# 1. Save DESIGN.md at project root\ncurl -sL https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n\n# 2. Create .cursor/rules/design.mdc (alwaysApply: true)\nAlways inspect @DESIGN.md and follow its exact hex colors, typography, radii, and Do's/Don'ts.`
+    },
+    {
+      id: "windsurf",
+      name: "Windsurf",
+      sub: "Wire DESIGN.md into .windsurfrules",
+      docSlug: "guides-windsurf",
+      snippet: `# .windsurfrules\nBefore writing any frontend HTML, CSS, React, or Compose code, read DESIGN.md at the workspace root and match all tokens strictly.`
+    },
+    {
+      id: "codex",
+      name: "OpenAI Codex",
+      sub: "Reference DESIGN.md from AGENTS.md",
+      docSlug: "guides-codex",
+      snippet: `# AGENTS.md\n## Visual System\nRead DESIGN.md before generating UI. Enforce exact hex palette, font families, spacing scale, and component geometry.`
+    },
+    {
+      id: "cline",
+      name: "Cline / Aider",
+      sub: "Pass --read DESIGN.md or .clinerules",
+      docSlug: "guides-cline",
+      snippet: `# Aider CLI\naider --read DESIGN.md src/App.tsx\n\n# Cline (.clinerules)\nUse DESIGN.md as the single source of truth for all colors, typography, elevation, and spacing.`
+    },
+    {
+      id: "kiro",
+      name: "Kiro & Stitch",
+      sub: "Attach DESIGN.md as steering spec",
+      docSlug: "guides-kiro",
+      snippet: `# .kiro/steering/design.md (or Google Stitch prompt)\nFollow the attached DESIGN.md file for every surface color, contrast ratio, typographic scale, and interactive state.`
+    }
+  ];
+
+  const agentTabsEl = document.getElementById("design-agent-tabs");
+  const agentTitleEl = document.getElementById("design-agent-title");
+  const agentSubEl = document.getElementById("design-agent-sub");
+  const agentCodeEl = document.getElementById("design-agent-code");
+  const agentCopyBtn = document.getElementById("design-agent-copy");
+  const agentGuideBtn = document.getElementById("design-agent-guide-btn");
+  let activeAgent = AGENT_GUIDES[0];
+
+  function renderAgentSetup() {
+    if (!agentTabsEl) return;
+    agentTabsEl.innerHTML = AGENT_GUIDES.map((a) => `
+      <button type="button" class="skills-cat-btn ${a.id === activeAgent.id ? "active" : ""}" data-agent-id="${esc(a.id)}">${esc(a.name)}</button>
+    `).join("");
+    if (agentTitleEl) agentTitleEl.textContent = activeAgent.name;
+    if (agentSubEl) agentSubEl.textContent = activeAgent.sub;
+    if (agentCodeEl) agentCodeEl.textContent = activeAgent.snippet;
+  }
+
+  if (agentTabsEl) {
+    agentTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-agent-id]");
+      if (!btn) return;
+      activeAgent = AGENT_GUIDES.find((a) => a.id === btn.dataset.agentId) || AGENT_GUIDES[0];
+      renderAgentSetup();
+    });
+    agentCopyBtn?.addEventListener("click", () => {
+      navigator.clipboard && navigator.clipboard.writeText(activeAgent.snippet).catch(() => {});
+      agentCopyBtn.textContent = "Copied!";
+      setTimeout(() => { agentCopyBtn.textContent = "Copy Snippet"; }, 1200);
+    });
+    agentGuideBtn?.addEventListener("click", () => {
+      const exists = docs.some((d) => d.slug === activeAgent.docSlug);
+      openDocModal(exists ? activeAgent.docSlug : "what-is-design-md");
+    });
+    renderAgentSetup();
+  }
+
   renderCollectionTabs();
   renderGrid();
 })();

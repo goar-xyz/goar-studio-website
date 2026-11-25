@@ -123,6 +123,98 @@
       </div>
     </section>
 
+    <!-- ══ ANATOMY OF A DESIGN.MD (From designmd.app — Styled in Goar Monochrome) ══ -->
+    <section class="site-section" style="border-top:1px solid var(--outline-variant);padding:68px 0">
+      <div class="site-container">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:28px;align-items:start">
+          <div>
+            <div class="section-kicker">Open DESIGN.md Standard · Official 8-Section Spec</div>
+            <h2 class="section-title" style="font-size:clamp(26px,3.2vw,38px);margin-bottom:14px">Anatomy of a DESIGN.md</h2>
+            <p class="section-subtitle" style="margin-bottom:20px">
+              Eight canonical sections combining structured YAML tokens with human-readable design rationale. Any AI coding agent reads one file before generating a single component — eliminating generic templates.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">1. Overview</strong><div class="skills-kpi-lbl">Visual theme &amp; brand voice</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">2. Colors</strong><div class="skills-kpi-lbl">Semantic hex roles &amp; contrast</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">3. Typography</strong><div class="skills-kpi-lbl">Display, body &amp; mono scale</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">4. Layout</strong><div class="skills-kpi-lbl">Grid, spacing &amp; rhythm</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">5. Elevation</strong><div class="skills-kpi-lbl">Depth, shadows &amp; borders</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">6. Shapes</strong><div class="skills-kpi-lbl">Corner radii &amp; geometry</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">7. Components</strong><div class="skills-kpi-lbl">Buttons, inputs, cards, nav</div></div>
+              <div class="skills-kpi-card" style="padding:13px 15px"><strong style="font-size:13px;color:var(--on-bg)">8. Do's &amp; Don'ts</strong><div class="skills-kpi-lbl">Guardrails against drift</div></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn-primary" id="design-open-spec-doc" style="height:40px;padding:0 18px;font-size:13px">Read Full DESIGN.md Spec →</button>
+              <a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="height:40px;padding:0 16px;font-size:13px">google-labs-code/design.md ↗</a>
+            </div>
+          </div>
+
+          <div class="open-api-banner" style="margin-top:0">
+            <div class="open-api-banner-head" style="padding:14px 18px">
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--on-bg)">DESIGN.md · Canonical Structure</span>
+              <span class="api-zerokey-tag">YAML + Markdown</span>
+            </div>
+            <pre class="open-api-code" style="border:none;border-radius:0;max-height:430px;padding:18px;background:var(--bg)">---
+name: Architectural Monochrome
+colors:
+  primary: "#F4F4F6"
+  surface: "#060608"
+  on-surface: "#F4F4F6"
+  outline: "#24242B"
+typography:
+  headline: { fontFamily: Outfit, fontSize: 2.25rem, fontWeight: 700 }
+  body:     { fontFamily: Outfit, fontSize: 1rem, fontWeight: 400 }
+  mono:     { fontFamily: JetBrains Mono, fontSize: 0.85rem }
+rounded: { sm: 8px, md: 16px, lg: 22px, full: 999px }
+spacing: { sm: 8px, md: 16px, lg: 32px }
+---
+
+## Overview
+Architectural monochrome frosted-glass surface hierarchy with crisp hairlines.
+
+## Colors
+- **Surface** (`#060608`): Obsidian dark canvas
+- **Elevated** (`#111115`): Frosted containers &amp; inspector cards
+- **Ink** (`#F4F4F6`): High-contrast primary copy
+
+## Components
+- Buttons: Pill radius (`999px`), monochrome primary fill
+- Cards: `1px` neutral hairline border, zero decorative blobs
+
+## Do's and Don'ts
+- Do use semantic CSS tokens for dark/light parity
+- Don't mix conflicting corner radii or generic stock gradients</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONFIGURE DESIGN.MD WITH YOUR AI CODING AGENT ══ -->
+    <section class="site-section" style="border-top:1px solid var(--outline-variant);padding:64px 0 80px">
+      <div class="site-container">
+        <div class="section-kicker">Setup Guides · Works Across Every Agent</div>
+        <h2 class="section-title" style="font-size:clamp(26px,3.2vw,38px);margin-bottom:10px">Configure DESIGN.md with your AI coding agent</h2>
+        <p class="section-subtitle" style="margin-bottom:22px;max-width:740px">
+          Pick your coding agent for instant setup instructions or pull any of the 806 specs straight from Goar Studio's zero-key REST API.
+        </p>
+
+        <div id="design-agent-tabs" class="skills-cat-bar" style="margin-bottom:16px" role="tablist"></div>
+        <div class="open-api-banner" style="margin-top:0">
+          <div class="open-api-banner-head" style="padding:14px 18px">
+            <div>
+              <strong id="design-agent-title" style="font-size:15px;color:var(--on-bg)">Goar Studio</strong>
+              <span id="design-agent-sub" style="margin-left:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant)">Inline /design command &amp; OpenAPI 3.1.0</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="skill-mini-btn" id="design-agent-copy">Copy Snippet</button>
+              <button type="button" class="skill-mini-btn primary" id="design-agent-guide-btn">Open Full Guide</button>
+            </div>
+          </div>
+          <pre id="design-agent-code" class="open-api-code" style="border:none;border-radius:0;max-height:240px;padding:18px;background:var(--bg)"></pre>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ══ DUAL-TAB DESIGN.MD VISUAL INSPECTOR & RAW MARKDOWN MODAL ══ -->
