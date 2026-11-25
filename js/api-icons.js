@@ -13,23 +13,33 @@
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-  // Direct ID -> GOAR_ICON_MAP key overrides (APIs & MCPs)
+  // Crisp transparent-background monochrome brand SVGs (replacing solid-backdrop ic_brand_* drawables)
+  const CLEAN_BRAND_SVGS = {
+    vercel: '<path d="M12 4.2L21.2 20H2.8L12 4.2Z" fill="currentColor"/>',
+    supabase: '<path d="M13.5 3.2L4.8 14.1h6.8l-1.1 6.7 8.7-10.9h-6.8l1.1-6.7Z" fill="currentColor"/>',
+    figma: '<path d="M9 3.5h3v5.6H9a2.8 2.8 0 0 1 0-5.6Zm3 0h3a2.8 2.8 0 0 1 0 5.6h-3V3.5Zm0 5.6h3a2.8 2.8 0 1 1-3 2.8V9.1Zm-3 0h3v5.6H9a2.8 2.8 0 0 1 0-5.6Zm0 5.6h3v2.8a2.8 2.8 0 1 1-3-2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    discord: '<path d="M18.9 6.2a15 15 0 0 0-3.7-1.2l-.4.9a13.8 13.8 0 0 0-5.6 0l-.4-.9A15 15 0 0 0 5.1 6.2C2.8 9.6 2.1 13 2.4 16.3a15.2 15.2 0 0 0 4.6 2.3l1-1.6a9.8 9.8 0 0 1-1.6-.8l.4-.3a10.8 10.8 0 0 0 10.4 0l.4.3a9.8 9.8 0 0 1-1.6.8l1 1.6a15.2 15.2 0 0 0 4.6-2.3c.4-3.8-.6-7.2-2.7-10.1ZM9.2 14.2a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8Zm5.6 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8Z" fill="currentColor"/>',
+    hubspot: '<circle cx="15" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="15" cy="5" r="1.6" fill="currentColor"/><circle cx="6.2" cy="8" r="1.7" fill="currentColor"/><circle cx="7.4" cy="17.8" r="1.5" fill="currentColor"/><path d="M15 6.6V8.6M7.6 8.8l4.4 2.1M8.6 16.8l3.7-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    postman: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.4 7.6l-6.6 3.2 2.2 2.2 4.4-5.4ZM8.6 14.8l2.6-2.6 1.8 1.8-2.6 2.6a1.4 1.4 0 1 1-1.8-1.8Z" fill="currentColor"/>'
+  };
+
+  // Direct ID -> GOAR_ICON_MAP or CLEAN_BRAND_SVGS key overrides (APIs & MCPs)
   const EXACT_ID_ICONS = {
     // Official MCP servers
     "notion-official-mcp": "ic_mcp_notion",
     "linear-official-mcp": "ic_mcp_linear",
     "sentry-official-mcp": "ic_mcp_sentry",
-    "vercel-deployment-mcp": "ic_brand_vercel",
-    "supabase-official-mcp": "ic_brand_supabase",
-    "cloudflare-workers-bindings-mcp": "ic_brand_cloudflare",
-    "cloudflare-observability-dns-mcp": "ic_brand_cloudflare",
+    "vercel-deployment-mcp": "clean:vercel",
+    "supabase-official-mcp": "clean:supabase",
+    "cloudflare-workers-bindings-mcp": "ic_mcp_cloudflare",
+    "cloudflare-observability-dns-mcp": "ic_mcp_cloudflare",
     "stripe-official-mcp": "provider_stripe",
-    "figma-dev-mode-official-mcp": "ic_brand_figma",
-    "hubspot-crm-marketing-mcp": "ic_brand_hubspot",
+    "figma-dev-mode-official-mcp": "clean:figma",
+    "hubspot-crm-marketing-mcp": "clean:hubspot",
     "paypal-official-mcp": "provider_paypal",
     "github-copilot-remote-mcp": "ic_mcp_github",
     "shopify-dev-storefront-mcp": "ic_mcp_shopify",
-    "postman-official-mcp": "ic_brand_postman",
+    "postman-official-mcp": "clean:postman",
     "hugging-face-official-mcp": "provider_huggingface",
     "slack-official-mcp": "ic_mcp_slack",
     "local-proot-mcp-gateway-x-socials-custom": "ic_alpine_linux",
@@ -41,21 +51,21 @@
     "github": "ic_mcp_github",
     "docker_hub": "ic_mcp_docker",
     "huggingface_hub": "provider_huggingface",
-    "cloudflare": "ic_brand_cloudflare",
-    "cloudflare_doh": "ic_brand_cloudflare",
-    "vercel": "ic_brand_vercel",
-    "supabase": "ic_brand_supabase",
+    "cloudflare": "ic_mcp_cloudflare",
+    "cloudflare_doh": "ic_mcp_cloudflare",
+    "vercel": "clean:vercel",
+    "supabase": "clean:supabase",
     "stripe": "provider_stripe",
     "paypal": "provider_paypal",
-    "figma": "ic_brand_figma",
+    "figma": "clean:figma",
     "linear": "ic_mcp_linear",
     "notion": "ic_mcp_notion",
     "slack": "ic_mcp_slack",
-    "discord": "ic_brand_discord",
+    "discord": "clean:discord",
     "telegram": "provider_telegram",
-    "hubspot": "ic_brand_hubspot",
+    "hubspot": "clean:hubspot",
     "sentry": "ic_mcp_sentry",
-    "postman": "ic_brand_postman",
+    "postman": "clean:postman",
     "shopify": "ic_mcp_shopify",
     "airtable": "ic_mcp_airtable",
     "instagram": "ic_mcp_instagram",
@@ -99,23 +109,23 @@
     ["openai.com", "provider_openai"],
     ["ai.google.dev", "provider_gemini"],
     ["generativelanguage.googleapis.com", "provider_gemini"],
-    ["cloudflare.com", "ic_brand_cloudflare"],
-    ["cloudflare-dns.com", "ic_brand_cloudflare"],
-    ["vercel.com", "ic_brand_vercel"],
-    ["supabase.com", "ic_brand_supabase"],
+    ["cloudflare.com", "ic_mcp_cloudflare"],
+    ["cloudflare-dns.com", "ic_mcp_cloudflare"],
+    ["vercel.com", "clean:vercel"],
+    ["supabase.com", "clean:supabase"],
     ["stripe.com", "provider_stripe"],
     ["paypal.com", "provider_paypal"],
-    ["figma.com", "ic_brand_figma"],
+    ["figma.com", "clean:figma"],
     ["linear.app", "ic_mcp_linear"],
     ["notion.so", "ic_mcp_notion"],
     ["notion.com", "ic_mcp_notion"],
     ["slack.com", "ic_mcp_slack"],
-    ["discord.com", "ic_brand_discord"],
+    ["discord.com", "clean:discord"],
     ["telegram.org", "provider_telegram"],
-    ["hubspot.com", "ic_brand_hubspot"],
+    ["hubspot.com", "clean:hubspot"],
     ["sentry.io", "ic_mcp_sentry"],
     ["sentry.dev", "ic_mcp_sentry"],
-    ["postman.com", "ic_brand_postman"],
+    ["postman.com", "clean:postman"],
     ["docker.com", "ic_mcp_docker"],
     ["shopify.com", "ic_mcp_shopify"],
     ["airtable.com", "ic_mcp_airtable"],
@@ -258,8 +268,14 @@
 
     const host = resolveApiHost(item);
 
-    // 2. Native Goar Android crisp vector brand mark (76 built-in SVGs using currentColor)
+    // 2. Clean monochrome brand SVG or native Goar Android vector mark (currentColor)
     const nativeKey = resolveNativeBrandIconKey(item, host);
+    if (nativeKey && nativeKey.startsWith("clean:")) {
+      const ck = nativeKey.slice(6);
+      if (CLEAN_BRAND_SVGS[ck]) {
+        return `<span class="api-icon-tile is-svg" title="${esc(name)}"><svg width="${iconSz}" height="${iconSz}" viewBox="0 0 24 24" aria-hidden="true">${CLEAN_BRAND_SVGS[ck]}</svg></span>`;
+      }
+    }
     if (nativeKey && window.GOAR_ICON_MAP && window.GOAR_ICON_MAP[nativeKey] && window.goarIcon) {
       return `<span class="api-icon-tile is-svg" title="${esc(name)}">${window.goarIcon(nativeKey, iconSz)}</span>`;
     }

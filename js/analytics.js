@@ -44,19 +44,17 @@
       gtag("event", eventName, details || {});
     }
 
-    // 2. Dispatch non-blocking beacon to first-party Cloudflare Edge Collector
+    // 2. Dispatch non-blocking keepalive CORS beacon (credentials: omit avoids ACAO '*' errors)
     try {
       const body = JSON.stringify(payload);
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(`${METRICS_ORIGIN}/collect`, new Blob([body], { type: "application/json" }));
-      } else {
-        fetch(`${METRICS_ORIGIN}/collect`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body,
-          keepalive: true
-        }).catch(() => {});
-      }
+      fetch(`${METRICS_ORIGIN}/collect`, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body,
+        keepalive: true
+      }).catch(() => {});
     } catch (_) {}
   }
 
