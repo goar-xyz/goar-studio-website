@@ -257,7 +257,8 @@ html, body {
   font-weight: 700 !important;
   box-shadow: 0 2px 10px -4px rgba(249, 115, 22, 0.22);
 }
-.cm-live-dot {
+.cm-live-dot,
+.ds-eyebrow-dot {
   background: var(--ms-accent) !important;
   box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22) !important;
 }
@@ -560,7 +561,8 @@ html, body {
   border: 1px solid var(--ms-green-border) !important;
   color: var(--ms-green-ink) !important;
 }
-.cm-status-pill .cm-live-dot {
+.cm-status-pill .cm-live-dot,
+.ds-eyebrow-dot {
   background: var(--accent-emerald) !important;
   box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22) !important;
 }
