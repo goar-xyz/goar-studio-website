@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursor Warm Gothic — Live DESIGN.md Specimen · Goar Studio</title>
+  <meta name="description" content="Cursor-inspired warm landing page. Ideal for editores de código ai, ferramentas developer, ides inteligentes, plataformas de coding. AI-ready template." />
+  <link rel="icon" type="image/png" href="../../../../assets/favicon-64.png?v=4.1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <style>
+    :root {
+  --bg: #F2F1ED;
+  --surface: #F4F4F6;
+  --fg: #26251E;
+  --accent: #CF2D56;
+  --accent-fg: #FFFFFF;
+  --palette-1: #F2F1ED;
+  --palette-2: #26251E;
+  --palette-3: #F54E00;
+  --palette-4: #EBEAE5;
+  --palette-5: #C08532;
+  --palette-6: #CF2D56;
+  --palette-7: #E6E5E0;
+  --palette-8: #000000;
+      --border: rgba(20,20,24,0.12);
+      --muted: rgba(20,20,24,0.64);
+      --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 24px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; }
+    .brand img { width: 24px; height: 24px; object-fit: contain; }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 38px 24px 72px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 32px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.038em; font-weight: 800; }
+    .lead { margin: 0 0 22px; font-size: 16px; color: var(--muted); max-width: 56ch; }
+    .kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+    .kw { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; color: var(--muted); }
+    .cover-frame {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 24px 60px -24px rgba(0,0,0,0.35);
+    }
+    .cover-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+    .section { margin-top: 44px; }
+    .section-title { font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px; }
+    .swatch {
+      display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      cursor: pointer; font-family: var(--font-mono); font-size: 12px; text-align: left;
+    }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--border); flex-shrink: 0; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 780px) { .demo-grid { grid-template-columns: 1fr; } }
+    .card {
+      padding: 20px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .input {
+      width: 100%; height: 40px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      font-family: var(--font-body); font-size: 13.5px;
+    }
+    pre.md-box {
+      margin: 0; padding: 20px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
+      overflow-x: auto; white-space: pre-wrap; max-height: 560px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../../design.html">
+      <img src="../../../../assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" />
+      <span>← All 759 DESIGN.md Systems</span>
+    </a>
+    <div class="actions">
+      <button type="button" class="btn" id="copy-md-btn">Copy DESIGN.md</button>
+      <a class="btn" href="../md/cursor-warm-gothic.md" download="cursor-warm-gothic-DESIGN.md">Download .md</a>
+      <button type="button" class="btn primary" id="dl-html-btn">Download HTML Page</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span>Editorial &amp; Tipografia · 2024-2026 Warm Code Editor</span></div>
+        <h1>Cursor Warm Gothic</h1>
+        <p class="lead">Cursor-inspired warm landing page. Ideal for editores de código ai, ferramentas developer, ides inteligentes, plataformas de coding. AI-ready template.</p>
+        <div class="kw-row"><span class="kw">cursor</span><span class="kw">warm gothic</span><span class="kw">serif body</span><span class="kw">oklab borders</span><span class="kw">three fonts</span><span class="kw">cream background</span><span class="kw">orange accent</span><span class="kw">AI timeline</span></div>
+        <div class="actions">
+          <button type="button" class="btn primary" onclick="copyText(':root {\n  --bg: #F2F1ED;\n  --surface: #F4F4F6;\n  --fg: #26251E;\n  --accent: #CF2D56;\n  --accent-fg: #FFFFFF;\n  --palette-1: #F2F1ED;\n  --palette-2: #26251E;\n  --palette-3: #F54E00;\n  --palette-4: #EBEAE5;\n  --palette-5: #C08532;\n  --palette-6: #CF2D56;\n  --palette-7: #E6E5E0;\n  --palette-8: #000000;\n}', this)">Copy CSS Tokens</button>
+          <a class="btn" href="../md/cursor-warm-gothic.md" target="_blank" rel="noopener">Raw Markdown ↗</a>
+          <a class="btn" href="../covers/cursor-warm-gothic.webp" target="_blank" rel="noopener">Full Cover Image ↗</a>
+        </div>
+      </div>
+      <div class="cover-frame">
+        <img src="../covers/cursor-warm-gothic.webp" alt="Cursor Warm Gothic visual design system cover" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Color Tokens · Click Any Swatch to Copy</h2>
+      <div class="swatch-grid"><button type="button" class="swatch" onclick="copyHex('#F2F1ED', this)" title="Copy #F2F1ED"><span class="swatch-dot" style="background:#F2F1ED"></span><code>#F2F1ED</code></button><button type="button" class="swatch" onclick="copyHex('#26251E', this)" title="Copy #26251E"><span class="swatch-dot" style="background:#26251E"></span><code>#26251E</code></button><button type="button" class="swatch" onclick="copyHex('#F54E00', this)" title="Copy #F54E00"><span class="swatch-dot" style="background:#F54E00"></span><code>#F54E00</code></button><button type="button" class="swatch" onclick="copyHex('#EBEAE5', this)" title="Copy #EBEAE5"><span class="swatch-dot" style="background:#EBEAE5"></span><code>#EBEAE5</code></button><button type="button" class="swatch" onclick="copyHex('#C08532', this)" title="Copy #C08532"><span class="swatch-dot" style="background:#C08532"></span><code>#C08532</code></button><button type="button" class="swatch" onclick="copyHex('#CF2D56', this)" title="Copy #CF2D56"><span class="swatch-dot" style="background:#CF2D56"></span><code>#CF2D56</code></button><button type="button" class="swatch" onclick="copyHex('#E6E5E0', this)" title="Copy #E6E5E0"><span class="swatch-dot" style="background:#E6E5E0"></span><code>#E6E5E0</code></button><button type="button" class="swatch" onclick="copyHex('#000000', this)" title="Copy #000000"><span class="swatch-dot" style="background:#000000"></span><code>#000000</code></button></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Live Styled Components · System UI / Sans-Serif</h2>
+      <div class="demo-grid">
+        <div class="card">
+          <h3>Primary Surface &amp; CTA</h3>
+          <p>Demonstrating contrast, spacing rhythm, border hairlines, and accent elevation for Cursor Warm Gothic.</p>
+          <div style="margin-top:auto;display:flex;gap:8px;padding-top:6px">
+            <button type="button" class="btn primary">Launch Action</button>
+            <button type="button" class="btn">Secondary</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Interactive Form Input</h3>
+          <p>Clean focus state and surface separation tuned to this palette.</p>
+          <input class="input" type="text" value="/design cursor-warm-gothic" aria-label="Goar Studio command" />
+        </div>
+        <div class="card">
+          <h3>Typography Specimen</h3>
+          <div style="font-size:24px;font-weight:800;letter-spacing:-0.03em">Aa Bb Cc 0123</div>
+          <p>System UI / Sans-Serif</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Complete DESIGN.md Specification</h2>
+      <pre class="md-box" id="md-content">Loading cursor-warm-gothic.md…</pre>
+    </section>
+  </main>
+
+  <script>
+    function copyText(txt, btn) {
+      navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    }
+    function copyHex(hex, btn) {
+      navigator.clipboard && navigator.clipboard.writeText(hex).catch(() => {});
+      const code = btn.querySelector('code');
+      const prev = code.textContent;
+      code.textContent = 'Copied!';
+      setTimeout(() => { code.textContent = prev; }, 1000);
+    }
+    let rawMd = '';
+    fetch('../md/cursor-warm-gothic.md').then(r => r.text()).then(t => {
+      rawMd = t;
+      document.getElementById('md-content').textContent = t;
+    }).catch(() => {
+      document.getElementById('md-content').textContent = 'Could not load ../md/cursor-warm-gothic.md.';
+    });
+    document.getElementById('copy-md-btn').addEventListener('click', function () {
+      if (rawMd) copyText(rawMd, this);
+    });
+    document.getElementById('dl-html-btn').addEventListener('click', function () {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cursor-warm-gothic-specimen.html';
+      a.click();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monochrome — Live DESIGN.md Specimen · Goar Studio</title>
+  <meta name="description" content="Monochrome — Ivory ledger paper with all-black type; Lora serif headlines, Jost body, no color at all. Lora typography. ivory and pale-cream paper with deep ink-black type only. Best for user research synthesis, white paper, longform report. AI-ready design system." />
+  <link rel="icon" type="image/png" href="../../../../assets/favicon-64.png?v=4.1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <style>
+    :root {
+  --bg: #FAFADF;
+  --surface: #F4F4F6;
+  --fg: #1A1A16;
+  --accent: #0B0B0E;
+  --accent-fg: #FFFFFF;
+  --palette-1: #FAFADF;
+  --palette-2: #F2F2D2;
+  --palette-3: #F5F0E4;
+  --palette-4: #1A1A16;
+  --palette-5: #5E5E54;
+  --palette-6: #000000;
+      --border: rgba(20,20,24,0.12);
+      --muted: rgba(20,20,24,0.64);
+      --font-body: 'Lora', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 24px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em; }
+    .brand img { width: 24px; height: 24px; object-fit: contain; }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 38px 24px 72px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 32px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.038em; font-weight: 800; }
+    .lead { margin: 0 0 22px; font-size: 16px; color: var(--muted); max-width: 56ch; }
+    .kw-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+    .kw { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; color: var(--muted); }
+    .cover-frame {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 24px 60px -24px rgba(0,0,0,0.35);
+    }
+    .cover-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
+    .section { margin-top: 44px; }
+    .section-title { font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px; }
+    .swatch {
+      display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      cursor: pointer; font-family: var(--font-mono); font-size: 12px; text-align: left;
+    }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--border); flex-shrink: 0; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 780px) { .demo-grid { grid-template-columns: 1fr; } }
+    .card {
+      padding: 20px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .input {
+      width: 100%; height: 40px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      font-family: var(--font-body); font-size: 13.5px;
+    }
+    pre.md-box {
+      margin: 0; padding: 20px; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
+      overflow-x: auto; white-space: pre-wrap; max-height: 560px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../../design.html">
+      <img src="../../../../assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" />
+      <span>← All 759 DESIGN.md Systems</span>
+    </a>
+    <div class="actions">
+      <button type="button" class="btn" id="copy-md-btn">Copy DESIGN.md</button>
+      <a class="btn" href="../md/monochrome.md" download="monochrome-DESIGN.md">Download .md</a>
+      <button type="button" class="btn primary" id="dl-html-btn">Download HTML Page</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span>Minimalismo &amp; Swiss · Timeless Classic</span></div>
+        <h1>Monochrome</h1>
+        <p class="lead">Monochrome — Ivory ledger paper with all-black type; Lora serif headlines, Jost body, no color at all. Lora typography. ivory and pale-cream paper with deep ink-black type only. Best for user research synthesis, white paper, longform report. AI-ready design system.</p>
+        <div class="kw-row"><span class="kw">All-ink</span><span class="kw">ivory paper</span><span class="kw">zero color</span><span class="kw">Lora serif</span><span class="kw">archival</span><span class="kw">literary</span><span class="kw">austere</span><span class="kw">typographic</span></div>
+        <div class="actions">
+          <button type="button" class="btn primary" onclick="copyText(':root {\n  --bg: #FAFADF;\n  --surface: #F4F4F6;\n  --fg: #1A1A16;\n  --accent: #0B0B0E;\n  --accent-fg: #FFFFFF;\n  --palette-1: #FAFADF;\n  --palette-2: #F2F2D2;\n  --palette-3: #F5F0E4;\n  --palette-4: #1A1A16;\n  --palette-5: #5E5E54;\n  --palette-6: #000000;\n}', this)">Copy CSS Tokens</button>
+          <a class="btn" href="../md/monochrome.md" target="_blank" rel="noopener">Raw Markdown ↗</a>
+          <a class="btn" href="../covers/monochrome.webp" target="_blank" rel="noopener">Full Cover Image ↗</a>
+        </div>
+      </div>
+      <div class="cover-frame">
+        <img src="../covers/monochrome.webp" alt="Monochrome visual design system cover" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Color Tokens · Click Any Swatch to Copy</h2>
+      <div class="swatch-grid"><button type="button" class="swatch" onclick="copyHex('#FAFADF', this)" title="Copy #FAFADF"><span class="swatch-dot" style="background:#FAFADF"></span><code>#FAFADF</code></button><button type="button" class="swatch" onclick="copyHex('#F2F2D2', this)" title="Copy #F2F2D2"><span class="swatch-dot" style="background:#F2F2D2"></span><code>#F2F2D2</code></button><button type="button" class="swatch" onclick="copyHex('#F5F0E4', this)" title="Copy #F5F0E4"><span class="swatch-dot" style="background:#F5F0E4"></span><code>#F5F0E4</code></button><button type="button" class="swatch" onclick="copyHex('#1A1A16', this)" title="Copy #1A1A16"><span class="swatch-dot" style="background:#1A1A16"></span><code>#1A1A16</code></button><button type="button" class="swatch" onclick="copyHex('#5E5E54', this)" title="Copy #5E5E54"><span class="swatch-dot" style="background:#5E5E54"></span><code>#5E5E54</code></button><button type="button" class="swatch" onclick="copyHex('#000000', this)" title="Copy #000000"><span class="swatch-dot" style="background:#000000"></span><code>#000000</code></button></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Live Styled Components · Lora</h2>
+      <div class="demo-grid">
+        <div class="card">
+          <h3>Primary Surface &amp; CTA</h3>
+          <p>Demonstrating contrast, spacing rhythm, border hairlines, and accent elevation for Monochrome.</p>
+          <div style="margin-top:auto;display:flex;gap:8px;padding-top:6px">
+            <button type="button" class="btn primary">Launch Action</button>
+            <button type="button" class="btn">Secondary</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Interactive Form Input</h3>
+          <p>Clean focus state and surface separation tuned to this palette.</p>
+          <input class="input" type="text" value="/design monochrome" aria-label="Goar Studio command" />
+        </div>
+        <div class="card">
+          <h3>Typography Specimen</h3>
+          <div style="font-size:24px;font-weight:800;letter-spacing:-0.03em">Aa Bb Cc 0123</div>
+          <p>Lora</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Complete DESIGN.md Specification</h2>
+      <pre class="md-box" id="md-content">Loading monochrome.md…</pre>
+    </section>
+  </main>
+
+  <script>
+    function copyText(txt, btn) {
+      navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    }
+    function copyHex(hex, btn) {
+      navigator.clipboard && navigator.clipboard.writeText(hex).catch(() => {});
+      const code = btn.querySelector('code');
+      const prev = code.textContent;
+      code.textContent = 'Copied!';
+      setTimeout(() => { code.textContent = prev; }, 1000);
+    }
+    let rawMd = '';
+    fetch('../md/monochrome.md').then(r => r.text()).then(t => {
+      rawMd = t;
+      document.getElementById('md-content').textContent = t;
+    }).catch(() => {
+      document.getElementById('md-content').textContent = 'Could not load ../md/monochrome.md.';
+    });
+    document.getElementById('copy-md-btn').addEventListener('click', function () {
+      if (rawMd) copyText(rawMd, this);
+    });
+    document.getElementById('dl-html-btn').addEventListener('click', function () {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'monochrome-specimen.html';
+      a.click();
+    });
+  </script>
+</body>
+</html>

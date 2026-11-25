@@ -1,6 +1,6 @@
 # Goar Studio — Local-First Android AI Studio & Open Edge REST API
 
-> Architectural monochrome local-first AI studio for Android (v2.2.0), flagship DESIGN.md Studio (86 real specs), Skills Hub (172 playbooks), curated APIs & MCPs (186 APIs + 31 MCP servers), and zero-key public REST API hosted on Cloudflare Edge (`goarxyz.com` · `api.goarxyz.com` · `metrics.goarxyz.com`).
+> Architectural monochrome local-first AI studio for Android (v2.2.0), flagship DESIGN.md Studio (759 visual specs (each with .md, .webp cover & live .html page)), Skills Hub (172 playbooks), curated APIs & MCPs (186 APIs + 31 MCP servers), and zero-key public REST API hosted on Cloudflare Edge (`goarxyz.com` · `api.goarxyz.com` · `metrics.goarxyz.com`).
 
 ## Live Open REST API (Cloudflare Edge · CORS * · Zero API Key Required)
 - Root Manifest: https://api.goarxyz.com/v1/index.json

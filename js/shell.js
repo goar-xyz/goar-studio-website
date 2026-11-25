@@ -57,8 +57,8 @@
         <div class="cm-mobile-sheet">
           <div class="cm-mobile-head">
             <a href="index.html" class="site-brand">
-              <img src="assets/goar-logo.svg?v=3.0.1" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
-              <img src="assets/goar-logo-dark.svg?v=3.0.1" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+              <img src="assets/ic_goar_mark.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+              <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
               <span>Goar Studio</span>
             </a>
             <button type="button" class="site-icon-circle" data-mobile-close aria-label="Close navigation menu">

@@ -24,7 +24,7 @@
     { path: "v1/health", remoteOnly: true, label: "Live Edge Health & Colo", json: true },
     { path: "v1/search?q=apple&type=all&limit=5", remoteOnly: true, label: "Real-Time Edge Search", json: true },
     { path: "v1/design-systems/index.json", localPath: "api/v1/design-systems/index.json", label: "892 DESIGN.md Index", json: true },
-    { path: "v1/design-systems/md/brand-linear-app.md", localPath: "api/v1/design-systems/md/brand-linear-app.md", label: "Sample DESIGN.md (Linear)", json: false },
+    { path: "v1/design-systems/md/aurora-ui.md", localPath: "api/v1/design-systems/md/aurora-ui.md", label: "Sample DESIGN.md (Linear)", json: false },
     { path: "v1/design-systems/docs.json", localPath: "api/v1/design-systems/docs.json", label: "37 Agent Guides Index", json: true },
     { path: "v1/skills/index.json", localPath: "api/v1/skills/index.json", label: "3,291 SKILL.md Index", json: true },
     { path: "v1/apis/index.json", localPath: "api/v1/apis/index.json", label: "186 REST APIs Directory", json: true },

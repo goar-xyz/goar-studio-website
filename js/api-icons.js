@@ -263,7 +263,7 @@
 
     // 1. Goar Studio flagship emblem
     if (id === "goar_studio_api" || id.startsWith("goar_studio")) {
-      return `<span class="api-icon-tile is-brand-goar" title="Goar Studio Open API"><img src="assets/goar-logo.svg" alt="Goar Studio" width="22" height="22" /></span>`;
+      return `<span class="api-icon-tile is-brand-goar" title="Goar Studio Open API"><img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" width="22" height="22" /></span>`;
     }
 
     const host = resolveApiHost(item);

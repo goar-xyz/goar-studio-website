@@ -7,7 +7,7 @@
   "counts": {
     "skills": 3291,
     "skillRepos": 18,
-    "designSystems": 892,
+    "designSystems": 759,
     "designStyles": 759,
     "designCovers": 759,
     "designBrands": 127,
@@ -15,7 +15,8 @@
     "apis": 186,
     "zeroKeyApis": 55,
     "mcpServers": 31,
-    "googleStitchSpecs": 6
+    "googleStitchSpecs": 6,
+    "designHtmlPages": 759
   },
   "endpoints": {
     "openapi": "https://goarxyz.com/api/v1/openapi.json",

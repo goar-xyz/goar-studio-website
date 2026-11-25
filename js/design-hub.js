@@ -56,8 +56,8 @@
   // Live Hero Stats
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
   setTxt("kpi-design-total", hub.totalSystems || items.length);
-  setTxt("kpi-design-brands", hub.brandCount || items.filter((x) => x.collection === "brands").length);
-  setTxt("kpi-design-covers", hub.stitchCount || items.filter((x) => x.collection === "google-stitch").length);
+  setTxt("kpi-design-brands", hub.coverCount || items.filter((x) => x.coverPath).length);
+  setTxt("kpi-design-covers", hub.htmlCount || items.filter((x) => x.htmlPath).length);
   setTxt("kpi-design-docs", hub.totalDocs || docs.length);
 
   const rootCopyBtn = document.getElementById("design-copy-api-root");
@@ -118,10 +118,10 @@
   }
 
   const COLLECTIONS = [
-    { id: "all", label: "All Curated", count: () => items.length, desc: "86 curated, production-grade DESIGN.md specifications — iconic global tech brands and official Google Stitch specs." },
-    { id: "brands", label: "Global Brands", count: () => items.filter((x) => x.collection === "brands").length, desc: "80 vetted production brand design systems (Apple, Stripe, Linear, Vercel, Figma, Notion, Claude, Cursor, Supabase, Airbnb & more)." },
-    { id: "google-stitch", label: "Google Stitch", count: () => items.filter((x) => x.collection === "google-stitch").length, desc: "6 official Google Labs Stitch reference DESIGN.md specifications & authoring guides." },
-    { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "Clean reference guides, comparisons, and practical playbooks for using DESIGN.md with AI coding agents." }
+    { id: "all", label: "All Visual Styles", count: () => items.length, desc: "All 759 visual DESIGN.md systems — every style includes its visual cover image, full DESIGN.md specification, and standalone live HTML specimen page." },
+    { id: "light-styles", label: "Light Styles", count: () => items.filter((x) => !(x.tokens && x.tokens.isDark)).length, desc: "Crisp light-surface visual design aesthetics with cover previews and live HTML pages." },
+    { id: "dark-styles", label: "Dark Styles", count: () => items.filter((x) => Boolean(x.tokens && x.tokens.isDark)).length, desc: "High-contrast dark-surface visual design aesthetics with cover previews and live HTML pages." },
+    { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "37 practical reference guides and playbooks for authoring and applying DESIGN.md specs." }
   ];
 
   const SECTION_LABELS = {
@@ -161,7 +161,7 @@
   function renderCard(it, compactStage) {
         const swatches = (it.colors || []).slice(0, 6);
     const fontTag = (it.fonts && it.fonts.length) ? it.fonts[0] : it.era;
-    const tagText = it.collection === "google-stitch" ? "Google Stitch" : (it.collection === "brands" ? "Brand Spec" : it.type);
+    const tagText = it.type || "Visual Style";
     const visualInner = it.coverPath
       ? `<img src="${esc(it.coverPath)}" alt="${esc(it.title)} visual preview" loading="lazy" decoding="async" />`
       : renderBrandPosterHtml(it);
@@ -171,10 +171,11 @@
         <div class="ds-card-stage" data-design-open="${esc(it.slug)}">
           ${visualInner}
           <span class="ds-stage-tag">${esc(tagText)}</span>
-          <div class="ds-hover-dock" style="justify-content:flex-end">
+          <div class="ds-hover-dock" style="justify-content:space-between">
+            <a href="${esc(it.htmlPath || `api/v1/design-systems/html/${it.slug}.html`)}" target="_blank" rel="noopener" class="ds-dock-btn" onclick="event.stopPropagation()">HTML Page ↗</a>
             <div style="display:flex;gap:6px">
-              <button type="button" class="ds-dock-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 11)} Copy MD</button>
-              <button type="button" class="ds-dock-btn primary" data-design-open="${esc(it.slug)}">Open Studio →</button>
+              <button type="button" class="ds-dock-btn" data-design-copy-md="${esc(it.slug)}">${I("copy", 11)} MD</button>
+              <button type="button" class="ds-dock-btn primary" data-design-open="${esc(it.slug)}">Inspect →</button>
             </div>
           </div>
         </div>
@@ -197,7 +198,7 @@
 
   function renderSpotlight() {
     if (!spotlightRail) return;
-    const featured = items.filter((x) => x.featured).slice(0, 14);
+    const featured = items.filter((x) => x.featured).concat(items.filter((x) => !x.featured)).slice(0, 14);
     spotlightRail.innerHTML = featured.map((it) => renderCard(it, true)).join("");
   }
 
@@ -218,9 +219,8 @@
     }
 
     let list = items.filter((it) => {
-      if (activeCol === "library" && it.collection !== "library") return false;
-      if (activeCol === "brands" && it.collection !== "brands") return false;
-      if (activeCol === "google-stitch" && it.collection !== "google-stitch") return false;
+      if (activeCol === "light-styles" && (it.tokens && it.tokens.isDark)) return false;
+      if (activeCol === "dark-styles" && !(it.tokens && it.tokens.isDark)) return false;
             if (activeType !== "all" && it.type !== activeType) return false;
       if (activeMode !== "all") {
         const tk = resolveTokens(it);
@@ -333,9 +333,11 @@
     const modeSwitch = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div class="ds-seg-tabs" style="padding:3px">
-          <button type="button" class="ds-seg-tab ${modalLeftMode === "sandbox" ? "active" : ""}" data-left-mode="sandbox" style="height:28px;font-size:11.5px">Live UI Sandbox</button>
-          ${hasArt ? `<button type="button" class="ds-seg-tab ${modalLeftMode === "artwork" ? "active" : ""}" data-left-mode="artwork" style="height:28px;font-size:11.5px">Preview Artwork</button>` : ""}
+          ${hasArt ? `<button type="button" class="ds-seg-tab ${modalLeftMode === "artwork" ? "active" : ""}" data-left-mode="artwork" style="height:28px;font-size:11.5px">Cover Image</button>` : ""}
+          <button type="button" class="ds-seg-tab ${modalLeftMode === "html" ? "active" : ""}" data-left-mode="html" style="height:28px;font-size:11.5px">Live HTML Page</button>
+          <button type="button" class="ds-seg-tab ${modalLeftMode === "sandbox" ? "active" : ""}" data-left-mode="sandbox" style="height:28px;font-size:11.5px">UI Sandbox</button>
         </div>
+        <a href="${esc(it.htmlPath || `api/v1/design-systems/html/${it.slug}.html`)}" target="_blank" rel="noopener" class="skill-mini-btn primary" style="height:30px;padding:0 12px;font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center">Open HTML Page ↗</a>
         ${modalLeftMode === "sandbox" ? `
           <div style="display:flex;align-items:center;gap:5px">
             <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--on-surface-variant)">Radius:</span>
@@ -347,7 +349,10 @@
       </div>
     `;
 
-    const stageHtml = (modalLeftMode === "artwork" && hasArt) ? `
+    const htmlPageUrl = it.htmlPath || `api/v1/design-systems/html/${it.slug}.html`;
+    const stageHtml = (modalLeftMode === "html") ? `
+      <iframe src="${esc(htmlPageUrl)}" title="${esc(it.title)} live HTML page" style="width:100%;height:380px;border:1px solid var(--cm-hairline);border-radius:14px;background:#fff"></iframe>
+    ` : (modalLeftMode === "artwork" && hasArt) ? `
       <img src="${esc(it.coverPath)}" alt="${esc(it.title)}" class="design-modal-hero-img" style="max-height:340px" />
     ` : `
       <div class="ds-sandbox-frame" style="background:${esc(tk.bg)};color:${esc(tk.fg)};--sb-surface:${esc(tk.surface)};--sb-border:${esc(tk.border)};--sb-radius:${modalRadius}">
@@ -561,7 +566,7 @@
   });
 
   document.getElementById("ds-jump-brands")?.addEventListener("click", () => {
-    activeCol = "brands";
+    activeCol = "all";
     pageLimit = 48;
     renderCollectionTabs();
     renderGrid();

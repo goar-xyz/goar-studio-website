@@ -179,7 +179,7 @@
 
   function getSavedTheme() {
     try {
-      return localStorage.getItem('goar_site_theme_v4') || 'light';
+      return localStorage.getItem('goar_site_theme_v5') || 'light';
     } catch (_) {
       return 'light';
     }
@@ -187,12 +187,12 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('goar_site_theme_v4', theme); } catch (_) {}
+    try { localStorage.setItem('goar_site_theme_v5', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-toggle-icon]').forEach(el => {
       el.innerHTML = window.goarIcon(theme === 'dark' ? 'sun' : 'moon', 17);
     });
     document.querySelectorAll('[data-theme-toggle-label]').forEach(el => {
-      el.textContent = theme === 'dark' ? 'Warm Cream' : 'Espresso Dark';
+      el.textContent = theme === 'dark' ? 'Light Paper' : 'Dark Espresso';
     });
   }
 
