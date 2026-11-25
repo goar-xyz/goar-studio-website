@@ -60,7 +60,7 @@
   const rootCopyBtn = document.getElementById("design-copy-api-root");
   if (rootCopyBtn) {
     rootCopyBtn.addEventListener("click", () => {
-      const url = "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/index.json";
+      const url = "https://goarxyz.com/api/v1/design-systems/index.json";
       navigator.clipboard && navigator.clipboard.writeText(url).catch(() => {});
       rootCopyBtn.textContent = "Copied!";
       setTimeout(() => { rootCopyBtn.textContent = "Copy JSON URL"; }, 1300);
@@ -591,21 +591,21 @@
       name: "Goar Studio",
       sub: "Built-in /design command & zero-key Open Hub REST API",
       docSlug: "what-is-design-md",
-      snippet: `# Inside Goar Studio Android (Main Chat)\n/design minimalism-swiss-style Build an analytics dashboard with dark/light toggle\n\n# Or connect the entire 806-spec API via Settings -> API Hub -> Quick Connect:\nhttps://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json`
+      snippet: `# Inside Goar Studio Android (Main Chat)\n/design minimalism-swiss-style Build an analytics dashboard with dark/light toggle\n\n# Or connect the entire 806-spec API via Settings -> API Hub -> Quick Connect:\nhttps://goarxyz.com/api/v1/openapi.json`
     },
     {
       id: "claude",
       name: "Claude Code",
       sub: "Place DESIGN.md in repo root and reference in CLAUDE.md",
       docSlug: "guides-claude-code",
-      snippet: `# Fetch any DESIGN.md straight into your project root\ncurl -sL https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# Add to CLAUDE.md:\nRead DESIGN.md before creating or modifying any UI component, CSS token, or layout.`
+      snippet: `# Fetch any DESIGN.md straight into your project root\ncurl -sL https://goarxyz.com/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# Add to CLAUDE.md:\nRead DESIGN.md before creating or modifying any UI component, CSS token, or layout.`
     },
     {
       id: "cursor",
       name: "Cursor",
       sub: "Add .cursor/rules/design.mdc referencing DESIGN.md",
       docSlug: "guides-cursor",
-      snippet: `# 1. Save DESIGN.md at project root\ncurl -sL https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n\n# 2. Create .cursor/rules/design.mdc (alwaysApply: true)\nAlways inspect @DESIGN.md and follow its exact hex colors, typography, radii, and Do's/Don'ts.`
+      snippet: `# 1. Save DESIGN.md at project root\ncurl -sL https://goarxyz.com/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n\n# 2. Create .cursor/rules/design.mdc (alwaysApply: true)\nAlways inspect @DESIGN.md and follow its exact hex colors, typography, radii, and Do's/Don'ts.`
     },
     {
       id: "windsurf",

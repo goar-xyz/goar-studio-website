@@ -6,7 +6,7 @@ user-invocable: true
 ---
 # Goar Studio Open API Consumer
 
-## Endpoints (`https://goar-xyz.github.io/goar-studio-website`)
+## Endpoints (`https://goarxyz.com`)
 - `GET /api/v1/index.json` — Root discovery manifest with counts & links
 - `GET /api/v1/openapi.json` — Complete OpenAPI 3.1.0 schema (1-tap importable into Goar Studio, Postman, or ChatGPT Actions)
 - `GET /api/v1/skills/index.json` & `/api/v1/skills/md/{slug}.md` — All verified `SKILL.md` playbooks

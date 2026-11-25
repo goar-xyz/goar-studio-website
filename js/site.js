@@ -570,7 +570,7 @@
     const copyRootBtn = document.getElementById('skills-copy-api-root');
     if (copyRootBtn) {
       copyRootBtn.addEventListener('click', () => {
-        const u = 'https://goar-xyz.github.io/goar-studio-website/api/v1/skills/index.json';
+        const u = 'https://goarxyz.com/api/v1/skills/index.json';
         navigator.clipboard && navigator.clipboard.writeText(u).catch(() => {});
         copyRootBtn.textContent = 'Copied!';
         setTimeout(() => { copyRootBtn.textContent = 'Copy JSON URL'; }, 1300);
@@ -673,7 +673,7 @@
       modalSkill = skill;
       modalSkillMd = '';
       if (!modalBackdrop) return;
-      const apiUrl = skill.mdUrl || skill.apiMdUrl || `https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/${skill.slug}.md`;
+      const apiUrl = skill.mdUrl || skill.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${skill.slug}.md`;
       document.getElementById('skill-modal-title').textContent = skill.title;
       document.getElementById('skill-modal-meta').textContent = `${skill.repo} · ${skill.license}${skill.stars ? ' · ★ ' + fmtStars(skill.stars) : ' · Bundled in Goar Core'}`;
       document.getElementById('skill-modal-code').textContent = 'Loading raw SKILL.md from static API…';
@@ -730,7 +730,7 @@
 
       gridEl.innerHTML = visible.map(s => {
         const saved = window.goarFirebase && window.goarFirebase.isBookmarked('skill', s.slug);
-        const apiUrl = s.mdUrl || s.apiMdUrl || `https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/${s.slug}.md`;
+        const apiUrl = s.mdUrl || s.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${s.slug}.md`;
         return `
           <article class="skill-card">
             <div class="skill-card-head">
@@ -814,7 +814,7 @@
     if (modalCopyApiBtn) {
       modalCopyApiBtn.addEventListener('click', () => {
         if (!modalSkill) return;
-        const apiUrl = modalSkill.mdUrl || modalSkill.apiMdUrl || `https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/${modalSkill.slug}.md`;
+        const apiUrl = modalSkill.mdUrl || modalSkill.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${modalSkill.slug}.md`;
         navigator.clipboard && navigator.clipboard.writeText(apiUrl).catch(() => {});
         modalCopyApiBtn.textContent = 'Copied URL!';
         setTimeout(() => { modalCopyApiBtn.textContent = 'Copy API URL'; }, 1300);

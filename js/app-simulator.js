@@ -673,7 +673,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         sessionMedia: JSON.parse(JSON.stringify(D.SESSION_MEDIA_ITEMS || [])),
         quickConnectInput: '',
         quickConnected: [
-          { name: 'Goar Studio Open Hub API', kind: 'OpenAPI 3.1.0', url: 'https://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json' },
+          { name: 'Goar Studio Open Hub API', kind: 'OpenAPI 3.1.0', url: 'https://goarxyz.com/api/v1/openapi.json' },
           { name: 'Context7 Live Docs', kind: 'Zero-Key MCP', url: 'https://mcp.context7.com/mcp' },
           { name: 'DeepWiki Repo Intel', kind: 'Zero-Key MCP', url: 'https://mcp.deepwiki.com/mcp' }
         ],

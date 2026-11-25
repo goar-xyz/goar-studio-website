@@ -9,7 +9,7 @@
   const I = window.goarIcon || (() => "");
   if (!hub) return;
 
-  const SITE_BASE = "https://goar-xyz.github.io/goar-studio-website";
+  const SITE_BASE = "https://goarxyz.com";
   const esc = (s) => String(s || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -41,6 +41,8 @@
   const HUB_ENDPOINTS = [
     { path: "api/v1/index.json", label: "Root API Manifest & Counts" },
     { path: "api/v1/openapi.json", label: "OpenAPI 3.1.0 Schema (1-Tap Import)" },
+    { path: "api/v1/search?q=swiss&type=all&limit=5", label: "Live Edge Search (Cloudflare Worker)" },
+    { path: "api/v1/health", label: "Live Edge Health & Datacenter" },
     { path: "api/v1/skills/index.json", label: "3,291 SKILL.md Playbooks Index" },
     { path: "api/v1/design-systems/index.json", label: "806 DESIGN.md Systems + WebP Covers" },
     { path: "api/v1/design-systems/docs.json", label: "37 DESIGN.md Guides, Comparisons & Blog" },

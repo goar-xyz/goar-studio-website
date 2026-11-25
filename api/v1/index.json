@@ -1,7 +1,7 @@
 {
   "name": "Goar Studio Open API",
   "version": "1.1.0",
-  "baseUrl": "https://goar-xyz.github.io/goar-studio-website",
+  "baseUrl": "https://goarxyz.com",
   "cors": "public-read (*)",
   "generatedAt": "2026-11-25T03:22:19Z",
   "counts": {
@@ -17,16 +17,22 @@
     "mcpServers": 31
   },
   "endpoints": {
-    "openapi": "https://goar-xyz.github.io/goar-studio-website/api/v1/openapi.json",
-    "skillsIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/skills/index.json",
-    "skillMarkdownTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/skills/md/{slug}.md",
-    "designSystemsIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/index.json",
-    "designSystemMarkdownTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/md/{slug}.md",
-    "designSystemCoverTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/covers/{slug}.webp",
-    "designSystemDocsIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/docs.json",
-    "designSystemDocMarkdownTemplate": "https://goar-xyz.github.io/goar-studio-website/api/v1/design-systems/docs/{slug}.md",
-    "apisIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/apis/index.json",
-    "mcpIndex": "https://goar-xyz.github.io/goar-studio-website/api/v1/mcp/index.json",
-    "llmsTxt": "https://goar-xyz.github.io/goar-studio-website/llms.txt"
-  }
+    "openapi": "https://goarxyz.com/api/v1/openapi.json",
+    "skillsIndex": "https://goarxyz.com/api/v1/skills/index.json",
+    "skillMarkdownTemplate": "https://goarxyz.com/api/v1/skills/md/{slug}.md",
+    "designSystemsIndex": "https://goarxyz.com/api/v1/design-systems/index.json",
+    "designSystemMarkdownTemplate": "https://goarxyz.com/api/v1/design-systems/md/{slug}.md",
+    "designSystemCoverTemplate": "https://goarxyz.com/api/v1/design-systems/covers/{slug}.webp",
+    "designSystemDocsIndex": "https://goarxyz.com/api/v1/design-systems/docs.json",
+    "designSystemDocMarkdownTemplate": "https://goarxyz.com/api/v1/design-systems/docs/{slug}.md",
+    "apisIndex": "https://goarxyz.com/api/v1/apis/index.json",
+    "mcpIndex": "https://goarxyz.com/api/v1/mcp/index.json",
+    "llmsTxt": "https://goarxyz.com/llms.txt",
+    "edgeHealth": "https://api.goarxyz.com/v1/health",
+    "edgeSearch": "https://api.goarxyz.com/v1/search?q={query}&type=all&limit=15",
+    "liveMetricsStats": "https://metrics.goarxyz.com/stats",
+    "gtmFirstPartyProxy": "https://metrics.goarxyz.com/gtm.js?id={gtmId}"
+  },
+  "apiSubdomain": "https://api.goarxyz.com",
+  "metricsSubdomain": "https://metrics.goarxyz.com"
 }

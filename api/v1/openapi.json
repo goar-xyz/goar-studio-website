@@ -7,8 +7,12 @@
   },
   "servers": [
     {
-      "url": "https://goar-xyz.github.io/goar-studio-website",
-      "description": "GitHub Pages Global CDN"
+      "url": "https://goarxyz.com",
+      "description": "Goar Studio Primary Cloudflare Edge"
+    },
+    {
+      "url": "https://api.goarxyz.com",
+      "description": "Dedicated API Subdomain (alias /v1/* -> /api/v1/*)"
     }
   ],
   "paths": {
@@ -161,6 +165,63 @@
         "responses": {
           "200": {
             "description": "Raw Markdown guide"
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "get_edge_health",
+        "summary": "Check live Cloudflare Edge API status and PoP datacenter",
+        "responses": {
+          "200": {
+            "description": "Live health JSON"
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "search_hub_edge",
+        "summary": "Live Cloudflare Edge search across 3,291 skills, 806 DESIGN.md specs, 186 APIs & 31 MCP servers",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search keyword (e.g. swiss, firebase, stripe)"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "design",
+                "skills",
+                "apis",
+                "mcp"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered search results JSON"
           }
         }
       }

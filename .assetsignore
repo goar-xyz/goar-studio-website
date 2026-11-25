@@ -1,0 +1,17 @@
+.git
+.git/
+.git/**
+.github
+.github/
+.github/**
+.gitignore
+.nojekyll
+.assetsignore
+README.md
+firebase.json
+firestore.rules
+wrangler.jsonc
+worker.js
+node_modules
+node_modules/
+node_modules/**

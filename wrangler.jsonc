@@ -1,8 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "goar-studio-website",
+  "main": "worker.js",
   "compatibility_date": "2026-03-01",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    { "pattern": "goarxyz.com", "custom_domain": true },
+    { "pattern": "www.goarxyz.com", "custom_domain": true },
+    { "pattern": "api.goarxyz.com", "custom_domain": true }
+  ]
 }
