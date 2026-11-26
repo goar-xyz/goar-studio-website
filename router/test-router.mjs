@@ -108,7 +108,7 @@ await test("Stage-2 atomic sliding window fits tight 24k Free.ai cap without eve
   const spec = MODEL_REGISTRY["freeai:qwen-coder"];
   const fitted = fitMessagesToTokenBudget(messages, [], spec, 50_000);
 
-  assert.equal(fitted.effectiveMaxTokens, 4_096, "Must clamp max_tokens to freeai 4096 cap");
+  assert.equal(fitted.effectiveMaxTokens, 8_192, "Must clamp max_tokens to freeai 8192 cap");
   assert.ok(fitted.estInputTokens <= spec.safeCtx, `Expected <= ${spec.safeCtx}, got ${fitted.estInputTokens}`);
   assert.equal(fitted.messages[0].role, "system");
   assert.ok(fitted.messages.some((m) => m.role === "system" && String(m.content).includes("Router budget guard")));
@@ -125,10 +125,18 @@ await test("Stage-2 atomic sliding window fits tight 24k Free.ai cap without eve
   }
 });
 
-await test("Output max_tokens clamps cleanly per model cap", async () => {
+await test("Output max_tokens defaults generously (16k) and allows up to full model ceiling (65k)", async () => {
+  const kiloSpec = MODEL_REGISTRY["kilo:nvidia/nemotron-3.5-super-vl:free"];
+  const kiloDefault = fitMessagesToTokenBudget([{ role: "user", content: "hi" }], [], kiloSpec, undefined);
+  assert.equal(kiloDefault.effectiveMaxTokens, 16_384);
+  const kiloHigh = fitMessagesToTokenBudget([{ role: "user", content: "hi" }], [], kiloSpec, 65_536);
+  assert.equal(kiloHigh.effectiveMaxTokens, 65_536);
+  const kiloTiny = fitMessagesToTokenBudget([{ role: "user", content: "hi" }], [], kiloSpec, 128);
+  assert.equal(kiloTiny.effectiveMaxTokens, 2_048, "Reasoning models lift tiny budgets to >= 2048 floor");
+
   const ovhSpec = MODEL_REGISTRY["ovh:gpt-oss-120b"];
-  const fitted = fitMessagesToTokenBudget([{ role: "user", content: "hi" }], [], ovhSpec, 999_999);
-  assert.equal(fitted.effectiveMaxTokens, 8_192);
+  const ovhClamped = fitMessagesToTokenBudget([{ role: "user", content: "hi" }], [], ovhSpec, 999_999);
+  assert.equal(ovhClamped.effectiveMaxTokens, 16_384);
 });
 
 await test("Capability filtering respects tools & vision requirements", async () => {
