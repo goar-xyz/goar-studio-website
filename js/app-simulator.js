@@ -1315,7 +1315,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       this._startAnimations();
     }
 
-    /* ── ChatTopBar.kt 1:1 Mirror (Left Drawer · Center "Goar"/Title · Right Media Badge + New Chat + Kebab) ── */
+    /* ── ChatTopBar.kt 1:1 Mirror (Left Drawer · Center "Goar" Wordmark · Right Media Badge + New Chat + Kebab) ── */
     _renderMainTopHeaderBar(activeTab) {
       const s = this.state;
       const drawerGlyph = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>';
@@ -1324,7 +1324,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       if (activeTab === 'ask') {
         const conv = this.getCurrentConv();
         const isNewChat = !conv;
-        const centerTitle = isNewChat ? 'Goar' : (conv.title || 'Goar');
+        const centerTitle = 'Goar';
         const moreMenu = s.topMoreOpen ? `
           <div class="g-topbar-dropdown" data-stop-prop="1">
             ${!isNewChat ? `
