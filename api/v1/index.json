@@ -1,41 +1,40 @@
 {
-  "name": "Goar Studio Open API",
-  "version": "1.1.0",
-  "baseUrl": "https://goarxyz.com",
-  "cors": "public-read (*)",
-  "generatedAt": "2026-11-26T06:05:00Z",
-  "counts": {
-    "skills": 120,
-    "skillRepos": 16,
-    "designSystems": 759,
-    "designStyles": 759,
-    "designCovers": 759,
-    "designBrands": 0,
-    "designDocs": 37,
-    "apis": 186,
-    "zeroKeyApis": 55,
-    "mcpServers": 31,
-    "googleStitchSpecs": 0,
-    "designHtmlPages": 759
-  },
-  "endpoints": {
+  "name": "Goar Studio Public Catalog API",
+  "version": "2.0.0",
+  "baseUrl": "https://goarxyz.com/api/v1",
+  "access": "public-read",
+  "cors": "*",
+  "updatedAt": "2026-11-26T10:13:10Z",
+  "spec": {
     "openapi": "https://goarxyz.com/api/v1/openapi.json",
-    "skillsIndex": "https://goarxyz.com/api/v1/skills/index.json",
-    "skillMarkdownTemplate": "https://goarxyz.com/api/v1/skills/md/{slug}.md",
-    "designSystemsIndex": "https://goarxyz.com/api/v1/design-systems/index.json",
-    "designSystemMarkdownTemplate": "https://goarxyz.com/api/v1/design-systems/md/{slug}.md",
-    "designSystemCoverTemplate": "https://goarxyz.com/api/v1/design-systems/covers/{slug}.webp",
-    "designSystemDocsIndex": "https://goarxyz.com/api/v1/design-systems/docs.json",
-    "designSystemDocMarkdownTemplate": "https://goarxyz.com/api/v1/design-systems/docs/{slug}.md",
-    "apisIndex": "https://goarxyz.com/api/v1/apis/index.json",
-    "mcpIndex": "https://goarxyz.com/api/v1/mcp/index.json",
-    "llmsTxt": "https://goarxyz.com/llms.txt",
-    "edgeHealth": "https://api.goarxyz.com/v1/health",
-    "edgeSearch": "https://api.goarxyz.com/v1/search?q={query}&type=all&limit=15",
-    "liveMetricsStats": "https://metrics.goarxyz.com/stats",
-    "gtmFirstPartyProxy": "https://metrics.goarxyz.com/gtm.js?id={gtmId}",
-    "webmcpManifest": "https://goarxyz.com/_webmcp/manifest.json"
+    "llms": "https://goarxyz.com/llms.txt",
+    "webmcp": "https://goarxyz.com/_webmcp/manifest.json"
   },
-  "apiSubdomain": "https://api.goarxyz.com",
-  "metricsSubdomain": "https://metrics.goarxyz.com"
+  "catalogs": {
+    "designSystems": {
+      "count": 759,
+      "docsCount": 37,
+      "index": "https://goarxyz.com/api/v1/design-systems/index.json",
+      "markdownTemplate": "https://goarxyz.com/api/v1/design-systems/md/{slug}.md",
+      "htmlTemplate": "https://goarxyz.com/api/v1/design-systems/html/{slug}.html",
+      "coverTemplate": "https://goarxyz.com/api/v1/design-systems/covers/{slug}.webp",
+      "docsIndex": "https://goarxyz.com/api/v1/design-systems/docs.json",
+      "docMarkdownTemplate": "https://goarxyz.com/api/v1/design-systems/docs/{slug}.md"
+    },
+    "skills": {
+      "count": 120,
+      "sources": 16,
+      "index": "https://goarxyz.com/api/v1/skills/index.json",
+      "markdownTemplate": "https://goarxyz.com/api/v1/skills/md/{slug}.md"
+    },
+    "apis": {
+      "count": 185,
+      "zeroKeyCount": 54,
+      "index": "https://goarxyz.com/api/v1/apis/index.json"
+    },
+    "mcp": {
+      "count": 31,
+      "index": "https://goarxyz.com/api/v1/mcp/index.json"
+    }
+  }
 }

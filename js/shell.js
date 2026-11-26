@@ -2,7 +2,7 @@
  * GOAR STUDIO — UNIFIED COMMERCIAL SHELL CONTROLLER (shell.js)
  * Runs on ALL 11 pages:
  *   1. Responsive Mobile Navigation Drawer (accessible, focus-safe)
- *   2. Global ⌘K Command Palette + Live Cloudflare Edge Search (api.goarxyz.com)
+ *   2. Global ⌘K Command Palette + Instant Static Catalog Search (/api/v1)
  *   3. Unified Quick-Search Chips ([data-quick-target])
  *   4. Universal Copy-to-Clipboard Helper ([data-copy-value])
  *   5. Smooth IntersectionObserver Scroll Reveals
@@ -15,8 +15,8 @@
     { title: "1:1 Android Simulator", sub: "Hands-on interactive Goar Studio device directly on the homepage", href: "index.html#simulator", badge: "Live Demo" },
     { title: "DESIGN.md Studio", sub: "759 visual DESIGN.md systems with covers & live HTML specimens", href: "design.html", badge: "759 Styles" },
     { title: "Skills Hub", sub: "120 curated open-source SKILL.md playbooks across 8 balanced categories", href: "skills.html", badge: "120 Skills" },
-    { title: "APIs & MCP Directory", sub: "186 curated REST APIs (55 zero-key) & 31 official MCP servers", href: "apis.html", badge: "217 Tools" },
-    { title: "Open API & Developers", sub: "api.goarxyz.com live console, OpenAPI 3.1.0, WebMCP & Edge Search", href: "developers.html", badge: "REST API" },
+    { title: "APIs & MCP Directory", sub: "185 curated REST APIs (54 zero-key) & 31 official MCP servers", href: "apis.html", badge: "216 Tools" },
+    { title: "Open API & Developers", sub: "Public Catalog API v2 console, OpenAPI 3.1.0, WebMCP & catalog search", href: "developers.html", badge: "REST API" },
     { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & local-first privacy guarantee", href: "privacy.html", badge: "Legal" },
     { title: "Security & Data Deletion", sub: "Android Keystore AES-256-GCM, SSRF defense & 4-way instant wipe", href: "data-protection.html", badge: "Security" },
     { title: "Terms of Service", sub: "100% creator ownership & BYOK workstation license", href: "terms.html", badge: "Legal" },
@@ -147,12 +147,12 @@
         <div class="cm-cmd-dialog">
           <div class="cm-cmd-input-row">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--on-surface-variant);flex-shrink:0"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
-            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 759 DESIGN.md, 120 skills, 186 APIs &amp; 31 MCPs…" autocomplete="off" />
+            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 759 DESIGN.md, 120 skills, 185 APIs &amp; 31 MCPs…" autocomplete="off" />
             <span class="cm-kbd">ESC</span>
           </div>
           <div id="goar-cmd-body" class="cm-cmd-body"></div>
           <div class="cm-cmd-foot">
-            <span>Powered by Cloudflare Edge · api.goarxyz.com/v1/search</span>
+            <span>Public Static Catalog · goarxyz.com/api/v1</span>
             <span>Enter to open · Esc to close</span>
           </div>
         </div>
@@ -196,16 +196,34 @@
       const myReq = ++reqCounter;
       bodyEl.innerHTML = pagesHtml + `
         <div style="padding:14px 12px;font-family:var(--font-mono);font-size:12px;color:var(--on-surface-variant)">
-          Searching Goar Edge API for “${esc(q)}”…
+          Searching Public Catalog for “${esc(q)}”…
         </div>
       `;
 
       try {
-        const res = await fetch(`https://api.goarxyz.com/v1/search?q=${encodeURIComponent(q)}&type=all&limit=5`);
+        if (!window.__GOAR_CMD_CACHE) {
+          const [d, s, a, m] = await Promise.all([
+            fetch("api/v1/design-systems/index.json").then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+            fetch("api/v1/skills/index.json").then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+            fetch("api/v1/apis/index.json").then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+            fetch("api/v1/mcp/index.json").then((r) => r.ok ? r.json() : {}).catch(() => ({}))
+          ]);
+          window.__GOAR_CMD_CACHE = {
+            design: d.items || [],
+            skills: s.skills || [],
+            apis: a.apis || [],
+            mcp: m.servers || []
+          };
+        }
         if (myReq !== reqCounter) return;
-        if (!res.ok) throw new Error("Edge search unavailable");
-        const data = await res.json();
-        const r = data.results || {};
+        const ql = q.toLowerCase();
+        const c = window.__GOAR_CMD_CACHE;
+        const r = {
+          designSystems: c.design.filter((x) => `${x.title} ${x.slug} ${x.type || ""} ${x.era || ""}`.toLowerCase().includes(ql)).slice(0, 5),
+          skills: c.skills.filter((x) => `${x.title} ${x.slug} ${x.category || ""} ${x.repo || ""} ${x.description || ""}`.toLowerCase().includes(ql)).slice(0, 5),
+          apis: c.apis.filter((x) => `${x.name} ${x.id} ${x.category || ""} ${x.description || ""}`.toLowerCase().includes(ql)).slice(0, 5),
+          mcpServers: c.mcp.filter((x) => `${x.name} ${x.id} ${x.summary || ""} ${x.url || ""}`.toLowerCase().includes(ql)).slice(0, 5)
+        };
         const blocks = [];
         if (pagesHtml) blocks.push(pagesHtml);
 

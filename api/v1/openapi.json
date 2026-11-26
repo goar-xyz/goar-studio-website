@@ -1,227 +1,677 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Goar Studio Open Hub API",
-    "version": "1.1.0",
-    "description": "Public zero-key static REST API served on Cloudflare Edge providing instant access to 120 curated open-source SKILL.md agent playbooks (Anthropic, Obra Superpowers, Trail of Bits, Cloudflare, Vercel, Expo, Hugging Face, Stripe, Supabase, Firebase & Goar Open Library), 759 visual DESIGN.md systems with WebP covers and standalone live HTML pages, 186 curated REST APIs (55 zero-key), and 31 official MCP servers."
+    "title": "Goar Studio Public Catalog API",
+    "version": "2.0.0",
+    "summary": "Public read-only static catalog for visual DESIGN.md systems, open-source SKILL.md playbooks, third-party REST APIs, and official MCP servers.",
+    "description": "Zero-key, CORS-enabled static catalog hosted on goarxyz.com providing structured read access to 759 visual DESIGN.md systems (Markdown specs, standalone HTML specimens, and WebP covers), 120 curated open-source SKILL.md playbooks across 16 public sources, 185 third-party REST APIs (54 zero-key), and 31 official MCP servers.",
+    "license": {
+      "name": "See Open Source Licenses",
+      "url": "https://goarxyz.com/licenses.html"
+    }
   },
   "servers": [
     {
       "url": "https://goarxyz.com",
-      "description": "Goar Studio Primary Cloudflare Edge"
+      "description": "Goar Studio Public Catalog Origin"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Discovery",
+      "description": "Root catalog manifest and entry-point index."
     },
     {
-      "url": "https://api.goarxyz.com",
-      "description": "Dedicated API Subdomain (alias /v1/* -> /api/v1/*)"
+      "name": "Design Systems",
+      "description": "759 visual DESIGN.md specifications, HTML specimens, WebP covers, and 37 design guides."
+    },
+    {
+      "name": "Skills",
+      "description": "120 curated open-source SKILL.md agent playbooks."
+    },
+    {
+      "name": "Directory",
+      "description": "185 curated third-party REST APIs and 31 official MCP servers."
     }
   ],
   "paths": {
     "/api/v1/index.json": {
       "get": {
-        "operationId": "get_hub_manifest",
-        "summary": "Get root API discovery manifest and live catalog counts",
-        "responses": {
-          "200": {
-            "description": "Root JSON manifest"
-          }
-        }
-      }
-    },
-    "/api/v1/skills/index.json": {
-      "get": {
-        "operationId": "list_skills",
-        "summary": "List all 120 curated SKILL.md playbooks with categories and raw Markdown URLs",
-        "responses": {
-          "200": {
-            "description": "JSON list of skills"
-          }
-        }
-      }
-    },
-    "/api/v1/skills/md/{slug}.md": {
-      "get": {
-        "operationId": "get_skill_markdown",
-        "summary": "Fetch the full raw SKILL.md playbook by slug",
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Skill slug from /api/v1/skills/index.json"
-          }
+        "tags": [
+          "Discovery"
         ],
+        "operationId": "getCatalogManifest",
+        "summary": "Get root catalog manifest and collection counts",
         "responses": {
           "200": {
-            "description": "Raw SKILL.md Markdown"
+            "description": "Structured root catalog manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogManifest"
+                }
+              }
+            }
           }
         }
       }
     },
     "/api/v1/design-systems/index.json": {
       "get": {
-        "operationId": "list_design_systems",
-        "summary": "List all 759 visual DESIGN.md systems with colors, fonts, eras, covers, and live HTML pages",
+        "tags": [
+          "Design Systems"
+        ],
+        "operationId": "listDesignSystems",
+        "summary": "List all 759 visual DESIGN.md systems",
         "responses": {
           "200": {
-            "description": "JSON index of DESIGN.md systems"
+            "description": "Index of visual DESIGN.md systems with palettes, typography, and asset URLs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignSystemsIndex"
+                }
+              }
+            }
           }
         }
       }
     },
     "/api/v1/design-systems/md/{slug}.md": {
       "get": {
-        "operationId": "get_design_md",
-        "summary": "Fetch the complete DESIGN.md visual specification by slug",
+        "tags": [
+          "Design Systems"
+        ],
+        "operationId": "getDesignSystemMarkdown",
+        "summary": "Fetch a visual DESIGN.md specification as raw Markdown",
         "parameters": [
           {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Design system slug (e.g. minimalism-swiss-style or brand-vercel)"
+            "$ref": "#/components/parameters/DesignSlug"
           }
         ],
         "responses": {
           "200": {
-            "description": "Raw DESIGN.md Markdown"
+            "description": "Raw DESIGN.md Markdown specification",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/design-systems/html/{slug}.html": {
+      "get": {
+        "tags": [
+          "Design Systems"
+        ],
+        "operationId": "getDesignSystemHtml",
+        "summary": "Fetch the standalone interactive HTML specimen for a DESIGN.md system",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/DesignSlug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Standalone HTML visual specimen",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
     },
     "/api/v1/design-systems/covers/{slug}.webp": {
       "get": {
-        "operationId": "get_design_cover_image",
-        "summary": "Fetch the WebP visual style preview cover for a library DESIGN.md system",
+        "tags": [
+          "Design Systems"
+        ],
+        "operationId": "getDesignSystemCover",
+        "summary": "Fetch the WebP visual preview cover for a DESIGN.md system",
         "parameters": [
           {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Library style slug (e.g. minimalism-swiss-style)"
+            "$ref": "#/components/parameters/DesignSlug"
           }
         ],
         "responses": {
           "200": {
-            "description": "WebP preview image"
-          }
-        }
-      }
-    },
-    "/api/v1/apis/index.json": {
-      "get": {
-        "operationId": "list_apis",
-        "summary": "List all 186 curated REST APIs (55 zero-key instant) with endpoints and sample test URLs",
-        "responses": {
-          "200": {
-            "description": "JSON directory of APIs"
-          }
-        }
-      }
-    },
-    "/api/v1/mcp/index.json": {
-      "get": {
-        "operationId": "list_mcp_servers",
-        "summary": "List all 31 Official Streamable HTTP & SSE Model Context Protocol servers",
-        "responses": {
-          "200": {
-            "description": "JSON directory of MCP servers"
+            "description": "WebP preview image",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
     },
     "/api/v1/design-systems/docs.json": {
       "get": {
-        "operationId": "list_design_md_docs",
-        "summary": "List all 37 extracted designmd.app integration guides, comparisons, playbooks, and blog articles",
+        "tags": [
+          "Design Systems"
+        ],
+        "operationId": "listDesignGuides",
+        "summary": "List all 37 DESIGN.md authoring guides and references",
         "responses": {
           "200": {
-            "description": "JSON index of designmd.app site documentation"
+            "description": "Index of DESIGN.md reference guides",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignDocsIndex"
+                }
+              }
+            }
           }
         }
       }
     },
     "/api/v1/design-systems/docs/{slug}.md": {
       "get": {
-        "operationId": "get_design_md_doc",
-        "summary": "Fetch a designmd.app integration guide, comparison, or article as raw Markdown",
+        "tags": [
+          "Design Systems"
+        ],
+        "operationId": "getDesignGuideMarkdown",
+        "summary": "Fetch a DESIGN.md guide or reference article as raw Markdown",
         "parameters": [
           {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+            "$ref": "#/components/parameters/DesignDocSlug"
           }
         ],
         "responses": {
           "200": {
-            "description": "Raw Markdown guide"
+            "description": "Raw Markdown guide",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
     },
-    "/api/v1/health": {
+    "/api/v1/skills/index.json": {
       "get": {
-        "operationId": "get_edge_health",
-        "summary": "Check live Cloudflare Edge API status and PoP datacenter",
+        "tags": [
+          "Skills"
+        ],
+        "operationId": "listSkills",
+        "summary": "List all 120 curated open-source SKILL.md playbooks",
         "responses": {
           "200": {
-            "description": "Live health JSON"
+            "description": "Categorized list of open-source agent playbooks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillsIndex"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/api/v1/search": {
+    "/api/v1/skills/md/{slug}.md": {
       "get": {
-        "operationId": "search_hub_edge",
-        "summary": "Live Cloudflare Edge search across 120 curated skills, 759 visual DESIGN.md specs, 186 APIs & 31 MCP servers",
+        "tags": [
+          "Skills"
+        ],
+        "operationId": "getSkillMarkdown",
+        "summary": "Fetch a complete SKILL.md playbook as raw Markdown",
         "parameters": [
           {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Search keyword (e.g. swiss, firebase, stripe)"
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "all",
-                "design",
-                "skills",
-                "apis",
-                "mcp"
-              ]
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "default": 15
-            }
+            "$ref": "#/components/parameters/SkillSlug"
           }
         ],
         "responses": {
           "200": {
-            "description": "Filtered search results JSON"
+            "description": "Raw SKILL.md Markdown playbook",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v1/apis/index.json": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "listPublicApis",
+        "summary": "List all 185 curated third-party REST APIs (54 zero-key)",
+        "responses": {
+          "200": {
+            "description": "Curated third-party REST API directory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApisDirectory"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mcp/index.json": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "operationId": "listMcpServers",
+        "summary": "List all 31 official Streamable HTTP & SSE MCP servers",
+        "responses": {
+          "200": {
+            "description": "Official Model Context Protocol server directory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpDirectory"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "DesignSlug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "Design system slug from /api/v1/design-systems/index.json",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "example": "minimalism-swiss-style"
+      },
+      "DesignDocSlug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "Guide slug from /api/v1/design-systems/docs.json",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "example": "what-is-design-md"
+      },
+      "SkillSlug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "Skill slug from /api/v1/skills/index.json",
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "example": "pdf"
+      }
+    },
+    "responses": {
+      "NotFound": {
+        "description": "Requested resource slug does not exist in the static catalog"
+      }
+    },
+    "schemas": {
+      "CatalogManifest": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "baseUrl",
+          "access",
+          "spec",
+          "catalogs"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "baseUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "public-read"
+            ]
+          },
+          "cors": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "spec": {
+            "type": "object",
+            "properties": {
+              "openapi": {
+                "type": "string",
+                "format": "uri"
+              },
+              "llms": {
+                "type": "string",
+                "format": "uri"
+              },
+              "webmcp": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "catalogs": {
+            "type": "object",
+            "properties": {
+              "designSystems": {
+                "type": "object"
+              },
+              "skills": {
+                "type": "object"
+              },
+              "apis": {
+                "type": "object"
+              },
+              "mcp": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "DesignSystemSummary": {
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "mdUrl",
+          "coverUrl"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "era": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mdUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "htmlUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "coverUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "DesignSystemsIndex": {
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "totalSystems": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DesignSystemSummary"
+            }
+          }
+        }
+      },
+      "DesignDocSummary": {
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "mdUrl"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "mdUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "DesignDocsIndex": {
+        "type": "object",
+        "properties": {
+          "totalCount": {
+            "type": "integer"
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DesignDocSummary"
+            }
+          }
+        }
+      },
+      "SkillSummary": {
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "category",
+          "mdUrl"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "mdUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "SkillsIndex": {
+        "type": "object",
+        "properties": {
+          "totalSkills": {
+            "type": "integer"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillSummary"
+            }
+          }
+        }
+      },
+      "PublicApiEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "baseUrl",
+          "authType",
+          "zeroKey"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "baseUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "authType": {
+            "type": "string"
+          },
+          "zeroKey": {
+            "type": "boolean"
+          },
+          "sampleUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ApisDirectory": {
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "totalApis": {
+            "type": "integer"
+          },
+          "zeroKeyCount": {
+            "type": "integer"
+          },
+          "apis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicApiEntry"
+            }
+          }
+        }
+      },
+      "McpServerEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "transport": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "McpDirectory": {
+        "type": "object",
+        "properties": {
+          "totalServers": {
+            "type": "integer"
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/McpServerEntry"
+            }
           }
         }
       }

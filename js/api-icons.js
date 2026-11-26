@@ -1,6 +1,6 @@
 /* ============================================================================
  * GOAR STUDIO — UNIFIED API & MCP ICON RESOLVER (website/js/api-icons.js)
- * Applies crisp architectural icons to 100% of 186 REST APIs & 31 MCP Servers:
+ * Applies crisp architectural icons to 100% of 185 REST APIs & 31 MCP Servers:
  *   1. Goar Studio flagship SVG emblem (goar_studio_api)
  *   2. 76 native crisp vector brand marks from Goar Android (window.GOAR_ICON_MAP)
  *   3. High-res 64px domain favicons with seamless category-specific inline SVG fallback

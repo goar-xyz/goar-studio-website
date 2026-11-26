@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Open API &amp; Developer Portal — api.goarxyz.com · Goar Studio</title>
-  <meta name="description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 759 visual DESIGN.md systems, 120 curated SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
+  <title>Public Catalog API &amp; Developer Portal — Goar Studio</title>
+  <meta name="description" content="Zero-key, CORS-enabled public catalog API serving 759 visual DESIGN.md systems, 120 curated SKILL.md playbooks, 185 third-party REST APIs, and 31 official MCP servers with OpenAPI 3.1.0 and WebMCP discovery." />
   <link rel="canonical" href="https://goarxyz.com/developers" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Goar Studio" />
-  <meta property="og:title" content="Open API &amp; Developer Portal — api.goarxyz.com · Goar Studio" />
-  <meta property="og:description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 759 visual DESIGN.md systems, 120 curated SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
+  <meta property="og:title" content="Public Catalog API &amp; Developer Portal — Goar Studio" />
+  <meta property="og:description" content="Zero-key, CORS-enabled public catalog API serving 759 visual DESIGN.md systems, 120 curated SKILL.md playbooks, 185 third-party REST APIs, and 31 official MCP servers with OpenAPI 3.1.0 and WebMCP discovery." />
   <meta property="og:url" content="https://goarxyz.com/developers" />
   <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Open API &amp; Developer Portal — api.goarxyz.com · Goar Studio" />
-  <meta name="twitter:description" content="Use Goar Studio (api.goarxyz.com) as a zero-key, CORS-enabled public REST API on Cloudflare Workers serving 759 visual DESIGN.md systems, 120 curated SKILL.md playbooks, 186 REST APIs, 31 MCP servers, OpenAPI 3.1.0, WebMCP, and real-time Edge Search." />
+  <meta name="twitter:title" content="Public Catalog API &amp; Developer Portal — Goar Studio" />
+  <meta name="twitter:description" content="Zero-key, CORS-enabled public catalog API serving 759 visual DESIGN.md systems, 120 curated SKILL.md playbooks, 185 third-party REST APIs, and 31 official MCP servers with OpenAPI 3.1.0 and WebMCP discovery." />
   <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
@@ -74,28 +74,28 @@
         <div class="cm-hero-center">
           <div class="cm-eyebrow">
             <span class="cm-live-dot"></span>
-            <span id="dev-edge-badge">api.goarxyz.com · Cloudflare Workers Edge · Zero Auth · CORS *</span>
+            <span id="dev-edge-badge">Public Static Catalog API v2 · Zero Auth · CORS *</span>
           </div>
 
           <h1 class="cm-h1 cm-h1-sub">
-            Use Goar Studio as your<br />
-            <span>open developer API.</span>
+            Structured public catalog<br />
+            <span>for agents &amp; apps.</span>
           </h1>
 
           <p class="cm-lead">
-            Query <strong>759 visual DESIGN.md systems</strong>, <strong>120 curated SKILL.md playbooks</strong>, <strong>186 REST APIs</strong>, and <strong>31 official MCP servers</strong> directly from our global Cloudflare Edge API — zero API keys, full CORS, OpenAPI 3.1.0, and WebMCP discovery.
+            Query <strong>759 visual DESIGN.md systems</strong>, <strong>120 curated open-source SKILL.md playbooks</strong>, <strong>185 third-party REST APIs</strong>, and <strong>31 official MCP servers</strong> directly via static JSON &amp; Markdown — zero API keys, full CORS, OpenAPI 3.1.0, and WebMCP discovery.
           </p>
 
           <div class="cm-cta-row" style="margin-bottom:28px">
-            <button type="button" class="btn-primary btn-lg" data-copy-value="https://api.goarxyz.com/v1/openapi.json">Copy OpenAPI 3.1 URL</button>
+            <button type="button" class="btn-primary btn-lg" data-copy-value="https://goarxyz.com/api/v1/openapi.json">Copy OpenAPI 3.1 URL</button>
             <a href="api/v1/openapi.json" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-lg">Inspect openapi.json ↗</a>
           </div>
 
           <div class="cm-stat-ribbon">
-            <span class="cm-stat-item"><strong>https://api.goarxyz.com</strong> Base URL</span>
+            <span class="cm-stat-item"><strong>https://goarxyz.com/api/v1</strong> Base URL</span>
             <span class="cm-stat-item"><strong>Zero Auth</strong> Public Read</span>
             <span class="cm-stat-item"><strong>CORS *</strong> Browser &amp; Agent Ready</span>
-            <a href="https://api.goarxyz.com/v1/health" target="_blank" rel="noopener noreferrer" class="cm-stat-action">API Health ↗</a>
+            <a href="api/v1/index.json" target="_blank" rel="noopener noreferrer" class="cm-stat-action">Root Manifest ↗</a>
           </div>
         </div>
       </div>
@@ -117,9 +117,9 @@
         <div class="open-api-banner reveal reveal-delay-1" style="margin-top:0;background:var(--cm-card-bg);border-color:var(--cm-hairline)">
           <div class="open-api-banner-head" style="border-bottom-color:var(--cm-hairline)">
             <div>
-              <div style="font-size:15.5px;font-weight:700;color:var(--on-bg)">Public Cloudflare Edge Endpoints</div>
+              <div style="font-size:15.5px;font-weight:700;color:var(--on-bg)">Public Catalog Endpoints</div>
               <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);margin-top:3px">
-                https://api.goarxyz.com/v1/* &nbsp;·&nbsp; Mirror: https://goarxyz.com/api/v1/*
+                https://goarxyz.com/api/v1/* &nbsp;·&nbsp; OpenAPI 3.1.0 · Read-Only Static JSON &amp; Markdown
               </div>
             </div>
             <div class="cm-code-tabs" role="tablist" aria-label="Code snippet language">
@@ -133,7 +133,7 @@
             <div class="open-api-endpoints" id="dev-endpoints-list" style="border-right-color:var(--cm-hairline)"></div>
             <div class="open-api-console">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-                <span id="dev-console-label" style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--on-bg)">GET /v1/index.json</span>
+                <span id="dev-console-label" style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--on-bg)">GET /api/v1/index.json</span>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button type="button" class="skill-mini-btn" id="dev-copy-snippet">Copy Snippet</button>
                   <button type="button" class="skill-mini-btn primary" id="dev-run-live">Run Live →</button>
@@ -148,40 +148,40 @@
       </div>
     </section>
 
-    <!-- ══ LIVE CLOUDFLARE EDGE SEARCH PLAYGROUND ══ -->
+    <!-- ══ CATALOG SEARCH PLAYGROUND ══ -->
     <section class="cm-section cm-section-band">
       <div class="site-container">
         <div class="cm-section-head reveal">
           <div>
-            <div class="cm-kicker">Real-Time Worker Endpoint · GET /v1/search</div>
-            <h2 class="cm-h2">Live Cloudflare Edge Search Playground.</h2>
+            <div class="cm-kicker">Static JSON Index Query</div>
+            <h2 class="cm-h2">Live Catalog Search Playground.</h2>
           </div>
           <p class="cm-sub">
-            Run a real query across all 759 visual DESIGN.md systems, 120 curated skills, 186 APIs, and 31 MCP servers in a single millisecond-fast edge request.
+            Filter across all 759 visual DESIGN.md systems, 120 curated skills, 185 third-party APIs, and 31 MCP servers directly from the public static JSON indexes.
           </p>
         </div>
 
         <div class="cm-panel reveal reveal-delay-1">
           <form id="dev-search-form" class="cm-dev-search-bar" style="margin-bottom:14px">
-            <input id="dev-search-q" type="text" value="aurora" placeholder="Query (e.g. aurora, bento, swiss, react, weather)…" aria-label="Edge search query" />
+            <input id="dev-search-q" type="text" value="swiss" placeholder="Query (e.g. swiss, aurora, pdf, react, weather)…" aria-label="Catalog search query" />
             <select id="dev-search-type" class="cm-select" style="height:44px" aria-label="Resource type">
               <option value="all">type=all</option>
               <option value="design">type=design (759)</option>
               <option value="skills">type=skills (120)</option>
-              <option value="apis">type=apis (186)</option>
+              <option value="apis">type=apis (185)</option>
               <option value="mcp">type=mcp (31)</option>
             </select>
-            <button type="submit" class="btn-primary" style="height:44px">Execute Edge Search →</button>
+            <button type="submit" class="btn-primary" style="height:44px">Query Catalog →</button>
           </form>
           <div id="dev-search-meta" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);margin-bottom:10px">
-            GET https://api.goarxyz.com/v1/search?q=aurora&amp;type=all&amp;limit=6
+            Public Static Indexes: /api/v1/{design-systems,skills,apis,mcp}/index.json
           </div>
-          <pre id="dev-search-output" class="open-api-code" style="max-height:300px">Click “Execute Edge Search →” to run a live Cloudflare Worker query.</pre>
+          <pre id="dev-search-output" class="open-api-code" style="max-height:300px">Click “Query Catalog →” to filter the live public JSON indexes.</pre>
         </div>
       </div>
     </section>
 
-    <!-- ══ STANDARDS, DISCOVERY & TELEMETRY (Balanced 4-Card Grid) ══ -->
+    <!-- ══ STANDARDS & DISCOVERY (Balanced 4-Card Grid) ══ -->
     <section class="cm-section">
       <div class="site-container">
         <div class="cm-section-head reveal">
@@ -195,17 +195,27 @@
           <article class="cm-spec-card">
             <span class="cm-tag" style="align-self:flex-start">OpenAPI 3.1.0</span>
             <h3>REST Schema</h3>
-            <p>Import straight into Goar Studio Quick Connect, Postman, Insomnia, or OpenAI Actions.</p>
+            <p>Typed, tag-grouped OpenAPI 3.1.0 spec ready for Goar Studio Quick Connect, Postman, Insomnia, or OpenAI Actions.</p>
             <div style="margin-top:auto;padding-top:10px;display:flex;gap:8px">
               <a href="api/v1/openapi.json" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Open ↗</a>
-              <button type="button" class="skill-mini-btn" data-copy-value="https://api.goarxyz.com/v1/openapi.json">Copy URL</button>
+              <button type="button" class="skill-mini-btn" data-copy-value="https://goarxyz.com/api/v1/openapi.json">Copy URL</button>
+            </div>
+          </article>
+
+          <article class="cm-spec-card">
+            <span class="cm-tag" style="align-self:flex-start">JSON Manifest</span>
+            <h3>Root Discovery Index</h3>
+            <p>Structured v2 catalog manifest grouping live counts and URL templates for Design Systems, Skills, APIs, and MCP.</p>
+            <div style="margin-top:auto;padding-top:10px;display:flex;gap:8px">
+              <a href="api/v1/index.json" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Open ↗</a>
+              <button type="button" class="skill-mini-btn" data-copy-value="https://goarxyz.com/api/v1/index.json">Copy URL</button>
             </div>
           </article>
 
           <article class="cm-spec-card">
             <span class="cm-tag" style="align-self:flex-start">WebMCP</span>
             <h3>Browser Agent Manifest</h3>
-            <p>Standardized tool discovery manifest exposing DESIGN.md and Skills endpoints to WebMCP browsers.</p>
+            <p>Standardized discovery manifest exposing DESIGN.md and Skills collections cleanly to WebMCP-compatible browsers.</p>
             <div style="margin-top:auto;padding-top:10px;display:flex;gap:8px">
               <a href="_webmcp/manifest.json" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Open ↗</a>
               <button type="button" class="skill-mini-btn" data-copy-value="https://goarxyz.com/_webmcp/manifest.json">Copy URL</button>
@@ -215,20 +225,10 @@
           <article class="cm-spec-card">
             <span class="cm-tag" style="align-self:flex-start">llms.txt</span>
             <h3>LLM Site Map</h3>
-            <p>Concise plain-text directory enabling Claude, Gemini, Codex, and Cursor agents to index every endpoint.</p>
+            <p>Concise plain-text catalog index enabling Claude, Gemini, Codex, and Cursor agents to navigate every resource.</p>
             <div style="margin-top:auto;padding-top:10px;display:flex;gap:8px">
               <a href="llms.txt" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Open ↗</a>
               <button type="button" class="skill-mini-btn" data-copy-value="https://goarxyz.com/llms.txt">Copy URL</button>
-            </div>
-          </article>
-
-          <article class="cm-spec-card">
-            <span class="cm-tag" style="align-self:flex-start">api.goarxyz.com</span>
-            <h3>Edge Status &amp; Health</h3>
-            <p>Verify live Cloudflare Worker edge availability, catalog counts, and CORS response headers in one lightweight JSON ping.</p>
-            <div style="margin-top:auto;padding-top:10px;display:flex;gap:8px">
-              <a href="https://api.goarxyz.com/v1/health" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Health JSON ↗</a>
-              <button type="button" class="skill-mini-btn" data-copy-value="https://api.goarxyz.com/v1/health">Copy URL</button>
             </div>
           </article>
         </div>
@@ -250,9 +250,9 @@
           <p class="cm-footer-brand-desc">
             Own your intelligence. Keep your data. Local-first Android AI studio and open Cloudflare Edge ecosystem.
           </p>
-          <a href="https://api.goarxyz.com/v1/health" target="_blank" rel="noopener noreferrer" class="cm-status-pill">
+          <a href="developers.html" class="cm-status-pill">
             <span class="cm-live-dot"></span>
-            <span>All Edge Services Operational</span>
+            <span>Public Catalog API v2</span>
           </a>
         </div>
 

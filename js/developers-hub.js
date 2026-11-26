@@ -1,15 +1,13 @@
 /* ============================================================================
- * GOAR STUDIO — OPEN API & DEVELOPER PORTAL CONTROLLER (developers.html)
+ * GOAR STUDIO — PUBLIC CATALOG API & DEVELOPER PORTAL CONTROLLER (developers.html)
  * Powers:
- *   1. Live Cloudflare Edge Health Probe (api.goarxyz.com/v1/health)
- *   2. Interactive Public Endpoint Console (cURL / fetch / Python + Run Live)
- *   3. Real-Time Edge Search Playground (api.goarxyz.com/v1/search)
+ *   1. Interactive Public Catalog Endpoint Console (cURL / fetch / Python + Run Live)
+ *   2. Instant Client-Side Catalog Search Playground (/api/v1/*/index.json)
  * ============================================================================ */
 
 (function () {
   window.goarInitTheme && window.goarInitTheme();
 
-  const API_ORIGIN = "https://api.goarxyz.com";
   const SITE_ORIGIN = "https://goarxyz.com";
 
   const esc = (s) => String(s || "")
@@ -19,18 +17,18 @@
     .replace(/"/g, "&quot;");
 
   const ENDPOINTS = [
-    { path: "v1/index.json", localPath: "api/v1/index.json", label: "Root Manifest & Counts", json: true },
-    { path: "v1/openapi.json", localPath: "api/v1/openapi.json", label: "OpenAPI 3.1.0 Schema", json: true },
-    { path: "v1/health", remoteOnly: true, label: "Live Edge Health & Colo", json: true },
-    { path: "v1/search?q=apple&type=all&limit=5", remoteOnly: true, label: "Real-Time Edge Search", json: true },
-    { path: "v1/design-systems/index.json", localPath: "api/v1/design-systems/index.json", label: "892 DESIGN.md Index", json: true },
-    { path: "v1/design-systems/md/aurora-ui.md", localPath: "api/v1/design-systems/md/aurora-ui.md", label: "Sample DESIGN.md (Linear)", json: false },
-    { path: "v1/design-systems/docs.json", localPath: "api/v1/design-systems/docs.json", label: "37 Agent Guides Index", json: true },
-    { path: "v1/skills/index.json", localPath: "api/v1/skills/index.json", label: "3,291 SKILL.md Index", json: true },
-    { path: "v1/apis/index.json", localPath: "api/v1/apis/index.json", label: "186 REST APIs Directory", json: true },
-    { path: "v1/mcp/index.json", localPath: "api/v1/mcp/index.json", label: "31 Official MCP Servers", json: true },
-    { path: "_webmcp/manifest.json", origin: SITE_ORIGIN, localPath: "_webmcp/manifest.json", label: "WebMCP Discovery", json: true },
-    { path: "llms.txt", origin: SITE_ORIGIN, localPath: "llms.txt", label: "AI Agent Discovery", json: false }
+    { group: "Discovery", path: "api/v1/index.json", label: "Root Catalog Manifest", json: true },
+    { group: "Discovery", path: "api/v1/openapi.json", label: "OpenAPI 3.1.0 Schema", json: true },
+    { group: "Design Systems", path: "api/v1/design-systems/index.json", label: "759 DESIGN.md Index", json: true },
+    { group: "Design Systems", path: "api/v1/design-systems/md/minimalism-swiss-style.md", label: "Sample DESIGN.md Spec", json: false },
+    { group: "Design Systems", path: "api/v1/design-systems/html/minimalism-swiss-style.html", label: "Sample Live HTML Specimen", json: false },
+    { group: "Design Systems", path: "api/v1/design-systems/docs.json", label: "37 Authoring Guides", json: true },
+    { group: "Skills", path: "api/v1/skills/index.json", label: "120 Curated SKILL.md Index", json: true },
+    { group: "Skills", path: "api/v1/skills/md/pdf.md", label: "Sample SKILL.md Playbook", json: false },
+    { group: "Directory", path: "api/v1/apis/index.json", label: "185 Third-Party REST APIs", json: true },
+    { group: "Directory", path: "api/v1/mcp/index.json", label: "31 Official MCP Servers", json: true },
+    { group: "Discovery", path: "_webmcp/manifest.json", label: "WebMCP Discovery", json: true },
+    { group: "Discovery", path: "llms.txt", label: "AI Agent Site Map", json: false }
   ];
 
   let activeEp = ENDPOINTS[0];
@@ -43,10 +41,9 @@
   const outputEl = document.getElementById("dev-console-output");
   const copyBtn = document.getElementById("dev-copy-snippet");
   const runBtn = document.getElementById("dev-run-live");
-  const edgeBadge = document.getElementById("dev-edge-badge");
 
   function fullUrlFor(ep) {
-    return `${ep.origin || API_ORIGIN}/${ep.path}`;
+    return `${SITE_ORIGIN}/${ep.path}`;
   }
 
   function buildSnippet(ep, lang) {
@@ -55,7 +52,7 @@
       return `const res = await fetch("${url}");\nconst data = await res.${ep.json ? "json()" : "text()"};\nconsole.log(data);`;
     }
     if (lang === "py") {
-      return `import urllib.request${ep.json ? ", json" : ""}\n\nreq = urllib.request.Request("${url}", headers={"User-Agent": "GoarClient/1.0"})\nwith urllib.request.urlopen(req) as r:\n    data = ${ep.json ? "json.loads(r.read())" : "r.read().decode('utf-8')"}\nprint(data)`;
+      return `import urllib.request${ep.json ? ", json" : ""}\n\nreq = urllib.request.Request("${url}", headers={"User-Agent": "GoarClient/2.0"})\nwith urllib.request.urlopen(req) as r:\n    data = ${ep.json ? "json.loads(r.read())" : "r.read().decode('utf-8')"}\nprint(data)`;
     }
     return `curl -s "${url}"`;
   }
@@ -109,10 +106,9 @@
       if (!outputEl || !metaEl) return;
       outputEl.hidden = false;
       outputEl.textContent = "Fetching live response…";
-      const fetchTarget = activeEp.remoteOnly ? fullUrlFor(activeEp) : (activeEp.localPath || fullUrlFor(activeEp));
       const t0 = performance.now();
       try {
-        const res = await fetch(fetchTarget);
+        const res = await fetch(activeEp.path);
         const ms = Math.round(performance.now() - t0);
         const raw = await res.text();
         let pretty = raw;
@@ -129,29 +125,66 @@
     });
   }
 
-  /* ── Live Edge Search Playground ── */
+  /* ── Instant Catalog Search Playground (Pure Public Static JSON Indexes) ── */
   const searchForm = document.getElementById("dev-search-form");
   const searchQ = document.getElementById("dev-search-q");
   const searchType = document.getElementById("dev-search-type");
   const searchMeta = document.getElementById("dev-search-meta");
   const searchOutput = document.getElementById("dev-search-output");
+  const catalogCache = {};
 
-  async function runEdgeSearch() {
+  async function loadCatalog(key, path) {
+    if (!catalogCache[key]) {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(`Failed to fetch /${path} (HTTP ${res.status})`);
+      catalogCache[key] = await res.json();
+    }
+    return catalogCache[key];
+  }
+
+  async function runCatalogSearch() {
     if (!searchQ || !searchType || !searchOutput || !searchMeta) return;
-    const q = searchQ.value.trim() || "linear";
+    const rawQ = searchQ.value.trim() || "swiss";
+    const q = rawQ.toLowerCase();
     const type = searchType.value || "all";
-    const url = `${API_ORIGIN}/v1/search?q=${encodeURIComponent(q)}&type=${encodeURIComponent(type)}&limit=6`;
-    searchMeta.textContent = `GET ${url}`;
-    searchOutput.textContent = "Querying Cloudflare Workers Edge…";
+    const limit = 6;
+    searchOutput.textContent = "Querying public JSON catalogs…";
     const t0 = performance.now();
     try {
-      const res = await fetch(url);
+      const results = {};
+      if (type === "all" || type === "design") {
+        const d = await loadCatalog("design", "api/v1/design-systems/index.json");
+        results.designSystems = (d.items || [])
+          .filter((x) => `${x.title} ${x.slug} ${x.type || ""} ${x.era || ""} ${x.description || ""} ${(x.keywords || []).join(" ")}`.toLowerCase().includes(q))
+          .slice(0, limit)
+          .map(({ slug, title, type: t, era, colors, mdUrl, htmlUrl, coverUrl }) => ({ slug, title, type: t, era, colors, mdUrl, htmlUrl, coverUrl }));
+      }
+      if (type === "all" || type === "skills") {
+        const s = await loadCatalog("skills", "api/v1/skills/index.json");
+        results.skills = (s.skills || [])
+          .filter((x) => `${x.title} ${x.slug} ${x.description || ""} ${x.category || ""} ${x.repo || ""}`.toLowerCase().includes(q))
+          .slice(0, limit)
+          .map(({ slug, title, category, repo, description, mdUrl }) => ({ slug, title, category, repo, description, mdUrl }));
+      }
+      if (type === "all" || type === "apis") {
+        const a = await loadCatalog("apis", "api/v1/apis/index.json");
+        results.apis = (a.apis || [])
+          .filter((x) => `${x.name} ${x.id} ${x.category || ""} ${x.description || ""} ${x.baseUrl || ""}`.toLowerCase().includes(q))
+          .slice(0, limit)
+          .map(({ id, name, category, authType, zeroKey, baseUrl }) => ({ id, name, category, authType, zeroKey, baseUrl }));
+      }
+      if (type === "all" || type === "mcp") {
+        const m = await loadCatalog("mcp", "api/v1/mcp/index.json");
+        results.mcpServers = (m.servers || [])
+          .filter((x) => `${x.name} ${x.id} ${x.summary || ""} ${x.url || ""}`.toLowerCase().includes(q))
+          .slice(0, limit)
+          .map(({ id, name, category, transport, url }) => ({ id, name, category, transport, url }));
+      }
       const ms = Math.round(performance.now() - t0);
-      const data = await res.json();
-      searchMeta.textContent = `HTTP ${res.status} OK · ${ms} ms · Edge Colo: ${data.edgeColo || "EDGE"} · GET ${url}`;
-      searchOutput.textContent = JSON.stringify(data, null, 2);
+      searchMeta.textContent = `200 OK · ${ms} ms · Filtered public /api/v1/*/index.json for "${rawQ}" (type=${type})`;
+      searchOutput.textContent = JSON.stringify({ query: rawQ, type, limit, results }, null, 2);
     } catch (err) {
-      searchMeta.textContent = `Edge search failed (${url})`;
+      searchMeta.textContent = "Catalog query failed";
       searchOutput.textContent = String(err && err.message ? err.message : err);
     }
   }
@@ -159,21 +192,8 @@
   if (searchForm) {
     searchForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      runEdgeSearch();
+      runCatalogSearch();
     });
-  }
-
-  /* ── Live Edge Health Badge Probe ── */
-  if (edgeBadge) {
-    const t0 = performance.now();
-    fetch(`${API_ORIGIN}/v1/health`)
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        if (!data) return;
-        const ms = Math.round(performance.now() - t0);
-        edgeBadge.textContent = `api.goarxyz.com · Live on Cloudflare Edge (${data.colo || "GLOBAL"} · ${ms} ms) · CORS *`;
-      })
-      .catch(() => {});
   }
 
   renderEndpoints();

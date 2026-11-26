@@ -391,7 +391,7 @@
             </div>
           </div>
           <div style="display:flex;gap:8px">
-            <input type="text" class="ds-sb-input" value="https://api.goarxyz.com/v1/design-systems/md/${esc(it.slug)}.md" readonly />
+            <input type="text" class="ds-sb-input" value="https://goarxyz.com/api/v1/design-systems/md/${esc(it.slug)}.md" readonly />
           </div>
         </div>
       </div>
