@@ -12,9 +12,6 @@ firebase.json
 firestore.rules
 wrangler.jsonc
 worker.js
-router
-router/
-router/**
 node_modules
 node_modules/
 node_modules/**

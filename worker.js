@@ -1,11 +1,8 @@
 /* ============================================================================
- * GOAR STUDIO STATIC PUBLIC CATALOG WORKER + PRIVATE STAGING ROUTER
- * - Public: serves static assets with clean CORS headers on /api/v1/* & /llms.txt
- * - Hardened: returns 404 on /health, /v1/health, /api/v1/health, and /router/*
- * - Private Staging: /_internal/router/v1/* fail-closed behind ROUTER_AUTH_TOKEN
+ * GOAR STUDIO STATIC PUBLIC CATALOG WORKER (goarxyz.com)
+ * Serves static assets with clean public-read CORS headers on /api/v1/* and /llms.txt.
+ * Note: Health check and internal infrastructure routes are intentionally not exposed.
  * ============================================================================ */
-
-import { handlePrivateRouterRequest, isPrivateRouterPath } from "./router/ai-router.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -17,25 +14,15 @@ const CORS_HEADERS = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const pathname = url.pathname;
-
-    // Private staging router (fail-closed 404 unless ROUTER_AUTH_TOKEN is configured & valid)
-    if (isPrivateRouterPath(pathname)) {
-      return handlePrivateRouterRequest(request, env);
-    }
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
-    // Never expose internal health, metrics, or server-side router source files publicly
-    if (
-      pathname === "/api/v1/health" ||
-      pathname === "/v1/health" ||
-      pathname === "/health" ||
-      pathname === "/router" ||
-      pathname.startsWith("/router/")
-    ) {
+    const pathname = url.pathname;
+
+    // Never expose internal health or metrics routes publicly
+    if (pathname === "/api/v1/health" || pathname === "/v1/health" || pathname === "/health") {
       return new Response(JSON.stringify({ error: "Not Found" }), {
         status: 404,
         headers: {
