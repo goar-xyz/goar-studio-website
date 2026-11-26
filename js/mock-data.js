@@ -56,15 +56,21 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
   };
 
   const MODELS = [
-    { id: 'Anthropic:claude-sonnet-4-5', provider: 'Anthropic', icon: 'provider_anthropic', label: 'Claude Sonnet 4.5', context: 200000 },
-    { id: 'Anthropic:claude-opus-4-1', provider: 'Anthropic', icon: 'provider_anthropic', label: 'Claude Opus 4.1', context: 200000 },
-    { id: 'Google:gemini-2.5-pro', provider: 'Google', icon: 'provider_gemini', label: 'Gemini 2.5 Pro', context: 1000000 },
-    { id: 'Google:gemini-2.5-flash', provider: 'Google', icon: 'provider_gemini', label: 'Gemini 2.5 Flash', context: 1000000 },
-    { id: 'OpenAI:gpt-5', provider: 'OpenAI', icon: 'provider_openai', label: 'GPT-5', context: 128000 },
-    { id: 'OpenAI:o3-mini', provider: 'OpenAI', icon: 'provider_openai', label: 'o3-mini', context: 200000 },
-    { id: 'DeepSeek:deepseek-r1', provider: 'DeepSeek', icon: 'provider_deepseek', label: 'DeepSeek R1', context: 128000 },
-    { id: 'xAI:grok-3', provider: 'xAI', icon: 'provider_xai', label: 'Grok 3', context: 131072 },
-    { id: 'Mistral:mistral-large-latest', provider: 'Mistral AI', icon: 'provider_mistral', label: 'Mistral Large', context: 128000 },
+    { id: 'Kilo Gateway:nvidia/nemotron-3.5-super-vl:free', provider: 'Kilo Gateway (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Nemotron 3.5 Super VL', context: 1000000, freeDefault: true },
+    { id: 'Kilo Gateway:nvidia/nemotron-3-ultra-550b-a55b:free', provider: 'Kilo Gateway (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Nemotron 3 Ultra 550B', context: 1000000, freeDefault: true },
+    { id: 'Kilo Gateway:nvidia/nemotron-3.5-lightning:free', provider: 'Kilo Gateway (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Nemotron 3.5 Lightning', context: 1000000, freeDefault: true },
+    { id: 'OVHcloud:gpt-oss-120b', provider: 'OVHcloud (Built-in Free)', icon: 'ic_goar_sparkle', label: 'GPT-OSS 120B (OVH)', context: 131072, freeDefault: true },
+    { id: 'OVHcloud:Qwen3.5-397B-A17B', provider: 'OVHcloud (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Qwen 3.5 397B (OVH)', context: 262144, freeDefault: true },
+    { id: 'Free.ai:qwen-coder', provider: 'Free.ai (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Qwen Coder (Free.ai)', context: 32768, freeDefault: true },
+    { id: 'Anthropic:claude-sonnet-4-5', provider: 'Anthropic (BYOK)', icon: 'provider_anthropic', label: 'Claude Sonnet 4.5', context: 200000 },
+    { id: 'Anthropic:claude-opus-4-1', provider: 'Anthropic (BYOK)', icon: 'provider_anthropic', label: 'Claude Opus 4.1', context: 200000 },
+    { id: 'Google:gemini-2.5-pro', provider: 'Google (BYOK)', icon: 'provider_gemini', label: 'Gemini 2.5 Pro', context: 1000000 },
+    { id: 'Google:gemini-2.5-flash', provider: 'Google (BYOK)', icon: 'provider_gemini', label: 'Gemini 2.5 Flash', context: 1000000 },
+    { id: 'OpenAI:gpt-5', provider: 'OpenAI (BYOK)', icon: 'provider_openai', label: 'GPT-5', context: 128000 },
+    { id: 'OpenAI:o3-mini', provider: 'OpenAI (BYOK)', icon: 'provider_openai', label: 'o3-mini', context: 200000 },
+    { id: 'DeepSeek:deepseek-r1', provider: 'DeepSeek (BYOK)', icon: 'provider_deepseek', label: 'DeepSeek R1', context: 128000 },
+    { id: 'xAI:grok-3', provider: 'xAI (BYOK)', icon: 'provider_xai', label: 'Grok 3', context: 131072 },
+    { id: 'Mistral:mistral-large-latest', provider: 'Mistral AI (BYOK)', icon: 'provider_mistral', label: 'Mistral Large', context: 128000 },
     { id: 'Local:llama-3.3-8b-q4', provider: 'Local (GGUF)', icon: 'ic_goar_mark_mono', label: 'Llama 3.3 8B (On-Device)', context: 32768 }
   ];
 

@@ -675,14 +675,16 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         pipOpen: false,
         pipTakeover: false,
 
-        // v2.3 1:1 Upgraded APK State: Ephemeral Starter Prompts Bar, Interactive Briefs, Floating VNC & SSH-First Sandbox
+        // v2.4 1:1 Synced APK State: Bottom Template Bar, Floating WebView Window, Built-in Free Models & Unified Proxy
         starterDismissed: false,
+        starterShuffleOffset: 0,
         activeStarter: null, // null | website | game | app | research | connect | media
         starterDesignSlug: 'minimalism-swiss-style',
         starterGameDim: '3d', // 2d | 3d
         starterMediaKind: 'image', // image | video | audio
         starterConnectorName: 'Stripe',
         starterNotes: '',
+        webviewWindow: null, // null | { title, url, mode: 'floating' | 'minimized' | 'expanded' }
         vncOpen: false,
         vncMode: 'floating', // floating | minimized | fullscreen
         vncPos: { x: 14, y: 88 },
@@ -1277,6 +1279,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const voiceHtml = s.voiceOpen ? this._renderVoiceOverlay() : '';
       const pipHtml = s.pipOpen ? this._renderManusPip() : '';
       const vncHtml = s.vncOpen ? this._renderFloatingVncOverlay() : '';
+      const webviewHtml = s.webviewWindow ? this._renderFloatingWebViewOverlay() : '';
       const snackHtml = s.snackbar ? `<div class="g-snackbar">${esc(s.snackbar)}</div>` : '';
       const modalHtml = s.legalModalKey ? this._renderLegalModal() : '';
 
@@ -1298,6 +1301,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             ${bodyHtml}
             ${pipHtml}
             ${vncHtml}
+            ${webviewHtml}
             ${drawerHtml}
             ${mediaDrawerHtml}
             ${mediaLightboxHtml}
@@ -1352,23 +1356,25 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
         return `
           <div class="g-topbar">
-            <button class="g-topbar-circle-btn" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
-              ${drawerGlyph}
+            <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
+              <span class="g-two-bar-menu" aria-hidden="true"><span></span><span></span></span>
             </button>
-            <div class="g-topbar-center-title">${esc(centerTitle)}</div>
+            <div class="g-topbar-center-title" style="${isNewChat ? 'opacity:0;pointer-events:none' : ''}">${esc(centerTitle)}</div>
             <div class="g-topbar-right-group">
-              <button class="g-topbar-circle-btn g-topbar-media-btn" data-action="toggle-media-drawer" title="Session Media" aria-label="Session Media" style="color:var(--icon-chrome)">
-                ${I('image', 19, 'var(--icon-chrome)')}
-                ${mediaCount > 0 ? `<span class="g-topbar-media-badge">${mediaCount > 99 ? '99' : mediaCount}</span>` : ''}
-              </button>
-              ${!isNewChat ? `
-                <button class="g-topbar-circle-btn" data-action="top-right-action" title="New Chat" aria-label="New Chat" style="color:var(--icon-chrome)">
-                  ${I('edit', 19, 'var(--icon-chrome)')}
+              ${(!isNewChat || mediaCount > 0) ? `
+                <button class="g-topbar-circle-btn g-topbar-pill-circle g-topbar-media-btn" data-action="toggle-media-drawer" title="Session Media" aria-label="Session Media" style="color:var(--icon-chrome)">
+                  ${I('image', 17, 'var(--icon-chrome)')}
+                  ${mediaCount > 0 ? `<span class="g-topbar-media-badge">${mediaCount > 99 ? '99' : mediaCount}</span>` : ''}
                 </button>
               ` : ''}
-              <button class="g-topbar-circle-btn" data-action="toggle-top-more" title="Options" aria-label="Options" style="color:var(--icon-chrome)">
-                ${I('ic_goar_kebab', 19, 'var(--icon-chrome)')}
+              <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="top-right-action" title="New Chat" aria-label="New Chat" style="color:var(--icon-chrome)">
+                ${I('edit', 18, 'var(--icon-chrome)')}
               </button>
+              ${!isNewChat ? `
+                <button class="g-topbar-circle-btn" data-action="toggle-top-more" title="Options" aria-label="Options" style="color:var(--icon-chrome)">
+                  ${I('ic_goar_kebab', 18, 'var(--icon-chrome)')}
+                </button>
+              ` : ''}
               ${moreMenu}
             </div>
           </div>
@@ -1611,24 +1617,32 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Ephemeral Starter Prompts Bar ABOVE ChatTopBar (1:1 Mirror of ChatStarterPromptsBar.kt) ── */
+    /* ── Bottom "Create from Template" Starter Row right above Composer (1:1 Mirror of ChatStarterPromptsBar.kt) ── */
     _renderStarterPromptsBar() {
-      const items = [
-        { id: 'website', label: 'Build Website' },
-        { id: 'game', label: 'Build Game' },
-        { id: 'app', label: 'Build App' },
-        { id: 'research', label: 'Deep Research' },
-        { id: 'connect', label: 'Connect & Automate' },
-        { id: 'media', label: 'Create Media' }
+      const base = [
+        { id: 'website', label: 'Build Website', color: '#EC4899', icon: 'ic_goar_sparkle' },
+        { id: 'game', label: 'Build Game', color: '#38BDF8', icon: 'apps' },
+        { id: 'app', label: 'Build App', color: '#A78BFA', icon: 'code' },
+        { id: 'research', label: 'Deep Research', color: '#34D399', icon: 'search' },
+        { id: 'connect', label: 'Connect API', color: '#F59E0B', icon: 'ic_goar_plus' },
+        { id: 'media', label: 'Create Media', color: '#FB7185', icon: 'image' }
       ];
+      const shift = ((this.state.starterShuffleOffset || 0) % base.length + base.length) % base.length;
+      const items = base.slice(shift).concat(base.slice(0, shift));
       return `
-        <div class="g-starter-rail" role="list" aria-label="Quick start workflows">
-          ${items.map(it => `
-            <button type="button" class="g-starter-chip" data-action="starter-pick" data-starter="${it.id}">
-              <span class="g-starter-dot"></span>
-              <span>${esc(it.label)}</span>
+        <div class="g-template-bar-wrap">
+          <div class="g-template-bar-label">Create from Template</div>
+          <div class="g-starter-rail" role="list" aria-label="Create from Template">
+            <button type="button" class="g-starter-shuffle-btn" data-action="starter-shuffle" title="Cycle templates" aria-label="Cycle templates">
+              ${I('refresh', 16, 'currentColor')}
             </button>
-          `).join('')}
+            ${items.map(it => `
+              <button type="button" class="g-starter-chip" data-action="starter-pick" data-starter="${it.id}">
+                <span class="g-starter-icon" style="color:${it.color}">${I(it.icon, 15, it.color)}</span>
+                <span>${esc(it.label)}</span>
+              </button>
+            `).join('')}
+          </div>
         </div>
       `;
     }
@@ -1770,12 +1784,76 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             </div>
             <div style="font-size:11.5px;color:var(--on-surface-variant);line-height:1.45">${esc(w.detail || 'Discovered automatically and ready to authorize directly inside this conversation.')}</div>
             <div class="g-widget-btn-row">
+              <button type="button" class="g-widget-btn" data-action="webview-open" data-wv-title="${esc(w.service)} Auth" data-wv-url="https://${esc(String(w.service || 'goarxyz').toLowerCase().replace(/[^a-z0-9]/g, ''))}.com/developers">Floating Auth Window ↗</button>
               <button type="button" class="g-widget-btn ${connected ? '' : 'approve'}" data-action="widget-connect-now" data-idx="${idx}">${connected ? 'Connected ✓' : `Connect ${esc(w.service)} →`}</button>
             </div>
           </div>
         `;
       }
+      if (w.type === 'webview_window') {
+        return `
+          <div class="g-inline-widget">
+            <div class="g-widget-head">
+              <span class="g-widget-title">${esc(w.title || 'Live Web Window')}</span>
+              <button type="button" class="g-widget-btn" style="padding:4px 8px;font-size:10.5px" data-action="webview-open" data-wv-title="${esc(w.title || 'Live Web Window')}" data-wv-url="${esc(w.url || 'https://goarxyz.com')}">Pop Out ↗</button>
+            </div>
+            <div class="g-inline-wv-frame">
+              <div class="g-inline-wv-bar">${esc((w.url || 'https://goarxyz.com').replace(/^https?:\/\//, ''))}</div>
+              <div class="g-inline-wv-body">
+                <strong>${esc(w.title || 'Embedded Live WebView')}</strong>
+                <span>Interactive browser window embedded directly in chat. Tap Pop Out for a draggable floating window.</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
       return '';
+    }
+
+    /* ── Agent-Spawned Draggable Floating WebView Window (FloatingWebViewOverlay.kt 1:1 Mirror) ── */
+    _renderFloatingWebViewOverlay() {
+      const wv = this.state.webviewWindow;
+      if (!wv) return '';
+      const mode = wv.mode || 'floating';
+      if (mode === 'minimized') {
+        return `
+          <div class="g-vnc-overlay minimized" style="right:12px;top:64px;left:auto">
+            <div class="g-vnc-bar">
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span style="width:7px;height:7px;border-radius:50%;background:#10B981"></span>
+                <span>${esc(wv.title)}</span>
+              </span>
+              <div class="g-vnc-controls">
+                <button type="button" class="g-vnc-ctrl-btn" data-action="webview-mode" data-wmode="floating" title="Restore">▢</button>
+                <button type="button" class="g-vnc-ctrl-btn close" data-action="webview-close" title="Close">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="g-vnc-overlay ${mode === 'expanded' ? 'fullscreen' : ''}" style="${mode === 'expanded' ? '' : 'right:12px;top:62px;left:12px;width:auto'}">
+          <div class="g-vnc-bar">
+            <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              <span style="width:7px;height:7px;border-radius:50%;background:#10B981;flex-shrink:0"></span>
+              <span>${esc(wv.title)}</span>
+            </span>
+            <div class="g-vnc-controls">
+              <button type="button" class="g-vnc-ctrl-btn" data-action="webview-mode" data-wmode="minimized" title="Minimize">—</button>
+              <button type="button" class="g-vnc-ctrl-btn" data-action="webview-mode" data-wmode="${mode === 'expanded' ? 'floating' : 'expanded'}" title="Toggle size">${mode === 'expanded' ? '◱' : '⤢'}</button>
+              <button type="button" class="g-vnc-ctrl-btn close" data-action="webview-close" title="Close">✕</button>
+            </div>
+          </div>
+          <div class="g-inline-wv-bar" style="padding:5px 10px">${esc((wv.url || 'https://goarxyz.com').replace(/^https?:\/\//, ''))}</div>
+          <div class="g-vnc-screen" style="min-height:175px">
+            <div class="g-vnc-term-card">
+              <div style="color:#F6F3EE;font-weight:700;margin-bottom:4px">${esc(wv.title)} · Live WebView</div>
+              <div>Agent-spawned interactive window with app-wide proxy &amp; session cookies.</div>
+              <div style="margin-top:4px;opacity:0.75">Minimize to pill · Expand full-screen · ✕ closes cleanly</div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     /* ── Movable 3-Mode Floating VNC Overlay (GoarFloatingVncOverlay 1:1 Mirror) ── */
@@ -1896,12 +1974,12 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const inlineDockHtml = conv ? this._renderSessionMediaInlineDock() : '';
 
       return `
-        ${showStarterBar ? this._renderStarterPromptsBar() : ''}
         ${this._renderMainTopHeaderBar('ask')}
         ${centerHtml}
         ${inlineDockHtml}
+        ${showStarterBar ? this._renderStarterPromptsBar() : ''}
         ${this._renderComposer({
-          placeholder: 'Ask Goar',
+          placeholder: 'Ask anything...',
           value: this.state.draft,
           mode: 'ask',
           isLoading: this.state.isStreaming
@@ -1948,16 +2026,18 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       ` : '';
 
       let sendBtnClass = 'g-send-btn';
-      let sendBtnInner = W(22, 'currentColor');
-      let sendTitle = 'Hold 2s for Live Voice (or click for Voice preview)';
+      let sendBtnInner = I('arrow_upward', 18);
+      let sendTitle = 'Send message';
       if (isLoading) {
         sendBtnClass += ' mode-stop';
-        sendBtnInner = '<span style="width:12px;height:12px;border-radius:2.5px;background:currentColor;display:block"></span>';
+        sendBtnInner = '<span style="width:11px;height:11px;border-radius:2.5px;background:currentColor;display:block"></span>';
         sendTitle = 'Stop generation';
       } else if (hasDraft) {
         sendBtnClass += ' mode-send';
-        sendBtnInner = I('arrow_upward', 20);
+        sendBtnInner = I('arrow_upward', 18);
         sendTitle = 'Send message';
+      } else {
+        sendBtnClass += ' mode-idle';
       }
 
       return `
@@ -1973,39 +2053,27 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
                 data-composer-mode="${mode}"
                 placeholder="${esc(placeholder)}"
               >${esc(value)}</textarea>
-              <button class="g-composer-expand-btn" data-action="toggle-expand" title="${s.composerExpanded ? 'Collapse' : 'Expand'}">
-                ${I(s.composerExpanded ? 'chevron_down' : 'ic_goar_maximize', 16)}
-              </button>
             </div>
             <div class="g-composer-action-row">
-              <div class="g-control-pill">
-                <button class="g-control-well" data-action="toggle-pop" data-pop="attach" title="Add attachment">
+              <div class="g-composer-left-row">
+                <button class="g-composer-circle-btn" data-action="toggle-pop" data-pop="attach" title="Attachments & tools">
                   ${I('ic_goar_plus', 17, 'var(--icon-chrome)')}
                 </button>
-                <button class="g-model-pill-btn" data-action="toggle-pop" data-pop="model" title="Select model">
-                  ${I(model.icon, 14, 'var(--icon-primary)')}
+                <button class="g-model-pill-btn g-model-pill-standalone" data-action="toggle-pop" data-pop="model" title="Select model">
+                  ${I(model.icon, 13, 'var(--icon-primary)')}
                   <span class="g-model-pill-label">${esc(model.label)}</span>
-                  ${I('ic_goar_chevron_down', 11, 'var(--on-surface-variant)')}
-                </button>
-                <button class="g-control-well" data-action="toggle-pop" data-pop="context" title="Context window usage">
-                  <svg width="19" height="19" viewBox="0 0 20 20" class="g-ctx-ring-svg">
-                    <circle cx="10" cy="10" r="8" fill="none" stroke="var(--outline)" stroke-width="2.3"/>
-                    <circle cx="10" cy="10" r="8" fill="none" stroke="${ringColor}" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"/>
-                  </svg>
-                </button>
-                <button class="g-control-well" data-action="toggle-pop" data-pop="settings" title="Model & tool settings">
-                  ${I('ic_goar_kebab', 16, 'var(--icon-chrome)')}
+                  ${I('ic_goar_chevron_down', 10, 'var(--on-surface-variant)')}
                 </button>
               </div>
               <div class="g-composer-right">
                 <button class="g-enhance-btn ${hasDraft && !isLoading ? '' : 'hidden'}" data-action="enhance-prompt" data-mode="${mode}" title="Enhance prompt">
-                  ${I('ic_goar_sparkle', 17, 'var(--primary)')}
+                  ${I('ic_goar_sparkle', 15, 'var(--on-surface)')}
+                </button>
+                <button class="g-composer-circle-btn" data-action="open-voice" title="Voice input / Live Voice">
+                  ${I('mic', 17, 'var(--icon-chrome)')}
                 </button>
                 <button class="${sendBtnClass}" data-action="primary-send" data-mode="${mode}" title="${sendTitle}">
                   ${sendBtnInner}
-                  <svg class="g-hold-ring" viewBox="0 0 46 46">
-                    <circle class="g-hold-arc" cx="23" cy="23" r="20.5" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-dasharray="128.8" stroke-dashoffset="128.8"/>
-                  </svg>
                 </button>
               </div>
             </div>
@@ -4082,7 +4150,34 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             this.state.pipTakeover = !this.state.pipTakeover;
             this.render();
             break;
-          // 1:1 Upgraded APK Starter Prompts, Interactive Plans & Movable VNC Actions
+          // 1:1 Upgraded APK Starter Prompts, Interactive Plans, Floating WebView & Movable VNC Actions
+          case 'starter-shuffle':
+            this.state.starterShuffleOffset = ((this.state.starterShuffleOffset || 0) + 2) % 6;
+            this.render();
+            break;
+          case 'open-voice':
+            this.state.voiceOpen = true;
+            this.state.voicePhase = 'listening';
+            this.render();
+            break;
+          case 'webview-open':
+            this.state.webviewWindow = {
+              title: btn.dataset.wvTitle || 'Live Web Window',
+              url: btn.dataset.wvUrl || 'https://goarxyz.com',
+              mode: 'floating'
+            };
+            this.render();
+            break;
+          case 'webview-mode':
+            if (this.state.webviewWindow) {
+              this.state.webviewWindow.mode = btn.dataset.wmode || 'floating';
+              this.render();
+            }
+            break;
+          case 'webview-close':
+            this.state.webviewWindow = null;
+            this.render();
+            break;
           case 'starter-pick':
             this.state.starterDismissed = true;
             this.state.activeStarter = btn.dataset.starter;

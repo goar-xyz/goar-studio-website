@@ -1,6 +1,6 @@
 # Goar Studio — Local-First Android AI Studio & Public Catalog API
 
-> Local-first AI studio for Android (v2.2.0) with a public read-only catalog hosting 759 visual DESIGN.md systems (Markdown specs, WebP covers, and standalone HTML specimens), 120 curated open-source SKILL.md playbooks across 16 sources, 185 third-party REST APIs (54 zero-key), and 31 official MCP servers.
+> Local-first AI studio for Android (v2.2.0) with built-in keyless free AI defaults (Kilo Gateway, OVHcloud, Free.ai) plus full BYOK/local GGUF support, inline scrollable 759 DESIGN.md picker, agent-spawned inline & draggable floating WebView windows, direct in-chat API/MCP connectors, unified app-wide proxy routing, parallel autonomous subagents, and a public read-only catalog hosting 759 visual DESIGN.md systems (Markdown specs, WebP covers, and standalone HTML specimens), 120 curated open-source SKILL.md playbooks across 16 sources, 185 third-party REST APIs (54 zero-key), and 31 official MCP servers.
 
 ## Discovery (Zero Auth · CORS * · Static JSON)
 - Root Catalog Manifest: https://goarxyz.com/api/v1/index.json
