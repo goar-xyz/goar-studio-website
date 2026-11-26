@@ -140,13 +140,13 @@
 
   const FIVE_STAR_HIGHLIGHTS = [
     {
-      brand: 'Anthropic + NVIDIA',
-      icon: 'provider_nvidia',
-      color: '#76B900',
+      brand: 'Anthropic + Cloudflare',
+      icon: 'provider_anthropic',
+      color: '#F35B12',
       score: '5.0',
-      quote: '“Combining <strong>Claude Sonnet 4.5</strong> with v2.1.0’s bundled <strong>NVIDIA NIM, CUDA TensorRT-LLM &amp; NeMo Guardrails</strong> skills directly on Android — zero middleman proxy — feels like carrying a workstation.”',
-      tag: 'Direct API · NVIDIA AI Skills',
-      role: 'Staff ML Infrastructure Lead'
+      quote: '“Combining <strong>Claude Sonnet 4.5</strong> with <strong>759 visual DESIGN.md systems</strong> and <strong>120 open-source SKILL.md playbooks</strong> directly on Android — zero middleman proxy — feels like carrying a full studio.”',
+      tag: 'Direct API · 120 Open Skills',
+      role: 'Staff Platform Architect'
     },
     {
       brand: 'GitHub + Vercel',
@@ -699,7 +699,7 @@
   };
 
   /* ============================================================================
-   * GITHUB SKILLS HUB CONTROLLER (skills.html — 3,291+ Lazy-Loaded SKILL.md API)
+   * OPEN-SOURCE SKILLS HUB CONTROLLER (skills.html — 120 Balanced SKILL.md API)
    * ============================================================================ */
   window.goarInitSkillsHub = function () {
     window.goarInitTheme();
@@ -709,6 +709,7 @@
 
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const fmtStars = (n) => n ? (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n)) : '';
+    const catLabelMap = new Map((hub.categories || []).map(c => [c.id, c.label]));
 
     const mdCache = new Map();
     async function getSkillMarkdown(skill) {
@@ -741,8 +742,8 @@
     const modalCopyApiBtn = document.getElementById('skill-modal-copy-api');
 
     if (totalEl) totalEl.textContent = Number(hub.totalCount || hub.skills.length).toLocaleString();
-    if (reposEl) reposEl.textContent = String(hub.repoCount || 18);
-    if (bundledEl) bundledEl.textContent = `${hub.bundledCount || hub.skills.filter(s => s.bundled).length} Built-In`;
+    if (reposEl) reposEl.textContent = String(hub.repoCount || 16);
+    if (bundledEl) bundledEl.textContent = String((hub.categories || []).length || 8);
 
     const copyRootBtn = document.getElementById('skills-copy-api-root');
     if (copyRootBtn) {
@@ -754,20 +755,21 @@
       });
     }
 
+    const PAGE_SIZE = 24;
     let activeCat = 'all';
     let query = '';
     let repoFilter = 'all';
     let sortBy = 'featured';
-    let pageLimit = 48;
+    let pageLimit = PAGE_SIZE;
     let modalSkill = null;
     let modalSkillMd = '';
 
-    // Populate repo dropdown with counts
+    // Populate source dropdown with counts
     if (repoFilterEl) {
       const repoCounts = new Map();
       hub.skills.forEach(s => repoCounts.set(s.repo, (repoCounts.get(s.repo) || 0) + 1));
       const repos = Array.from(repoCounts.keys()).sort((a, b) => (repoCounts.get(b) || 0) - (repoCounts.get(a) || 0));
-      repoFilterEl.innerHTML = `<option value="all">All Repositories (${repos.length})</option>` +
+      repoFilterEl.innerHTML = `<option value="all">All Sources (${repos.length})</option>` +
         repos.map(r => `<option value="${esc(r)}">${esc(r)} (${repoCounts.get(r)})</option>`).join('');
     }
 
@@ -779,10 +781,10 @@
     function renderCats() {
       if (!catBar) return;
       const cats = [
-        { id: 'all', label: 'All Curated', desc: 'All verified official vendor and Goar Studio SKILL.md playbooks — hand-vetted for quality.' }
+        { id: 'all', label: 'All Skills', desc: 'Hand-vetted open-source SKILL.md playbooks organized evenly across 8 core engineering disciplines.' }
       ].concat(hub.categories.filter(c => c.id !== 'all'));
       catBar.innerHTML = cats.map(c => `
-        <button class="skills-cat-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">
+        <button class="skills-cat-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}" type="button" role="tab" aria-selected="${activeCat === c.id ? 'true' : 'false'}">
           <span>${esc(c.label)}</span>
           <span class="skills-cat-count">${catCount(c.id).toLocaleString()}</span>
         </button>
@@ -828,7 +830,7 @@
 
     async function copySkill(skill, btnEl) {
       const prev = btnEl ? btnEl.innerHTML : '';
-      if (btnEl) btnEl.textContent = 'Fetching…';
+      if (btnEl) btnEl.textContent = 'Copying…';
       try {
         const md = (modalSkill && modalSkill.slug === skill.slug && modalSkillMd) ? modalSkillMd : await getSkillMarkdown(skill);
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -847,7 +849,7 @@
       if (!modalBackdrop) return;
       const apiUrl = skill.mdUrl || skill.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${skill.slug}.md`;
       document.getElementById('skill-modal-title').textContent = skill.title;
-      document.getElementById('skill-modal-meta').textContent = `${skill.repo} · ${skill.license}${skill.stars ? ' · ★ ' + fmtStars(skill.stars) : ' · Bundled in Goar Core'}`;
+      document.getElementById('skill-modal-meta').textContent = `${skill.repo} · ${skill.license}${skill.stars ? ' · ★ ' + fmtStars(skill.stars) : ' · Open MIT Playbook'}`;
       document.getElementById('skill-modal-code').textContent = 'Loading raw SKILL.md from static API…';
       if (modalApiLabel) modalApiLabel.textContent = apiUrl;
       const ghLink = document.getElementById('skill-modal-gh');
@@ -857,7 +859,6 @@
         modalSaveBtn.dataset.bookmarkSlug = skill.slug;
         modalSaveBtn.dataset.bookmarkTitle = skill.title;
         modalSaveBtn.dataset.bookmarkUrl = apiUrl;
-        
       }
       modalBackdrop.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -882,18 +883,18 @@
     function renderGrid() {
       const items = getFiltered();
       const visible = items.slice(0, pageLimit);
-      const catObj = activeCat === 'saved'
-        ? { desc: 'Your saved SKILL.md playbooks stored locally in this browser.' }
+      const catObj = activeCat === 'all'
+        ? { desc: 'Hand-vetted open-source SKILL.md playbooks organized evenly across 8 core engineering disciplines.' }
         : (hub.categories.find(c => c.id === activeCat) || hub.categories[0]);
       if (catDescEl && catObj) catDescEl.textContent = catObj.desc;
-      if (countLabel) countLabel.textContent = `Showing ${visible.length.toLocaleString()} of ${items.length.toLocaleString()} matching skills (${Number(hub.totalCount || hub.skills.length).toLocaleString()} total)`;
+      if (countLabel) countLabel.textContent = `Showing ${visible.length.toLocaleString()} of ${items.length.toLocaleString()} skills`;
       if (!gridEl) return;
 
       if (!items.length) {
         gridEl.innerHTML = `
-          <div style="grid-column:1/-1;padding:48px 24px;text-align:center;border-radius:20px;background:var(--surface-container);border:1px solid var(--outline-variant)">
+          <div style="grid-column:1/-1;padding:48px 24px;text-align:center;border-radius:16px;background:var(--cm-card-bg);border:1px solid var(--cm-hairline)">
             <strong style="font-size:16px">No matching skills found</strong>
-            <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try clearing your search or choosing another repository.</p>
+            <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try clearing your search or choosing another source.</p>
           </div>
         `;
         if (loadMoreWrap) loadMoreWrap.hidden = true;
@@ -901,19 +902,21 @@
       }
 
       gridEl.innerHTML = visible.map(s => {
-        const apiUrl = s.mdUrl || s.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${s.slug}.md`;
+        const catName = catLabelMap.get(s.category) || s.category;
+        const rightTag = s.bundled
+          ? `<span class="skill-bundled-tag">Open MIT</span>`
+          : (s.stars ? `<span class="skill-stars-tag">★ ${fmtStars(s.stars)}</span>` : `<span class="api-auth-tag">Verified</span>`);
         return `
           <article class="skill-card">
             <div class="skill-card-head">
               <span class="skill-repo-badge" title="${esc(s.repo)}">${esc(s.repo)}</span>
-              ${s.bundled
-                ? `<span class="skill-bundled-tag">Goar Core</span>`
-                : (s.stars ? `<span class="skill-stars-tag">★ ${fmtStars(s.stars)}</span>` : `<span class="api-auth-tag">Verified Skill</span>`)}
+              ${rightTag}
             </div>
-            <h3 class="skill-card-title">${esc(s.title)}</h3>
-            <div class="skill-card-slug">/${esc(s.slug)} · ${esc(s.license || 'MIT')}</div>
+            <h3 class="skill-card-title" title="${esc(s.title)}">${esc(s.title)}</h3>
+            <div class="skill-card-slug" title="/${esc(s.slug)} · ${esc(s.license || 'MIT')}">/${esc(s.slug)} · ${esc(s.license || 'MIT')}</div>
             <p class="skill-card-desc">${esc(s.description)}</p>
-            <div class="skill-card-foot" style="justify-content:flex-end">
+            <div class="skill-card-foot">
+              <span class="skill-cat-pill">${esc(catName)}</span>
               <div class="skill-card-actions">
                 <button class="skill-mini-btn" type="button" data-skill-copy="${esc(s.slug)}">${I('copy', 12)} Copy</button>
                 <button class="skill-mini-btn primary" type="button" data-skill-view="${esc(s.slug)}">Inspect →</button>
@@ -927,7 +930,7 @@
         const remaining = items.length - visible.length;
         loadMoreWrap.hidden = remaining <= 0;
         if (remaining > 0) {
-          loadMoreBtn.textContent = `Load More (${Math.min(48, remaining)} of ${remaining.toLocaleString()} remaining)`;
+          loadMoreBtn.textContent = `Load More (${Math.min(PAGE_SIZE, remaining)} of ${remaining.toLocaleString()} remaining)`;
           loadMoreHint.textContent = `Showing ${visible.length.toLocaleString()} of ${items.length.toLocaleString()} skills`;
         }
       }
@@ -938,15 +941,15 @@
         const btn = e.target.closest('[data-cat]');
         if (!btn) return;
         activeCat = btn.dataset.cat;
-        pageLimit = 48;
+        pageLimit = PAGE_SIZE;
         renderCats();
         renderGrid();
       });
     }
-    if (searchEl) searchEl.addEventListener('input', () => { query = searchEl.value; pageLimit = 48; renderGrid(); });
-    if (repoFilterEl) repoFilterEl.addEventListener('change', () => { repoFilter = repoFilterEl.value; pageLimit = 48; renderGrid(); });
-    if (sortEl) sortEl.addEventListener('change', () => { sortBy = sortEl.value; pageLimit = 48; renderGrid(); });
-    if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => { pageLimit += 48; renderGrid(); });
+    if (searchEl) searchEl.addEventListener('input', () => { query = searchEl.value; pageLimit = PAGE_SIZE; renderGrid(); });
+    if (repoFilterEl) repoFilterEl.addEventListener('change', () => { repoFilter = repoFilterEl.value; pageLimit = PAGE_SIZE; renderGrid(); });
+    if (sortEl) sortEl.addEventListener('change', () => { sortBy = sortEl.value; pageLimit = PAGE_SIZE; renderGrid(); });
+    if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => { pageLimit += PAGE_SIZE; renderGrid(); });
 
     if (gridEl) {
       gridEl.addEventListener('click', e => {

@@ -10,11 +10,11 @@
 
 (function () {
   const SITE_PAGES = [
-    { title: "Overview", sub: "Goar Studio homepage & ecosystem overview", href: "index.html", badge: "Home" },
-    { title: "Goar Studio for Android", sub: "v2.2.0 app showcase, offline Alpine 3.21, BYOK & privacy specs", href: "app.html", badge: "Android App" },
-    { title: "Interactive Device Simulator", sub: "1:1 hands-on 18-screen Android emulator with 4 live palettes", href: "simulator.html", badge: "Live Demo" },
-    { title: "DESIGN.md Studio", sub: "892 real DESIGN.md files · 127 global brands · 759 covers · Google Stitch", href: "design.html", badge: "892 Specs" },
-    { title: "Skills Hub", sub: "3,291 verified SKILL.md playbooks across 18 open-source repos", href: "skills.html", badge: "3,291 Skills" },
+    { title: "Overview & Live Simulator", sub: "Goar Studio homepage with 1:1 interactive Android simulator", href: "index.html", badge: "Home" },
+    { title: "Goar Studio for Android", sub: "v2.2.0 app showcase, automatic Alpine 3.21, SSH VNC & BYOK", href: "app.html", badge: "Android App" },
+    { title: "1:1 Android Simulator", sub: "Hands-on interactive Goar Studio device directly on the homepage", href: "index.html#simulator", badge: "Live Demo" },
+    { title: "DESIGN.md Studio", sub: "759 visual DESIGN.md systems with covers & live HTML specimens", href: "design.html", badge: "759 Styles" },
+    { title: "Skills Hub", sub: "120 curated open-source SKILL.md playbooks across 8 balanced categories", href: "skills.html", badge: "120 Skills" },
     { title: "APIs & MCP Directory", sub: "186 curated REST APIs (55 zero-key) & 31 official MCP servers", href: "apis.html", badge: "217 Tools" },
     { title: "Open API & Developers", sub: "api.goarxyz.com live console, OpenAPI 3.1.0, WebMCP & Edge Search", href: "developers.html", badge: "REST API" },
     { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & local-first privacy guarantee", href: "privacy.html", badge: "Legal" },
@@ -77,14 +77,14 @@
           <div class="cm-mobile-nav-group">
             <div class="cm-mobile-label">Product</div>
             ${mkLink("index.html", "Overview")}
+            ${mkLink("index.html#simulator", "Live Simulator", "1:1")}
             ${mkLink("app.html", "Android App", "v2.2.0")}
-            ${mkLink("simulator.html", "Live Simulator", "18 screens")}
           </div>
 
           <div class="cm-mobile-nav-group">
             <div class="cm-mobile-label">Open Ecosystem</div>
-            ${mkLink("design.html", "DESIGN.md Studio", "86")}
-            ${mkLink("skills.html", "Curated Skills", "172")}
+            ${mkLink("design.html", "DESIGN.md Studio", "759")}
+            ${mkLink("skills.html", "Curated Skills", "120")}
             ${mkLink("apis.html", "APIs & MCP Directory", "217")}
             ${mkLink("developers.html", "Open API & Developers", "v1")}
           </div>
@@ -98,7 +98,7 @@
           </div>
 
           <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--cm-hairline);display:flex;flex-direction:column;gap:8px">
-            <a href="simulator.html" class="btn-primary" style="width:100%">Launch Live Simulator →</a>
+            <a href="index.html#simulator" class="btn-primary" style="width:100%">Try 1:1 Simulator →</a>
           </div>
         </div>
       `;
@@ -147,7 +147,7 @@
         <div class="cm-cmd-dialog">
           <div class="cm-cmd-input-row">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--on-surface-variant);flex-shrink:0"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
-            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 892 DESIGN.md, 3,291 skills, 186 APIs &amp; 31 MCPs…" autocomplete="off" />
+            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 759 DESIGN.md, 120 skills, 186 APIs &amp; 31 MCPs…" autocomplete="off" />
             <span class="cm-kbd">ESC</span>
           </div>
           <div id="goar-cmd-body" class="cm-cmd-body"></div>

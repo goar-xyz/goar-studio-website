@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Software Licenses &amp; Open Source Attributions — Goar Studio</title>
-  <meta name="description" content="Complete open-source software attributions, SPDX license matrix, 18 Skills Hub repositories, and DESIGN.md sources for Goar Studio v2.2.0." />
+  <meta name="description" content="Complete open-source software attributions, SPDX license matrix, 16 curated open-source sources, and DESIGN.md sources for Goar Studio v2.2.0." />
   <link rel="canonical" href="https://goarxyz.com/licenses" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Goar Studio" />
   <meta property="og:title" content="Software Licenses &amp; Open Source Attributions — Goar Studio" />
-  <meta property="og:description" content="Complete open-source software attributions, SPDX license matrix, 18 Skills Hub repositories, and DESIGN.md sources for Goar Studio v2.2.0." />
+  <meta property="og:description" content="Complete open-source software attributions, SPDX license matrix, 16 curated open-source sources, and DESIGN.md sources for Goar Studio v2.2.0." />
   <meta property="og:url" content="https://goarxyz.com/licenses" />
   <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Software Licenses &amp; Open Source Attributions — Goar Studio" />
-  <meta name="twitter:description" content="Complete open-source software attributions, SPDX license matrix, 18 Skills Hub repositories, and DESIGN.md sources for Goar Studio v2.2.0." />
+  <meta name="twitter:description" content="Complete open-source software attributions, SPDX license matrix, 16 curated open-source sources, and DESIGN.md sources for Goar Studio v2.2.0." />
   <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
@@ -25,10 +25,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/website.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/commercial.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.1.0" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.4.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.4.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.4.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.4.0" />
 </head>
 <body>
   <header class="site-nav">
@@ -41,7 +41,6 @@
       </a>
       <nav class="site-nav-links" aria-label="Primary">
         <a href="app.html" class="site-nav-link">Android App</a>
-        <a href="simulator.html" class="site-nav-link">Simulator</a>
         <a href="design.html" class="site-nav-link">Design.md</a>
         <a href="skills.html" class="site-nav-link">Skills</a>
         <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
@@ -57,7 +56,7 @@
           <span data-theme-toggle-icon></span>
         </button>
         <span data-account-slot></span>
-        <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Start building</a>
+        <a href="index.html#simulator" class="btn-primary site-nav-cta-desktop">Start building</a>
         <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -70,12 +69,12 @@
       <div class="section-kicker">Open Source Notices &amp; Third-Party Attributions</div>
       <h1>Software Licenses &amp; Attributions</h1>
       <p style="margin:0;color:var(--on-surface-variant);font-size:15px">
-        Open-source libraries, native C++ runtimes, offline Alpine rootfs components, typefaces, 18 Skills Hub repositories, and DESIGN.md specification sources powering Goar Studio v2.2.0.
+        Open-source libraries, native C++ runtimes, offline Alpine rootfs components, typefaces, 16 curated open-source sources, and DESIGN.md specification sources powering Goar Studio v2.2.0.
       </p>
       <div class="legal-meta-pills">
         <span class="legal-meta-pill">Version 2.2.0</span>
         <span class="legal-meta-pill">SPDX Verified</span>
-        <span class="legal-meta-pill">18 Skills Repos + DESIGN.md Sources</span>
+        <span class="legal-meta-pill">16 Skill Sources + 759 DESIGN.md</span>
       </div>
     </div>
 
@@ -166,8 +165,7 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
               <tr><td><code>cloudflare/skills</code> &amp; <code>supabase/agent-skills</code></td><td>Cloudflare Workers/Agents SDK &amp; Postgres Best Practices</td><td><code>Apache-2.0 / MIT</code></td></tr>
               <tr><td><code>huggingface/skills</code></td><td>HF CLI, HF MCP, Datasets, Training &amp; Serving</td><td><code>Apache-2.0</code></td></tr>
               <tr><td><code>trailofbits/skills</code></td><td>Security Auditing, Static Analysis &amp; Differential Review</td><td><code>CC-BY-SA-4.0</code></td></tr>
-              <tr><td><code>sickn33/agentic-awesome-skills</code></td><td>3,081 Community Agentic Playbooks &amp; Engineering Skills</td><td><code>MIT / Upstream Repo Licenses</code></td></tr>
-              <tr><td><code>designmd.app</code> &amp; <code>VoltAgent/awesome-design-md</code></td><td>86 Real DESIGN.md Specifications, 127 Brand Specs &amp; Visual Covers</td><td><code>MIT / Attribution</code></td></tr>
+              <tr><td><code>designmd.app</code> &amp; <code>VoltAgent/awesome-design-md</code></td><td>759 Visual DESIGN.md Systems, Covers &amp; Live HTML Pages</td><td><code>MIT / Attribution</code></td></tr>
               <tr><td><code>google-labs-code/design.md</code> &amp; <code>stitch-skills</code></td><td>Official Google Labs Stitch DESIGN.md Reference Specifications</td><td><code>Apache-2.0</code></td></tr>
               <tr><td><code>expo/skills</code> &amp; <code>stripe/ai</code></td><td>Expo Mobile Workflows &amp; Stripe Payment Integrations</td><td><code>MIT</code></td></tr>
             </tbody>
@@ -203,7 +201,7 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
           <ul>
             <li><a href="index.html">Overview</a></li>
             <li><a href="app.html">Android App (v2.2)</a></li>
-            <li><a href="simulator.html">Live Simulator</a></li>
+            <li><a href="index.html#simulator">Live Simulator</a></li>
             <li><a href="app.html#architecture">Local-First Architecture</a></li>
             <li><a href="index.html#pricing">Plans &amp; Pricing</a></li>
             <li><a href="index.html#brand">Brand &amp; Press Kit</a></li>
@@ -214,7 +212,7 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
           <h4>Ecosystem</h4>
           <ul>
             <li><a href="design.html">DESIGN.md Library (759)</a></li>
-            <li><a href="skills.html">Skills Hub (172)</a></li>
+            <li><a href="skills.html">Skills Hub (120)</a></li>
             <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
           </ul>
         </div>
@@ -247,12 +245,12 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=5.1.0"></script>
-  <script src="js/site.js?v=5.1.0"></script>
-  <script src="js/shell.js?v=5.1.0"></script>
-  <script src="js/motion.js?v=5.1.0"></script>
+  <script src="js/goar-icons.js?v=5.4.0"></script>
+  <script src="js/site.js?v=5.4.0"></script>
+  <script src="js/shell.js?v=5.4.0"></script>
+  <script src="js/motion.js?v=5.4.0"></script>
   <script>window.goarInitTheme();</script>
-  <script src="js/account.js?v=5.1.0"></script>
-  <script src="js/analytics.js?v=5.1.0"></script>
+  <script src="js/account.js?v=5.4.0"></script>
+  <script src="js/analytics.js?v=5.4.0"></script>
 </body>
 </html>

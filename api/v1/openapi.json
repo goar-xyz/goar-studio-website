@@ -3,7 +3,7 @@
   "info": {
     "title": "Goar Studio Open Hub API",
     "version": "1.1.0",
-    "description": "Public zero-key static REST API served from GitHub Pages providing instant access to 3,291 SKILL.md agent playbooks (including sickn33/agentic-awesome-skills, Anthropic, Vercel & Goar Core), 806 DESIGN.md visual design systems + 759 WebP covers + 37 guides from designmd.app, 186 curated REST APIs (55 zero-key), and 31 official MCP servers."
+    "description": "Public zero-key static REST API served on Cloudflare Edge providing instant access to 120 curated open-source SKILL.md agent playbooks (Anthropic, Obra Superpowers, Trail of Bits, Cloudflare, Vercel, Expo, Hugging Face, Stripe, Supabase, Firebase & Goar Open Library), 759 visual DESIGN.md systems with WebP covers and standalone live HTML pages, 186 curated REST APIs (55 zero-key), and 31 official MCP servers."
   },
   "servers": [
     {
@@ -30,7 +30,7 @@
     "/api/v1/skills/index.json": {
       "get": {
         "operationId": "list_skills",
-        "summary": "List all 3,291 curated SKILL.md playbooks with categories and raw Markdown URLs",
+        "summary": "List all 120 curated SKILL.md playbooks with categories and raw Markdown URLs",
         "responses": {
           "200": {
             "description": "JSON list of skills"
@@ -63,7 +63,7 @@
     "/api/v1/design-systems/index.json": {
       "get": {
         "operationId": "list_design_systems",
-        "summary": "List all 806 DESIGN.md visual systems & brand specs with colors, fonts, eras, and keywords",
+        "summary": "List all 759 visual DESIGN.md systems with colors, fonts, eras, covers, and live HTML pages",
         "responses": {
           "200": {
             "description": "JSON index of DESIGN.md systems"
@@ -183,7 +183,7 @@
     "/api/v1/search": {
       "get": {
         "operationId": "search_hub_edge",
-        "summary": "Live Cloudflare Edge search across 3,291 skills, 806 DESIGN.md specs, 186 APIs & 31 MCP servers",
+        "summary": "Live Cloudflare Edge search across 120 curated skills, 759 visual DESIGN.md specs, 186 APIs & 31 MCP servers",
         "parameters": [
           {
             "name": "q",

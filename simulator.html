@@ -1,156 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Device Simulator (v2.2) — Goar Studio</title>
-  <meta name="description" content="Hands-on interactive browser simulator for Goar Studio on Android. Tap, swipe, type commands, open the drawer, and explore the app directly inside the device." />
-  <link rel="canonical" href="https://goarxyz.com/simulator" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Goar Studio" />
-  <meta property="og:title" content="Interactive Device Simulator — Goar Studio" />
-  <meta property="og:description" content="Hands-on interactive browser simulator for Goar Studio on Android. Tap, swipe, type commands, open the drawer, and explore the app directly inside the device." />
-  <meta property="og:url" content="https://goarxyz.com/simulator" />
-  <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Interactive Device Simulator — Goar Studio" />
-  <meta name="twitter:description" content="Hands-on interactive browser simulator for Goar Studio on Android. Tap, swipe, type commands, open the drawer, and explore the app directly inside the device." />
-  <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0" />
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4.1.0" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/simulator.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/website.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/commercial.css?v=5.1.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.1.0" />
+  <title>Goar Studio — Live 1:1 Android Simulator</title>
+  <link rel="canonical" href="https://goarxyz.com/#simulator" />
+  <meta http-equiv="refresh" content="0;url=index.html#simulator" />
+  <script>location.replace('index.html#simulator');</script>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3F0EA;color:#17181C;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}
+    a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:8px;background:#F35B12;color:#fff;text-decoration:none;font-weight:700}
+  </style>
 </head>
 <body>
-
-  <!-- ══ UNIFIED COMMERCIAL TOP BAR ══ -->
-  <header class="site-nav">
-    <div class="site-container site-nav-inner">
-      <a href="index.html" class="site-brand">
-        <img src="assets/ic_goar_mark.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
-        <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
-        <span>Goar Studio</span>
-        <span class="site-brand-tag">v2.2</span>
-      </a>
-      <nav class="site-nav-links" aria-label="Primary">
-        <a href="app.html" class="site-nav-link">Android App</a>
-        <a href="simulator.html" class="site-nav-link active">Simulator</a>
-        <a href="design.html" class="site-nav-link">Design.md</a>
-        <a href="skills.html" class="site-nav-link">Skills</a>
-        <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
-        <a href="developers.html" class="site-nav-link">Open API</a>
-      </nav>
-      <div class="site-nav-actions">
-        <button type="button" class="cm-cmd-trigger" data-action="open-cmd-palette" aria-label="Search site and open API">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
-          <span class="cm-cmd-text">Search</span>
-          <kbd>⌘K</kbd>
-        </button>
-        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode">
-          <span data-theme-toggle-icon></span>
-        </button>
-        <a href="app.html" class="btn-secondary site-nav-cta-desktop">App Overview</a>
-        <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="goar-sim-fullscreen">
-    <section class="site-container" style="min-height:calc(100vh - 96px);display:flex;align-items:center;justify-content:center;padding-top:24px;padding-bottom:48px">
-      <div class="goar-device-bezel" style="margin:0 auto">
-        <div id="goar-sim-mount" style="width:100%;height:100%"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ══ BALANCED 5-COLUMN COMMERCIAL FOOTER ══ -->
-  <footer class="cm-footer">
-    <div class="site-container">
-      <div class="cm-footer-grid">
-        <div>
-          <a href="index.html" class="site-brand">
-            <img src="assets/ic_goar_mark.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
-            <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
-            <span>Goar Studio</span>
-          </a>
-          <p class="cm-footer-brand-desc">
-            Own your intelligence. Keep your data. Local-first Android AI studio and open Cloudflare Edge ecosystem.
-          </p>
-          <a href="https://api.goarxyz.com/v1/health" target="_blank" rel="noopener noreferrer" class="cm-status-pill">
-            <span class="cm-live-dot"></span>
-            <span>All Edge Services Operational</span>
-          </a>
-        </div>
-
-        <div class="cm-footer-col">
-          <h4>Product</h4>
-          <ul>
-            <li><a href="index.html">Overview</a></li>
-            <li><a href="app.html">Android App (v2.2)</a></li>
-            <li><a href="simulator.html">Live Simulator</a></li>
-            <li><a href="app.html#architecture">Local-First Architecture</a></li>
-            <li><a href="index.html#pricing">Plans &amp; Pricing</a></li>
-            <li><a href="index.html#brand">Brand &amp; Press Kit</a></li>
-          </ul>
-        </div>
-
-        <div class="cm-footer-col">
-          <h4>Ecosystem</h4>
-          <ul>
-            <li><a href="design.html">DESIGN.md Library (759)</a></li>
-            <li><a href="skills.html">Skills Hub (172)</a></li>
-            <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
-          </ul>
-        </div>
-
-        <div class="cm-footer-col">
-          <h4>Developers</h4>
-          <ul>
-            <li><a href="developers.html">Open API Portal</a></li>
-            <li><a href="api/v1/openapi.json">OpenAPI 3.1.0 Schema</a></li>
-            <li><a href="_webmcp/manifest.json">WebMCP Manifest</a></li>
-            <li><a href="llms.txt">llms.txt Discovery</a></li>
-          </ul>
-        </div>
-
-        <div class="cm-footer-col">
-          <h4>Trust &amp; Legal</h4>
-          <ul>
-            <li><a href="privacy.html">Privacy &amp; Data Safety</a></li>
-            <li><a href="data-protection.html">Security &amp; Deletion</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-            <li><a href="licenses.html">Open Source Licenses</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="cm-footer-bottom">
-        <span>© 2026 Goar Studio · <a href="https://goarxyz.com">goarxyz.com</a></span>
-        <span>Contact: <a href="mailto:support@goarxyz.com">support@goarxyz.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/goar-icons.js?v=5.1.0"></script>
-  <script src="js/mock-data.js?v=5.1.0"></script>
-  <script src="js/app-simulator.js?v=5.3.0"></script>
-  <script src="js/site.js?v=5.1.0"></script>
-  <script src="js/shell.js?v=5.1.0"></script>
-  <script src="js/motion.js?v=5.1.0"></script>
-  <script>window.goarInitLanding();</script>
-  <script src="js/account.js?v=5.1.0"></script>
-  <script src="js/analytics.js?v=5.1.0"></script>
+  <div>
+    <p>Redirecting to the live 1:1 Goar Studio Android Simulator…</p>
+    <a href="index.html#simulator">Open Simulator →</a>
+  </div>
 </body>
 </html>

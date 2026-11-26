@@ -1776,3 +1776,328 @@ select.cm-select {
     margin: 0 auto !important;
   }
 }
+
+/* ============================================================================
+ * SWISS SYMMETRY, LEVEL CARD RHYTHM & STRUCTURED DIRECTORY GRIDS (v5.4.0)
+ * Guarantees uniform heights, aligned baselines, balanced toolbars, and
+ * centered phone/content symmetry across Skills, APIs, Design.md & Homepage.
+ * ============================================================================ */
+
+/* Align sticky directory rail flush beneath 74px navbar */
+.cm-dir-toolbar,
+.ds-toolbar {
+  top: 74px !important;
+  padding: 12px 0 !important;
+}
+
+/* Symmetrical category rail on skills.html */
+.skills-toolbar-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.skills-cat-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100%;
+}
+.skills-cat-btn {
+  height: 36px !important;
+  padding: 0 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+}
+.skills-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  opacity: 1 !important;
+}
+
+/* Balanced controls bar directly above the 3-column grid */
+.skills-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--cm-hairline);
+}
+.skills-controls-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 360px;
+}
+.skills-cat-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+.skills-result-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--on-bg);
+}
+.skills-controls-selects {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(180px, 210px));
+  gap: 10px !important;
+  flex-shrink: 0;
+}
+.skills-controls-selects .cm-select {
+  width: 100%;
+  height: 38px !important;
+  line-height: 36px !important;
+}
+
+/* Strict symmetrical 3-column grid with pixel-identical level card heights */
+.skills-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+@media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 680px) {
+  .skills-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .skills-controls-selects {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.skill-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  padding: 20px 22px !important;
+  box-sizing: border-box !important;
+}
+.skill-card-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  margin-bottom: 14px !important;
+}
+.skill-repo-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  max-width: 68% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.skill-bundled-tag,
+.skill-stars-tag,
+.skill-card-head .api-auth-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.skill-stars-tag {
+  background: var(--bg);
+  border: 1px solid var(--cm-hairline);
+  color: var(--on-bg) !important;
+}
+.skill-card-title {
+  margin: 0 0 5px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  height: 22px !important;
+  letter-spacing: -0.02em !important;
+  color: var(--on-bg) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.skill-card-slug {
+  margin: 0 0 12px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  height: 17px !important;
+  color: var(--on-surface-variant) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.skill-card-desc {
+  margin: 0 0 18px !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  color: var(--on-surface-variant) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  flex: 0 0 auto !important;
+}
+.skill-card-foot {
+  margin-top: auto !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--cm-hairline) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.skill-cat-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skill-card-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+.skill-mini-btn {
+  height: 32px !important;
+  padding: 0 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+/* Evenly center quick chips & stat ribbon on directory heroes */
+.cm-quick-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+.cm-quick-chip {
+  height: 32px !important;
+  padding: 0 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.cm-stat-ribbon {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px 22px !important;
+}
+
+/* Homepage 1:1 Simulator Section Symmetry (index.html#simulator) */
+.b44-stack-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.b44-sim-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.b44-sim-col .cm-device-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px !important;
+}
+@media (max-width: 980px) {
+  .b44-stack-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .b44-sim-col {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+/* Level alignment on APIs & Design.md grids as well */
+.ds-grid {
+  align-items: stretch !important;
+}
+.ds-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+.ds-card-body {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.ds-card-title {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.cm-logo-grid {
+  align-items: stretch !important;
+}
+.b44-build-grid {
+  align-items: stretch !important;
+}
+.b44-pricing-grid {
+  align-items: stretch !important;
+}

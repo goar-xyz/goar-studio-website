@@ -675,6 +675,20 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         pipOpen: false,
         pipTakeover: false,
 
+        // v2.3 1:1 Upgraded APK State: Ephemeral Starter Prompts Bar, Interactive Briefs, Floating VNC & SSH-First Sandbox
+        starterDismissed: false,
+        activeStarter: null, // null | website | game | app | research | connect | media
+        starterDesignSlug: 'minimalism-swiss-style',
+        starterGameDim: '3d', // 2d | 3d
+        starterMediaKind: 'image', // image | video | audio
+        starterConnectorName: 'Stripe',
+        starterNotes: '',
+        vncOpen: false,
+        vncMode: 'floating', // floating | minimized | fullscreen
+        vncPos: { x: 14, y: 88 },
+        sshConfigured: false,
+        sshHost: 'root@vps.studio-node.net',
+
         // Snackbar
         snackbar: null,
         snackbarTimer: null
@@ -1262,6 +1276,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const agentsHtml = s.agentsSheetOpen ? this._renderAgentsSheet() : '';
       const voiceHtml = s.voiceOpen ? this._renderVoiceOverlay() : '';
       const pipHtml = s.pipOpen ? this._renderManusPip() : '';
+      const vncHtml = s.vncOpen ? this._renderFloatingVncOverlay() : '';
       const snackHtml = s.snackbar ? `<div class="g-snackbar">${esc(s.snackbar)}</div>` : '';
       const modalHtml = s.legalModalKey ? this._renderLegalModal() : '';
 
@@ -1282,6 +1297,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           <div class="g-screen-host">
             ${bodyHtml}
             ${pipHtml}
+            ${vncHtml}
             ${drawerHtml}
             ${mediaDrawerHtml}
             ${mediaLightboxHtml}
@@ -1595,11 +1611,228 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Screen 1: Ask (1:1 Mirror of ChatApp + ChatWelcome + MessageList + SessionMediaInlineDock + ChatBottomBar) ── */
+    /* ── Ephemeral Starter Prompts Bar ABOVE ChatTopBar (1:1 Mirror of ChatStarterPromptsBar.kt) ── */
+    _renderStarterPromptsBar() {
+      const items = [
+        { id: 'website', label: 'Build Website' },
+        { id: 'game', label: 'Build Game' },
+        { id: 'app', label: 'Build App' },
+        { id: 'research', label: 'Deep Research' },
+        { id: 'connect', label: 'Connect & Automate' },
+        { id: 'media', label: 'Create Media' }
+      ];
+      return `
+        <div class="g-starter-rail" role="list" aria-label="Quick start workflows">
+          ${items.map(it => `
+            <button type="button" class="g-starter-chip" data-action="starter-pick" data-starter="${it.id}">
+              <span class="g-starter-dot"></span>
+              <span>${esc(it.label)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ── Unique Interactive Starter Brief Card (never locks the chat session) ── */
+    _renderStarterBriefCard() {
+      const s = this.state;
+      const mode = s.activeStarter;
+      const designs = D.STARTER_DESIGN_PRESETS || [];
+      const metaMap = {
+        website: { kicker: 'Website Studio · 759 DESIGN.md', title: 'Choose a visual system & copy', sub: 'Pick a DESIGN.md aesthetic, add brand or product text, or let Goar handle every detail.' },
+        game: { kicker: 'Game Engine Studio', title: 'Choose 2D or 3D engine', sub: 'Select Phaser 3 2D arcade or Three.js 3D WebGL, describe your theme, or let AI design it.' },
+        app: { kicker: 'Full-Stack App Builder', title: 'Describe your app or tool', sub: 'Goar plans architecture, generates clean UI, and previews it live in your session.' },
+        research: { kicker: 'Autonomous Research', title: 'What should Goar investigate?', sub: 'Multi-source verification with primary URLs, structured brief, and follow-up tools.' },
+        connect: { kicker: 'Universal Connector', title: 'Connect any API or MCP inline', sub: 'Pick a connector or type any service name — Goar discovers OAuth, REST, or MCP automatically.' },
+        media: { kicker: 'Creative Studio', title: 'Generate images, video, or audio', sub: 'Results stay pinned in your Session Media Drawer for one-tap remixing.' }
+      };
+      const meta = metaMap[mode] || metaMap.website;
+      let controlsHtml = '';
+
+      if (mode === 'website') {
+        controlsHtml = `
+          <div class="g-brief-design-grid">
+            ${designs.map(d => `
+              <button type="button" class="g-brief-design-opt ${s.starterDesignSlug === d.slug ? 'active' : ''}" data-action="starter-design-pick" data-slug="${esc(d.slug)}">
+                <span class="g-brief-swatch" style="background:${d.bg}"><i style="background:${d.accent}"></i></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.name)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="Optional brand name, products, or copy..." />
+        `;
+      } else if (mode === 'game') {
+        controlsHtml = `
+          <div class="g-brief-seg">
+            <button type="button" class="g-brief-seg-btn ${s.starterGameDim === '2d' ? 'active' : ''}" data-action="starter-game-dim" data-dim="2d">
+              <strong>2D Arcade</strong>
+              <span>Canvas / Phaser 3 · 60fps</span>
+            </button>
+            <button type="button" class="g-brief-seg-btn ${s.starterGameDim === '3d' ? 'active' : ''}" data-action="starter-game-dim" data-dim="3d">
+              <strong>3D WebGL</strong>
+              <span>Three.js · PBR &amp; Touch</span>
+            </button>
+          </div>
+          <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="Optional genre, controls, or theme..." />
+        `;
+      } else if (mode === 'connect') {
+        const services = ['Stripe', 'GitHub', 'Notion', 'Cloudflare', 'Supabase', 'Shopify'];
+        controlsHtml = `
+          <div class="g-brief-design-grid">
+            ${services.map(sv => `
+              <button type="button" class="g-brief-design-opt ${s.starterConnectorName === sv ? 'active' : ''}" data-action="starter-conn-pick" data-svc="${esc(sv)}">
+                <span class="g-starter-dot"></span>
+                <span>${esc(sv)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="Or type any service / API / MCP URL..." />
+        `;
+      } else if (mode === 'media') {
+        const kinds = [['image', 'Image'], ['video', 'Video'], ['audio', 'Audio']];
+        controlsHtml = `
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            ${kinds.map(([k, lbl]) => `
+              <button type="button" class="g-brief-design-opt ${s.starterMediaKind === k ? 'active' : ''}" style="justify-content:center" data-action="starter-media-kind" data-mkind="${k}">${lbl}</button>
+            `).join('')}
+          </div>
+          <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="Describe style, subject, or narration..." />
+        `;
+      } else {
+        controlsHtml = `
+          <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="${mode === 'research' ? 'Enter topic, company, or URL...' : 'Describe features, screens, or workflow...'}" />
+        `;
+      }
+
+      return `
+        <div class="g-starter-brief-wrap">
+          <div class="g-starter-brief">
+            <div class="g-starter-brief-head">
+              <span class="g-starter-brief-kicker">${esc(meta.kicker)}</span>
+              <button type="button" class="g-drawer-close-btn" style="width:24px;height:24px" data-action="starter-close" title="Dismiss brief">${I('close', 14)}</button>
+            </div>
+            <div>
+              <div class="g-starter-brief-title">${esc(meta.title)}</div>
+              <div class="g-starter-brief-sub">${esc(meta.sub)}</div>
+            </div>
+            ${controlsHtml}
+            <div class="g-brief-actions">
+              <button type="button" class="g-brief-btn" data-action="starter-ai-handle">Let AI Handle It</button>
+              <button type="button" class="g-brief-btn primary" data-action="starter-submit">Plan &amp; Build →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ── Inline Interactive Chat Widget Renderer (Plan Approval / Connector) ── */
+    _renderInlineWidget(msg, idx) {
+      const w = msg.widget;
+      if (!w) return '';
+      if (w.type === 'plan_approval') {
+        const isDone = w.status === 'approved';
+        const isCancelled = w.status === 'cancelled';
+        return `
+          <div class="g-inline-widget">
+            <div class="g-widget-head">
+              <span class="g-widget-title">${esc(w.title || 'Execution Plan')}</span>
+              <span class="g-widget-badge ${isDone ? 'done' : ''}">${isDone ? 'APPROVED · BUILT' : (isCancelled ? 'CANCELLED' : 'AWAITING APPROVAL')}</span>
+            </div>
+            <div class="g-plan-list">
+              ${(w.steps || []).map(st => `
+                <div class="g-plan-item ${st.done ? 'done' : ''}">
+                  <span class="g-plan-check">${st.done ? '✓' : ''}</span>
+                  <span>${esc(st.text)}</span>
+                </div>
+              `).join('')}
+            </div>
+            ${!isDone && !isCancelled ? `
+              <div class="g-widget-btn-row">
+                <button type="button" class="g-widget-btn approve" data-action="widget-approve-plan" data-idx="${idx}">Approve &amp; Build</button>
+                <button type="button" class="g-widget-btn" data-action="widget-revise-plan" data-idx="${idx}">Revise</button>
+                <button type="button" class="g-widget-btn" data-action="widget-cancel-plan" data-idx="${idx}">Cancel</button>
+              </div>
+            ` : (isDone && w.launchSlug ? `
+              <div class="g-widget-btn-row">
+                <button type="button" class="g-widget-btn approve" data-action="apphub-launch" data-slug="${esc(w.launchSlug)}">Open Live Preview →</button>
+              </div>
+            ` : '')}
+          </div>
+        `;
+      }
+      if (w.type === 'connector_connect') {
+        const connected = !!w.connected;
+        return `
+          <div class="g-inline-widget">
+            <div class="g-widget-head">
+              <span class="g-widget-title">${esc(w.service)} Connector</span>
+              <span class="g-widget-badge ${connected ? 'done' : ''}">${connected ? 'CONNECTED' : esc(w.protocol || 'OAUTH 2.1 / MCP')}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--on-surface-variant);line-height:1.45">${esc(w.detail || 'Discovered automatically and ready to authorize directly inside this conversation.')}</div>
+            <div class="g-widget-btn-row">
+              <button type="button" class="g-widget-btn ${connected ? '' : 'approve'}" data-action="widget-connect-now" data-idx="${idx}">${connected ? 'Connected ✓' : `Connect ${esc(w.service)} →`}</button>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    /* ── Movable 3-Mode Floating VNC Overlay (GoarFloatingVncOverlay 1:1 Mirror) ── */
+    _renderFloatingVncOverlay() {
+      const s = this.state;
+      const mode = s.vncMode || 'floating';
+      const stylePos = mode === 'fullscreen' ? '' : `left:${s.vncPos.x}px;top:${s.vncPos.y}px;`;
+      const hostLabel = s.sshConfigured ? s.sshHost : 'Auto Alpine 3.21 · :5900';
+      if (mode === 'minimized') {
+        return `
+          <div class="g-vnc-overlay minimized" style="${stylePos}" data-vnc-overlay="1">
+            <div class="g-vnc-bar" data-vnc-drag="1">
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span style="width:7px;height:7px;border-radius:50%;background:#34D399"></span>
+                <span>Live VNC · ${esc(s.sshConfigured ? 'SSH VPS' : 'Sandbox')}</span>
+              </span>
+              <div class="g-vnc-controls">
+                <button type="button" class="g-vnc-ctrl-btn" data-action="vnc-mode" data-vmode="floating" title="Expand">▢</button>
+                <button type="button" class="g-vnc-ctrl-btn close" data-action="vnc-close" title="Exit VNC">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="g-vnc-overlay ${mode === 'fullscreen' ? 'fullscreen' : ''}" style="${stylePos}" data-vnc-overlay="1">
+          <div class="g-vnc-bar" data-vnc-drag="1">
+            <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              <span style="width:7px;height:7px;border-radius:50%;background:#34D399;flex-shrink:0"></span>
+              <span>VNC · ${esc(hostLabel)}</span>
+            </span>
+            <div class="g-vnc-controls">
+              <button type="button" class="g-vnc-ctrl-btn" data-action="vnc-mode" data-vmode="minimized" title="Minimize">—</button>
+              <button type="button" class="g-vnc-ctrl-btn" data-action="vnc-mode" data-vmode="${mode === 'fullscreen' ? 'floating' : 'fullscreen'}" title="Toggle size">${mode === 'fullscreen' ? '◱' : '⤢'}</button>
+              <button type="button" class="g-vnc-ctrl-btn close" data-action="vnc-close" title="Exit VNC">✕</button>
+            </div>
+          </div>
+          <div class="g-vnc-screen">
+            <div class="g-vnc-term-card">
+              <div style="color:#FF874A;font-weight:700;margin-bottom:3px">Xvfb :99 + x11vnc · Auto-Provisioned</div>
+              <div>Tunnel: 127.0.0.1:5900 → ${esc(hostLabel)}</div>
+              <div>Drag header to move · ✕ cleanly closes proxy</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ── Screen 1: Ask (1:1 Mirror of ChatApp + ChatStarterPromptsBar + ChatWelcome + MessageList + ChatBottomBar) ── */
     _renderAskScreen() {
+      const s = this.state;
       const conv = this.getCurrentConv();
+      const showStarterBar = !conv && !s.starterDismissed && !s.activeStarter;
       let centerHtml = '';
-      if (!conv) {
+      if (!conv && s.activeStarter) {
+        centerHtml = this._renderStarterBriefCard();
+      } else if (!conv) {
         centerHtml = `
           <div class="g-welcome-monolith">
             <div class="g-welcome-logo-stage">
@@ -1639,10 +1872,12 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               </div>
             ` : '';
             const streamingDot = m.streaming ? `<span class="g-typing-dot"></span>` : '';
+            const widgetHtml = (!m.streaming && m.widget) ? this._renderInlineWidget(m, idx) : '';
             return `
               <div class="g-msg-row-assistant">
                 ${thoughtHtml}
                 <div class="g-assistant-md">${renderMarkdown(m.markdown)}${streamingDot}</div>
+                ${widgetHtml}
                 ${!m.streaming ? `
                   <div class="g-assistant-actions">
                     <button class="g-msg-action-btn" data-action="copy-msg" data-idx="${idx}" title="Copy">${I('copy', 15)}</button>
@@ -1661,6 +1896,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const inlineDockHtml = conv ? this._renderSessionMediaInlineDock() : '';
 
       return `
+        ${showStarterBar ? this._renderStarterPromptsBar() : ''}
         ${this._renderMainTopHeaderBar('ask')}
         ${centerHtml}
         ${inlineDockHtml}
@@ -2751,7 +2987,10 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           </div>
           <div class="g-pip-foot">
             <span style="font-size:10px;font-family:var(--font-mono);color:var(--on-surface-variant)">Studio Browser</span>
-            <button class="g-hero-mini-btn" style="padding:3px 9px;font-size:10.5px" data-action="pip-takeover">${s.pipTakeover ? 'Hand Back' : 'Take Over'}</button>
+            <div style="display:flex;gap:5px">
+              <button class="g-hero-mini-btn" style="padding:3px 8px;font-size:10.5px" data-action="vnc-open">Live VNC</button>
+              <button class="g-hero-mini-btn" style="padding:3px 9px;font-size:10.5px" data-action="pip-takeover">${s.pipTakeover ? 'Hand Back' : 'Take Over'}</button>
+            </div>
           </div>
         </div>
       `;
@@ -2856,26 +3095,30 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     }
 
     _renderSettingsSandbox() {
+      const s = this.state;
       return `
         <div class="g-settings-header">
           <button class="g-circ-back" data-action="settings-back">${I('chevron_left', 22)}</button>
-          <div class="g-settings-large-title">Sandbox Manager</div>
+          <div class="g-settings-large-title">Compute &amp; VNC</div>
         </div>
         <div class="g-scroll-body">
           <div class="g-quick-controls-card" style="border-color:color-mix(in srgb, var(--accent-emerald) 45%, transparent)">
             <div style="display:flex;align-items:center;gap:12px">
               <span style="width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--accent-emerald) 16%,transparent);display:inline-flex;align-items:center;justify-content:center">${I('ic_alpine_linux', 21, 'var(--accent-emerald)')}</span>
               <div style="flex:1">
-                <div style="font-size:14.5px;font-weight:700">Alpine Linux 3.21</div>
-                <div style="font-size:11.5px;color:var(--accent-emerald);font-weight:600">Ready · Offline PRoot Environment</div>
+                <div style="font-size:14.5px;font-weight:700">${s.sshConfigured ? 'SSH VPS Override Active' : 'Automatic On-Device Sandbox'}</div>
+                <div style="font-size:11.5px;color:var(--accent-emerald);font-weight:600">${s.sshConfigured ? esc(s.sshHost) + ' · SSH-First Priority' : 'Managed silently · Zero manual setup'}</div>
               </div>
             </div>
             <div style="font-size:12px;color:var(--on-surface-variant);line-height:1.5">
-              Verified offline minirootfs bundled inside the APK (<strong>3.7 MB</strong> · BusyBox + musl libc · SHA-256 checked). Zero remote binary downloads — 100% Google Play compliant.
+              ${s.sshConfigured
+                ? 'Your SSH server is prioritized automatically for heavy builds, shell commands, and auto-provisioned headless VNC sessions.'
+                : 'Goar quietly handles lightweight tasks on-device and auto-warms Alpine Linux 3.21 in the background for heavy code builds. Adding SSH credentials automatically routes all execution to your VPS.'}
             </div>
-            <div style="display:flex;gap:8px">
-              <button class="g-hero-mini-btn" style="flex:1;justify-content:center" data-action="drawer-nav" data-dest="terminal">${I('ic_nav_terminal', 13)} Open Terminal</button>
-              <button class="g-hero-mini-btn" style="flex:1;justify-content:center" data-action="drawer-nav" data-dest="files">${I('ic_nav_files', 13)} Open Files</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="g-hero-mini-btn" style="flex:1;justify-content:center" data-action="sandbox-toggle-ssh">${s.sshConfigured ? 'Switch to Auto Local' : 'Test SSH Override'}</button>
+              <button class="g-hero-mini-btn" style="flex:1;justify-content:center" data-action="vnc-open">${I('devices', 13)} Floating VNC</button>
+              <button class="g-hero-mini-btn" style="flex:1;justify-content:center" data-action="drawer-nav" data-dest="terminal">${I('ic_nav_terminal', 13)} Terminal</button>
             </div>
           </div>
         </div>
@@ -3241,6 +3484,50 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         });
       }
 
+      // Starter Brief notes input
+      const sNotes = root.querySelector('[data-el="g-starter-notes"]');
+      if (sNotes) {
+        sNotes.addEventListener('input', () => {
+          this.state.starterNotes = sNotes.value;
+        });
+        sNotes.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            this._submitStarterBrief(false);
+          }
+        });
+      }
+
+      // Draggable Floating VNC Overlay (pointer drag clamped within phone viewport)
+      const vncDrag = root.querySelector('[data-vnc-drag]');
+      const vncEl = root.querySelector('[data-vnc-overlay]');
+      const hostEl = root.querySelector('.g-screen-host');
+      if (vncDrag && vncEl && hostEl && this.state.vncMode !== 'fullscreen') {
+        vncDrag.addEventListener('pointerdown', e => {
+          if (e.target.closest('button')) return;
+          e.preventDefault();
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origX = this.state.vncPos.x;
+          const origY = this.state.vncPos.y;
+          const maxX = Math.max(8, hostEl.clientWidth - vncEl.offsetWidth - 8);
+          const maxY = Math.max(48, hostEl.clientHeight - vncEl.offsetHeight - 8);
+          const onMove = ev => {
+            const nx = Math.max(8, Math.min(maxX, origX + (ev.clientX - startX)));
+            const ny = Math.max(44, Math.min(maxY, origY + (ev.clientY - startY)));
+            this.state.vncPos = { x: Math.round(nx), y: Math.round(ny) };
+            vncEl.style.left = this.state.vncPos.x + 'px';
+            vncEl.style.top = this.state.vncPos.y + 'px';
+          };
+          const onUp = () => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+          };
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+        });
+      }
+
       // Terminal form
       const tForm = root.querySelector('[data-el="g-term-form"]');
       if (tForm) {
@@ -3353,6 +3640,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             if (this.state.screen === 'ask') {
               this.state.activeConvId = null;
               this.state.draft = '';
+              this.state.starterDismissed = false;
+              this.state.activeStarter = null;
+              this.state.starterNotes = '';
               this.showSnackbar('Started new chat');
             } else if (this.state.screen === 'imagine') {
               this.state.imagineRefAttached = !this.state.imagineRefAttached;
@@ -3372,6 +3662,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               this.state.screen = 'ask';
               this.state.activeConvId = null;
               this.state.draft = '';
+              this.state.starterDismissed = false;
+              this.state.activeStarter = null;
+              this.state.starterNotes = '';
             } else {
               this.state.screen = dest;
               this.state.settingsSubpage = null;
@@ -3789,6 +4082,94 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             this.state.pipTakeover = !this.state.pipTakeover;
             this.render();
             break;
+          // 1:1 Upgraded APK Starter Prompts, Interactive Plans & Movable VNC Actions
+          case 'starter-pick':
+            this.state.starterDismissed = true;
+            this.state.activeStarter = btn.dataset.starter;
+            this.state.starterNotes = '';
+            this.render();
+            break;
+          case 'starter-close':
+            this.state.activeStarter = null;
+            this.state.starterDismissed = false;
+            this.render();
+            break;
+          case 'starter-design-pick':
+            this.state.starterDesignSlug = btn.dataset.slug;
+            this.render();
+            break;
+          case 'starter-game-dim':
+            this.state.starterGameDim = btn.dataset.dim;
+            this.render();
+            break;
+          case 'starter-media-kind':
+            this.state.starterMediaKind = btn.dataset.mkind;
+            this.render();
+            break;
+          case 'starter-conn-pick':
+            this.state.starterConnectorName = btn.dataset.svc;
+            this.render();
+            break;
+          case 'starter-ai-handle':
+            this._submitStarterBrief(true);
+            break;
+          case 'starter-submit':
+            this._submitStarterBrief(false);
+            break;
+          case 'widget-approve-plan': {
+            const conv = this.getCurrentConv();
+            const msg = conv && conv.messages[Number(btn.dataset.idx)];
+            if (msg && msg.widget) {
+              msg.widget.status = 'approved';
+              (msg.widget.steps || []).forEach(st => { st.done = true; });
+              this.showSnackbar('Plan approved — built & verified live');
+            }
+            break;
+          }
+          case 'widget-revise-plan':
+            this.state.draft = 'Revise plan: ';
+            this.render();
+            if (!this._videoRunning) {
+              const ta = this.mountEl.querySelector('.g-composer-textarea');
+              if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+            }
+            break;
+          case 'widget-cancel-plan': {
+            const conv = this.getCurrentConv();
+            const msg = conv && conv.messages[Number(btn.dataset.idx)];
+            if (msg && msg.widget) {
+              msg.widget.status = 'cancelled';
+              this.showSnackbar('Plan cancelled — session stays open for any request');
+            }
+            break;
+          }
+          case 'widget-connect-now': {
+            const conv = this.getCurrentConv();
+            const msg = conv && conv.messages[Number(btn.dataset.idx)];
+            if (msg && msg.widget) {
+              msg.widget.connected = true;
+              this.state.oauthConnected[msg.widget.service] = true;
+              this.showSnackbar(`${msg.widget.service} connected inline via OAuth 2.1 PKCE`);
+            }
+            break;
+          }
+          case 'vnc-open':
+            this.state.vncOpen = true;
+            this.state.vncMode = 'floating';
+            this.render();
+            break;
+          case 'vnc-close':
+            this.state.vncOpen = false;
+            this.showSnackbar('VNC session closed cleanly');
+            break;
+          case 'vnc-mode':
+            this.state.vncMode = btn.dataset.vmode || 'floating';
+            this.render();
+            break;
+          case 'sandbox-toggle-ssh':
+            this.state.sshConfigured = !this.state.sshConfigured;
+            this.showSnackbar(this.state.sshConfigured ? 'SSH VPS override active (takes priority over local sandbox)' : 'Automatic local Alpine 3.21 sandbox active');
+            break;
           case 'settings-toggle-advanced':
             this.state.settingsAdvancedOpen = !this.state.settingsAdvancedOpen;
             this.render();
@@ -4051,7 +4432,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         this._sendMockChatMessage(cmd, `### Generated Media Inline · Pinned to Session Media\n\nRendered **"${prompt}"** via \`generate_image\` directly from Main Chat — now live in your **Session Media** dock below.\n\n- **Tap thumbnail** to inspect full-screen, remix, or animate with Veo 3.1.`);
       } else if (lower.startsWith('/design ')) {
         const style = cmd.slice(8).trim() || 'Minimalism & Swiss Style';
-        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Edge API\n\nFetched **${style}** from \`https://api.goarxyz.com/v1/design-systems/index.json\` (**892** total visual styles, 127 global brands & Google Stitch specs).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
+        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Edge API\n\nFetched **${style}** from \`https://api.goarxyz.com/v1/design-systems/index.json\` (**759** visual design systems with live HTML specimens).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
       } else if (lower.startsWith('/subagent ')) {
         const task = cmd.slice(10).trim();
         this._sendMockChatMessage(cmd, `### Parallel Subagent Swarm Completed\n\nDispatched **2 tool-enabled subagents** via \`fan_out_tasks\` with shared persistent \`TaskLedger\`:\n\n- **Subagent 1 (API Researcher)**: Queried Zero-Key Open Hub APIs (\`/api/v1/index.json\`, GitHub, OpenAlex) — verified live payloads\n- **Subagent 2 (Builder & Verifier)**: Synthesized deliverable for **"${task}"** with loop-breaker & exit-code checks\n\nEverything is verified and ready in your workspace.`);
@@ -4070,7 +4451,123 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       }
     }
 
-    _sendMockChatMessage(userText, overrideReply) {
+    _submitStarterBrief(aiHandle) {
+      const s = this.state;
+      const mode = s.activeStarter || 'website';
+      const notes = aiHandle ? '' : (s.starterNotes || '').trim();
+      s.activeStarter = null;
+      s.starterDismissed = true;
+      s.starterNotes = '';
+
+      if (mode === 'website') {
+        const preset = (D.STARTER_DESIGN_PRESETS || []).find(d => d.slug === s.starterDesignSlug) || { name: 'Swiss Minimalism', slug: 'minimalism-swiss-style' };
+        const userText = notes
+          ? `Build a website using ${preset.name} DESIGN.md: ${notes}`
+          : `Build a studio landing page using ${preset.name} DESIGN.md (AI handles copy & sections)`;
+        this._sendMockChatMessage(
+          userText,
+          `Loaded **${preset.name}** tokens from the **759 DESIGN.md** library. Review the build checklist below — tap **Approve & Build** to launch or **Revise** to adjust.`,
+          {
+            type: 'plan_approval',
+            title: `Website Plan · ${preset.name}`,
+            status: 'pending',
+            launchSlug: 'fourier-drawing',
+            steps: [
+              { text: `Apply ${preset.name} palette, typography & hairline grid tokens`, done: false },
+              { text: notes ? `Author sections around "${notes.slice(0, 36)}"` : 'Generate conversion-focused hero, features & pricing copy', done: false },
+              { text: 'Verify responsive mobile/desktop layout & export live bundle', done: false }
+            ]
+          }
+        );
+      } else if (mode === 'game') {
+        const is3d = s.starterGameDim === '3d';
+        const engine = is3d ? '3D WebGL (Three.js)' : '2D Arcade (Phaser 3 / Canvas)';
+        const userText = notes
+          ? `Build a ${engine} game: ${notes}`
+          : `Build a playable ${engine} game (let AI design mechanics & visuals)`;
+        this._sendMockChatMessage(
+          userText,
+          `Prepared a **${engine}** build plan with mobile touch controls and 60fps loop. Approve below to compile and launch live.`,
+          {
+            type: 'plan_approval',
+            title: `${is3d ? '3D WebGL' : '2D Arcade'} Game Plan`,
+            status: 'pending',
+            launchSlug: is3d ? 'solar-system-3d' : 'gravity-sim',
+            steps: [
+              { text: `Initialize ${engine} renderer with fixed-timestep physics`, done: false },
+              { text: 'Wire touch + keyboard controls, HUD score & synthesized audio', done: false },
+              { text: 'Launch playable build & pin to Session Media', done: false }
+            ]
+          }
+        );
+      } else if (mode === 'connect') {
+        const svc = notes || s.starterConnectorName || 'Stripe';
+        this._sendMockChatMessage(
+          `Connect ${svc} to this conversation`,
+          `Located **${svc}** automatically via Universal Connector Discovery. Authorize directly inline — no need to hunt through Settings.`,
+          {
+            type: 'connector_connect',
+            service: svc,
+            protocol: 'OAUTH 2.1 / MCP',
+            connected: !!s.oauthConnected[svc],
+            detail: `Encrypted inside Android Keystore. Once connected, Goar can invoke ${svc} tools live in this chat.`
+          }
+        );
+      } else if (mode === 'media') {
+        const kind = (s.starterMediaKind || 'image').toUpperCase();
+        const userText = notes ? `Create ${kind}: ${notes}` : `Create a cinematic ${kind} asset for this session`;
+        this._sendMockChatMessage(
+          userText,
+          `Prepared your **${kind}** generation brief. Approve below to render and pin it automatically to the **Session Media Drawer**.`,
+          {
+            type: 'plan_approval',
+            title: `${kind} Generation Plan`,
+            status: 'pending',
+            steps: [
+              { text: `Select best configured ${kind.toLowerCase()} engine & aspect ratio`, done: false },
+              { text: 'Render high-resolution output & attach to Session Media', done: false }
+            ]
+          }
+        );
+      } else if (mode === 'research') {
+        const topic = notes || 'Compare edge serverless runtimes & SQLite pricing';
+        this._sendMockChatMessage(
+          `Deep Research: ${topic}`,
+          `Ready to run multi-source verification with primary URLs. Approve the research plan or switch topics anytime.`,
+          {
+            type: 'plan_approval',
+            title: 'Deep Research Plan',
+            status: 'pending',
+            steps: [
+              { text: 'Query primary documentation & live benchmarks', done: false },
+              { text: 'Cross-verify facts with exact citations & trade-off matrix', done: false },
+              { text: 'Deliver concise executive brief + exportable Markdown', done: false }
+            ]
+          }
+        );
+      } else {
+        const idea = notes || 'Interactive focus workspace with saved timers & analytics';
+        this._sendMockChatMessage(
+          `Build App: ${idea}`,
+          `Drafted a clean build plan using automatic on-device compute (${s.sshConfigured ? 'SSH VPS priority' : 'silent Alpine 3.21'}). Approve to build and preview live.`,
+          {
+            type: 'plan_approval',
+            title: 'App Build Plan',
+            status: 'pending',
+            launchSlug: 'fourier-drawing',
+            steps: [
+              { text: 'Scaffold responsive UI components & state store', done: false },
+              { text: 'Implement core interactions with zero placeholder stubs', done: false },
+              { text: 'Verify live preview & enable 1-tap ZIP export', done: false }
+            ]
+          }
+        );
+      }
+    }
+
+    _sendMockChatMessage(userText, overrideReply, widget) {
+      this.state.starterDismissed = true;
+      this.state.activeStarter = null;
       let conv = this.getCurrentConv();
       if (!conv) {
         conv = {
@@ -4096,18 +4593,19 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const fullReply = overrideReply || `Here is a live simulated response from **${model.label}** inside the 1-to-1 Goar Studio web preview.
 
 - **Active Autonomy Mode**: \`${this.state.vibeMode.toUpperCase()}\`
-- **Enabled Tools**: ${Object.entries(this.state.tools).filter(([k, v]) => v && k !== 'thinkingLevel').map(([k]) => `\`${k}\``).join(', ') || 'none'}
-- **Storage**: Local Android Room + EncryptedSharedPreferences (mocked in browser)
+- **Compute Routing**: ${this.state.sshConfigured ? `\`SSH VPS (${this.state.sshHost})\`` : '`Auto On-Device + Silent Alpine 3.21`'}
+- **Storage**: Local Android Room + EncryptedSharedPreferences
 
-Try typing \`/\` for Vibe commands, \`@\` to consult \`@architect\` or \`@aegis\`, holding the round voice button for the **Live Voice Orb**, or switching to **Imagine** and **Build** in the top bar!`;
+Try tapping **New Chat** for the starter prompts bar, typing \`/\` for slash commands, \`@\` for specialist bots, or opening **Settings → Compute & VNC** for the movable Floating VNC overlay!`;
 
       const aiMsg = {
         role: 'assistant',
         model: model.label,
-        thoughtTime: '1.4s',
+        thoughtTime: '1.2s',
         thought: `Evaluating request in ${this.state.vibeMode.toUpperCase()} autonomy mode using ${model.label}. Verifying enabled local tools and formatting response cleanly.`,
         tools: this.state.tools.webSearch ? [{ name: 'local_context', detail: 'workspace + SOUL.md' }] : [],
         markdown: '',
+        widget: widget || null,
         streaming: true
       };
       conv.messages.push(aiMsg);

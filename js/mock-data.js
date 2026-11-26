@@ -151,37 +151,39 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
     { command: '/mode', args: '<ask|smart|auto>', desc: 'Switch execution mode', icon: 'tune', light: '#C2255C', dark: '#FF6B9D', template: '/mode ' },
     { command: '/build', args: '<app or 3D game>', desc: 'Build a self-healing web app or 3D game inline in chat', icon: 'apps', light: '#C99700', dark: '#FFD43B', template: '/build ' },
     { command: '/imagine', args: '<image|video|audio>', desc: 'Generate media inline & pin to Session Media Drawer', icon: 'image', light: '#9D174D', dark: '#F472B6', template: '/imagine ' },
-    { command: '/design', args: '<style or brand>', desc: 'Apply any of 806 DESIGN.md visual systems from Goar Hub API', icon: 'ic_set_palette', light: '#0F766E', dark: '#2DD4BF', template: '/design ' },
+    { command: '/design', args: '<style or aesthetic>', desc: 'Apply any of 759 visual DESIGN.md systems from Goar Hub API', icon: 'ic_set_palette', light: '#0F766E', dark: '#2DD4BF', template: '/design ' },
     { command: '/drop', args: '<product | $price>', desc: 'Autonomous Drop: Store + Stripe + 1:1/9:16 Ads + 7-Day Socials', icon: 'ic_goar_sparkle', light: '#E65100', dark: '#FF9800', template: '/drop ' },
     { command: '/compact', args: '', desc: 'Summarize context to free token space', icon: 'compress', light: '#1864AB', dark: '#5AA8FF', instant: true, template: '/compact' },
     { command: '/clear', args: '', desc: 'Start a new conversation', icon: 'clean', light: '#B02A37', dark: '#E84A5F', instant: true, template: '/clear' },
     { command: '/help', args: '', desc: 'Show all commands', icon: 'help', light: '#862E9C', dark: '#DA77F2', instant: true, template: '/help' }
   ];
 
+  const STARTER_DESIGN_PRESETS = [
+    { slug: 'minimalism-swiss-style', name: 'Swiss Minimalism', bg: '#F7F5F0', ink: '#17181C', accent: '#F35B12', cover: 'api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0' },
+    { slug: 'glassmorphism', name: 'Glassmorphism', bg: '#EEF4FF', ink: '#141B2D', accent: '#3B82F6', cover: 'api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0' },
+    { slug: 'bauhaus', name: 'Bauhaus Grid', bg: '#FAF4E8', ink: '#161616', accent: '#E03C24', cover: 'api/v1/design-systems/covers/bauhaus.webp?v=5.2.0' },
+    { slug: 'editorial-brutalist-minimal', name: 'Editorial Brutalist', bg: '#F1EFEA', ink: '#111111', accent: '#111111', cover: 'api/v1/design-systems/covers/editorial-brutalist-minimal.webp?v=5.2.0' },
+    { slug: 'ai-native-ui', name: 'AI Native UI', bg: '#13151B', ink: '#F4F5F7', accent: '#FF6E26', cover: 'api/v1/design-systems/covers/ai-native-ui.webp?v=5.2.0' },
+    { slug: 'art-deco', name: 'Art Deco Luxe', bg: '#171411', ink: '#F4E7CE', accent: '#D4A553', cover: 'api/v1/design-systems/covers/art-deco.webp?v=5.2.0' }
+  ];
+
   const SKILLS = [
-    { file: 'execution-substrate.md', cat: 'Core Architecture', desc: 'Deterministic engineering substrate & verification loop' },
-    { file: 'subagents-and-memory.md', cat: 'Core Architecture', desc: 'Background subagents, @bot delegation & persistent memory' },
-    { file: 'skill-creator.md', cat: 'Core Architecture', desc: 'Progressive-disclosure SKILL.md authoring (/skill-creator)' },
-    { file: 'nvidia-nim-blueprint-architect.md', cat: 'NVIDIA AI Engineering', desc: 'NVIDIA NIM microservices & FLUX / NV-EmbedQA blueprints' },
-    { file: 'nvidia-cuda-tensorrt-llm.md', cat: 'NVIDIA AI Engineering', desc: 'CUDA/Triton GPU kernels & TensorRT-LLM FP8/AWQ tuning' },
-    { file: 'nvidia-nemo-guardrails-rag.md', cat: 'NVIDIA AI Engineering', desc: 'NeMo Guardrails Colang 2.0 & hybrid RAG safety rails' },
-    { file: 'fullstack-web-app-builder.md', cat: 'Web & Game Studio', desc: 'Zero-build self-healing web apps & instant local ZIP export' },
-    { file: 'webgl-3d-game-engine-architect.md', cat: 'Web & Game Studio', desc: 'Three.js 3D WebGL, Phaser 3 2D & Playgama Bridge SDK' },
-    { file: 'devops-linux-workbench.md', cat: 'Systems & Security', desc: 'PRoot Linux sandbox, atomic JNI transfers & SSH fleets' },
-    { file: 'security-owasp-pentest.md', cat: 'Systems & Security', desc: 'Unified 3-tab network recon, LAN scan, TLS & live HTTP traffic' },
-    { file: 'api-and-mcp-integration.md', cat: 'Systems & Security', desc: 'OAuth 2.1 PKCE MCP servers, OpenAPI & Postman SDK' },
-    { file: 'deep-research-osint.md', cat: 'Intelligence & Browser', desc: 'Multi-source primary web verification & briefings' },
-    { file: 'autonomous-browser-operator.md', cat: 'Intelligence & Browser', desc: 'Private Studio Browser DOM automation & Manus Glass PiP' },
-    { file: 'quant-finance-and-commerce.md', cat: 'Finance & Commerce', desc: 'Python quant modeling, Stripe/PayPal/Shopify & /drop ops' },
-    { file: 'document-office-studio.md', cat: 'Creative & Office', desc: 'Publication-grade Word DOCX redlines, PDF & CSV' },
-    { file: 'creative-media-studio.md', cat: 'Creative & Office', desc: 'On-device & BYOK Veo video, FLUX imagery & Eleven v3 audio' }
+    { file: 'goar-autonomous-agent.md', cat: 'Core Agent', desc: 'Autonomous planning, verification loops & session flexibility' },
+    { file: 'find-skills.md', cat: 'Core Agent', desc: 'On-demand discovery & import from 120 open SKILL.md playbooks' },
+    { file: 'skill-creator.md', cat: 'Core Agent', desc: 'Author and test custom portable SKILL.md playbooks' },
+    { file: 'app-and-code-builder.md', cat: 'Web & Game Studio', desc: '759 DESIGN.md web builds, 2D Phaser & 3D Three.js games' },
+    { file: 'web-research-and-browsing.md', cat: 'Research & Browser', desc: 'Multi-source web verification & private browser automation' },
+    { file: 'workspace-and-automation.md', cat: 'Compute & VNC', desc: 'Transparent auto-Alpine sandbox, SSH-first VPS & headless VNC' },
+    { file: 'design-system-tokens.md', cat: 'Design & Creative', desc: 'DESIGN.md palettes, typography scales & live HTML specimens' },
+    { file: 'threejs-webgl-scenes.md', cat: 'Design & Creative', desc: 'Interactive 60fps Three.js WebGL worlds & lighting' },
+    { file: 'canvas-2d-game-loop.md', cat: 'Design & Creative', desc: 'Fixed-timestep 2D HTML5 Canvas & Phaser 3 arcade games' },
+    { file: 'owasp-api-security.md', cat: 'Security & Audits', desc: 'OWASP API Top 10, authz & SSRF defense audits' },
+    { file: 'oauth2-pkce-security.md', cat: 'Security & Audits', desc: 'Universal OAuth 2.1 PKCE, MCP & Keystore token security' },
+    { file: 'linux-vps-ssh-ops.md', cat: 'Cloud & DevOps', desc: 'Headless Linux VPS provisioning, systemd & SSH hardening' }
   ];
 
   const PALETTE_STYLES = [
-    { key: 'MONOCHROME', title: 'Pure Monochrome', subtitle: 'Crisp obsidian & alabaster', swatchDark: '#F4F4F6', swatchLight: '#0B0B0E' },
-    { key: 'CHAMPAGNE', title: 'Warm Terracotta', subtitle: 'Editorial warm accent', swatchDark: '#E59A69', swatchLight: '#C26D3A' },
-    { key: 'COBALT', title: 'Precision Cobalt', subtitle: 'Crisp sapphire accent', swatchDark: '#60A5FA', swatchLight: '#2563EB' },
-    { key: 'TINTED', title: 'Tinted Categories', subtitle: 'Semantic category tints', swatchDark: '#34D399', swatchLight: '#059669' }
+    { key: 'MONOCHROME', title: 'Warm Paper & Espresso', subtitle: 'Signature Goar Studio theme', swatchDark: '#FF6E26', swatchLight: '#F35B12' }
   ];
 
   const PLAYGROUND_MODELS = {
@@ -194,11 +196,11 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
     ],
     image: [
       { id: 'OnDevice:goar-canvas', name: 'Goar On-Device Creative', provider: 'On-Device Engine', badge: 'Local' },
-      { id: 'Pollinations:flux', name: 'FLUX.1 Schnell', provider: 'Pollinations / NIM', badge: 'Fast' },
+      { id: 'Pollinations:flux', name: 'FLUX.1 Schnell', provider: 'Black Forest Labs', badge: 'Fast' },
       { id: 'Pollinations:kontext', name: 'FLUX Kontext (Edit)', provider: 'Edit Model', badge: 'Edit' },
       { id: 'OpenAI:gpt-image-1', name: 'GPT Image 1', provider: 'OpenAI', badge: 'BYOK' },
       { id: 'Google:imagen-3.0-generate-002', name: 'Imagen 3', provider: 'Google', badge: 'BYOK' },
-      { id: 'NVIDIA:flux-dev-nim', name: 'NVIDIA NIM FLUX.1-dev', provider: 'NVIDIA NIM', badge: 'NIM' }
+      { id: 'BFL:flux-1-dev', name: 'FLUX.1 Dev Studio', provider: 'Black Forest Labs', badge: 'Pro' }
     ],
     audio: [
       { id: 'OnDevice:goar-tts', name: 'Goar On-Device Speech', provider: 'Local Neural TTS', badge: 'Local' },
@@ -625,7 +627,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     ],
     lanHosts: [
       { ip: '192.168.1.1', host: 'gateway.lan', vendor: 'Ubiquiti UniFi', ports: '53, 80, 443', ms: 2 },
-      { ip: '192.168.1.14', host: 'ollama-rig.local', vendor: 'NVIDIA RTX Node', ports: '22, 11434', ms: 4 },
+      { ip: '192.168.1.14', host: 'ollama-rig.local', vendor: 'Local Compute Node', ports: '22, 11434', ms: 4 },
       { ip: '192.168.1.42', host: 'goar-pixel9', vendor: 'Local Android Host', ports: '8080 (WebUI)', ms: 1 }
     ]
   };
@@ -757,6 +759,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     MODELS,
     BOTS,
     SLASH_COMMANDS,
+    STARTER_DESIGN_PRESETS,
     SKILLS,
     PALETTE_STYLES,
     PLAYGROUND_MODELS,
