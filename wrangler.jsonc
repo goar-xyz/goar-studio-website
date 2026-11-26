@@ -8,7 +8,10 @@
     "binding": "ASSETS"
   },
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   },
   "routes": [
     { "pattern": "goarxyz.com", "custom_domain": true },

@@ -11,6 +11,7 @@
       "firestore.rules",
       "wrangler.jsonc",
       "worker.js",
+      "router/**",
       "README.md",
       "_headers",
       ".assetsignore",
