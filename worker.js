@@ -409,21 +409,15 @@ async function handleApiAuthAndOAuth(request, url, env) {
     }, 200, 0);
   }
 
-  // List available Hybrid OAuth broker connectors & live readiness
+  // List configured Android OAuth broker providers (minimal readiness only — zero internal URLs or secret names)
   if (p === "/v1/oauth/providers" || p === "/api/v1/oauth/providers") {
-    const list = Object.entries(OAUTH_PROVIDERS).map(([id, cfg]) => ({
-      id,
-      name: cfg.name,
-      configured: Boolean(env && env[cfg.clientIdEnv] && env[cfg.clientSecretEnv]),
-      pkce: Boolean(cfg.pkce),
-      scopes: cfg.scopes || "",
-      supportsRevoke: Boolean(cfg.revokeUrl),
-      startUrl: `https://api.goarxyz.com/v1/oauth/${id}/start`,
-      exchangeUrl: `https://api.goarxyz.com/v1/oauth/${id}/exchange`,
-      refreshUrl: `https://api.goarxyz.com/v1/oauth/${id}/refresh`,
-      revokeUrl: `https://api.goarxyz.com/v1/oauth/${id}/revoke`,
-      callbackUrl: `https://auth.goarxyz.com/oauth/${id}/callback`
-    }));
+    const list = Object.entries(OAUTH_PROVIDERS)
+      .filter(([, cfg]) => Boolean(env && env[cfg.clientIdEnv] && env[cfg.clientSecretEnv]))
+      .map(([id, cfg]) => ({
+        id,
+        name: cfg.name,
+        configured: true
+      }));
     return jsonResponse({ providers: list }, 200, 60);
   }
 
@@ -432,17 +426,10 @@ async function handleApiAuthAndOAuth(request, url, env) {
   if (startMatch) {
     const providerId = startMatch[1].toLowerCase();
     const cfg = OAUTH_PROVIDERS[providerId];
-    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
-
-    const clientId = env && env[cfg.clientIdEnv];
-    const clientSecret = env && env[cfg.clientSecretEnv];
-    if (!clientId || !clientSecret) {
-      return jsonResponse({
-        error: `${cfg.name} OAuth client is not configured yet on api.goarxyz.com`,
-        provider: providerId,
-        requiredSecrets: [cfg.clientIdEnv, cfg.clientSecretEnv],
-        callbackUrl: `https://auth.goarxyz.com/oauth/${providerId}/callback`
-      }, 503, 0);
+    const clientId = cfg && env && env[cfg.clientIdEnv];
+    const clientSecret = cfg && env && env[cfg.clientSecretEnv];
+    if (!cfg || !clientId || !clientSecret) {
+      return jsonResponse({ error: "Not Found" }, 404, 0);
     }
 
     const authHeader = request.headers.get("Authorization") || "";
@@ -506,22 +493,13 @@ async function handleApiAuthAndOAuth(request, url, env) {
       return jsonResponse({ error: "Invalid or expired OAuth state parameter." }, 400, 0);
     }
 
-    if (stateObj.platform === "android") {
-      const deepLink = new URL("goar://oauth/done");
-      deepLink.searchParams.set("provider", providerId);
-      if (code) deepLink.searchParams.set("code", code);
-      if (rawState) deepLink.searchParams.set("state", rawState);
-      if (error) deepLink.searchParams.set("error", error);
-      return Response.redirect(deepLink.toString(), 302);
-    }
-
-    // Use hash fragment on Web so OAuth authorization code never enters server logs or Referer headers
-    const frag = new URLSearchParams();
-    frag.set("oauth_provider", providerId);
-    if (code) frag.set("oauth_code", code);
-    if (rawState) frag.set("oauth_state", rawState);
-    if (error) frag.set("oauth_error", error);
-    return Response.redirect(`https://goarxyz.com/apis.html#${frag.toString()}`, 302);
+    // Strictly return OAuth authorization code to the Goar Android app (never expose on public web pages)
+    const deepLink = new URL("goar://oauth/done");
+    deepLink.searchParams.set("provider", providerId);
+    if (code) deepLink.searchParams.set("code", code);
+    if (rawState) deepLink.searchParams.set("state", rawState);
+    if (error) deepLink.searchParams.set("error", error);
+    return Response.redirect(deepLink.toString(), 302);
   }
 
   // Hybrid OAuth Code -> Token Exchange (POST): verifies Firebase JWT + HMAC state + UID ownership
@@ -532,15 +510,10 @@ async function handleApiAuthAndOAuth(request, url, env) {
     }
     const providerId = exchangeMatch[1].toLowerCase();
     const cfg = OAUTH_PROVIDERS[providerId];
-    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
-
-    const clientId = env && env[cfg.clientIdEnv];
-    const clientSecret = env && env[cfg.clientSecretEnv];
-    if (!clientId || !clientSecret) {
-      return jsonResponse({
-        error: `${cfg.name} OAuth client secrets are not configured on api.goarxyz.com`,
-        requiredSecrets: [cfg.clientIdEnv, cfg.clientSecretEnv]
-      }, 503, 0);
+    const clientId = cfg && env && env[cfg.clientIdEnv];
+    const clientSecret = cfg && env && env[cfg.clientSecretEnv];
+    if (!cfg || !clientId || !clientSecret) {
+      return jsonResponse({ error: "Not Found" }, 404, 0);
     }
 
     const authHeader = request.headers.get("Authorization") || "";
@@ -603,12 +576,10 @@ async function handleApiAuthAndOAuth(request, url, env) {
     }
     const providerId = refreshMatch[1].toLowerCase();
     const cfg = OAUTH_PROVIDERS[providerId];
-    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
-
-    const clientId = env && env[cfg.clientIdEnv];
-    const clientSecret = env && env[cfg.clientSecretEnv];
-    if (!clientId || !clientSecret) {
-      return jsonResponse({ error: `${cfg.name} OAuth client secrets are not configured.` }, 503, 0);
+    const clientId = cfg && env && env[cfg.clientIdEnv];
+    const clientSecret = cfg && env && env[cfg.clientSecretEnv];
+    if (!cfg || !clientId || !clientSecret) {
+      return jsonResponse({ error: "Not Found" }, 404, 0);
     }
 
     const authHeader = request.headers.get("Authorization") || "";
@@ -747,8 +718,10 @@ export default {
       if (url.pathname.startsWith("/__/auth/") || url.pathname.startsWith("/__/firebase/")) {
         return proxyFirebaseAuth(request, url);
       }
-      const oauthRes = await handleApiAuthAndOAuth(request, url, env);
-      if (oauthRes) return oauthRes;
+      if (/^\/oauth\/[a-z0-9_-]+\/callback$/i.test(url.pathname)) {
+        const oauthRes = await handleApiAuthAndOAuth(request, url, env);
+        if (oauthRes) return oauthRes;
+      }
       return Response.redirect("https://goarxyz.com/", 302);
     }
 
