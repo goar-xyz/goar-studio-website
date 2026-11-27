@@ -19,53 +19,51 @@ const CORS_HEADERS = {
   "Access-Control-Max-Age": "86400"
 };
 
-const OAUTH_PROVIDERS = {
-  github: {
-    name: "GitHub",
-    authorizeUrl: "https://github.com/login/oauth/authorize",
-    tokenUrl: "https://github.com/login/oauth/access_token",
-    scopes: "read:user user:email repo",
-    clientIdEnv: "OAUTH_GITHUB_CLIENT_ID",
-    clientSecretEnv: "OAUTH_GITHUB_CLIENT_SECRET",
-    tokenAuthStyle: "body"
-  },
-  google: {
-    name: "Google Workspace",
-    authorizeUrl: "https://accounts.google.com/o/oauth2/v2/auth",
-    tokenUrl: "https://oauth2.googleapis.com/token",
-    scopes: "openid email profile https://www.googleapis.com/auth/drive.file",
-    clientIdEnv: "OAUTH_GOOGLE_CLIENT_ID",
-    clientSecretEnv: "OAUTH_GOOGLE_CLIENT_SECRET",
-    tokenAuthStyle: "body"
-  },
-  notion: {
-    name: "Notion",
-    authorizeUrl: "https://api.notion.com/v1/oauth/authorize",
-    tokenUrl: "https://api.notion.com/v1/oauth/token",
-    scopes: "",
-    clientIdEnv: "OAUTH_NOTION_CLIENT_ID",
-    clientSecretEnv: "OAUTH_NOTION_CLIENT_SECRET",
-    tokenAuthStyle: "basic_json"
-  },
-  slack: {
-    name: "Slack",
-    authorizeUrl: "https://slack.com/oauth/v2/authorize",
-    tokenUrl: "https://slack.com/api/oauth.v2.access",
-    scopes: "channels:read chat:write users:read",
-    clientIdEnv: "OAUTH_SLACK_CLIENT_ID",
-    clientSecretEnv: "OAUTH_SLACK_CLIENT_SECRET",
-    tokenAuthStyle: "body"
-  },
-  stripe: {
-    name: "Stripe",
-    authorizeUrl: "https://connect.stripe.com/oauth/authorize",
-    tokenUrl: "https://connect.stripe.com/oauth/token",
-    scopes: "read_write",
-    clientIdEnv: "OAUTH_STRIPE_CLIENT_ID",
-    clientSecretEnv: "OAUTH_STRIPE_CLIENT_SECRET",
-    tokenAuthStyle: "body"
-  }
-};
+const mkOAuth = (id, name, authorizeUrl, tokenUrl, scopes = "", tokenAuthStyle = "body", opts = {}) => ({
+  id, name, authorizeUrl, tokenUrl, scopes, tokenAuthStyle,
+  clientIdEnv: `OAUTH_${id.toUpperCase()}_CLIENT_ID`,
+  clientSecretEnv: `OAUTH_${id.toUpperCase()}_CLIENT_SECRET`,
+  ...opts
+});
+
+const OAUTH_PROVIDERS = Object.fromEntries([
+  mkOAuth("google", "Google Workspace (Drive, Gmail, Calendar, Docs, Sheets, YouTube)", "https://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token", "openid email profile https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/documents https://www.googleapis.com/auth/youtube.readonly", "body", { extraAuthParams: { access_type: "offline", prompt: "consent" } }),
+  mkOAuth("microsoft", "Microsoft 365 (Outlook, OneDrive, SharePoint, Teams)", "https://login.microsoftonline.com/common/oauth2/v2.0/authorize", "https://login.microsoftonline.com/common/oauth2/v2.0/token", "offline_access openid profile email User.Read Files.ReadWrite Mail.ReadWrite Calendars.ReadWrite Chat.ReadWrite"),
+  mkOAuth("github", "GitHub", "https://github.com/login/oauth/authorize", "https://github.com/login/oauth/access_token", "read:user user:email repo workflow"),
+  mkOAuth("gitlab", "GitLab", "https://gitlab.com/oauth/authorize", "https://gitlab.com/oauth/token", "api read_user"),
+  mkOAuth("notion", "Notion", "https://api.notion.com/v1/oauth/authorize", "https://api.notion.com/v1/oauth/token", "", "basic_json", { extraAuthParams: { owner: "user" } }),
+  mkOAuth("slack", "Slack", "https://slack.com/oauth/v2/authorize", "https://slack.com/api/oauth.v2.access", "channels:read channels:history chat:write users:read"),
+  mkOAuth("discord", "Discord", "https://discord.com/api/oauth2/authorize", "https://discord.com/api/oauth2/token", "identify email guilds"),
+  mkOAuth("zoom", "Zoom", "https://zoom.us/oauth/authorize", "https://zoom.us/oauth/token", "", "basic_form"),
+  mkOAuth("dropbox", "Dropbox", "https://www.dropbox.com/oauth2/authorize", "https://api.dropboxapi.com/oauth2/token", "files.metadata.read files.content.read files.content.write", "body", { extraAuthParams: { token_access_type: "offline" } }),
+  mkOAuth("box", "Box", "https://account.box.com/api/oauth2/authorize", "https://api.box.com/oauth2/token"),
+  mkOAuth("linear", "Linear", "https://linear.app/oauth/authorize", "https://api.linear.app/oauth/token", "read write"),
+  mkOAuth("atlassian", "Atlassian (Jira & Confluence)", "https://auth.atlassian.com/authorize", "https://auth.atlassian.com/oauth/token", "offline_access read:me read:jira-work write:jira-work read:confluence-content.all write:confluence-content", "json_body", { extraAuthParams: { audience: "api.atlassian.com", prompt: "consent" } }),
+  mkOAuth("figma", "Figma", "https://www.figma.com/oauth", "https://api.figma.com/v1/oauth/token", "files:read", "basic_form"),
+  mkOAuth("canva", "Canva", "https://www.canva.com/api/oauth/authorize", "https://api.canva.com/rest/v1/oauth/token", "design:meta:read design:content:read design:content:write asset:read", "basic_form", { pkce: true }),
+  mkOAuth("miro", "Miro", "https://miro.com/oauth/authorize", "https://api.miro.com/v1/oauth/token"),
+  mkOAuth("spotify", "Spotify", "https://accounts.spotify.com/authorize", "https://accounts.spotify.com/api/token", "user-read-email user-read-private playlist-read-private playlist-modify-private user-read-playback-state", "basic_form"),
+  mkOAuth("stripe", "Stripe", "https://connect.stripe.com/oauth/authorize", "https://connect.stripe.com/oauth/token", "read_write"),
+  mkOAuth("paypal", "PayPal", "https://www.paypal.com/signin/authorize", "https://api-m.paypal.com/v1/oauth2/token", "openid email profile", "basic_form"),
+  mkOAuth("hubspot", "HubSpot CRM", "https://app.hubspot.com/oauth/authorize", "https://api.hubapi.com/oauth/v1/token", "crm.objects.contacts.read crm.objects.contacts.write crm.objects.deals.read"),
+  mkOAuth("salesforce", "Salesforce CRM", "https://login.salesforce.com/services/oauth2/authorize", "https://login.salesforce.com/services/oauth2/token", "api refresh_token offline_access"),
+  mkOAuth("asana", "Asana", "https://app.asana.com/-/oauth_authorize", "https://app.asana.com/-/oauth_token", "default"),
+  mkOAuth("airtable", "Airtable", "https://airtable.com/oauth2/v1/authorize", "https://airtable.com/oauth2/v1/token", "data.records:read data.records:write schema.bases:read", "basic_form", { pkce: true }),
+  mkOAuth("monday", "monday.com", "https://auth.monday.com/oauth2/authorize", "https://auth.monday.com/oauth2/token", "boards:read boards:write me:read"),
+  mkOAuth("clickup", "ClickUp", "https://app.clickup.com/api", "https://api.clickup.com/api/v2/oauth/token"),
+  mkOAuth("todoist", "Todoist", "https://todoist.com/oauth/authorize", "https://todoist.com/oauth/access_token", "data:read_write"),
+  mkOAuth("calendly", "Calendly", "https://auth.calendly.com/oauth/authorize", "https://auth.calendly.com/oauth/token", "", "basic_form"),
+  mkOAuth("intercom", "Intercom", "https://app.intercom.com/oauth", "https://api.intercom.io/auth/eagle/token", "", "json_body"),
+  mkOAuth("docusign", "DocuSign", "https://account.docusign.com/oauth/auth", "https://account.docusign.com/oauth/token", "signature extended", "basic_form"),
+  mkOAuth("linkedin", "LinkedIn", "https://www.linkedin.com/oauth/v2/authorization", "https://www.linkedin.com/oauth/v2/accessToken", "openid profile email w_member_social"),
+  mkOAuth("x", "X (Twitter)", "https://x.com/i/oauth2/authorize", "https://api.x.com/2/oauth2/token", "tweet.read tweet.write users.read offline.access", "basic_form", { pkce: true }),
+  mkOAuth("meta", "Meta (Instagram & Marketing Ads)", "https://www.facebook.com/v21.0/dialog/oauth", "https://graph.facebook.com/v21.0/oauth/access_token", "public_profile email pages_show_list instagram_basic ads_read"),
+  mkOAuth("tiktok", "TikTok", "https://www.tiktok.com/v2/auth/authorize/", "https://open.tiktokapis.com/v2/oauth/token/", "user.info.basic,video.list,video.publish", "tiktok_body", { clientKeyParam: "client_key", pkce: true }),
+  mkOAuth("reddit", "Reddit", "https://www.reddit.com/api/v1/authorize", "https://www.reddit.com/api/v1/access_token", "identity read submit", "basic_form", { extraAuthParams: { duration: "permanent" } }),
+  mkOAuth("pinterest", "Pinterest", "https://www.pinterest.com/oauth/", "https://api.pinterest.com/v5/oauth/token", "boards:read,pins:read,pins:write,user_accounts:read", "basic_form"),
+  mkOAuth("netlify", "Netlify", "https://app.netlify.com/authorize", "https://api.netlify.com/oauth/token"),
+  mkOAuth("huggingface", "Hugging Face", "https://huggingface.co/oauth/authorize", "https://huggingface.co/oauth/token", "openid profile read-repos write-repos", "basic_form", { pkce: true })
+].map((p) => [p.id, p]));
 
 function bytesToBase64Url(bytes) {
   let bin = "";
@@ -121,21 +119,66 @@ async function verifyOAuthState(stateToken, env, cfg) {
   }
 }
 
+async function getPkceCipherKey(env, cfg) {
+  const secretSeed = (env && env.OAUTH_STATE_SECRET)
+    || ((env && env[cfg.clientSecretEnv]) ? `goar-pkce:${FIREBASE_PROJECT_ID}:${env[cfg.clientSecretEnv]}` : null);
+  if (!secretSeed) return null;
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secretSeed));
+  return crypto.subtle.importKey("raw", hash, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+
+async function sealPkceVerifier(verifier, env, cfg) {
+  const key = await getPkceCipherKey(env, cfg);
+  if (!key) return "";
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(verifier));
+  return `${bytesToBase64Url(iv)}.${bytesToBase64Url(new Uint8Array(ct))}`;
+}
+
+async function unsealPkceVerifier(sealed, env, cfg) {
+  if (!sealed || typeof sealed !== "string") return "";
+  const parts = sealed.split(".");
+  if (parts.length !== 2) return "";
+  const key = await getPkceCipherKey(env, cfg);
+  if (!key) return "";
+  try {
+    const iv = base64UrlToUint8Array(parts[0]);
+    const ct = base64UrlToUint8Array(parts[1]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
+    return new TextDecoder().decode(pt);
+  } catch (_) {
+    return "";
+  }
+}
+
+async function generatePkcePair() {
+  const raw = crypto.getRandomValues(new Uint8Array(32));
+  const verifier = bytesToBase64Url(raw);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  const challenge = bytesToBase64Url(new Uint8Array(digest));
+  return { verifier, challenge };
+}
+
 async function requestProviderToken(cfg, clientId, clientSecret, params) {
-  const headers = { "Accept": "application/json" };
+  const headers = { "Accept": "application/json", "User-Agent": "GoarStudio/2.2 (+https://goarxyz.com)" };
   let body;
   if (cfg.tokenAuthStyle === "basic_json") {
     headers["Authorization"] = "Basic " + btoa(`${clientId}:${clientSecret}`);
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(params);
+  } else if (cfg.tokenAuthStyle === "basic_form") {
+    headers["Authorization"] = "Basic " + btoa(`${clientId}:${clientSecret}`);
+    headers["Content-Type"] = "application/x-www-form-urlencoded";
+    body = new URLSearchParams(params).toString();
+  } else if (cfg.tokenAuthStyle === "json_body") {
+    headers["Content-Type"] = "application/json";
+    body = JSON.stringify({ ...params, client_id: clientId, client_secret: clientSecret });
+  } else if (cfg.tokenAuthStyle === "tiktok_body") {
+    headers["Content-Type"] = "application/x-www-form-urlencoded";
+    body = new URLSearchParams({ ...params, client_key: clientId, client_secret: clientSecret }).toString();
   } else {
     headers["Content-Type"] = "application/x-www-form-urlencoded";
-    const form = new URLSearchParams({
-      ...params,
-      client_id: clientId,
-      client_secret: clientSecret
-    });
-    body = form.toString();
+    body = new URLSearchParams({ ...params, client_id: clientId, client_secret: clientSecret }).toString();
   }
   const tokenRes = await fetch(cfg.tokenUrl, { method: "POST", headers, body });
   const rawText = await tokenRes.text();
@@ -143,7 +186,6 @@ async function requestProviderToken(cfg, clientId, clientSecret, params) {
   try {
     parsed = JSON.parse(rawText);
   } catch (_) {
-    // Some OAuth providers return form-encoded payloads unless Accept header is respected
     parsed = Object.fromEntries(new URLSearchParams(rawText).entries());
   }
   if (!tokenRes.ok || parsed.error || parsed.ok === false) {
@@ -164,7 +206,7 @@ async function requestProviderToken(cfg, clientId, clientSecret, params) {
     tokenType: parsed.token_type || "Bearer",
     expiresIn: Number(parsed.expires_in || 0) || 0,
     scope: parsed.scope || (parsed.authed_user && parsed.authed_user.scope) || cfg.scopes || "",
-    accountLabel: parsed.workspace_name || (parsed.team && parsed.team.name) || parsed.stripe_user_id || ""
+    accountLabel: parsed.workspace_name || (parsed.team && parsed.team.name) || parsed.stripe_user_id || parsed.open_id || ""
   };
 }
 
@@ -396,26 +438,37 @@ async function handleApiAuthAndOAuth(request, url, env) {
     }
 
     const platform = url.searchParams.get("platform") === "android" ? "android" : "web";
+    let pkceChallenge = "";
+    let sealedPkce = "";
+    if (cfg.pkce) {
+      const pair = await generatePkcePair();
+      pkceChallenge = pair.challenge;
+      sealedPkce = await sealPkceVerifier(pair.verifier, env, cfg);
+    }
+
     const stateToken = await signOAuthState({
       uid: user.uid,
       provider: providerId,
       platform,
       nonce: crypto.randomUUID(),
+      pkce: sealedPkce || undefined,
       exp: Date.now() + 10 * 60 * 1000
     }, env, cfg);
 
     const authorize = new URL(cfg.authorizeUrl);
-    authorize.searchParams.set("client_id", clientId);
+    authorize.searchParams.set(cfg.clientKeyParam || "client_id", clientId);
     authorize.searchParams.set("redirect_uri", `https://auth.goarxyz.com/oauth/${providerId}/callback`);
     authorize.searchParams.set("response_type", "code");
     if (cfg.scopes) authorize.searchParams.set("scope", cfg.scopes);
     authorize.searchParams.set("state", stateToken);
-    if (providerId === "google") {
-      authorize.searchParams.set("access_type", "offline");
-      authorize.searchParams.set("prompt", "consent");
+    if (pkceChallenge) {
+      authorize.searchParams.set("code_challenge", pkceChallenge);
+      authorize.searchParams.set("code_challenge_method", "S256");
     }
-    if (providerId === "notion") {
-      authorize.searchParams.set("owner", "user");
+    if (cfg.extraAuthParams) {
+      for (const [k, v] of Object.entries(cfg.extraAuthParams)) {
+        authorize.searchParams.set(k, v);
+      }
     }
     return Response.redirect(authorize.toString(), 302);
   }
@@ -496,11 +549,17 @@ async function handleApiAuthAndOAuth(request, url, env) {
       return jsonResponse({ error: "OAuth state verification failed or user mismatch." }, 403, 0);
     }
 
-    const exchanged = await requestProviderToken(cfg, clientId, clientSecret, {
+    const exchangeParams = {
       grant_type: "authorization_code",
       code,
       redirect_uri: `https://auth.goarxyz.com/oauth/${providerId}/callback`
-    });
+    };
+    if (stateObj.pkce) {
+      const verifier = await unsealPkceVerifier(stateObj.pkce, env, cfg);
+      if (verifier) exchangeParams.code_verifier = verifier;
+    }
+
+    const exchanged = await requestProviderToken(cfg, clientId, clientSecret, exchangeParams);
     if (!exchanged.ok) {
       return jsonResponse({ error: exchanged.error, provider: providerId }, exchanged.status || 400, 0);
     }
