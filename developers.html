@@ -45,7 +45,7 @@
         <a href="app.html" class="site-nav-link">Android App</a>
         <a href="design.html" class="site-nav-link">Design.md</a>
         <a href="skills.html" class="site-nav-link">Skills</a>
-        <a href="apis.html" class="site-nav-link">APIs &amp; MCP</a>
+        <a href="apis.html" class="site-nav-link">Connectors</a>
         <a href="developers.html" class="site-nav-link active">Open API</a>
       </nav>
       <div class="site-nav-actions">
@@ -81,7 +81,7 @@
           </h1>
 
           <p class="cm-lead">
-            Query <strong>759 visual DESIGN.md systems</strong>, <strong>120 curated open-source SKILL.md playbooks</strong>, <strong>185 third-party REST APIs</strong>, and <strong>31 official MCP servers</strong> directly via static JSON &amp; Markdown — zero API keys, full CORS, OpenAPI 3.1.0, and WebMCP discovery.
+            Query <strong>759 visual DESIGN.md systems</strong>, <strong>120 curated open-source SKILL.md playbooks</strong>, and <strong>196 unified MCP-first connectors</strong> (<strong>60 official MCP servers</strong> + <strong>136 non-MCP REST &amp; native APIs</strong>) directly via static JSON &amp; Markdown — zero API keys, full CORS, OpenAPI 3.1.0, and WebMCP discovery.
           </p>
 
           <div class="cm-cta-row" style="margin-bottom:28px">
@@ -155,7 +155,7 @@
             <h2 class="cm-h2">Live Catalog Search Playground.</h2>
           </div>
           <p class="cm-sub">
-            Filter across all 759 visual DESIGN.md systems, 120 curated skills, 185 third-party APIs, and 31 MCP servers directly from the public static JSON indexes.
+            Filter across all 759 visual DESIGN.md systems, 120 curated skills, 60 official MCP servers, and 136 non-MCP REST connectors directly from the public static JSON indexes.
           </p>
         </div>
 
@@ -166,13 +166,13 @@
               <option value="all">type=all</option>
               <option value="design">type=design (759)</option>
               <option value="skills">type=skills (120)</option>
-              <option value="apis">type=apis (185)</option>
-              <option value="mcp">type=mcp (31)</option>
+              <option value="mcp">type=mcp (60)</option>
+              <option value="apis">type=apis (136)</option>
             </select>
             <button type="submit" class="btn-primary" style="height:44px">Query Catalog →</button>
           </form>
           <div id="dev-search-meta" style="font-family:var(--font-mono);font-size:11.5px;color:var(--on-surface-variant);margin-bottom:10px">
-            Public Static Indexes: /api/v1/{design-systems,skills,apis,mcp}/index.json
+            Public Static Indexes: /api/v1/{design-systems,skills,connectors,mcp,apis}/index.json
           </div>
           <pre id="dev-search-output" class="open-api-code" style="max-height:300px">Click “Query Catalog →” to filter the live public JSON indexes.</pre>
         </div>
@@ -271,7 +271,7 @@
           <ul>
             <li><a href="design.html">DESIGN.md Library (759)</a></li>
             <li><a href="skills.html">Skills Hub (120)</a></li>
-            <li><a href="apis.html">APIs &amp; MCP (217)</a></li>
+            <li><a href="apis.html">Connectors (196)</a></li>
           </ul>
         </div>
 
@@ -305,7 +305,7 @@
 
   <script src="js/goar-icons.js?v=5.4.0"></script>
   <script src="js/site.js?v=5.4.0"></script>
-  <script src="js/shell.js?v=5.4.0"></script>
+  <script src="js/shell.js?v=7.0.0"></script>
   <script src="js/motion.js?v=5.4.0"></script>
   <script src="js/developers-hub.js?v=5.4.0"></script>  <script src="js/analytics.js?v=5.4.0"></script>
 </body>

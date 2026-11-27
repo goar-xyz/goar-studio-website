@@ -15,7 +15,7 @@
     { title: "1:1 Android Simulator", sub: "Hands-on interactive Goar Studio device directly on the homepage", href: "index.html#simulator", badge: "Live Demo" },
     { title: "DESIGN.md Studio", sub: "759 visual DESIGN.md systems with covers & live HTML specimens", href: "design.html", badge: "759 Styles" },
     { title: "Skills Hub", sub: "120 curated open-source SKILL.md playbooks across 8 balanced categories", href: "skills.html", badge: "120 Skills" },
-    { title: "APIs & MCP Directory", sub: "185 curated REST APIs (54 zero-key) & 31 official MCP servers", href: "apis.html", badge: "216 Tools" },
+    { title: "Connectors Directory", sub: "196 unified MCP-first connectors (60 official MCPs & 61 zero-key) — 100% built into Android", href: "apis.html", badge: "216 Tools" },
     { title: "Open API & Developers", sub: "Public Catalog API v2 console, OpenAPI 3.1.0, WebMCP & catalog search", href: "developers.html", badge: "REST API" },
     { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & local-first privacy guarantee", href: "privacy.html", badge: "Legal" },
     { title: "Security & Data Deletion", sub: "Android Keystore AES-256-GCM, SSRF defense & 4-way instant wipe", href: "data-protection.html", badge: "Security" },
@@ -85,7 +85,7 @@
             <div class="cm-mobile-label">Open Ecosystem</div>
             ${mkLink("design.html", "DESIGN.md Studio", "759")}
             ${mkLink("skills.html", "Curated Skills", "120")}
-            ${mkLink("apis.html", "APIs & MCP Directory", "217")}
+            ${mkLink("apis.html", "Connectors", "196")}
             ${mkLink("developers.html", "Open API & Developers", "v1")}
           </div>
 

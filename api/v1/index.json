@@ -27,13 +27,23 @@
       "index": "https://goarxyz.com/api/v1/skills/index.json",
       "markdownTemplate": "https://goarxyz.com/api/v1/skills/md/{slug}.md"
     },
+    "connectors": {
+      "count": 196,
+      "mcpCount": 60,
+      "restCount": 136,
+      "zeroKeyCount": 61,
+      "mcpFirst": true,
+      "inGoarAppCount": 196,
+      "index": "https://goarxyz.com/api/v1/connectors/index.json"
+    },
     "apis": {
-      "count": 185,
-      "zeroKeyCount": 54,
+      "count": 136,
+      "zeroKeyCount": 52,
       "index": "https://goarxyz.com/api/v1/apis/index.json"
     },
     "mcp": {
-      "count": 31,
+      "count": 60,
+      "zeroKeyCount": 9,
       "index": "https://goarxyz.com/api/v1/mcp/index.json"
     }
   }

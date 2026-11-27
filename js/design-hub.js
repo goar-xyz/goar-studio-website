@@ -121,7 +121,6 @@
     { id: "all", label: "All Visual Styles", count: () => items.length, desc: "All 759 visual DESIGN.md systems — every style includes its visual cover image, full DESIGN.md specification, and standalone live HTML specimen page." },
     { id: "light-styles", label: "Light Styles", count: () => items.filter((x) => !(x.tokens && x.tokens.isDark)).length, desc: "Crisp light-surface visual design aesthetics with cover previews and live HTML pages." },
     { id: "dark-styles", label: "Dark Styles", count: () => items.filter((x) => Boolean(x.tokens && x.tokens.isDark)).length, desc: "High-contrast dark-surface visual design aesthetics with cover previews and live HTML pages." },
-    { id: "saved", label: "Saved", count: () => items.filter((x) => window.goarAccount && window.goarAccount.isSaved("design", x.slug)).length, desc: "Your saved DESIGN.md systems — synced across Web & Android when signed in." },
     { id: "docs", label: "Guides & Docs", count: () => docs.length, desc: "37 practical reference guides and playbooks for authoring and applying DESIGN.md specs." }
   ];
 
@@ -801,5 +800,4 @@
   renderSpotlight();
   renderCollectionTabs();
   renderGrid();
-  window.goarAccount && window.goarAccount.subscribe(() => { renderCollectionTabs(); if (activeCol === "saved") renderGrid(); });
 })();

@@ -1,0 +1,5836 @@
+{
+  "apiVersion": "3.0",
+  "generatedAt": "2026-11-27T17:34:21Z",
+  "mcpFirst": true,
+  "totalConnectors": 196,
+  "totalMcps": 60,
+  "totalRest": 136,
+  "zeroKeyCount": 61,
+  "zeroKeyMcpCount": 9,
+  "zeroKeyRestCount": 52,
+  "inGoarAppCount": 196,
+  "upgradedToMcpCount": 49,
+  "categories": [
+    {
+      "name": "Engineering & Cloud",
+      "count": 41
+    },
+    {
+      "name": "Data, Finance & Research",
+      "count": 40
+    },
+    {
+      "name": "AI & LLMs",
+      "count": 23
+    },
+    {
+      "name": "Productivity",
+      "count": 19
+    },
+    {
+      "name": "Socials & Marketing",
+      "count": 16
+    },
+    {
+      "name": "Communication",
+      "count": 10
+    },
+    {
+      "name": "Design & Media",
+      "count": 10
+    },
+    {
+      "name": "Security & Recon",
+      "count": 10
+    },
+    {
+      "name": "Knowledge & Media",
+      "count": 9
+    },
+    {
+      "name": "Geo & Weather",
+      "count": 8
+    },
+    {
+      "name": "Health & Bio",
+      "count": 5
+    },
+    {
+      "name": "Science & Research",
+      "count": 5
+    }
+  ],
+  "connectors": [
+    {
+      "id": "context7-live-docs-mcp",
+      "name": "Context7 Live Docs MCP",
+      "description": "Instant up-to-date library, SDK, and framework documentation for coding agents with zero auth required.",
+      "category": "Engineering & Cloud",
+      "domain": "context7.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.context7.com/mcp",
+      "baseUrl": "https://mcp.context7.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "API Key (Optional — works Zero-Key)",
+      "apiKeyPlaceholder": "Leave blank for instant docs",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "deepwiki-repo-intelligence-mcp",
+      "name": "DeepWiki Repo Intelligence MCP",
+      "description": "Ask architectural questions and explore indexed documentation for any public GitHub repository with zero auth.",
+      "category": "Engineering & Cloud",
+      "domain": "deepwiki.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "baseUrl": "https://mcp.deepwiki.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Leave blank — works instantly",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "coingecko-official-mcp",
+      "name": "CoinGecko Markets MCP",
+      "description": "Official CoinGecko zero-key remote MCP server for live crypto prices, market caps, trending coins, and OHLCV history.",
+      "category": "Data, Finance & Research",
+      "domain": "coingecko.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.api.coingecko.com/mcp",
+      "baseUrl": "https://mcp.api.coingecko.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "CoinGecko Pro Key (Optional — works Zero-Key)",
+      "apiKeyPlaceholder": "Leave blank for free live crypto data",
+      "replacesRestIds": [
+        "coingecko"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "microsoft-learn-docs-mcp",
+      "name": "Microsoft Learn Docs MCP",
+      "description": "Official Microsoft Learn zero-key remote MCP server for live Azure, .NET, TypeScript, and Microsoft 365 documentation.",
+      "category": "Engineering & Cloud",
+      "domain": "learn.microsoft.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "baseUrl": "https://learn.microsoft.com/api/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Leave blank — works instantly",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "semgrep-security-scanner-mcp",
+      "name": "Semgrep Security Scanner MCP",
+      "description": "Official Semgrep remote MCP server for static security vulnerability scanning, SAST rules, and OWASP auditing.",
+      "category": "Security & Recon",
+      "domain": "semgrep.dev",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.semgrep.ai/mcp",
+      "baseUrl": "https://mcp.semgrep.ai/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Semgrep Token (Optional)",
+      "apiKeyPlaceholder": "Leave blank for open scan",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "github-official-mcp",
+      "name": "GitHub Official Remote MCP",
+      "description": "Official GitHub hosted Streamable HTTP MCP server for repos, issues, PRs, Actions, and code search.",
+      "category": "Engineering & Cloud",
+      "domain": "github.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "baseUrl": "https://api.githubcopilot.com/mcp/",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "GitHub",
+      "apiKeyLabel": "GitHub PAT / OAuth Token",
+      "apiKeyPlaceholder": "ghp_... or github_pat_...",
+      "replacesRestIds": [
+        "github"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "cloudflare-official-mcp",
+      "name": "Cloudflare Official MCP",
+      "description": "Official unified Cloudflare remote MCP server covering 2,500+ API endpoints across Workers, DNS, R2, D1, KV, and Docs.",
+      "category": "Engineering & Cloud",
+      "domain": "cloudflare.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.cloudflare.com/mcp",
+      "baseUrl": "https://mcp.cloudflare.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Cloudflare",
+      "apiKeyLabel": "Cloudflare API Token",
+      "apiKeyPlaceholder": "Cloudflare Bearer token",
+      "replacesRestIds": [
+        "cloudflare"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "cloudflare-workers-bindings-mcp",
+      "name": "Cloudflare Workers & Bindings MCP",
+      "description": "Dedicated Cloudflare MCP server for Workers scripts, KV namespaces, D1 SQL databases, and R2 object buckets.",
+      "category": "Engineering & Cloud",
+      "domain": "cloudflare.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://bindings.mcp.cloudflare.com/mcp",
+      "baseUrl": "https://bindings.mcp.cloudflare.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Cloudflare",
+      "apiKeyLabel": "Cloudflare API Token",
+      "apiKeyPlaceholder": "Cloudflare Bearer token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "cloudflare-observability-dns-mcp",
+      "name": "Cloudflare Observability & DNS MCP",
+      "description": "Dedicated Cloudflare MCP server for Workers runtime logs, traces, DNS analytics, and firewall insights.",
+      "category": "Engineering & Cloud",
+      "domain": "cloudflare.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://observability.mcp.cloudflare.com/mcp",
+      "baseUrl": "https://observability.mcp.cloudflare.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Cloudflare",
+      "apiKeyLabel": "Cloudflare API Token",
+      "apiKeyPlaceholder": "Cloudflare Bearer token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "supabase-official-mcp",
+      "name": "Supabase Official MCP",
+      "description": "Sign in with your Supabase account for Postgres schemas, SQL migrations, Auth, Storage, and Edge Functions.",
+      "category": "Engineering & Cloud",
+      "domain": "supabase.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.supabase.com/mcp",
+      "baseUrl": "https://mcp.supabase.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Supabase",
+      "apiKeyLabel": "Supabase Personal Access Token",
+      "apiKeyPlaceholder": "sbp_...",
+      "replacesRestIds": [
+        "supabase"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "vercel-official-mcp",
+      "name": "Vercel Official MCP",
+      "description": "Sign in with your Vercel account to inspect projects, deployments, preview builds, domains, and runtime logs.",
+      "category": "Engineering & Cloud",
+      "domain": "vercel.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.vercel.com",
+      "baseUrl": "https://mcp.vercel.com",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Vercel",
+      "apiKeyLabel": "Vercel Access Token",
+      "apiKeyPlaceholder": "Vercel token",
+      "replacesRestIds": [
+        "vercel"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "neon-official-mcp",
+      "name": "Neon Serverless Postgres MCP",
+      "description": "Official Neon remote MCP server for serverless Postgres branches, SQL queries, migrations, and performance tuning.",
+      "category": "Engineering & Cloud",
+      "domain": "neon.tech",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.neon.tech/mcp",
+      "baseUrl": "https://mcp.neon.tech/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Neon",
+      "apiKeyLabel": "Neon API Key",
+      "apiKeyPlaceholder": "napi_...",
+      "replacesRestIds": [
+        "neon_postgres"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "linear-official-mcp",
+      "name": "Linear Official MCP",
+      "description": "Sign in with your Linear account for issues, projects, cycles, roadmaps, and engineering triage.",
+      "category": "Engineering & Cloud",
+      "domain": "linear.app",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.linear.app/mcp",
+      "baseUrl": "https://mcp.linear.app/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Linear",
+      "apiKeyLabel": "Linear API Key / Token",
+      "apiKeyPlaceholder": "lin_api_...",
+      "replacesRestIds": [
+        "linear"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "atlassian-rovo-mcp",
+      "name": "Atlassian Rovo MCP (Jira & Confluence)",
+      "description": "Official Atlassian remote MCP server for Jira issues, sprints, JQL search, and Confluence documentation.",
+      "category": "Engineering & Cloud",
+      "domain": "atlassian.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.atlassian.com/v1/sse",
+      "baseUrl": "https://mcp.atlassian.com/v1/sse",
+      "transport": "SSE",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Atlassian",
+      "apiKeyLabel": "Atlassian Bearer / OAuth Token",
+      "apiKeyPlaceholder": "Bearer token",
+      "replacesRestIds": [
+        "jira",
+        "confluence"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "sentry-official-mcp",
+      "name": "Sentry Official MCP",
+      "description": "Sign in with your Sentry account to inspect stack traces, crash groups, releases, and root-cause analysis.",
+      "category": "Engineering & Cloud",
+      "domain": "sentry.io",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.sentry.dev/mcp",
+      "baseUrl": "https://mcp.sentry.dev/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Sentry",
+      "apiKeyLabel": "Sentry Auth Token",
+      "apiKeyPlaceholder": "sntrys_...",
+      "replacesRestIds": [
+        "sentry"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "datadog-official-mcp",
+      "name": "Datadog Observability MCP",
+      "description": "Official Datadog remote MCP server for production logs, APM traces, metrics, monitors, and incident triage.",
+      "category": "Engineering & Cloud",
+      "domain": "datadoghq.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.datadoghq.com/v1/mcp",
+      "baseUrl": "https://mcp.datadoghq.com/v1/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Datadog",
+      "apiKeyLabel": "Datadog OAuth / API Token",
+      "apiKeyPlaceholder": "Datadog token",
+      "replacesRestIds": [
+        "datadog_api"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "posthog-official-mcp",
+      "name": "PostHog Product Analytics MCP",
+      "description": "Official PostHog remote MCP server for HogQL queries, feature flags, funnels, experiments, and error tracking.",
+      "category": "Engineering & Cloud",
+      "domain": "posthog.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.posthog.com/mcp",
+      "baseUrl": "https://mcp.posthog.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "PostHog",
+      "apiKeyLabel": "PostHog Personal API Key",
+      "apiKeyPlaceholder": "phx_...",
+      "replacesRestIds": [
+        "posthog_api"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "netlify-official-mcp",
+      "name": "Netlify Official MCP",
+      "description": "Official Netlify remote MCP server to create sites, trigger deploys, inspect build logs, and manage edge functions.",
+      "category": "Engineering & Cloud",
+      "domain": "netlify.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.netlify.com/mcp",
+      "baseUrl": "https://mcp.netlify.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Netlify",
+      "apiKeyLabel": "Netlify Personal Access Token",
+      "apiKeyPlaceholder": "nfp_...",
+      "replacesRestIds": [
+        "netlify"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "render-official-mcp",
+      "name": "Render Cloud Official MCP",
+      "description": "Official Render remote MCP server for cloud web services, Postgres databases, deploy logs, and metrics.",
+      "category": "Engineering & Cloud",
+      "domain": "render.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.render.com/mcp",
+      "baseUrl": "https://mcp.render.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Render",
+      "apiKeyLabel": "Render API Key",
+      "apiKeyPlaceholder": "rnd_...",
+      "replacesRestIds": [
+        "render_cloud"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "upstash-official-mcp",
+      "name": "Upstash Serverless Redis MCP",
+      "description": "Official Upstash remote MCP server for managing serverless Redis databases, Vector indexes, and QStash queues.",
+      "category": "Engineering & Cloud",
+      "domain": "upstash.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.upstash.com/mcp",
+      "baseUrl": "https://mcp.upstash.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Upstash",
+      "apiKeyLabel": "Upstash Management API Key",
+      "apiKeyPlaceholder": "Upstash key",
+      "replacesRestIds": [
+        "upstash_redis"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "turso-official-mcp",
+      "name": "Turso Edge libSQL MCP",
+      "description": "Official Turso remote MCP server for managing edge libSQL databases, schemas, tokens, and SQL queries.",
+      "category": "Engineering & Cloud",
+      "domain": "turso.tech",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.turso.ai/mcp",
+      "baseUrl": "https://mcp.turso.ai/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Turso",
+      "apiKeyLabel": "Turso API Token",
+      "apiKeyPlaceholder": "eyJ...",
+      "replacesRestIds": [
+        "turso_libsql"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "postman-official-mcp",
+      "name": "Postman Official MCP",
+      "description": "Official Postman Streamable HTTP MCP server for workspaces, collections, environments, and OpenAPI specs.",
+      "category": "Engineering & Cloud",
+      "domain": "postman.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.postman.com/mcp",
+      "baseUrl": "https://mcp.postman.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Postman API Key",
+      "apiKeyPlaceholder": "PMAK-...",
+      "replacesRestIds": [
+        "postman"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "google-developer-knowledge-mcp",
+      "name": "Google Developer Knowledge MCP",
+      "description": "Official Google managed remote MCP server for authoritative Firebase, Google Cloud, Android, and Google Maps docs.",
+      "category": "Engineering & Cloud",
+      "domain": "developers.google.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://developerknowledge.googleapis.com/mcp",
+      "baseUrl": "https://developerknowledge.googleapis.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Google",
+      "apiKeyLabel": "Google API Key / OAuth Token",
+      "apiKeyPlaceholder": "AIza... or OAuth token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "aws-cloud-knowledge-mcp",
+      "name": "AWS Cloud & Knowledge MCP",
+      "description": "Official Amazon Web Services managed remote MCP server for AWS architecture, API guidance, S3, Bedrock, and docs.",
+      "category": "Engineering & Cloud",
+      "domain": "aws.amazon.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://aws-mcp.us-east-1.api.aws/mcp",
+      "baseUrl": "https://aws-mcp.us-east-1.api.aws/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "AWS",
+      "apiKeyLabel": "AWS Bearer / Cognito Token",
+      "apiKeyPlaceholder": "AWS OAuth / IAM token",
+      "replacesRestIds": [
+        "aws_bedrock_s3"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "notion-official-mcp",
+      "name": "Notion Official MCP",
+      "description": "Sign in with your Notion account to search workspace pages, query databases, read blocks, and create notes.",
+      "category": "Productivity",
+      "domain": "notion.so",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.notion.com/mcp",
+      "baseUrl": "https://mcp.notion.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Notion",
+      "apiKeyLabel": "Notion Integration Token",
+      "apiKeyPlaceholder": "ntn_... or secret_...",
+      "replacesRestIds": [
+        "notion"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "asana-official-mcp",
+      "name": "Asana Official MCP",
+      "description": "Sign in with your Asana account to manage tasks, portfolios, project timelines, and team assignments.",
+      "category": "Productivity",
+      "domain": "asana.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.asana.com/sse",
+      "baseUrl": "https://mcp.asana.com/sse",
+      "transport": "SSE",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Asana",
+      "apiKeyLabel": "Asana Personal Access Token",
+      "apiKeyPlaceholder": "2/120...",
+      "replacesRestIds": [
+        "asana"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "clickup-official-mcp",
+      "name": "ClickUp Official MCP",
+      "description": "Official ClickUp remote MCP server for workspaces, spaces, lists, docs, time tracking, and engineering tasks.",
+      "category": "Productivity",
+      "domain": "clickup.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.clickup.com/mcp",
+      "baseUrl": "https://mcp.clickup.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "ClickUp",
+      "apiKeyLabel": "ClickUp Personal API Token",
+      "apiKeyPlaceholder": "pk_...",
+      "replacesRestIds": [
+        "clickup_work"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "monday-official-mcp",
+      "name": "monday.com Official MCP",
+      "description": "Official monday.com Streamable HTTP MCP server for boards, items, columns, sprints, and CRM updates.",
+      "category": "Productivity",
+      "domain": "monday.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.monday.com/mcp",
+      "baseUrl": "https://mcp.monday.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "monday.com",
+      "apiKeyLabel": "monday.com API Token",
+      "apiKeyPlaceholder": "eyJ...",
+      "replacesRestIds": [
+        "monday"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "todoist-official-mcp",
+      "name": "Todoist Official MCP",
+      "description": "Official Todoist hosted remote MCP server for personal tasks, projects, due dates, labels, and automations.",
+      "category": "Productivity",
+      "domain": "todoist.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://ai.todoist.net/mcp",
+      "baseUrl": "https://ai.todoist.net/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Todoist",
+      "apiKeyLabel": "Todoist API Token",
+      "apiKeyPlaceholder": "Todoist token",
+      "replacesRestIds": [
+        "todoist"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "box-official-mcp",
+      "name": "Box Official MCP",
+      "description": "Official Box remote MCP server for enterprise content search, folder navigation, Box AI Q&A, and file metadata.",
+      "category": "Productivity",
+      "domain": "box.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.box.com",
+      "baseUrl": "https://mcp.box.com",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Box",
+      "apiKeyLabel": "Box OAuth / Developer Token",
+      "apiKeyPlaceholder": "Box token",
+      "replacesRestIds": [
+        "box"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "dropbox-official-mcp",
+      "name": "Dropbox Official MCP",
+      "description": "Official Dropbox remote MCP server for cloud file search, folder listings, metadata inspection, and sharing.",
+      "category": "Productivity",
+      "domain": "dropbox.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.dropbox.com/mcp",
+      "baseUrl": "https://mcp.dropbox.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Dropbox",
+      "apiKeyLabel": "Dropbox Access Token",
+      "apiKeyPlaceholder": "sl....",
+      "replacesRestIds": [
+        "dropbox"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "calendly-official-mcp",
+      "name": "Calendly Official MCP",
+      "description": "Official Calendly remote MCP server for scheduling links, upcoming meetings, invitee details, and availability.",
+      "category": "Productivity",
+      "domain": "calendly.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.calendly.com/",
+      "baseUrl": "https://mcp.calendly.com/",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Calendly",
+      "apiKeyLabel": "Calendly Personal Access Token",
+      "apiKeyPlaceholder": "eyJ...",
+      "replacesRestIds": [
+        "calendly"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "stripe-official-mcp",
+      "name": "Stripe Official MCP",
+      "description": "Sign in with Stripe OAuth or connect a restricted key for customers, invoices, subscriptions, and payment links.",
+      "category": "Data, Finance & Research",
+      "domain": "stripe.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.stripe.com",
+      "baseUrl": "https://mcp.stripe.com",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Stripe",
+      "apiKeyLabel": "Stripe Secret / Restricted Key",
+      "apiKeyPlaceholder": "sk_live_... / rk_live_...",
+      "replacesRestIds": [
+        "stripe_plugin"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "paypal-official-mcp",
+      "name": "PayPal Official MCP",
+      "description": "Sign in with your PayPal account for invoices, orders, subscriptions, disputes, and payment reporting.",
+      "category": "Data, Finance & Research",
+      "domain": "paypal.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.paypal.com/mcp",
+      "baseUrl": "https://mcp.paypal.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "PayPal",
+      "apiKeyLabel": "PayPal OAuth Access Token",
+      "apiKeyPlaceholder": "A21AA...",
+      "replacesRestIds": [
+        "paypal_plugin"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "square-official-mcp",
+      "name": "Square Commerce & POS MCP",
+      "description": "Official Block / Square remote MCP server for catalog items, orders, payments, customers, and POS locations.",
+      "category": "Data, Finance & Research",
+      "domain": "squareup.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.squareup.com/mcp",
+      "baseUrl": "https://mcp.squareup.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Square",
+      "apiKeyLabel": "Square Access Token",
+      "apiKeyPlaceholder": "EAAAl...",
+      "replacesRestIds": [
+        "square_commerce"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "paddle-official-mcp",
+      "name": "Paddle Billing Official MCP",
+      "description": "Official Paddle remote MCP server for Merchant-of-Record subscriptions, products, prices, invoices, and reports.",
+      "category": "Data, Finance & Research",
+      "domain": "paddle.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.paddle.com/mcp",
+      "baseUrl": "https://mcp.paddle.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Paddle",
+      "apiKeyLabel": "Paddle API Key",
+      "apiKeyPlaceholder": "pdl_live_...",
+      "replacesRestIds": [
+        "paddle_billing"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "shopify-official-mcp",
+      "name": "Shopify Dev & Storefront MCP",
+      "description": "Official Shopify MCP server for Storefront GraphQL, Admin catalog, orders, and Liquid documentation.",
+      "category": "Data, Finance & Research",
+      "domain": "shopify.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.shopify.com/mcp",
+      "baseUrl": "https://mcp.shopify.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Shopify Access Token (Optional for docs)",
+      "apiKeyPlaceholder": "shpat_...",
+      "replacesRestIds": [
+        "shopify"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "hubspot-official-mcp",
+      "name": "HubSpot CRM & Marketing MCP",
+      "description": "Sign in with your HubSpot account for CRM contacts, companies, deal pipelines, and support tickets.",
+      "category": "Data, Finance & Research",
+      "domain": "hubspot.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.hubspot.com/sse",
+      "baseUrl": "https://mcp.hubspot.com/sse",
+      "transport": "SSE",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "HubSpot",
+      "apiKeyLabel": "HubSpot Private App Token",
+      "apiKeyPlaceholder": "pat-na1-...",
+      "replacesRestIds": [
+        "hubspot"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "salesforce-official-mcp",
+      "name": "Salesforce Official MCP",
+      "description": "Official Salesforce hosted platform MCP server for SOQL queries, accounts, opportunities, cases, and CRM records.",
+      "category": "Data, Finance & Research",
+      "domain": "salesforce.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://api.salesforce.com/platform/mcp/v1/",
+      "baseUrl": "https://api.salesforce.com/platform/mcp/v1/",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Salesforce",
+      "apiKeyLabel": "Salesforce OAuth Access Token",
+      "apiKeyPlaceholder": "00D...",
+      "replacesRestIds": [
+        "salesforce_crm"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "intercom-official-mcp",
+      "name": "Intercom Official MCP",
+      "description": "Sign in with your Intercom account to search customer conversations, contacts, tickets, and help articles.",
+      "category": "Data, Finance & Research",
+      "domain": "intercom.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.intercom.com/mcp",
+      "baseUrl": "https://mcp.intercom.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Intercom",
+      "apiKeyLabel": "Intercom Access Token",
+      "apiKeyPlaceholder": "dG9r...",
+      "replacesRestIds": [
+        "intercom"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "airtable-official-mcp",
+      "name": "Airtable Official MCP",
+      "description": "Official Airtable remote MCP server to list bases, inspect table schemas, query records, and insert rows.",
+      "category": "Data, Finance & Research",
+      "domain": "airtable.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.airtable.com/mcp",
+      "baseUrl": "https://mcp.airtable.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Airtable",
+      "apiKeyLabel": "Airtable Personal Access Token",
+      "apiKeyPlaceholder": "pat...",
+      "replacesRestIds": [
+        "airtable"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "slack-official-mcp",
+      "name": "Slack Official MCP",
+      "description": "Sign in with Slack to search workspace channels, read message threads, and dispatch team messages.",
+      "category": "Communication",
+      "domain": "slack.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.slack.com/mcp",
+      "baseUrl": "https://mcp.slack.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Slack",
+      "apiKeyLabel": "Slack OAuth / Bot Token",
+      "apiKeyPlaceholder": "xoxb-... or xoxp-...",
+      "replacesRestIds": [
+        "slack"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "klaviyo-official-mcp",
+      "name": "Klaviyo Marketing CRM MCP",
+      "description": "Official Klaviyo remote MCP server for customer profiles, email/SMS campaigns, flows, and e-commerce revenue metrics.",
+      "category": "Socials & Marketing",
+      "domain": "klaviyo.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.klaviyo.com/mcp",
+      "baseUrl": "https://mcp.klaviyo.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Klaviyo",
+      "apiKeyLabel": "Klaviyo Private API Key",
+      "apiKeyPlaceholder": "pk_...",
+      "replacesRestIds": [
+        "klaviyo_crm"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "zapier-universal-mcp",
+      "name": "Zapier Universal MCP (7,000+ Apps)",
+      "description": "Bridge X/Twitter, Instagram, LinkedIn, TikTok, Meta Ads, Google Ads, and 7,000+ SaaS tools via Zapier MCP.",
+      "category": "Socials & Marketing",
+      "domain": "zapier.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.zapier.com/api/mcp/mcp",
+      "baseUrl": "https://mcp.zapier.com/api/mcp/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Zapier",
+      "apiKeyLabel": "Zapier MCP Secret / Bearer",
+      "apiKeyPlaceholder": "Zapier MCP token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "make-automation-mcp",
+      "name": "Make Automation MCP Gateway",
+      "description": "Trigger multi-step social publishing, CRM syncs, and marketing automation scenarios via Make MCP.",
+      "category": "Socials & Marketing",
+      "domain": "make.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://eu1.make.com/mcp/api/v1/sse",
+      "baseUrl": "https://eu1.make.com/mcp/api/v1/sse",
+      "transport": "SSE",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Make MCP Token",
+      "apiKeyPlaceholder": "Make API / MCP token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "figma-official-mcp",
+      "name": "Figma Dev Mode Official MCP",
+      "description": "Sign in with Figma to inspect design tokens, component hierarchy, variables, and layout specs live.",
+      "category": "Design & Media",
+      "domain": "figma.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.figma.com/mcp",
+      "baseUrl": "https://mcp.figma.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Figma",
+      "apiKeyLabel": "Figma Personal Access Token",
+      "apiKeyPlaceholder": "figd_...",
+      "replacesRestIds": [
+        "figma"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "canva-official-mcp",
+      "name": "Canva Official MCP",
+      "description": "Sign in with Canva to search designs, inspect brand assets, create presentations, and export media.",
+      "category": "Design & Media",
+      "domain": "canva.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.canva.com/mcp",
+      "baseUrl": "https://mcp.canva.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Canva",
+      "apiKeyLabel": "Canva OAuth Token",
+      "apiKeyPlaceholder": "Canva Bearer token",
+      "replacesRestIds": [
+        "canva"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "miro-official-mcp",
+      "name": "Miro Official MCP",
+      "description": "Sign in with Miro to inspect whiteboards, architecture diagrams, frames, and collaborate on sticky notes.",
+      "category": "Design & Media",
+      "domain": "miro.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.miro.com/mcp",
+      "baseUrl": "https://mcp.miro.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Miro",
+      "apiKeyLabel": "Miro OAuth Token",
+      "apiKeyPlaceholder": "Miro Bearer token",
+      "replacesRestIds": [
+        "miro_boards"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "elevenlabs-official-mcp",
+      "name": "ElevenLabs Voice & Audio MCP",
+      "description": "Official ElevenLabs remote MCP server for text-to-speech synthesis, voice cloning, audio isolation, and conversational agents.",
+      "category": "Design & Media",
+      "domain": "elevenlabs.io",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://api.elevenlabs.io/v1/mcp",
+      "baseUrl": "https://api.elevenlabs.io/v1/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "ElevenLabs API Key",
+      "apiKeyPlaceholder": "sk_...",
+      "replacesRestIds": [
+        "elevenlabs_voice"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "replicate-official-mcp",
+      "name": "Replicate AI Models MCP",
+      "description": "Official Replicate remote MCP server to search open-source image/video/audio models and run cloud predictions.",
+      "category": "Design & Media",
+      "domain": "replicate.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.replicate.com/sse",
+      "baseUrl": "https://mcp.replicate.com/sse",
+      "transport": "SSE",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Replicate API Token",
+      "apiKeyPlaceholder": "r8_...",
+      "replacesRestIds": [
+        "replicate_models"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "mux-official-mcp",
+      "name": "Mux Streaming Video MCP",
+      "description": "Official Mux remote MCP server for video assets, HLS playback IDs, live streams, and QoE analytics.",
+      "category": "Design & Media",
+      "domain": "mux.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.mux.com",
+      "baseUrl": "https://mcp.mux.com",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Mux",
+      "apiKeyLabel": "Mux Token Secret",
+      "apiKeyPlaceholder": "Mux token",
+      "replacesRestIds": [
+        "mux_video"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "cloudinary-official-mcp",
+      "name": "Cloudinary Media & DAM MCP",
+      "description": "Official Cloudinary remote MCP server for uploading, transforming, tagging, and managing images and videos.",
+      "category": "Design & Media",
+      "domain": "cloudinary.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.cloudinary.com/mcp",
+      "baseUrl": "https://mcp.cloudinary.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Cloudinary",
+      "apiKeyLabel": "Cloudinary OAuth / API Key",
+      "apiKeyPlaceholder": "Cloudinary token",
+      "replacesRestIds": [
+        "cloudinary_media"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "mapbox-official-mcp",
+      "name": "Mapbox Maps & Geo MCP",
+      "description": "Official Mapbox remote MCP server for geocoding, turn-by-turn routing, isochrones, and spatial intelligence.",
+      "category": "Geo & Weather",
+      "domain": "mapbox.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.mapbox.com/mcp",
+      "baseUrl": "https://mcp.mapbox.com/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Mapbox",
+      "apiKeyLabel": "Mapbox Access Token",
+      "apiKeyPlaceholder": "pk.eyJ...",
+      "replacesRestIds": [
+        "mapbox_api"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "huggingface-official-mcp",
+      "name": "Hugging Face Official MCP",
+      "description": "Search open-source models, GGUF weights, datasets, papers, and Spaces directly via Hugging Face hosted MCP.",
+      "category": "AI & LLMs",
+      "domain": "huggingface.co",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://huggingface.co/mcp",
+      "baseUrl": "https://huggingface.co/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "Zero-Key / OAuth 2.1",
+      "oauth21": true,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "Hugging Face",
+      "apiKeyLabel": "HF Token (Optional for public search)",
+      "apiKeyPlaceholder": "hf_...",
+      "replacesRestIds": [
+        "huggingface_hub"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "exa-official-mcp",
+      "name": "Exa Neural Search MCP",
+      "description": "Official Exa neural web, company, LinkedIn profile, code, and research paper search remote MCP server.",
+      "category": "AI & LLMs",
+      "domain": "exa.ai",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.exa.ai/mcp",
+      "baseUrl": "https://mcp.exa.ai/mcp",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "OAuth 2.1 PKCE",
+      "oauth21": true,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "Exa",
+      "apiKeyLabel": "Exa API Key",
+      "apiKeyPlaceholder": "Exa API key",
+      "replacesRestIds": [
+        "exa_neural_api"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "firecrawl-official-mcp",
+      "name": "Firecrawl Web Extraction MCP",
+      "description": "Official Firecrawl remote MCP server to crawl websites, extract clean LLM-ready Markdown, and scrape structured data.",
+      "category": "AI & LLMs",
+      "domain": "firecrawl.dev",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.firecrawl.dev/sse",
+      "baseUrl": "https://mcp.firecrawl.dev/sse",
+      "transport": "SSE",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Firecrawl API Key",
+      "apiKeyPlaceholder": "fc-...",
+      "replacesRestIds": [
+        "firecrawl_api"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "tavily-official-mcp",
+      "name": "Tavily AI Search MCP",
+      "description": "Official Tavily remote MCP server for real-time AI-grounded web search, news synthesis, and page extraction.",
+      "category": "AI & LLMs",
+      "domain": "tavily.com",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "https://mcp.tavily.com/mcp/",
+      "baseUrl": "https://mcp.tavily.com/mcp/",
+      "transport": "STREAMABLE_HTTP",
+      "authType": "API Key / Bearer",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Tavily API Key",
+      "apiKeyPlaceholder": "tvly-...",
+      "replacesRestIds": [
+        "tavily_search"
+      ],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "local-proot-mcp-gateway",
+      "name": "Local PRoot MCP Gateway (npx / uvx)",
+      "description": "Run any Node.js npx or Python uvx MCP server (X, Bluesky, Reddit, Playwright) inside on-device Linux PRoot.",
+      "category": "Engineering & Cloud",
+      "domain": "localhost",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "http://localhost:8000/sse",
+      "baseUrl": "http://localhost:8000/sse",
+      "transport": "SSE",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Auth Token (Optional)",
+      "apiKeyPlaceholder": "Bearer token or leave blank",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "local-sqlite-postgres-mcp",
+      "name": "Local SQLite / Postgres MCP",
+      "description": "Inspect schemas and query local SQLite or PostgreSQL databases via MCP JSON-RPC inside your workspace.",
+      "category": "Engineering & Cloud",
+      "domain": "localhost",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "http://localhost:8001/sse",
+      "baseUrl": "http://localhost:8001/sse",
+      "transport": "SSE",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Auth Token (Optional)",
+      "apiKeyPlaceholder": "Bearer token or leave blank",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "local-filesystem-mcp",
+      "name": "Local Filesystem MCP",
+      "description": "Direct on-device workspace filesystem server via Model Context Protocol.",
+      "category": "Engineering & Cloud",
+      "domain": "localhost",
+      "kind": "mcp",
+      "protocol": "MCP",
+      "url": "http://localhost:8002/sse",
+      "baseUrl": "http://localhost:8002/sse",
+      "transport": "SSE",
+      "authType": "Zero-Key MCP",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Access Secret (Optional)",
+      "apiKeyPlaceholder": "Optional bearer token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv Research",
+      "description": "Search preprints across CS, AI, physics, math, and quantitative finance (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "arxiv.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://export.arxiv.org/api",
+      "baseUrl": "https://export.arxiv.org/api",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "query_arxiv",
+          "method": "GET",
+          "path": "/query",
+          "summary": "Search arXiv scientific preprints"
+        }
+      ]
+    },
+    {
+      "id": "binance_public",
+      "name": "Binance Public Market API",
+      "description": "Spot order books, 24hr tickers, klines/candles & exchange info with zero auth (Zero-Key!).",
+      "category": "Data, Finance & Research",
+      "domain": "binance.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.binance.com/api/v3",
+      "baseUrl": "https://api.binance.com/api/v3",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Binance Public Market API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "clinicaltrials_gov",
+      "name": "ClinicalTrials.gov v2",
+      "description": "Search global clinical trials by condition, drug, recruiting status, phase & NCT ID (Zero-Key!).",
+      "category": "Health & Bio",
+      "domain": "clinicaltrials.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://clinicaltrials.gov/api/v2",
+      "baseUrl": "https://clinicaltrials.gov/api/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://clinicaltrials.gov/api/v2/studies?query.cond=asthma&pageSize=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query ClinicalTrials.gov v2 endpoint"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare_doh",
+      "name": "Cloudflare DNS-over-HTTPS",
+      "description": "Resolve A, AAAA, CNAME, MX, TXT, DMARC & SPF DNS records over JSON HTTPS (Zero-Key!).",
+      "category": "Security & Recon",
+      "domain": "cloudflare-dns.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://cloudflare-dns.com/dns-query",
+      "baseUrl": "https://cloudflare-dns.com/dns-query",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://cloudflare-dns.com/dns-query?name=github.com&type=A",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Cloudflare DNS-over-HTTPS endpoint"
+        }
+      ]
+    },
+    {
+      "id": "coincap_api",
+      "name": "CoinCap Real-Time Assets",
+      "description": "Live crypto market caps, VWAP prices, volume & exchange rates (Zero-Key!).",
+      "category": "Data, Finance & Research",
+      "domain": "coincap.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.coincap.io/v2",
+      "baseUrl": "https://api.coincap.io/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.coincap.io/v2/assets?limit=5",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query CoinCap Real-Time Assets endpoint"
+        }
+      ]
+    },
+    {
+      "id": "semantic_scholar",
+      "name": "Consensus & Semantic Scholar",
+      "description": "Search 200M+ peer-reviewed scientific papers, abstracts, and citations (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "semanticscholar.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.semanticscholar.org/graph/v1",
+      "baseUrl": "https://api.semanticscholar.org/graph/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.semanticscholar.org/graph/v1/paper/search?query=autonomous+agents&limit=3&fields=title,year,citationCount",
+      "operations": [
+        {
+          "id": "search_papers",
+          "method": "GET",
+          "path": "/paper/search",
+          "summary": "Search peer-reviewed academic papers by topic or question"
+        },
+        {
+          "id": "get_paper",
+          "method": "GET",
+          "path": "/paper/{paper_id}",
+          "summary": "Get full details for a paper (DOI, ArXiv:..., or S2 Paper ID)"
+        }
+      ]
+    },
+    {
+      "id": "crates_io",
+      "name": "Crates.io Rust Registry",
+      "description": "Search Rust crates, download telemetry, MSRV & dependency trees (Zero-Key!).",
+      "category": "Engineering & Cloud",
+      "domain": "crates.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://crates.io/api/v1",
+      "baseUrl": "https://crates.io/api/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://crates.io/api/v1/crates?q=tokio&per_page=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Crates.io Rust Registry endpoint"
+        }
+      ]
+    },
+    {
+      "id": "crossref_doi",
+      "name": "Crossref DOI Registry",
+      "description": "Resolve DOIs, scholarly journal metadata, funders, and citation counts across publishers (Zero-Key!).",
+      "category": "Science & Research",
+      "domain": "crossref.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.crossref.org",
+      "baseUrl": "https://api.crossref.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.crossref.org/works?query=transformer+attention&rows=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Crossref DOI Registry endpoint"
+        }
+      ]
+    },
+    {
+      "id": "crt_sh",
+      "name": "crt.sh Certificate Transparency",
+      "description": "Enumerate issued TLS/SSL certificates & subdomains from public CT logs (Zero-Key!).",
+      "category": "Security & Recon",
+      "domain": "crt.sh",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://crt.sh",
+      "baseUrl": "https://crt.sh",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query crt.sh Certificate Transparency endpoint"
+        }
+      ]
+    },
+    {
+      "id": "frankfurter_forex",
+      "name": "Currency & Forex Rates",
+      "description": "Live ECB currency conversion rates and historical FX series across 30+ currencies (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "frankfurter.app",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.frankfurter.app",
+      "baseUrl": "https://api.frankfurter.app",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.frankfurter.app/latest?from=USD&to=AUD,EUR,GBP,JPY",
+      "operations": [
+        {
+          "id": "latest_rates",
+          "method": "GET",
+          "path": "/latest",
+          "summary": "Convert currencies or fetch latest FX rates"
+        }
+      ]
+    },
+    {
+      "id": "free_dictionary",
+      "name": "Dictionary & Definitions",
+      "description": "Instant word definitions, phonetics, synonyms, and usage examples (Zero-Key!)",
+      "category": "Productivity",
+      "domain": "dictionaryapi.dev",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.dictionaryapi.dev/api/v2",
+      "baseUrl": "https://api.dictionaryapi.dev/api/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.dictionaryapi.dev/api/v2/entries/en/ephemeral",
+      "operations": [
+        {
+          "id": "define_word",
+          "method": "GET",
+          "path": "/entries/en/{word}",
+          "summary": "Look up English definitions, phonetics, and synonyms"
+        }
+      ]
+    },
+    {
+      "id": "docker_hub",
+      "name": "Docker Hub",
+      "description": "Search public & private container images, inspect tags, and check digests (zero-key ready)",
+      "category": "Engineering & Cloud",
+      "domain": "hub.docker.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://hub.docker.com/v2",
+      "baseUrl": "https://hub.docker.com/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://hub.docker.com/v2/search/repositories/?query=alpine&page_size=5",
+      "operations": [
+        {
+          "id": "search_repositories",
+          "method": "GET",
+          "path": "/search/repositories/",
+          "summary": "Search container images on Docker Hub"
+        },
+        {
+          "id": "list_tags",
+          "method": "GET",
+          "path": "/repositories/{namespace}/{repository}/tags",
+          "summary": "List image tags (use 'library' namespace for official images)"
+        }
+      ]
+    },
+    {
+      "id": "europe_pmc",
+      "name": "Europe PMC Literature",
+      "description": "Search 44M+ life-science abstracts, open-access full-text XML, and citation graphs (Zero-Key!).",
+      "category": "Science & Research",
+      "domain": "europepmc.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+      "baseUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=alphafold&format=json&pageSize=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Europe PMC Literature endpoint"
+        }
+      ]
+    },
+    {
+      "id": "github_public",
+      "name": "GitHub Public Explorer",
+      "description": "Search public GitHub repositories, trending projects, issues, and releases (Zero-Key!)",
+      "category": "Engineering & Cloud",
+      "domain": "github.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.github.com",
+      "baseUrl": "https://api.github.com",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.github.com/repos/anthropics/skills",
+      "operations": [
+        {
+          "id": "search_public_repos",
+          "method": "GET",
+          "path": "/search/repositories",
+          "summary": "Search public GitHub repositories"
+        },
+        {
+          "id": "get_latest_release",
+          "method": "GET",
+          "path": "/repos/{owner}/{repo}/releases/latest",
+          "summary": "Get latest release notes & assets for a public repo"
+        }
+      ]
+    },
+    {
+      "id": "hacker_news",
+      "name": "Hacker News Live",
+      "description": "Search live tech news, startup launches, developer discussions, and front-page stories (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "news.ycombinator.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://hn.algolia.com/api/v1",
+      "baseUrl": "https://hn.algolia.com/api/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
+      "operations": [
+        {
+          "id": "search_stories",
+          "method": "GET",
+          "path": "/search",
+          "summary": "Search Hacker News stories and discussions by relevance"
+        },
+        {
+          "id": "search_latest",
+          "method": "GET",
+          "path": "/search_by_date",
+          "summary": "Fetch newest Hacker News posts sorted by date"
+        }
+      ]
+    },
+    {
+      "id": "httpbin_org",
+      "name": "httpbin HTTP Inspector",
+      "description": "Echo headers, status codes, cookies, redirects & auth payloads for API debugging (Zero-Key!).",
+      "category": "Engineering & Cloud",
+      "domain": "httpbin.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://httpbin.org",
+      "baseUrl": "https://httpbin.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://httpbin.org/get",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query httpbin HTTP Inspector endpoint"
+        }
+      ]
+    },
+    {
+      "id": "wayback_archive",
+      "name": "Internet Archive Wayback",
+      "description": "Check archived webpage snapshots & historical capture timestamps via CDX/Availability API (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "archive.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://archive.org/wayback",
+      "baseUrl": "https://archive.org/wayback",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://archive.org/wayback/available?url=github.com",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Internet Archive Wayback endpoint"
+        }
+      ]
+    },
+    {
+      "id": "ipify_api",
+      "name": "ipify Public IP",
+      "description": "Instant public IPv4 / IPv6 detection endpoint for diagnostics and scripts (Zero-Key!).",
+      "category": "Security & Recon",
+      "domain": "ipify.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.ipify.org",
+      "baseUrl": "https://api.ipify.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.ipify.org?format=json",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query ipify Public IP endpoint"
+        }
+      ]
+    },
+    {
+      "id": "jina_reader",
+      "name": "Jina AI Reader",
+      "description": "Convert any webpage URL (`r.jina.ai/<url>`) into clean LLM-ready Markdown (Zero-Key tier!).",
+      "category": "AI & LLMs",
+      "domain": "jina.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://r.jina.ai",
+      "baseUrl": "https://r.jina.ai",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Jina AI Reader endpoint"
+        }
+      ]
+    },
+    {
+      "id": "jsonplaceholder",
+      "name": "JSONPlaceholder Mock REST",
+      "description": "Reliable REST CRUD sandbox for prototyping HTTP clients, forms & table components (Zero-Key!).",
+      "category": "Engineering & Cloud",
+      "domain": "jsonplaceholder.typicode.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://jsonplaceholder.typicode.com",
+      "baseUrl": "https://jsonplaceholder.typicode.com",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://jsonplaceholder.typicode.com/posts?_limit=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query JSONPlaceholder Mock REST endpoint"
+        }
+      ]
+    },
+    {
+      "id": "gnews_hn_lobsters",
+      "name": "Lobste.rs Tech Feed",
+      "description": "Curated systems programming, security & computing community stories in JSON (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "lobste.rs",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://lobste.rs",
+      "baseUrl": "https://lobste.rs",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Lobste.rs Tech Feed endpoint"
+        }
+      ]
+    },
+    {
+      "id": "musicbrainz_api",
+      "name": "MusicBrainz Open Music",
+      "description": "Search artists, albums, recordings, ISRCs & discographies globally (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "musicbrainz.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://musicbrainz.org/ws/2",
+      "baseUrl": "https://musicbrainz.org/ws/2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://musicbrainz.org/ws/2/artist/?query=daft+punk&fmt=json&limit=2",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query MusicBrainz Open Music endpoint"
+        }
+      ]
+    },
+    {
+      "id": "nasa_open_api",
+      "name": "NASA Open APIs",
+      "description": "Astronomy Picture of the Day, Mars Rover photos, Near-Earth Objects & Earth imagery (DEMO_KEY ready).",
+      "category": "Science & Research",
+      "domain": "api.nasa.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.nasa.gov",
+      "baseUrl": "https://api.nasa.gov",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query NASA Open APIs endpoint"
+        }
+      ]
+    },
+    {
+      "id": "npm_registry",
+      "name": "npm Package Registry",
+      "description": "Search JavaScript/TypeScript npm packages, versions, and dependencies (Zero-Key!)",
+      "category": "Engineering & Cloud",
+      "domain": "npmjs.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://registry.npmjs.org",
+      "baseUrl": "https://registry.npmjs.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://registry.npmjs.org/vite/latest",
+      "operations": [
+        {
+          "id": "search_packages",
+          "method": "GET",
+          "path": "/-/v1/search",
+          "summary": "Search npm packages by keyword"
+        },
+        {
+          "id": "package_info",
+          "method": "GET",
+          "path": "/{packageName}/latest",
+          "summary": "Get latest version & metadata for an npm package"
+        }
+      ]
+    },
+    {
+      "id": "ollama_local",
+      "name": "Ollama Local Runtime",
+      "description": "Zero-key local OpenAI-compatible REST server for offline GGUF models on localhost:11434.",
+      "category": "AI & LLMs",
+      "domain": "ollama.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "http://localhost:11434/v1",
+      "baseUrl": "http://localhost:11434/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Ollama Local Runtime endpoint"
+        }
+      ]
+    },
+    {
+      "id": "openfoodfacts",
+      "name": "Open Food Facts",
+      "description": "Barcode lookup for nutrition facts, ingredients, Nutri-Score & allergens worldwide (Zero-Key!).",
+      "category": "Data, Finance & Research",
+      "domain": "openfoodfacts.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://world.openfoodfacts.org/api/v2",
+      "baseUrl": "https://world.openfoodfacts.org/api/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=product_name,brands,nutriscore_grade",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Open Food Facts endpoint"
+        }
+      ]
+    },
+    {
+      "id": "openlibrary_api",
+      "name": "Open Library Books",
+      "description": "Search millions of books, ISBNs, authors, cover art & publication metadata (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "openlibrary.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://openlibrary.org",
+      "baseUrl": "https://openlibrary.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://openlibrary.org/search.json?q=design+systems&limit=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Open Library Books endpoint"
+        }
+      ]
+    },
+    {
+      "id": "open_meteo_air",
+      "name": "Open-Meteo Air Quality",
+      "description": "Live PM2.5, PM10, AQI, pollen, ozone & UV index forecasts globally (Zero-Key!).",
+      "category": "Geo & Weather",
+      "domain": "open-meteo.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://air-quality-api.open-meteo.com/v1",
+      "baseUrl": "https://air-quality-api.open-meteo.com/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-33.8688&longitude=151.2093&current=european_aqi,pm2_5",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Open-Meteo Air Quality endpoint"
+        }
+      ]
+    },
+    {
+      "id": "open_meteo_geo",
+      "name": "Open-Meteo City Geocoding",
+      "description": "Instant city-to-coordinate lookup with elevation, population & timezone globally (Zero-Key!).",
+      "category": "Geo & Weather",
+      "domain": "open-meteo.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://geocoding-api.open-meteo.com/v1",
+      "baseUrl": "https://geocoding-api.open-meteo.com/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://geocoding-api.open-meteo.com/v1/search?name=Adelaide&count=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Open-Meteo City Geocoding endpoint"
+        }
+      ]
+    },
+    {
+      "id": "open_meteo_weather",
+      "name": "Open-Meteo Weather",
+      "description": "Live current weather, hourly/daily forecasts, wind, UV & precipitation globally (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "open-meteo.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.open-meteo.com/v1",
+      "baseUrl": "https://api.open-meteo.com/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.open-meteo.com/v1/forecast?latitude=-33.8688&longitude=151.2093&current_weather=true",
+      "operations": [
+        {
+          "id": "forecast",
+          "method": "GET",
+          "path": "/forecast",
+          "summary": "Get current weather and multi-day forecast for coordinates"
+        }
+      ]
+    },
+    {
+      "id": "openalex_api",
+      "name": "OpenAlex Scholarly Graph",
+      "description": "250M+ academic works, authors, institutions, citations, open-access PDFs & bibliometrics (Zero-Key!).",
+      "category": "Science & Research",
+      "domain": "openalex.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.openalex.org",
+      "baseUrl": "https://api.openalex.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.openalex.org/works?search=large+language+models&per-page=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query OpenAlex Scholarly Graph endpoint"
+        }
+      ]
+    },
+    {
+      "id": "openfda_api",
+      "name": "openFDA Safety & Drugs",
+      "description": "Official US FDA drug labels, adverse events, recalls, shortages & 510(k) device clearances (Zero-Key!).",
+      "category": "Health & Bio",
+      "domain": "open.fda.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.fda.gov",
+      "baseUrl": "https://api.fda.gov",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.fda.gov/drug/label.json?search=openfda.brand_name:ibuprofen&limit=1",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query openFDA Safety & Drugs endpoint"
+        }
+      ]
+    },
+    {
+      "id": "openstreetmap_nominatim",
+      "name": "OpenStreetMap Geocoding",
+      "description": "Search addresses, cities, landmarks, and reverse-geocode coordinates globally (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "openstreetmap.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://nominatim.openstreetmap.org",
+      "baseUrl": "https://nominatim.openstreetmap.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://nominatim.openstreetmap.org/search?q=Sydney+Opera+House&format=jsonv2&limit=2",
+      "operations": [
+        {
+          "id": "geocode_search",
+          "method": "GET",
+          "path": "/search",
+          "summary": "Geocode a place name or street address to latitude/longitude"
+        },
+        {
+          "id": "reverse_geocode",
+          "method": "GET",
+          "path": "/reverse",
+          "summary": "Convert latitude and longitude into a human address"
+        }
+      ]
+    },
+    {
+      "id": "osv_dev",
+      "name": "OSV.dev Vulnerability DB",
+      "description": "Query open-source CVE/GHSA advisories across npm, PyPI, Go, Rust, Maven & Alpine packages (Zero-Key!).",
+      "category": "Security & Recon",
+      "domain": "osv.dev",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.osv.dev/v1",
+      "baseUrl": "https://api.osv.dev/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query OSV.dev Vulnerability DB endpoint"
+        }
+      ]
+    },
+    {
+      "id": "pokeapi_v2",
+      "name": "PokéAPI Game Data",
+      "description": "Classic RESTful dataset for testing UI grids, pagination, sprites & caching (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "pokeapi.co",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://pokeapi.co/api/v2",
+      "baseUrl": "https://pokeapi.co/api/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://pokeapi.co/api/v2/pokemon/pikachu",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query PokéAPI Game Data endpoint"
+        }
+      ]
+    },
+    {
+      "id": "pubchem_pug",
+      "name": "PubChem PUG REST",
+      "description": "Search 118M+ chemical compounds, SMILES, molecular weights, properties & bioassays (Zero-Key!).",
+      "category": "Health & Bio",
+      "domain": "pubchem.ncbi.nlm.nih.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+      "baseUrl": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/property/MolecularFormula,MolecularWeight,CanonicalSMILES/JSON",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query PubChem PUG REST endpoint"
+        }
+      ]
+    },
+    {
+      "id": "nager_holidays",
+      "name": "Public Holidays Worldwide",
+      "description": "Official national public holidays across 110+ countries by year and ISO code (Zero-Key!).",
+      "category": "Data, Finance & Research",
+      "domain": "date.nager.at",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://date.nager.at/api/v3",
+      "baseUrl": "https://date.nager.at/api/v3",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://date.nager.at/api/v3/PublicHolidays/2026/AU",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Public Holidays Worldwide endpoint"
+        }
+      ]
+    },
+    {
+      "id": "pubmed_ncbi",
+      "name": "PubMed Biomedical",
+      "description": "Search peer-reviewed clinical & biomedical literature via NCBI E-utilities (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+      "baseUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=crispr&retmode=json&retmax=5",
+      "operations": [
+        {
+          "id": "search_articles",
+          "method": "GET",
+          "path": "/esearch.fcgi",
+          "summary": "Search PubMed biomedical articles and return PMIDs"
+        },
+        {
+          "id": "article_summaries",
+          "method": "GET",
+          "path": "/esummary.fcgi",
+          "summary": "Fetch title, authors, journal, and date summaries for PMIDs"
+        }
+      ]
+    },
+    {
+      "id": "pypi_json",
+      "name": "PyPI Python Registry",
+      "description": "Inspect Python package versions, wheel SHA-256 digests, dependencies & release notes (Zero-Key!).",
+      "category": "Engineering & Cloud",
+      "domain": "pypi.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://pypi.org/pypi",
+      "baseUrl": "https://pypi.org/pypi",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://pypi.org/pypi/fastapi/json",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query PyPI Python Registry endpoint"
+        }
+      ]
+    },
+    {
+      "id": "rcsb_pdb",
+      "name": "RCSB Protein Data Bank",
+      "description": "Experimentally determined 3D macromolecular structures (.cif/.pdb) & structural search (Zero-Key!).",
+      "category": "Health & Bio",
+      "domain": "rcsb.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://data.rcsb.org/rest/v1",
+      "baseUrl": "https://data.rcsb.org/rest/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://data.rcsb.org/rest/v1/core/entry/4HHB",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query RCSB Protein Data Bank endpoint"
+        }
+      ]
+    },
+    {
+      "id": "rdap_bootstrap",
+      "name": "RDAP Domain & IP WHOIS",
+      "description": "Modern JSON replacement for WHOIS covering registrar, expiry, nameservers & ASN allocation (Zero-Key!).",
+      "category": "Security & Recon",
+      "domain": "rdap.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://rdap.org",
+      "baseUrl": "https://rdap.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://rdap.org/domain/github.com",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query RDAP Domain & IP WHOIS endpoint"
+        }
+      ]
+    },
+    {
+      "id": "sec_edgar",
+      "name": "SEC EDGAR Company Filings",
+      "description": "Official US public company 10-K, 10-Q, 8-K filings & XBRL financial facts (Zero-Key!).",
+      "category": "Data, Finance & Research",
+      "domain": "sec.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://data.sec.gov/api/xbrl",
+      "baseUrl": "https://data.sec.gov/api/xbrl",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query SEC EDGAR Company Filings endpoint"
+        }
+      ]
+    },
+    {
+      "id": "spacex_api",
+      "name": "SpaceX Launch Data",
+      "description": "Upcoming/past rocket launches, rockets, capsules, Starlink satellites & launchpads (Zero-Key!).",
+      "category": "Science & Research",
+      "domain": "spacex.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.spacexdata.com/v4",
+      "baseUrl": "https://api.spacexdata.com/v4",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.spacexdata.com/v4/launches/latest",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query SpaceX Launch Data endpoint"
+        }
+      ]
+    },
+    {
+      "id": "sunrise_sunset",
+      "name": "Sunrise & Solar Times",
+      "description": "Exact sunrise, sunset, solar noon & golden hour UTC timestamps for any coordinates (Zero-Key!).",
+      "category": "Geo & Weather",
+      "domain": "sunrise-sunset.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.sunrise-sunset.org",
+      "baseUrl": "https://api.sunrise-sunset.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.sunrise-sunset.org/json?lat=-34.9285&lng=138.6007&formatted=0",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Sunrise & Solar Times endpoint"
+        }
+      ]
+    },
+    {
+      "id": "met_museum_api",
+      "name": "The Met Museum Collection",
+      "description": "470,000+ public-domain artworks, high-res images & museum metadata (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "metmuseum.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://collectionapi.metmuseum.org/public/collection/v1",
+      "baseUrl": "https://collectionapi.metmuseum.org/public/collection/v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://collectionapi.metmuseum.org/public/collection/v1/search?q=sunflowers",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query The Met Museum Collection endpoint"
+        }
+      ]
+    },
+    {
+      "id": "tvmaze_api",
+      "name": "TVMaze Shows & Schedules",
+      "description": "Search TV shows, episodes, cast, air dates & network schedules (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "tvmaze.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.tvmaze.com",
+      "baseUrl": "https://api.tvmaze.com",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.tvmaze.com/search/shows?q=silicon+valley",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query TVMaze Shows & Schedules endpoint"
+        }
+      ]
+    },
+    {
+      "id": "uniprot_api",
+      "name": "UniProtKB Protein API",
+      "description": "Protein sequences, functions, domains, taxonomy & AlphaFold cross-references (Zero-Key!).",
+      "category": "Health & Bio",
+      "domain": "uniprot.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://rest.uniprot.org",
+      "baseUrl": "https://rest.uniprot.org",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://rest.uniprot.org/uniprotkb/P04637.json",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query UniProtKB Protein API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "usgs_earthquakes",
+      "name": "USGS Live Earthquakes",
+      "description": "Real-time global seismic GeoJSON feed by magnitude, time window & bounding box (Zero-Key!).",
+      "category": "Geo & Weather",
+      "domain": "earthquake.usgs.gov",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1",
+      "baseUrl": "https://earthquake.usgs.gov/fdsnws/event/1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=5&minmagnitude=4.5",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query USGS Live Earthquakes endpoint"
+        }
+      ]
+    },
+    {
+      "id": "wikidata_api",
+      "name": "Wikidata Structured Graph",
+      "description": "Structured entities, multilingual labels, aliases & SPARQL knowledge queries (Zero-Key!).",
+      "category": "Knowledge & Media",
+      "domain": "wikidata.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.wikidata.org/w/api.php",
+      "baseUrl": "https://www.wikidata.org/w/api.php",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Android&language=en&format=json&origin=*&limit=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Wikidata Structured Graph endpoint"
+        }
+      ]
+    },
+    {
+      "id": "wikipedia_rest",
+      "name": "Wikipedia Knowledge",
+      "description": "Instant encyclopedia summaries, disambiguations, and verified topic lookups (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "wikipedia.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://en.wikipedia.org/api/rest_v1",
+      "baseUrl": "https://en.wikipedia.org/api/rest_v1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://en.wikipedia.org/api/rest_v1/page/summary/Artificial_intelligence",
+      "operations": [
+        {
+          "id": "page_summary",
+          "method": "GET",
+          "path": "/page/summary/{title}",
+          "summary": "Fetch clean summary and extract for a Wikipedia article title"
+        },
+        {
+          "id": "related_pages",
+          "method": "GET",
+          "path": "/page/related/{title}",
+          "summary": "Find related Wikipedia topics for a title"
+        }
+      ]
+    },
+    {
+      "id": "world_bank_api",
+      "name": "World Bank Open Data",
+      "description": "Global GDP, inflation, demographics, climate & economic indicators across 200+ countries (Zero-Key!).",
+      "category": "Data, Finance & Research",
+      "domain": "data.worldbank.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.worldbank.org/v2",
+      "baseUrl": "https://api.worldbank.org/v2",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://api.worldbank.org/v2/country/AUS/indicator/NY.GDP.MKTP.CD?format=json&per_page=3",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query World Bank Open Data endpoint"
+        }
+      ]
+    },
+    {
+      "id": "rest_countries",
+      "name": "World Countries & Geo",
+      "description": "Country profiles, capitals, currencies, languages, calling codes, and timezones (Zero-Key!)",
+      "category": "Data, Finance & Research",
+      "domain": "restcountries.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://restcountries.com/v3.1",
+      "baseUrl": "https://restcountries.com/v3.1",
+      "transport": "REST",
+      "authType": "Zero-Key REST",
+      "oauth21": false,
+      "zeroKey": true,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "No API Key Needed",
+      "apiKeyPlaceholder": "Works instantly with zero key",
+      "replacesRestIds": [],
+      "sampleUrl": "https://restcountries.com/v3.1/name/australia?fields=name,capital,population,currencies,region",
+      "operations": [
+        {
+          "id": "by_name",
+          "method": "GET",
+          "path": "/name/{name}",
+          "summary": "Look up country metadata by name"
+        },
+        {
+          "id": "by_region",
+          "method": "GET",
+          "path": "/region/{region}",
+          "summary": "List countries in a region (africa, americas, asia, europe, oceania)"
+        }
+      ]
+    },
+    {
+      "id": "algolia_search",
+      "name": "Algolia InstantSearch",
+      "description": "Sub-20ms typo-tolerant search indexing, facets, synonyms & analytics API.",
+      "category": "Engineering & Cloud",
+      "domain": "algolia.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://latency.algolia.net/1",
+      "baseUrl": "https://latency.algolia.net/1",
+      "transport": "REST",
+      "authType": "X-Algolia-API-Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Algolia InstantSearch API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Algolia InstantSearch endpoint"
+        }
+      ]
+    },
+    {
+      "id": "alphavantage_stocks",
+      "name": "Alpha Vantage Equities",
+      "description": "Global stocks, ETFs, technical indicators, earnings calendars & macro news sentiment.",
+      "category": "Data, Finance & Research",
+      "domain": "alphavantage.co",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.alphavantage.co/query",
+      "baseUrl": "https://www.alphavantage.co/query",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Alpha Vantage Equities API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Alpha Vantage Equities endpoint"
+        }
+      ]
+    },
+    {
+      "id": "amadeus_travel",
+      "name": "Amadeus Flights & Hotels",
+      "description": "Live flight offers, airport search, hotel availability & travel inspiration APIs.",
+      "category": "Productivity",
+      "domain": "developers.amadeus.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.amadeus.com/v2",
+      "baseUrl": "https://api.amadeus.com/v2",
+      "transport": "REST",
+      "authType": "OAuth 2.0",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Amadeus Flights & Hotels API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Amadeus Flights & Hotels endpoint"
+        }
+      ]
+    },
+    {
+      "id": "anthropic_api",
+      "name": "Anthropic Claude API",
+      "description": "Claude Sonnet 4 / Opus 4 Messages API, prompt caching, extended thinking, computer use & MCP connectors.",
+      "category": "AI & LLMs",
+      "domain": "anthropic.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.anthropic.com/v1",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "transport": "REST",
+      "authType": "x-api-key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Anthropic Claude API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Anthropic Claude API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "assemblyai_api",
+      "name": "AssemblyAI",
+      "description": "Production speech-to-text, speaker labels, chaptering, PII redaction & LeMUR audio QA.",
+      "category": "AI & LLMs",
+      "domain": "assemblyai.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.assemblyai.com/v2",
+      "baseUrl": "https://api.assemblyai.com/v2",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "AssemblyAI API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query AssemblyAI endpoint"
+        }
+      ]
+    },
+    {
+      "id": "auth0_mgmt",
+      "name": "Auth0 Management API",
+      "description": "Manage users, roles, organizations, SSO connections & authentication logs.",
+      "category": "Security & Recon",
+      "domain": "auth0.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://your-tenant.auth0.com/api/v2",
+      "baseUrl": "https://your-tenant.auth0.com/api/v2",
+      "transport": "REST",
+      "authType": "Bearer Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Auth0 Management API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Auth0 Management API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "bluesky_atproto",
+      "name": "Bluesky (AT Protocol)",
+      "description": "Publish decentralized social posts, threads, and search live Bluesky feeds",
+      "category": "Socials & Marketing",
+      "domain": "bsky.app",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://bsky.social/xrpc",
+      "baseUrl": "https://bsky.social/xrpc",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Bluesky (AT Protocol) API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "create_session",
+          "method": "POST",
+          "path": "/com.atproto.server.createSession",
+          "summary": "Exchange handle + App Password for an accessJwt & DID"
+        },
+        {
+          "id": "publish_post",
+          "method": "POST",
+          "path": "/com.atproto.repo.createRecord",
+          "summary": "Publish a new Bluesky post (`app.bsky.feed.post`)"
+        },
+        {
+          "id": "search_posts",
+          "method": "GET",
+          "path": "/app.bsky.feed.searchPosts",
+          "summary": "Search public Bluesky posts"
+        }
+      ]
+    },
+    {
+      "id": "brave_search_api",
+      "name": "Brave Web Search",
+      "description": "Independent web, news, and image search API powered by Brave's live index",
+      "category": "Data, Finance & Research",
+      "domain": "search.brave.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.search.brave.com/res/v1",
+      "baseUrl": "https://api.search.brave.com/res/v1",
+      "transport": "REST",
+      "authType": "X-Subscription-Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Brave Web Search API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "web_search",
+          "method": "GET",
+          "path": "/web/search",
+          "summary": "Run a Brave web search"
+        },
+        {
+          "id": "news_search",
+          "method": "GET",
+          "path": "/news/search",
+          "summary": "Run a Brave live news search"
+        }
+      ]
+    },
+    {
+      "id": "browserless_cdp",
+      "name": "Browserless Headless Chrome",
+      "description": "Remote Puppeteer/Playwright sessions, PDF renders, screenshots & DOM scraping.",
+      "category": "Engineering & Cloud",
+      "domain": "browserless.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://chrome.browserless.io",
+      "baseUrl": "https://chrome.browserless.io",
+      "transport": "REST",
+      "authType": "API Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Browserless Headless Chrome API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Browserless Headless Chrome endpoint"
+        }
+      ]
+    },
+    {
+      "id": "clerk_backend",
+      "name": "Clerk Auth & Users",
+      "description": "Manage user sessions, organizations, invitations & JWT templates via REST.",
+      "category": "Security & Recon",
+      "domain": "clerk.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.clerk.com/v1",
+      "baseUrl": "https://api.clerk.com/v1",
+      "transport": "REST",
+      "authType": "Bearer Secret Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Clerk Auth & Users API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Clerk Auth & Users endpoint"
+        }
+      ]
+    },
+    {
+      "id": "cohere_api",
+      "name": "Cohere Command & Rerank",
+      "description": "Enterprise Command R+, multilingual Embed v3, and Rerank 3.5 retrieval endpoints.",
+      "category": "AI & LLMs",
+      "domain": "cohere.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.cohere.com/v2",
+      "baseUrl": "https://api.cohere.com/v2",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Cohere Command & Rerank API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Cohere Command & Rerank endpoint"
+        }
+      ]
+    },
+    {
+      "id": "deepgram_api",
+      "name": "Deepgram Nova Audio",
+      "description": "Real-time speech-to-text, diarization, audio intelligence & Aura low-latency TTS.",
+      "category": "AI & LLMs",
+      "domain": "deepgram.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.deepgram.com/v1",
+      "baseUrl": "https://api.deepgram.com/v1",
+      "transport": "REST",
+      "authType": "Token API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Deepgram Nova Audio API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Deepgram Nova Audio endpoint"
+        }
+      ]
+    },
+    {
+      "id": "deepl_translate",
+      "name": "DeepL Neural Translation",
+      "description": "High-accuracy neural translation & document localization across 30+ languages.",
+      "category": "Productivity",
+      "domain": "deepl.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api-free.deepl.com/v2",
+      "baseUrl": "https://api-free.deepl.com/v2",
+      "transport": "REST",
+      "authType": "DeepL-Auth-Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "DeepL Neural Translation API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query DeepL Neural Translation endpoint"
+        }
+      ]
+    },
+    {
+      "id": "deepseek_api",
+      "name": "DeepSeek API",
+      "description": "DeepSeek-R1 reasoning and DeepSeek-V3 coding/chat models via OpenAI-compatible endpoints.",
+      "category": "AI & LLMs",
+      "domain": "deepseek.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.deepseek.com/v1",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "DeepSeek API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query DeepSeek API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "description": "Inspect servers, read channel history, and dispatch rich bot messages",
+      "category": "Communication",
+      "domain": "discord.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://discord.com/api/v10",
+      "baseUrl": "https://discord.com/api/v10",
+      "transport": "REST",
+      "authType": "Authorization",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Discord API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_bot_user",
+          "method": "GET",
+          "path": "/users/@me",
+          "summary": "Get authenticated Discord bot user info"
+        },
+        {
+          "id": "list_guilds",
+          "method": "GET",
+          "path": "/users/@me/guilds",
+          "summary": "List servers (guilds) the bot is in"
+        },
+        {
+          "id": "get_channel_messages",
+          "method": "GET",
+          "path": "/channels/{channel_id}/messages",
+          "summary": "Read recent messages in a Discord channel"
+        },
+        {
+          "id": "send_message",
+          "method": "POST",
+          "path": "/channels/{channel_id}/messages",
+          "summary": "Send a message to a Discord channel"
+        }
+      ]
+    },
+    {
+      "id": "docusign_esign",
+      "name": "DocuSign",
+      "description": "Send eSignature envelopes, track contract signing status, and list document templates",
+      "category": "Productivity",
+      "domain": "docusign.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://na4.docusign.net/restapi/v2.1/accounts/{accountId}",
+      "baseUrl": "https://na4.docusign.net/restapi/v2.1/accounts/{accountId}",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "DocuSign API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_envelopes",
+          "method": "GET",
+          "path": "/envelopes",
+          "summary": "Search DocuSign envelopes and signature statuses"
+        },
+        {
+          "id": "get_envelope",
+          "method": "GET",
+          "path": "/envelopes/{envelopeId}",
+          "summary": "Get status and recipient details for an envelope"
+        },
+        {
+          "id": "list_templates",
+          "method": "GET",
+          "path": "/templates",
+          "summary": "List reusable DocuSign contract templates"
+        }
+      ]
+    },
+    {
+      "id": "finnhub_stocks",
+      "name": "Finnhub Stock API",
+      "description": "Live quotes, company profiles, SEC filings, analyst ratings & earnings surprises.",
+      "category": "Data, Finance & Research",
+      "domain": "finnhub.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://finnhub.io/api/v1",
+      "baseUrl": "https://finnhub.io/api/v1",
+      "transport": "REST",
+      "authType": "X-Finnhub-Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Finnhub Stock API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Finnhub Stock API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "firebase_firestore_rest",
+      "name": "Firebase & Cloud Firestore",
+      "description": "Cloud Firestore documents, Firebase Auth Identity Toolkit, Storage & Remote Config APIs.",
+      "category": "Engineering & Cloud",
+      "domain": "firebase.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://firestore.googleapis.com/v1",
+      "baseUrl": "https://firestore.googleapis.com/v1",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Firebase & Cloud Firestore API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Firebase & Cloud Firestore endpoint"
+        }
+      ]
+    },
+    {
+      "id": "fireworks_ai",
+      "name": "Fireworks AI",
+      "description": "High-throughput compound AI inference, function calling & Whisper audio endpoints.",
+      "category": "AI & LLMs",
+      "domain": "fireworks.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.fireworks.ai/inference/v1",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Fireworks AI API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Fireworks AI endpoint"
+        }
+      ]
+    },
+    {
+      "id": "fly_machines",
+      "name": "Fly.io Machines API",
+      "description": "Launch, scale, exec & stop global microVMs across 35+ edge regions via REST.",
+      "category": "Engineering & Cloud",
+      "domain": "fly.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.machines.dev/v1",
+      "baseUrl": "https://api.machines.dev/v1",
+      "transport": "REST",
+      "authType": "Bearer Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Fly.io Machines API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Fly.io Machines API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "freshdesk_support",
+      "name": "Freshdesk Support",
+      "description": "Customer helpdesk tickets, knowledge base articles, agents & SLA timers.",
+      "category": "Communication",
+      "domain": "freshdesk.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://your-domain.freshdesk.com/api/v2",
+      "baseUrl": "https://your-domain.freshdesk.com/api/v2",
+      "transport": "REST",
+      "authType": "Basic API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Freshdesk Support API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Freshdesk Support endpoint"
+        }
+      ]
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "description": "Inspect GitLab repositories, merge requests, CI/CD pipelines, and issues",
+      "category": "Engineering & Cloud",
+      "domain": "gitlab.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://gitlab.com/api/v4",
+      "baseUrl": "https://gitlab.com/api/v4",
+      "transport": "REST",
+      "authType": "PRIVATE-TOKEN",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "GitLab API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_projects",
+          "method": "GET",
+          "path": "/projects",
+          "summary": "List accessible GitLab projects"
+        },
+        {
+          "id": "list_merge_requests",
+          "method": "GET",
+          "path": "/projects/{id}/merge_requests",
+          "summary": "List merge requests"
+        },
+        {
+          "id": "list_pipelines",
+          "method": "GET",
+          "path": "/projects/{id}/pipelines",
+          "summary": "List CI/CD pipelines"
+        }
+      ]
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail & Email Suite",
+      "description": "Native IMAP/SMTP inbox search, thread reading, and automated email dispatch",
+      "category": "Productivity",
+      "domain": "mail.google.com",
+      "kind": "native",
+      "protocol": "Native",
+      "url": "https://mail.google.com",
+      "baseUrl": "",
+      "transport": "NATIVE",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Gmail & Email Suite API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "google_analytics_data",
+      "name": "Google Analytics 4 Data",
+      "description": "Run custom GA4 traffic, conversion, retention & real-time active user reports.",
+      "category": "Socials & Marketing",
+      "domain": "analytics.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://analyticsdata.googleapis.com/v1beta",
+      "baseUrl": "https://analyticsdata.googleapis.com/v1beta",
+      "transport": "REST",
+      "authType": "OAuth 2.0",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Analytics 4 Data API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Google Analytics 4 Data endpoint"
+        }
+      ]
+    },
+    {
+      "id": "google_calendar",
+      "name": "Google Calendar",
+      "description": "List upcoming schedules, check free/busy slots, and create calendar events",
+      "category": "Productivity",
+      "domain": "calendar.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.googleapis.com/calendar/v3",
+      "baseUrl": "https://www.googleapis.com/calendar/v3",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Calendar API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_events",
+          "method": "GET",
+          "path": "/calendars/primary/events",
+          "summary": "List events on primary Google Calendar"
+        },
+        {
+          "id": "create_event",
+          "method": "POST",
+          "path": "/calendars/primary/events",
+          "summary": "Create a new Google Calendar event"
+        },
+        {
+          "id": "delete_event",
+          "method": "DELETE",
+          "path": "/calendars/primary/events/{eventId}",
+          "summary": "Delete a calendar event"
+        }
+      ]
+    },
+    {
+      "id": "gcp_cloud_run",
+      "name": "Google Cloud Platform APIs",
+      "description": "Cloud Run deployments, BigQuery SQL jobs, GCS buckets & Secret Manager via OAuth 2.0.",
+      "category": "Engineering & Cloud",
+      "domain": "cloud.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://run.googleapis.com/v2",
+      "baseUrl": "https://run.googleapis.com/v2",
+      "transport": "REST",
+      "authType": "OAuth 2.0",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Cloud Platform APIs API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Google Cloud Platform APIs endpoint"
+        }
+      ]
+    },
+    {
+      "id": "google_docs",
+      "name": "Google Docs",
+      "description": "Read Google Doc structured content and apply batch text edits or create new docs",
+      "category": "Productivity",
+      "domain": "docs.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://docs.googleapis.com/v1",
+      "baseUrl": "https://docs.googleapis.com/v1",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Docs API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_document",
+          "method": "GET",
+          "path": "/documents/{documentId}",
+          "summary": "Read full contents and structure of a Google Doc"
+        },
+        {
+          "id": "create_document",
+          "method": "POST",
+          "path": "/documents",
+          "summary": "Create a new empty Google Doc with a title"
+        }
+      ]
+    },
+    {
+      "id": "google_drive",
+      "name": "Google Drive",
+      "description": "Search Drive files, inspect metadata, read docs, and organize folders",
+      "category": "Productivity",
+      "domain": "drive.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.googleapis.com/drive/v3",
+      "baseUrl": "https://www.googleapis.com/drive/v3",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Drive API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_files",
+          "method": "GET",
+          "path": "/files",
+          "summary": "Search and list files in Google Drive"
+        },
+        {
+          "id": "get_file_metadata",
+          "method": "GET",
+          "path": "/files/{fileId}",
+          "summary": "Get metadata for a Drive file"
+        },
+        {
+          "id": "export_google_doc",
+          "method": "GET",
+          "path": "/files/{fileId}/export",
+          "summary": "Export Google Doc/Sheet/Slide to text, CSV, or PDF"
+        },
+        {
+          "id": "create_file_or_folder",
+          "method": "POST",
+          "path": "/files",
+          "summary": "Create Drive file metadata or folder"
+        }
+      ]
+    },
+    {
+      "id": "google_gemini_api",
+      "name": "Google Gemini API",
+      "description": "Gemini 2.5 Pro/Flash multimodal reasoning, Veo video, Imagen 3, Live WebSocket audio & Grounding.",
+      "category": "AI & LLMs",
+      "domain": "ai.google.dev",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://generativelanguage.googleapis.com/v1beta",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Gemini API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Google Gemini API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "google_maps_places",
+      "name": "Google Maps & Places API",
+      "description": "Places New Search, Geocoding, Routes, Distance Matrix & Street View imagery.",
+      "category": "Geo & Weather",
+      "domain": "maps.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://places.googleapis.com/v1",
+      "baseUrl": "https://places.googleapis.com/v1",
+      "transport": "REST",
+      "authType": "X-Goog-Api-Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Maps & Places API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Google Maps & Places API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "google_sheets",
+      "name": "Google Sheets",
+      "description": "Read spreadsheet cell ranges, append rows, and inspect sheet tabs directly",
+      "category": "Productivity",
+      "domain": "sheets.google.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://sheets.googleapis.com/v4",
+      "baseUrl": "https://sheets.googleapis.com/v4",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Google Sheets API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_spreadsheet",
+          "method": "GET",
+          "path": "/spreadsheets/{spreadsheetId}",
+          "summary": "Get spreadsheet metadata and sheet tab names"
+        },
+        {
+          "id": "read_range",
+          "method": "GET",
+          "path": "/spreadsheets/{spreadsheetId}/values/{range}",
+          "summary": "Read cell values from a sheet range (e.g. Sheet1!A1:E20)"
+        },
+        {
+          "id": "append_rows",
+          "method": "POST",
+          "path": "/spreadsheets/{spreadsheetId}/values/{range}:append",
+          "summary": "Append rows to a Google Sheet"
+        }
+      ]
+    },
+    {
+      "id": "groq_api",
+      "name": "Groq LPU Inference",
+      "description": "Ultra-low-latency Llama, Qwen, DeepSeek & Whisper inference on Groq LPU hardware.",
+      "category": "AI & LLMs",
+      "domain": "groq.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.groq.com/openai/v1",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Groq LPU Inference API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Groq LPU Inference endpoint"
+        }
+      ]
+    },
+    {
+      "id": "instagram_graph",
+      "name": "Instagram Graph API",
+      "description": "Publish Reels, Carousels & feed photos automatically and inspect reach/engagement insights",
+      "category": "Socials & Marketing",
+      "domain": "instagram.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://graph.facebook.com/v21.0",
+      "baseUrl": "https://graph.facebook.com/v21.0",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Instagram Graph API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "create_media_container",
+          "method": "POST",
+          "path": "/{ig_user_id}/media",
+          "summary": "Stage an Instagram Photo, Reel, or Carousel container"
+        },
+        {
+          "id": "publish_media",
+          "method": "POST",
+          "path": "/{ig_user_id}/media_publish",
+          "summary": "Publish a staged Instagram media container live"
+        },
+        {
+          "id": "list_recent_media",
+          "method": "GET",
+          "path": "/{ig_user_id}/media",
+          "summary": "List published Instagram posts & Reels"
+        },
+        {
+          "id": "get_account_insights",
+          "method": "GET",
+          "path": "/{ig_user_id}/insights",
+          "summary": "Fetch Instagram reach, impressions, and profile views"
+        }
+      ]
+    },
+    {
+      "id": "lemonsqueezy",
+      "name": "LemonSqueezy",
+      "description": "Digital product checkouts, license keys, subscriptions, and global Merchant-of-Record sales",
+      "category": "Data, Finance & Research",
+      "domain": "lemonsqueezy.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.lemonsqueezy.com/v1",
+      "baseUrl": "https://api.lemonsqueezy.com/v1",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "LemonSqueezy API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_stores",
+          "method": "GET",
+          "path": "/stores",
+          "summary": "List LemonSqueezy stores"
+        },
+        {
+          "id": "list_products",
+          "method": "GET",
+          "path": "/products",
+          "summary": "List digital products"
+        },
+        {
+          "id": "list_orders",
+          "method": "GET",
+          "path": "/orders",
+          "summary": "List recent customer orders"
+        },
+        {
+          "id": "create_checkout",
+          "method": "POST",
+          "path": "/checkouts",
+          "summary": "Generate a hosted LemonSqueezy checkout link"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_marketing",
+      "name": "LinkedIn Posts & Ads",
+      "description": "Publish thought-leadership posts, company updates, articles, and share analytics on LinkedIn",
+      "category": "Socials & Marketing",
+      "domain": "linkedin.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.linkedin.com",
+      "baseUrl": "https://api.linkedin.com",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "LinkedIn Posts & Ads API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_userinfo",
+          "method": "GET",
+          "path": "/v2/userinfo",
+          "summary": "Get authenticated LinkedIn member URN (`sub`) and profile"
+        },
+        {
+          "id": "create_linkedin_post",
+          "method": "POST",
+          "path": "/rest/posts",
+          "summary": "Publish a LinkedIn text, article, or image post"
+        },
+        {
+          "id": "get_org_share_stats",
+          "method": "GET",
+          "path": "/rest/organizationalEntityShareStatistics",
+          "summary": "Fetch company page post impressions, clicks, and engagement"
+        }
+      ]
+    },
+    {
+      "id": "mailchimp_marketing",
+      "name": "Mailchimp Marketing",
+      "description": "Manage subscriber audiences, email campaigns, automations & open/click metrics.",
+      "category": "Socials & Marketing",
+      "domain": "mailchimp.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://us1.api.mailchimp.com/3.0",
+      "baseUrl": "https://us1.api.mailchimp.com/3.0",
+      "transport": "REST",
+      "authType": "Basic API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Mailchimp Marketing API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Mailchimp Marketing endpoint"
+        }
+      ]
+    },
+    {
+      "id": "mastodon_social",
+      "name": "Mastodon",
+      "description": "Publish fediverse toots, threads, and read home/public timelines on any Mastodon instance",
+      "category": "Socials & Marketing",
+      "domain": "joinmastodon.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://mastodon.social/api/v1",
+      "baseUrl": "https://mastodon.social/api/v1",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Mastodon API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "verify_account",
+          "method": "GET",
+          "path": "/accounts/verify_credentials",
+          "summary": "Verify Mastodon account handle"
+        },
+        {
+          "id": "post_status",
+          "method": "POST",
+          "path": "/statuses",
+          "summary": "Publish a new Mastodon status / toot"
+        },
+        {
+          "id": "home_timeline",
+          "method": "GET",
+          "path": "/timelines/home",
+          "summary": "Read Mastodon home timeline"
+        }
+      ]
+    },
+    {
+      "id": "meta_marketing_ads",
+      "name": "Meta Marketing & Ads API",
+      "description": "Launch Facebook & Instagram ad campaigns, manage ad sets, publish Page posts, and track live ROAS",
+      "category": "Socials & Marketing",
+      "domain": "facebook.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://graph.facebook.com/v21.0",
+      "baseUrl": "https://graph.facebook.com/v21.0",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Meta Marketing & Ads API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_ad_campaigns",
+          "method": "GET",
+          "path": "/act_{ad_account_id}/campaigns",
+          "summary": "List Meta ad campaigns in an ad account"
+        },
+        {
+          "id": "create_ad_campaign",
+          "method": "POST",
+          "path": "/act_{ad_account_id}/campaigns",
+          "summary": "Create a new Meta Ads campaign (OUTCOME_SALES, OUTCOME_TRAFFIC, OUTCOME_LEADS)"
+        },
+        {
+          "id": "get_ad_insights_roas",
+          "method": "GET",
+          "path": "/act_{ad_account_id}/insights",
+          "summary": "Fetch live ad spend, impressions, clicks, CTR, CPC, and purchase ROAS"
+        },
+        {
+          "id": "publish_facebook_page_post",
+          "method": "POST",
+          "path": "/{page_id}/feed",
+          "summary": "Publish a post or link to a Facebook Page"
+        }
+      ]
+    },
+    {
+      "id": "microsoft_outlook",
+      "name": "Microsoft 365 & Outlook",
+      "description": "Search Outlook mail, send messages, and manage Microsoft 365 calendar",
+      "category": "Productivity",
+      "domain": "outlook.office.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://graph.microsoft.com/v1.0",
+      "baseUrl": "https://graph.microsoft.com/v1.0",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Microsoft 365 & Outlook API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_messages",
+          "method": "GET",
+          "path": "/me/messages",
+          "summary": "List or search Outlook emails"
+        },
+        {
+          "id": "send_mail",
+          "method": "POST",
+          "path": "/me/sendMail",
+          "summary": "Send an email via Outlook"
+        },
+        {
+          "id": "list_events",
+          "method": "GET",
+          "path": "/me/events",
+          "summary": "List Microsoft 365 calendar events"
+        }
+      ]
+    },
+    {
+      "id": "microsoft_teams",
+      "name": "Microsoft Teams",
+      "description": "List joined Teams, inspect channels, and post team channel messages",
+      "category": "Communication",
+      "domain": "teams.microsoft.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://graph.microsoft.com/v1.0",
+      "baseUrl": "https://graph.microsoft.com/v1.0",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Microsoft Teams API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_joined_teams",
+          "method": "GET",
+          "path": "/me/joinedTeams",
+          "summary": "List Microsoft Teams the user belongs to"
+        },
+        {
+          "id": "list_channels",
+          "method": "GET",
+          "path": "/teams/{team_id}/channels",
+          "summary": "List channels in a Team"
+        },
+        {
+          "id": "send_channel_message",
+          "method": "POST",
+          "path": "/teams/{team_id}/channels/{channel_id}/messages",
+          "summary": "Post a message to a Teams channel"
+        }
+      ]
+    },
+    {
+      "id": "mistral_api",
+      "name": "Mistral AI API",
+      "description": "Mistral Large, Codestral, Pixtral multimodal, OCR & Agents API.",
+      "category": "AI & LLMs",
+      "domain": "mistral.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.mistral.ai/v1",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Mistral AI API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Mistral AI API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "nvidia_nim_api",
+      "name": "NVIDIA NIM Cloud",
+      "description": "Nemotron, Llama, DeepSeek, FLUX.1 GenAI & NV-EmbedQA microservices hosted on NVIDIA GPUs.",
+      "category": "AI & LLMs",
+      "domain": "build.nvidia.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://integrate.api.nvidia.com/v1",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "NVIDIA NIM Cloud API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query NVIDIA NIM Cloud endpoint"
+        }
+      ]
+    },
+    {
+      "id": "okta_identity",
+      "name": "Okta Identity",
+      "description": "Query enterprise directory users, groups, SSO app assignments, and audit system logs",
+      "category": "Engineering & Cloud",
+      "domain": "okta.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://your-org.okta.com/api/v1",
+      "baseUrl": "https://your-org.okta.com/api/v1",
+      "transport": "REST",
+      "authType": "Authorization",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Okta Identity API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_users",
+          "method": "GET",
+          "path": "/users",
+          "summary": "Search or list Okta directory users"
+        },
+        {
+          "id": "list_groups",
+          "method": "GET",
+          "path": "/groups",
+          "summary": "List Okta groups"
+        },
+        {
+          "id": "get_system_logs",
+          "method": "GET",
+          "path": "/logs",
+          "summary": "Query Okta security & authentication system logs"
+        }
+      ]
+    },
+    {
+      "id": "onedrive_sharepoint",
+      "name": "OneDrive & SharePoint",
+      "description": "Search OneDrive files, browse folders, and inspect SharePoint sites",
+      "category": "Productivity",
+      "domain": "onedrive.live.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://graph.microsoft.com/v1.0",
+      "baseUrl": "https://graph.microsoft.com/v1.0",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "OneDrive & SharePoint API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_drive_root",
+          "method": "GET",
+          "path": "/me/drive/root/children",
+          "summary": "List root files and folders in OneDrive"
+        },
+        {
+          "id": "search_drive",
+          "method": "GET",
+          "path": "/me/drive/root/search(q='{query}')",
+          "summary": "Search files across OneDrive"
+        },
+        {
+          "id": "list_sharepoint_sites",
+          "method": "GET",
+          "path": "/sites",
+          "summary": "Search SharePoint sites"
+        }
+      ]
+    },
+    {
+      "id": "openai_api",
+      "name": "OpenAI API",
+      "description": "GPT-5 / GPT-4.1 chat completions, Responses API, Realtime Voice, Embeddings, Whisper & GPT Image.",
+      "category": "AI & LLMs",
+      "domain": "openai.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.openai.com/v1",
+      "baseUrl": "https://api.openai.com/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "OpenAI API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query OpenAI API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "openrouter_api",
+      "name": "OpenRouter Unified Gateway",
+      "description": "Single API key routing across 300+ frontier & open-weight models with automatic failover.",
+      "category": "AI & LLMs",
+      "domain": "openrouter.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://openrouter.ai/api/v1",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "OpenRouter Unified Gateway API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "https://openrouter.ai/api/v1/models",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query OpenRouter Unified Gateway endpoint"
+        }
+      ]
+    },
+    {
+      "id": "openweather_api",
+      "name": "OpenWeatherMap One Call",
+      "description": "Current conditions, minute precipitation, alerts & historical weather archives.",
+      "category": "Geo & Weather",
+      "domain": "openweathermap.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.openweathermap.org/data/3.0",
+      "baseUrl": "https://api.openweathermap.org/data/3.0",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "OpenWeatherMap One Call API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query OpenWeatherMap One Call endpoint"
+        }
+      ]
+    },
+    {
+      "id": "perplexity_sonar",
+      "name": "Perplexity Sonar Search",
+      "description": "Grounded real-time web research with inline citations via Perplexity Sonar API",
+      "category": "Data, Finance & Research",
+      "domain": "perplexity.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.perplexity.ai",
+      "baseUrl": "https://api.perplexity.ai",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Perplexity Sonar Search API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "sonar_research",
+          "method": "POST",
+          "path": "/chat/completions",
+          "summary": "Execute a citation-grounded web research query"
+        }
+      ]
+    },
+    {
+      "id": "pexels_media",
+      "name": "Pexels Photos & Video",
+      "description": "Royalty-free stock photography and HD/4K video clips for creative apps & sites.",
+      "category": "Design & Media",
+      "domain": "pexels.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.pexels.com/v1",
+      "baseUrl": "https://api.pexels.com/v1",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Pexels Photos & Video API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Pexels Photos & Video endpoint"
+        }
+      ]
+    },
+    {
+      "id": "pinecone_vector",
+      "name": "Pinecone Vector DB",
+      "description": "Upsert, namespace-filter & query high-dimensional semantic embeddings at scale.",
+      "category": "AI & LLMs",
+      "domain": "pinecone.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.pinecone.io",
+      "baseUrl": "https://api.pinecone.io",
+      "transport": "REST",
+      "authType": "Api-Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Pinecone Vector DB API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Pinecone Vector DB endpoint"
+        }
+      ]
+    },
+    {
+      "id": "pinterest_ads",
+      "name": "Pinterest Pins & Ads",
+      "description": "Create shoppable visual Pins, manage boards, and inspect Pinterest conversion analytics",
+      "category": "Socials & Marketing",
+      "domain": "pinterest.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.pinterest.com/v5",
+      "baseUrl": "https://api.pinterest.com/v5",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Pinterest Pins & Ads API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_boards",
+          "method": "GET",
+          "path": "/boards",
+          "summary": "List Pinterest boards"
+        },
+        {
+          "id": "create_pin",
+          "method": "POST",
+          "path": "/pins",
+          "summary": "Publish a new visual Pin with destination link"
+        },
+        {
+          "id": "account_analytics",
+          "method": "GET",
+          "path": "/user_account/analytics",
+          "summary": "Fetch Pinterest impressions, saves, and outbound clicks"
+        }
+      ]
+    },
+    {
+      "id": "pipedrive_crm",
+      "name": "Pipedrive Sales CRM",
+      "description": "Sales pipelines, deals, contacts, activities & revenue forecast endpoints.",
+      "category": "Data, Finance & Research",
+      "domain": "pipedrive.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.pipedrive.com/v1",
+      "baseUrl": "https://api.pipedrive.com/v1",
+      "transport": "REST",
+      "authType": "API Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Pipedrive Sales CRM API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Pipedrive Sales CRM endpoint"
+        }
+      ]
+    },
+    {
+      "id": "plaid_finance",
+      "name": "Plaid Banking & Finance",
+      "description": "Account balances, categorized transactions, identity & ACH verification APIs.",
+      "category": "Data, Finance & Research",
+      "domain": "plaid.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://production.plaid.com",
+      "baseUrl": "https://production.plaid.com",
+      "transport": "REST",
+      "authType": "Client ID + Secret",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Plaid Banking & Finance API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Plaid Banking & Finance endpoint"
+        }
+      ]
+    },
+    {
+      "id": "planetscale_api",
+      "name": "PlanetScale Vitess",
+      "description": "Inspect database branches, deploy requests & schema migrations via REST.",
+      "category": "Engineering & Cloud",
+      "domain": "planetscale.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.planetscale.com/v1",
+      "baseUrl": "https://api.planetscale.com/v1",
+      "transport": "REST",
+      "authType": "Service Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "PlanetScale Vitess API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query PlanetScale Vitess endpoint"
+        }
+      ]
+    },
+    {
+      "id": "polygon_massive",
+      "name": "Polygon.io Market Data",
+      "description": "Real-time & historical US equities, options chains, forex & crypto aggregates.",
+      "category": "Data, Finance & Research",
+      "domain": "polygon.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.polygon.io/v2",
+      "baseUrl": "https://api.polygon.io/v2",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Polygon.io Market Data API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Polygon.io Market Data endpoint"
+        }
+      ]
+    },
+    {
+      "id": "postmark_mail",
+      "name": "Postmark Email",
+      "description": "Ultra-fast transactional email delivery, inbound webhooks & delivery statistics.",
+      "category": "Communication",
+      "domain": "postmarkapp.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.postmarkapp.com",
+      "baseUrl": "https://api.postmarkapp.com",
+      "transport": "REST",
+      "authType": "X-Postmark-Server-Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Postmark Email API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Postmark Email endpoint"
+        }
+      ]
+    },
+    {
+      "id": "qdrant_cloud",
+      "name": "Qdrant Vector Engine",
+      "description": "Hybrid dense + sparse vector collections, payload filtering & recommendations.",
+      "category": "AI & LLMs",
+      "domain": "qdrant.tech",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://cloud.qdrant.io",
+      "baseUrl": "https://cloud.qdrant.io",
+      "transport": "REST",
+      "authType": "api-key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Qdrant Vector Engine API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Qdrant Vector Engine endpoint"
+        }
+      ]
+    },
+    {
+      "id": "railway_graphql",
+      "name": "Railway Cloud GraphQL",
+      "description": "Manage cloud services, deployments, env vars & Postgres databases via Railway GraphQL.",
+      "category": "Engineering & Cloud",
+      "domain": "railway.app",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://backboard.railway.app/graphql/v2",
+      "baseUrl": "https://backboard.railway.app/graphql/v2",
+      "transport": "REST",
+      "authType": "Bearer Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Railway Cloud GraphQL API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Railway Cloud GraphQL endpoint"
+        }
+      ]
+    },
+    {
+      "id": "reddit_social",
+      "name": "Reddit",
+      "description": "Submit subreddit link/text posts, monitor hot discussions, and search niche communities",
+      "category": "Socials & Marketing",
+      "domain": "reddit.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://oauth.reddit.com",
+      "baseUrl": "https://oauth.reddit.com",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Reddit API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_me",
+          "method": "GET",
+          "path": "/api/v1/me",
+          "summary": "Get authenticated Reddit username & karma"
+        },
+        {
+          "id": "submit_post",
+          "method": "POST",
+          "path": "/api/submit",
+          "summary": "Publish a text (`self`) or link post to a subreddit"
+        },
+        {
+          "id": "subreddit_hot",
+          "method": "GET",
+          "path": "/r/{subreddit}/hot",
+          "summary": "Fetch hot posts in a subreddit"
+        },
+        {
+          "id": "search_reddit",
+          "method": "GET",
+          "path": "/search",
+          "summary": "Search posts across Reddit"
+        }
+      ]
+    },
+    {
+      "id": "resend_email",
+      "name": "Resend Email & Broadcasts",
+      "description": "Send transactional product emails, launch newsletters, and manage audiences via Resend API",
+      "category": "Socials & Marketing",
+      "domain": "resend.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.resend.com",
+      "baseUrl": "https://api.resend.com",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Resend Email & Broadcasts API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "send_email",
+          "method": "POST",
+          "path": "/emails",
+          "summary": "Send a transactional or marketing HTML email"
+        },
+        {
+          "id": "list_domains",
+          "method": "GET",
+          "path": "/domains",
+          "summary": "List verified sending domains"
+        },
+        {
+          "id": "list_audiences",
+          "method": "GET",
+          "path": "/audiences",
+          "summary": "List newsletter audiences"
+        }
+      ]
+    },
+    {
+      "id": "sendgrid_mail",
+      "name": "SendGrid Email API",
+      "description": "High-deliverability transactional email, dynamic templates, contacts & bounce telemetry.",
+      "category": "Communication",
+      "domain": "sendgrid.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.sendgrid.com/v3",
+      "baseUrl": "https://api.sendgrid.com/v3",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "SendGrid Email API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query SendGrid Email API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "serper_google",
+      "name": "Serper.dev Google SERP",
+      "description": "Fast structured Google Search, News, Images, Places & Shopping JSON results.",
+      "category": "Data, Finance & Research",
+      "domain": "serper.dev",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://google.serper.dev",
+      "baseUrl": "https://google.serper.dev",
+      "transport": "REST",
+      "authType": "X-API-KEY",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Serper.dev Google SERP API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Serper.dev Google SERP endpoint"
+        }
+      ]
+    },
+    {
+      "id": "shodan_api",
+      "name": "Shodan Internet Intelligence",
+      "description": "Host banners, open ports, SSL certs & CVE vulnerability lookups by IP or query.",
+      "category": "Security & Recon",
+      "domain": "shodan.io",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.shodan.io",
+      "baseUrl": "https://api.shodan.io",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Shodan Internet Intelligence API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Shodan Internet Intelligence endpoint"
+        }
+      ]
+    },
+    {
+      "id": "autonomous_checkout",
+      "name": "Shopping & Payment Vault",
+      "description": "Native encrypted card vault & autonomous online checkout engine",
+      "category": "Data, Finance & Research",
+      "domain": "stripe.com",
+      "kind": "native",
+      "protocol": "Native",
+      "url": "https://stripe.com",
+      "baseUrl": "",
+      "transport": "NATIVE",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Shopping & Payment Vault API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "description": "Search tracks/artists/podcasts, inspect playlists, and curate new playlists",
+      "category": "Design & Media",
+      "domain": "spotify.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.spotify.com/v1",
+      "baseUrl": "https://api.spotify.com/v1",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Spotify API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "search_catalog",
+          "method": "GET",
+          "path": "/search",
+          "summary": "Search Spotify tracks, albums, artists, or playlists"
+        },
+        {
+          "id": "my_playlists",
+          "method": "GET",
+          "path": "/me/playlists",
+          "summary": "List current user's Spotify playlists"
+        },
+        {
+          "id": "get_playlist",
+          "method": "GET",
+          "path": "/playlists/{playlist_id}",
+          "summary": "Get tracks and details for a playlist"
+        }
+      ]
+    },
+    {
+      "id": "stability_ai",
+      "name": "Stability AI",
+      "description": "Stable Diffusion 3.5, Stable Image Ultra, upscale, outpaint & 3D generation APIs.",
+      "category": "AI & LLMs",
+      "domain": "stability.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.stability.ai/v2beta",
+      "baseUrl": "https://api.stability.ai/v2beta",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Stability AI API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Stability AI endpoint"
+        }
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram Bot",
+      "description": "Native @BotFather messaging, media dispatches, and chat polling tools",
+      "category": "Communication",
+      "domain": "telegram.org",
+      "kind": "native",
+      "protocol": "Native",
+      "url": "https://telegram.org",
+      "baseUrl": "",
+      "transport": "NATIVE",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Telegram Bot API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "tiktok_publishing_ads",
+      "name": "TikTok Posting & Business Ads",
+      "description": "Direct-post 9:16 TikTok videos/photo carousels and inspect creator & campaign metrics",
+      "category": "Socials & Marketing",
+      "domain": "tiktok.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://open.tiktokapis.com",
+      "baseUrl": "https://open.tiktokapis.com",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "TikTok Posting & Business Ads API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_creator_info",
+          "method": "POST",
+          "path": "/v2/post/publish/creator_info/query/",
+          "summary": "Query TikTok creator profile & privacy options"
+        },
+        {
+          "id": "publish_video_url",
+          "method": "POST",
+          "path": "/v2/post/publish/video/init/",
+          "summary": "Publish a 9:16 TikTok video directly from a verified URL"
+        },
+        {
+          "id": "publish_photo_carousel",
+          "method": "POST",
+          "path": "/v2/post/publish/content/init/",
+          "summary": "Publish a TikTok photo carousel post"
+        },
+        {
+          "id": "check_publish_status",
+          "method": "POST",
+          "path": "/v2/post/publish/status/fetch/",
+          "summary": "Check status of a TikTok video/carousel publish job"
+        }
+      ]
+    },
+    {
+      "id": "tmdb_movies",
+      "name": "TMDB Movies & Cinema",
+      "description": "Global film/TV metadata, posters, trailers, trending lists & cast credits.",
+      "category": "Knowledge & Media",
+      "domain": "themoviedb.org",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.themoviedb.org/3",
+      "baseUrl": "https://api.themoviedb.org/3",
+      "transport": "REST",
+      "authType": "Bearer Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "TMDB Movies & Cinema API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query TMDB Movies & Cinema endpoint"
+        }
+      ]
+    },
+    {
+      "id": "together_ai",
+      "name": "Together AI",
+      "description": "Serverless & dedicated inference + fine-tuning for FLUX, Qwen, Llama & DeepSeek.",
+      "category": "AI & LLMs",
+      "domain": "together.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.together.xyz/v1",
+      "baseUrl": "https://api.together.xyz/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Together AI API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Together AI endpoint"
+        }
+      ]
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "description": "Browse Kanban boards, inspect lists, and create or move Trello cards",
+      "category": "Data, Finance & Research",
+      "domain": "trello.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.trello.com/1",
+      "baseUrl": "https://api.trello.com/1",
+      "transport": "REST",
+      "authType": "Authorization",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Trello API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_my_boards",
+          "method": "GET",
+          "path": "/members/me/boards",
+          "summary": "List Trello boards"
+        },
+        {
+          "id": "list_board_cards",
+          "method": "GET",
+          "path": "/boards/{id}/cards",
+          "summary": "List cards on a Trello board"
+        },
+        {
+          "id": "create_card",
+          "method": "POST",
+          "path": "/cards",
+          "summary": "Create a new Trello card"
+        }
+      ]
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio SMS & Voice",
+      "description": "Native SMS text messaging, phone lookup, and programmable voice tools",
+      "category": "Communication",
+      "domain": "twilio.com",
+      "kind": "native",
+      "protocol": "Native",
+      "url": "https://twilio.com",
+      "baseUrl": "",
+      "transport": "NATIVE",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Twilio SMS & Voice API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": []
+    },
+    {
+      "id": "unsplash_photos",
+      "name": "Unsplash High-Res Photos",
+      "description": "Search millions of editorial high-resolution photographs & curated collections.",
+      "category": "Design & Media",
+      "domain": "unsplash.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.unsplash.com",
+      "baseUrl": "https://api.unsplash.com",
+      "transport": "REST",
+      "authType": "Client-ID Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Unsplash High-Res Photos API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query Unsplash High-Res Photos endpoint"
+        }
+      ]
+    },
+    {
+      "id": "virustotal_v3",
+      "name": "VirusTotal v3",
+      "description": "Analyze suspicious URLs, domains, IPs & file SHA-256 hashes across 70+ engines.",
+      "category": "Security & Recon",
+      "domain": "virustotal.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.virustotal.com/api/v3",
+      "baseUrl": "https://www.virustotal.com/api/v3",
+      "transport": "REST",
+      "authType": "x-apikey",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "VirusTotal v3 API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query VirusTotal v3 endpoint"
+        }
+      ]
+    },
+    {
+      "id": "weatherapi_com",
+      "name": "WeatherAPI Global",
+      "description": "Realtime weather, 14-day forecasts, astronomy, marine & severe alerts.",
+      "category": "Geo & Weather",
+      "domain": "weatherapi.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.weatherapi.com/v1",
+      "baseUrl": "https://api.weatherapi.com/v1",
+      "transport": "REST",
+      "authType": "API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "WeatherAPI Global API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query WeatherAPI Global endpoint"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp_cloud",
+      "name": "WhatsApp Business Cloud",
+      "description": "Send template messages, media & interactive buttons via Meta Graph WhatsApp API.",
+      "category": "Communication",
+      "domain": "business.whatsapp.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://graph.facebook.com/v21.0",
+      "baseUrl": "https://graph.facebook.com/v21.0",
+      "transport": "REST",
+      "authType": "Bearer Token",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "WhatsApp Business Cloud API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query WhatsApp Business Cloud endpoint"
+        }
+      ]
+    },
+    {
+      "id": "wolfram_alpha",
+      "name": "WolframAlpha",
+      "description": "Exact symbolic math, physics, chemistry, astronomy, and curated knowledge engine",
+      "category": "Data, Finance & Research",
+      "domain": "wolframalpha.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.wolframalpha.com/api/v1",
+      "baseUrl": "https://www.wolframalpha.com/api/v1",
+      "transport": "REST",
+      "authType": "query:appid",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "WolframAlpha API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "llm_query",
+          "method": "GET",
+          "path": "/llm-api",
+          "summary": "Compute exact mathematical, scientific, or factual answers via WolframAlpha LLM API"
+        }
+      ]
+    },
+    {
+      "id": "woocommerce_rest",
+      "name": "WooCommerce Store API",
+      "description": "Products, orders, coupons, webhooks & headless cart checkout on WordPress stores.",
+      "category": "Data, Finance & Research",
+      "domain": "woocommerce.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://your-store.com/wp-json/wc/v3",
+      "baseUrl": "https://your-store.com/wp-json/wc/v3",
+      "transport": "REST",
+      "authType": "Basic / OAuth",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "WooCommerce Store API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query WooCommerce Store API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "x_twitter",
+      "name": "X (Twitter API v2)",
+      "description": "Publish posts & threads, reply to mentions, search live conversations, and track engagement",
+      "category": "Socials & Marketing",
+      "domain": "x.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.x.com/2",
+      "baseUrl": "https://api.x.com/2",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "X (Twitter API v2) API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "post_tweet",
+          "method": "POST",
+          "path": "/tweets",
+          "summary": "Publish a new post or thread reply on X"
+        },
+        {
+          "id": "delete_tweet",
+          "method": "DELETE",
+          "path": "/tweets/{id}",
+          "summary": "Delete an X post by ID"
+        },
+        {
+          "id": "get_me",
+          "method": "GET",
+          "path": "/users/me",
+          "summary": "Get authenticated X profile & public metrics"
+        },
+        {
+          "id": "search_recent_tweets",
+          "method": "GET",
+          "path": "/tweets/search/recent",
+          "summary": "Search recent public posts on X"
+        }
+      ]
+    },
+    {
+      "id": "xai_grok_api",
+      "name": "xAI Grok API",
+      "description": "Grok 3 reasoning, real-time X search, vision & Aurora image generation via OpenAI-compatible REST.",
+      "category": "AI & LLMs",
+      "domain": "x.ai",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.x.ai/v1",
+      "baseUrl": "https://api.x.ai/v1",
+      "transport": "REST",
+      "authType": "Bearer API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "xAI Grok API API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_resource",
+          "method": "GET",
+          "path": "/{path}",
+          "summary": "Query xAI Grok API endpoint"
+        }
+      ]
+    },
+    {
+      "id": "yelp_fusion",
+      "name": "Yelp Local Discovery",
+      "description": "Search local restaurants, venues, ratings, phone numbers, and verified customer reviews",
+      "category": "Data, Finance & Research",
+      "domain": "yelp.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.yelp.com/v3",
+      "baseUrl": "https://api.yelp.com/v3",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Yelp Local Discovery API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "search_businesses",
+          "method": "GET",
+          "path": "/businesses/search",
+          "summary": "Search local businesses, restaurants, and services"
+        },
+        {
+          "id": "get_business_details",
+          "method": "GET",
+          "path": "/businesses/{id}",
+          "summary": "Get full hours, photos, and rating details for a business"
+        }
+      ]
+    },
+    {
+      "id": "youtube_studio",
+      "name": "YouTube Data & Studio",
+      "description": "Search videos/Shorts, inspect channel subscribers & view counts, update metadata, and post comments",
+      "category": "Socials & Marketing",
+      "domain": "youtube.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://www.googleapis.com/youtube/v3",
+      "baseUrl": "https://www.googleapis.com/youtube/v3",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "YouTube Data & Studio API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "my_channel_stats",
+          "method": "GET",
+          "path": "/channels",
+          "summary": "Get authenticated YouTube channel stats & subscriber count"
+        },
+        {
+          "id": "search_youtube",
+          "method": "GET",
+          "path": "/search",
+          "summary": "Search YouTube videos, Shorts, and channels"
+        },
+        {
+          "id": "update_video_metadata",
+          "method": "PUT",
+          "path": "/videos",
+          "summary": "Update YouTube video title, description, or tags"
+        },
+        {
+          "id": "post_top_comment",
+          "method": "POST",
+          "path": "/commentThreads",
+          "summary": "Post a top-level comment on a YouTube video"
+        }
+      ]
+    },
+    {
+      "id": "zendesk",
+      "name": "Zendesk Support",
+      "description": "Search customer support tickets, inspect requester threads, and post replies",
+      "category": "Data, Finance & Research",
+      "domain": "zendesk.com",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://your-subdomain.zendesk.com/api/v2",
+      "baseUrl": "https://your-subdomain.zendesk.com/api/v2",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Zendesk Support API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "list_tickets",
+          "method": "GET",
+          "path": "/tickets.json",
+          "summary": "List recent Zendesk support tickets"
+        },
+        {
+          "id": "search_tickets",
+          "method": "GET",
+          "path": "/search.json",
+          "summary": "Search Zendesk tickets & users"
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "description": "Schedule Zoom meetings, list upcoming calls, and inspect cloud recordings",
+      "category": "Communication",
+      "domain": "zoom.us",
+      "kind": "rest",
+      "protocol": "REST",
+      "url": "https://api.zoom.us/v2",
+      "baseUrl": "https://api.zoom.us/v2",
+      "transport": "REST",
+      "authType": "OAuth / API Key",
+      "oauth21": false,
+      "zeroKey": false,
+      "inGoarApp": true,
+      "oauthProviderName": "",
+      "apiKeyLabel": "Zoom API Key / Token",
+      "apiKeyPlaceholder": "Paste API key or token",
+      "replacesRestIds": [],
+      "sampleUrl": "",
+      "operations": [
+        {
+          "id": "get_me",
+          "method": "GET",
+          "path": "/users/me",
+          "summary": "Get current Zoom user profile"
+        },
+        {
+          "id": "list_meetings",
+          "method": "GET",
+          "path": "/users/me/meetings",
+          "summary": "List scheduled Zoom meetings"
+        },
+        {
+          "id": "create_meeting",
+          "method": "POST",
+          "path": "/users/me/meetings",
+          "summary": "Schedule a new Zoom meeting"
+        },
+        {
+          "id": "list_recordings",
+          "method": "GET",
+          "path": "/users/me/recordings",
+          "summary": "List Zoom cloud recordings"
+        }
+      ]
+    }
+  ]
+}

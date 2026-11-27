@@ -1,13 +1,15 @@
 /* ============================================================================
- * GOAR STUDIO — APIS & OFFICIAL MCP DIRECTORY CONTROLLER (apis.html)
- * 186 curated REST APIs (55 zero-key instant) + 31 official MCP servers
- * Live in-browser GET API tester + MCP Quick Connect inspector
+ * GOAR STUDIO — UNIFIED MCP-FIRST CONNECTORS DIRECTORY CONTROLLER (apis.html)
+ * 196 unified connectors compiled 1:1 into Goar Studio Android:
+ *   - 60 Official Remote & Local MCP Servers (prioritized ahead of raw REST)
+ *   - 61 Zero-Key Instant Connectors (Zero-Key MCPs + Zero-Key Public REST APIs)
+ *   - 136 Non-MCP REST & Native Connectors
  * ============================================================================ */
 
 (function () {
   window.goarInitTheme && window.goarInitTheme();
 
-  const hub = window.GOAR_APIS_HUB;
+  const hub = window.GOAR_CONNECTORS_HUB || window.GOAR_APIS_HUB;
   const I = window.goarIcon || (() => "");
   const renderIcon = window.goarRenderApiIcon || (() => "");
   const resolveHost = window.goarResolveApiHost || (() => "");
@@ -19,18 +21,60 @@
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-  const apis = hub.apis || [];
-  const mcps = hub.mcps || [];
+  const connectors = Array.isArray(hub.connectors) && hub.connectors.length
+    ? hub.connectors
+    : [
+        ...(hub.mcps || []).map((m) => ({
+          id: m.id,
+          name: m.name,
+          description: m.summary,
+          category: m.category || "Engineering & Cloud",
+          domain: m.domain || "",
+          kind: "mcp",
+          protocol: "MCP",
+          url: m.url,
+          baseUrl: m.url,
+          transport: m.transport || "STREAMABLE_HTTP",
+          authType: m.zeroKey ? "Zero-Key MCP" : (m.oauth21 ? "OAuth 2.1 PKCE" : "API Key / Bearer"),
+          oauth21: Boolean(m.oauth21),
+          zeroKey: Boolean(m.zeroKey),
+          inGoarApp: true,
+          sampleUrl: "",
+          operations: []
+        })),
+        ...(hub.apis || []).map((a) => ({
+          id: a.id,
+          name: a.name,
+          description: a.description,
+          category: a.category || "Data, Finance & Research",
+          domain: a.domain || "",
+          kind: a.kind || "rest",
+          protocol: a.kind === "native" ? "Native" : "REST",
+          url: a.baseUrl || `https://${a.domain}`,
+          baseUrl: a.baseUrl || "",
+          transport: a.kind === "native" ? "NATIVE" : "REST",
+          authType: a.zeroKey ? "Zero-Key REST" : (a.authType || "API Key"),
+          oauth21: false,
+          zeroKey: Boolean(a.zeroKey),
+          inGoarApp: true,
+          sampleUrl: a.sampleUrl || "",
+          operations: a.operations || []
+        }))
+      ];
+
+  const mcpCount = connectors.filter((c) => c.kind === "mcp").length;
+  const zeroKeyCount = connectors.filter((c) => c.zeroKey).length;
+  const restCount = connectors.filter((c) => c.kind !== "mcp").length;
 
   // Live Stat Counters
-  const elApiTotal = document.getElementById("kpi-api-total");
-  const elZeroKey = document.getElementById("kpi-api-zerokey");
+  const elConnTotal = document.getElementById("kpi-connectors-total");
   const elMcpTotal = document.getElementById("kpi-mcp-total");
-  if (elApiTotal) elApiTotal.textContent = String(hub.totalApis || apis.length);
-  if (elZeroKey) elZeroKey.textContent = String(hub.zeroKeyCount || apis.filter((a) => a.zeroKey).length);
-  if (elMcpTotal) elMcpTotal.textContent = String(hub.totalMcps || mcps.length);
+  const elZeroKey = document.getElementById("kpi-api-zerokey");
+  if (elConnTotal) elConnTotal.textContent = String(connectors.length);
+  if (elMcpTotal) elMcpTotal.textContent = String(mcpCount);
+  if (elZeroKey) elZeroKey.textContent = String(zeroKeyCount);
 
-  /* ── Filterable APIs & Official MCP Directory ── */
+  /* ── Unified Connectors Directory Controls ── */
   const modeBar = document.getElementById("apis-mode-bar");
   const catFilterEl = document.getElementById("apis-cat-filter");
   const sortEl = document.getElementById("apis-sort");
@@ -40,21 +84,50 @@
   const countEl = document.getElementById("apis-result-count");
   if (!gridEl) return;
 
-  let activeMode = "all"; // all | zerokey | mcp | goar
+  let activeMode = "all"; // all | mcp | zerokey | rest
   let activeCat = "all";
-  let sortBy = "zerokey-first";
+  let sortBy = "mcp-first";
   let query = "";
 
-  if (catFilterEl && hub.categories) {
-    catFilterEl.innerHTML = `<option value="all">All Categories (${hub.categories.length})</option>` +
-      hub.categories.map((c) => `<option value="${esc(c.name)}">${esc(c.name)} (${c.count})</option>`).join("");
+  // Populate unified categories across ALL 196 connectors (MCPs + REST)
+  if (catFilterEl) {
+    const catMap = new Map();
+    connectors.forEach((c) => {
+      const cat = c.category || "Engineering & Cloud";
+      catMap.set(cat, (catMap.get(cat) || 0) + 1);
+    });
+    const cats = Array.from(catMap.entries())
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    catFilterEl.innerHTML = `<option value="all">All Categories (${cats.length})</option>` +
+      cats.map((c) => `<option value="${esc(c.name)}">${esc(c.name)} (${c.count})</option>`).join("");
   }
 
   const MODES = [
-    { id: "all", label: "All REST APIs", count: () => apis.length, desc: "All 186 curated REST APIs spanning AI & LLMs, Science, Finance, Geo, Cloud, DevOps, Security, Design & Socials." },
-    { id: "zerokey", label: "Zero-Key Instant", count: () => apis.filter((a) => a.zeroKey).length, desc: "55 zero-key public APIs that work immediately with zero credentials — click Test Live on any card to execute live requests." },
-    { id: "mcp", label: "Official MCPs", count: () => mcps.length, desc: "31 official Model Context Protocol servers (Streamable HTTP & SSE) supporting OAuth 2.1 PKCE and zero-key live docs." },
-    { id: "goar", label: "Built Into Goar", count: () => apis.filter((a) => a.inGoarApp).length, desc: "Pre-wired native connectors already compiled into Goar Studio Android." }
+    {
+      id: "all",
+      label: "All Connectors",
+      count: () => connectors.length,
+      desc: `All ${connectors.length} unified connectors (100% compiled into Goar Studio Android) — Official MCP servers are prioritized ahead of raw REST APIs.`
+    },
+    {
+      id: "mcp",
+      label: "Official MCPs",
+      count: () => mcpCount,
+      desc: `${mcpCount} official vendor-hosted Streamable HTTP & SSE Model Context Protocol servers (plus 3 on-device PRoot MCPs) with OAuth 2.1 PKCE and zero-key support.`
+    },
+    {
+      id: "zerokey",
+      label: "Zero-Key Instant",
+      count: () => zeroKeyCount,
+      desc: `${zeroKeyCount} zero-key connectors (official zero-key MCPs + public REST APIs) that work immediately with zero credentials — click Test Live on REST cards.`
+    },
+    {
+      id: "rest",
+      label: "REST & Native",
+      count: () => restCount,
+      desc: `${restCount} non-MCP REST APIs and native device/cloud suites — deduplicated so services with an official MCP use MCP instead.`
+    }
   ];
 
   function renderModeTabs() {
@@ -72,102 +145,81 @@
     if (descEl) descEl.textContent = modeMeta.desc;
     const q = query.trim().toLowerCase();
 
-    if (catFilterEl) catFilterEl.style.display = activeMode === "mcp" ? "none" : "";
-    if (sortEl) sortEl.style.display = activeMode === "mcp" ? "none" : "";
-
-    if (activeMode === "mcp") {
-      const list = mcps.filter((m) => !q || `${m.name} ${m.summary} ${m.url} ${m.transport}`.toLowerCase().includes(q));
-      if (countEl) countEl.textContent = `Showing ${list.length} of ${mcps.length} official MCP servers`;
-      if (!list.length) {
-        gridEl.innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;border-radius:18px;background:var(--cm-card-bg);border:1px solid var(--cm-hairline)"><strong>No matching MCP servers found</strong></div>`;
-        return;
-      }
-      gridEl.innerHTML = list.map((m) => {
-        const host = resolveHost(m) || "localhost";
-        return `
-          <article class="skill-card">
-            <div class="skill-card-head">
-              <span class="api-mcp-tag">${esc(m.transport === "STREAMABLE_HTTP" ? "Streamable HTTP" : m.transport)}</span>
-              ${m.zeroKey
-                ? `<span class="api-zerokey-tag">Zero-Key MCP</span>`
-                : (m.oauth21 ? `<span class="api-auth-tag">OAuth 2.1 PKCE</span>` : `<span class="api-auth-tag">Bearer / Token</span>`)}
-            </div>
-            <div class="api-card-title-row">
-              ${renderIcon(m, "mcp")}
-              <div class="api-card-title-meta">
-                <h3 class="skill-card-title">${esc(m.name)}</h3>
-                <div class="api-card-host">${esc(host)}</div>
-              </div>
-            </div>
-            <div class="api-url-line" title="${esc(m.url)}">${esc(m.url)}</div>
-            <p class="skill-card-desc">${esc(m.summary)}</p>
-            <div class="skill-card-foot" style="justify-content:flex-end">
-              <div class="skill-card-actions">
-                <button type="button" class="skill-mini-btn" data-copy-text="${esc(m.url)}">${I("copy", 12)} Copy URL</button>
-                <button type="button" class="skill-mini-btn primary" data-inspect-mcp="${esc(m.id)}">Connect Info →</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-      return;
-    }
-
-    let list = apis.filter((a) => {
-      if (activeMode === "zerokey" && !a.zeroKey) return false;
-      if (activeMode === "goar" && !a.inGoarApp) return false;
-      if (activeCat !== "all" && a.category !== activeCat) return false;
+    let list = connectors.filter((c) => {
+      if (activeMode === "mcp" && c.kind !== "mcp") return false;
+      if (activeMode === "zerokey" && !c.zeroKey) return false;
+      if (activeMode === "rest" && c.kind === "mcp") return false;
+      if (activeCat !== "all" && c.category !== activeCat) return false;
       if (q) {
-        const hay = `${a.name} ${a.id} ${a.category} ${a.domain} ${a.baseUrl} ${a.description} ${a.authType}`.toLowerCase();
+        const hay = `${c.name} ${c.id} ${c.protocol} ${c.kind} ${c.category} ${c.domain} ${c.url} ${c.description} ${c.authType} ${c.transport}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
-    if (sortBy === "zerokey-first") {
-      list = list.slice().sort((a, b) => (b.zeroKey ? 1 : 0) - (a.zeroKey ? 1 : 0) || (b.sampleUrl ? 1 : 0) - (a.sampleUrl ? 1 : 0) || a.name.localeCompare(b.name));
-    } else if (sortBy === "goar-first") {
-      list = list.slice().sort((a, b) => (b.inGoarApp ? 1 : 0) - (a.inGoarApp ? 1 : 0) || a.name.localeCompare(b.name));
+    if (sortBy === "mcp-first") {
+      list = list.slice().sort((a, b) =>
+        ((b.kind === "mcp") ? 1 : 0) - ((a.kind === "mcp") ? 1 : 0) ||
+        (b.zeroKey ? 1 : 0) - (a.zeroKey ? 1 : 0) ||
+        (b.oauth21 ? 1 : 0) - (a.oauth21 ? 1 : 0) ||
+        a.name.localeCompare(b.name)
+      );
+    } else if (sortBy === "zerokey-first") {
+      list = list.slice().sort((a, b) =>
+        (b.zeroKey ? 1 : 0) - (a.zeroKey ? 1 : 0) ||
+        ((b.kind === "mcp") ? 1 : 0) - ((a.kind === "mcp") ? 1 : 0) ||
+        (b.sampleUrl ? 1 : 0) - (a.sampleUrl ? 1 : 0) ||
+        a.name.localeCompare(b.name)
+      );
     } else {
       list = list.slice().sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    if (countEl) countEl.textContent = `Showing ${list.length} of ${apis.length} APIs`;
+    if (countEl) {
+      countEl.textContent = `Showing ${list.length} of ${connectors.length} unified connectors`;
+    }
 
     if (!list.length) {
       gridEl.innerHTML = `
         <div style="grid-column:1/-1;padding:48px 24px;text-align:center;border-radius:18px;background:var(--cm-card-bg);border:1px solid var(--cm-hairline)">
-          <strong style="font-size:16px;color:var(--on-bg)">No matching APIs found</strong>
-          <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try another search keyword or category filter.</p>
+          <strong style="font-size:16px;color:var(--on-bg)">No matching connectors found</strong>
+          <p style="margin:8px 0 0;color:var(--on-surface-variant);font-size:14px">Try another search keyword, protocol tab, or category filter.</p>
         </div>
       `;
       return;
     }
 
-    gridEl.innerHTML = list.map((a) => {
-      const canTest = Boolean(a.sampleUrl);
-      const host = resolveHost(a) || a.domain || "";
+    gridEl.innerHTML = list.map((c) => {
+      const isMcp = c.kind === "mcp";
+      const canTest = !isMcp && Boolean(c.sampleUrl);
+      const host = resolveHost(c) || c.domain || "localhost";
+      const primaryBadge = isMcp
+        ? `<span class="api-mcp-tag">Official MCP · ${esc(c.transport === "STREAMABLE_HTTP" ? "HTTP" : c.transport)}</span>`
+        : `<span class="skill-repo-badge" title="${esc(c.category)}">${esc(c.category)}</span>`;
+      const authBadge = c.zeroKey
+        ? `<span class="api-zerokey-tag">${isMcp ? "Zero-Key MCP" : "Zero-Key"}</span>`
+        : `<span class="api-auth-tag">${esc(c.authType || "API Key")}</span>`;
+
       return `
         <article class="skill-card">
           <div class="skill-card-head">
-            <span class="skill-repo-badge" title="${esc(a.category)}">${esc(a.category)}</span>
-            ${a.zeroKey
-              ? `<span class="api-zerokey-tag">Zero-Key</span>`
-              : `<span class="api-auth-tag">${esc(a.authType || "API Key")}</span>`}
+            ${primaryBadge}
+            ${authBadge}
           </div>
           <div class="api-card-title-row">
-            ${renderIcon(a, "api")}
+            ${renderIcon(c, isMcp ? "mcp" : "api")}
             <div class="api-card-title-meta">
-              <h3 class="skill-card-title">${esc(a.name)}</h3>
-              <div class="api-card-host">${esc(host)}</div>
+              <h3 class="skill-card-title">${esc(c.name)}</h3>
+              <div class="api-card-host">${esc(host)} · ${esc(c.category)}</div>
             </div>
           </div>
-          <div class="api-url-line" title="${esc(a.baseUrl || a.domain)}">${esc(a.baseUrl || a.domain)}</div>
-          <p class="skill-card-desc">${esc(a.description)}</p>
-          <div class="skill-card-foot" style="justify-content:flex-end">
+          <div class="api-url-line" title="${esc(c.url || c.domain)}">${esc(c.url || c.domain)}</div>
+          <p class="skill-card-desc">${esc(c.description)}</p>
+          <div class="skill-card-foot" style="justify-content:space-between;align-items:center">
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--on-surface-variant)">In Goar Android</span>
             <div class="skill-card-actions">
-              <button type="button" class="skill-mini-btn" data-copy-text="${esc(a.sampleUrl || a.baseUrl)}">${I("copy", 12)} Copy URL</button>
-              <button type="button" class="skill-mini-btn primary" data-inspect-api="${esc(a.id)}">${canTest ? "Test Live →" : "Inspect →"}</button>
+              <button type="button" class="skill-mini-btn" data-copy-text="${esc(c.sampleUrl || c.url)}">${I("copy", 12)} Copy URL</button>
+              <button type="button" class="skill-mini-btn primary" data-inspect-connector="${esc(c.id)}">${canTest ? "Test Live →" : (isMcp ? "MCP Config →" : "Inspect →")}</button>
             </div>
           </div>
         </article>
@@ -175,7 +227,7 @@
     }).join("");
   }
 
-  /* ── Live In-Browser API Tester Modal ── */
+  /* ── Live Connector Inspector & In-Browser GET Tester Modal ── */
   const modalBackdrop = document.getElementById("api-modal-backdrop");
   const modalIcon = document.getElementById("api-modal-icon");
   const modalTitle = document.getElementById("api-modal-title");
@@ -186,6 +238,7 @@
   const testerOutput = document.getElementById("api-tester-output");
   const opsWrap = document.getElementById("api-modal-ops-wrap");
   const opsList = document.getElementById("api-modal-ops");
+  let activeConnector = null;
 
   async function runTesterGet() {
     if (!testerUrl || !testerStatus || !testerOutput) return;
@@ -208,17 +261,40 @@
     }
   }
 
-  function openApiModal(apiObj) {
+  function openConnectorModal(conn) {
     if (!modalBackdrop) return;
-    if (modalIcon) modalIcon.innerHTML = renderIcon(apiObj, "api", 22);
-    modalTitle.textContent = apiObj.name;
-    modalMeta.textContent = `${apiObj.category} · ${apiObj.authType}${apiObj.inGoarApp ? " · Built into Goar Android" : ""}`;
-    const targetUrl = apiObj.sampleUrl || apiObj.baseUrl || `https://${apiObj.domain}`;
+    activeConnector = conn;
+    const isMcp = conn.kind === "mcp";
+    if (modalIcon) modalIcon.innerHTML = renderIcon(conn, isMcp ? "mcp" : "api", 22);
+    modalTitle.textContent = conn.name;
+    modalMeta.textContent = `${isMcp ? `Official MCP (${conn.transport})` : conn.protocol} · ${conn.category} · ${conn.authType} · Built into Goar Android`;
+
+    if (isMcp) {
+      testerUrl.value = conn.url;
+      if (testerSend) testerSend.style.display = "none";
+      opsWrap.hidden = true;
+      testerStatus.textContent = "Pre-bundled inside Goar Studio Android → Settings → Connectors (auto-detects MCP transport & OAuth 2.1 PKCE).";
+      testerOutput.textContent = JSON.stringify({
+        mcpServers: {
+          [conn.id]: {
+            url: conn.url,
+            transport: conn.transport,
+            auth: conn.zeroKey ? "none" : (conn.oauth21 ? "oauth2.1-pkce" : "bearer")
+          }
+        }
+      }, null, 2);
+      modalBackdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      return;
+    }
+
+    if (testerSend) testerSend.style.display = "";
+    const targetUrl = conn.sampleUrl || conn.baseUrl || conn.url || `https://${conn.domain}`;
     testerUrl.value = targetUrl;
 
-    if (apiObj.operations && apiObj.operations.length) {
+    if (conn.operations && conn.operations.length) {
       opsWrap.hidden = false;
-      opsList.innerHTML = apiObj.operations.map((op) => `
+      opsList.innerHTML = conn.operations.map((op) => `
         <div class="fb-saved-row" style="padding:8px 12px">
           <div style="display:flex;align-items:center;gap:8px;min-width:0">
             <span class="http-get-badge">${esc(op.method)}</span>
@@ -234,35 +310,14 @@
     modalBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
 
-    if (apiObj.sampleUrl) {
+    if (conn.sampleUrl) {
       runTesterGet();
     } else {
-      testerStatus.textContent = apiObj.zeroKey
-        ? "Zero-key endpoint ready. Click Send Live GET or copy cURL."
-        : `Requires ${apiObj.authType}. Connect directly in Goar Studio Android → API Hub.`;
-      testerOutput.textContent = `curl -i "${targetUrl}"${apiObj.zeroKey ? "" : `\n  -H "Authorization: Bearer $API_KEY"`}`;
+      testerStatus.textContent = conn.zeroKey
+        ? "Zero-key endpoint ready. Click Send Live GET or activate 1-tap in Goar Android → Settings → Connectors."
+        : `Requires ${conn.authType}. Built directly into Goar Studio Android → Settings → Connectors.`;
+      testerOutput.textContent = `curl -i "${targetUrl}"${conn.zeroKey ? "" : `\n  -H "Authorization: Bearer $API_KEY"`}`;
     }
-  }
-
-  function openMcpModal(mcpObj) {
-    if (!modalBackdrop) return;
-    if (modalIcon) modalIcon.innerHTML = renderIcon(mcpObj, "mcp", 22);
-    modalTitle.textContent = mcpObj.name;
-    modalMeta.textContent = `MCP Server · ${mcpObj.transport} · ${mcpObj.zeroKey ? "Zero-Key" : (mcpObj.oauth21 ? "OAuth 2.1 PKCE" : "Bearer Token")}`;
-    testerUrl.value = mcpObj.url;
-    opsWrap.hidden = true;
-    testerStatus.textContent = "Paste this MCP URL straight into Goar Studio Android → Settings → API Hub (auto-detects MCP + OAuth 2.1 PKCE).";
-    testerOutput.textContent = JSON.stringify({
-      mcpServers: {
-        [mcpObj.id]: {
-          url: mcpObj.url,
-          transport: mcpObj.transport,
-          auth: mcpObj.zeroKey ? "none" : (mcpObj.oauth21 ? "oauth2.1-pkce" : "bearer")
-        }
-      }
-    }, null, 2);
-    modalBackdrop.hidden = false;
-    document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
@@ -291,16 +346,10 @@
       setTimeout(() => { cpBtn.innerHTML = prev; }, 1200);
       return;
     }
-    const apiBtn = e.target.closest("[data-inspect-api]");
-    if (apiBtn) {
-      const obj = apis.find((a) => a.id === apiBtn.dataset.inspectApi);
-      if (obj) openApiModal(obj);
-      return;
-    }
-    const mcpBtn = e.target.closest("[data-inspect-mcp]");
-    if (mcpBtn) {
-      const obj = mcps.find((m) => m.id === mcpBtn.dataset.inspectMcp);
-      if (obj) openMcpModal(obj);
+    const inspectBtn = e.target.closest("[data-inspect-connector]");
+    if (inspectBtn) {
+      const obj = connectors.find((c) => c.id === inspectBtn.dataset.inspectConnector);
+      if (obj) openConnectorModal(obj);
     }
   });
 
@@ -315,9 +364,12 @@
     setTimeout(() => { e.target.textContent = "Copy Endpoint"; }, 1200);
   });
   document.getElementById("api-modal-copy-curl")?.addEventListener("click", (e) => {
-    navigator.clipboard && navigator.clipboard.writeText(`curl -s "${testerUrl.value.trim()}"`).catch(() => {});
+    const textToCopy = activeConnector && activeConnector.kind === "mcp"
+      ? testerOutput.textContent
+      : `curl -s "${testerUrl.value.trim()}"`;
+    navigator.clipboard && navigator.clipboard.writeText(textToCopy).catch(() => {});
     e.target.textContent = "Copied!";
-    setTimeout(() => { e.target.textContent = "Copy cURL"; }, 1200);
+    setTimeout(() => { e.target.textContent = "Copy Config / cURL"; }, 1200);
   });
 
   renderModeTabs();

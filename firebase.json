@@ -6,6 +6,11 @@
   "hosting": {
     "public": ".",
     "cleanUrls": true,
+    "rewrites": [
+      { "source": "/connectors", "destination": "/apis.html" },
+      { "source": "/connectors/**", "destination": "/apis.html" },
+      { "source": "/api/v1/connectors", "destination": "/api/v1/connectors/index.json" }
+    ],
     "ignore": [
       "firebase.json",
       "firestore.rules",

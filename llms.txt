@@ -19,8 +19,8 @@
 - Index: https://goarxyz.com/api/v1/skills/index.json
 - Skill Markdown: https://goarxyz.com/api/v1/skills/md/{slug}.md
 
-## Public Integrations Directory (185 APIs + 31 MCP Servers)
-- Third-Party REST APIs Index: https://goarxyz.com/api/v1/apis/index.json
+## Public Integrations Directory (196 Unified Connectors (60 Official MCPs + 136 Non-MCP REST/Native APIs))
+- Third-Party REST APIs Index: https://goarxyz.com/api/v1/connectors/index.json (unified MCP-first Connectors) and /api/v1/apis/index.json
 - Official MCP Servers Index: https://goarxyz.com/api/v1/mcp/index.json
 
 ## Web Pages
