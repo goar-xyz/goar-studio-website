@@ -149,7 +149,7 @@
   --ms-green-ink: #6EE7B7;
 }
 
-/* ── Global Tactile Warm Paper Canvas & Typography ── */
+/* ── Global Tactile Warm Paper Canvas & Typography (Zero Horizontal Scroll on Desktop & Mobile) ── */
 html,
 body {
   background-color: var(--bg) !important;
@@ -157,6 +157,14 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  max-width: 100%;
+  overflow-x: clip !important;
+}
+main,
+section,
+footer {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Subtle Base44 fine tactile paper grain overlay on body */
@@ -204,6 +212,49 @@ h1, h2, h3, h4,
 
 .site-nav-inner {
   height: 74px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-width: 0;
+  max-width: 100%;
+}
+.site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+@media (max-width: 1120px) {
+  .site-nav-cta-desktop {
+    display: none !important;
+  }
+}
+@media (max-width: 960px) {
+  .site-nav-links {
+    display: none !important;
+  }
+  .cm-mobile-btn {
+    display: inline-flex !important;
+  }
+}
+@media (max-width: 768px) {
+  .site-container {
+    padding: 0 16px !important;
+  }
+  .site-nav-inner {
+    height: 62px !important;
+  }
+  .cm-cmd-trigger .cm-cmd-text,
+  .cm-cmd-trigger kbd {
+    display: none !important;
+  }
+  .cm-cmd-trigger {
+    width: 36px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
 }
 
 .site-brand {
@@ -2103,21 +2154,19 @@ select.cm-select {
 }
 
 /* ============================================================================
- * CLICKABLE PHONE PREVIEW CARD -> SEPARATE FULL-SCREEN SIMULATOR PAGE
- * Displays a crisp, real Goar Studio screenshot on index.html & app.html.
- * Tapping/clicking opens simulator.html edge-to-edge full screen.
+ * CLICKABLE PHONE SCREEN PREVIEW -> FULL-SCREEN DEMO (simulator.html)
+ * Tapping anywhere on the phone screen launches the full-screen interactive demo.
+ * Displays a crisp, native "Try our demo" badge cleanly inside the open phone screen.
  * ============================================================================ */
 .goar-sim-launch-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  display: block;
   width: 100%;
   max-width: 344px;
   margin: 0 auto;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  outline: none;
 }
 .goar-sim-launch-frame {
   position: relative;
@@ -2140,11 +2189,12 @@ select.cm-select {
     0 0 0 1px rgba(11, 11, 14, 0.18),
     inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
-.goar-sim-launch-card:hover .goar-sim-launch-frame {
-  transform: translateY(-4px) scale(1.01);
+.goar-sim-launch-card:hover .goar-sim-launch-frame,
+.goar-sim-launch-card:focus-visible .goar-sim-launch-frame {
+  transform: translateY(-4px) scale(1.012);
   box-shadow:
     0 40px 96px -22px rgba(0, 0, 0, 0.80),
-    0 0 0 1px rgba(255, 255, 255, 0.22);
+    0 0 0 1px rgba(255, 255, 255, 0.24);
 }
 .goar-sim-launch-card:active .goar-sim-launch-frame {
   transform: scale(0.985);
@@ -2158,50 +2208,48 @@ select.cm-select {
 }
 [data-theme="light"] .goar-sim-img-dark { display: none; }
 [data-theme="dark"] .goar-sim-img-light { display: none; }
-.goar-sim-launch-scrim {
+
+/* Native "Try our demo" pill placed cleanly in the open canvas beneath "It all starts with an idea." */
+.goar-sim-screen-cta {
   position: absolute;
-  inset: 8px;
-  border-radius: 30px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 112px;
-  background: linear-gradient(180deg, transparent 58%, rgba(10, 10, 12, 0.36) 100%);
-  pointer-events: none;
-  transition: background 200ms ease;
-}
-.goar-sim-launch-card:hover .goar-sim-launch-scrim {
-  background: linear-gradient(180deg, transparent 48%, rgba(10, 10, 12, 0.48) 100%);
-}
-.goar-sim-launch-pill {
+  left: 50%;
+  top: 61%;
+  transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
   border-radius: 999px;
-  background: rgba(14, 14, 18, 0.86);
-  color: #F6F3EE;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: #F6F3EE;
+  color: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  font-family: var(--font-display);
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 5px rgba(246, 243, 238, 0.14);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background 180ms ease;
+  pointer-events: none;
 }
-.goar-sim-launch-hint {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--on-surface-variant);
-  text-align: center;
+[data-theme="light"] .goar-sim-screen-cta {
+  background: #141418;
+  color: #FAF8F5;
+  border-color: rgba(20, 20, 24, 0.2);
+  box-shadow: 0 12px 30px rgba(20, 20, 24, 0.22), 0 0 0 5px rgba(20, 20, 24, 0.08);
+}
+.goar-sim-launch-card:hover .goar-sim-screen-cta {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), 0 0 0 7px rgba(246, 243, 238, 0.22);
+}
+[data-theme="light"] .goar-sim-launch-card:hover .goar-sim-screen-cta {
+  box-shadow: 0 16px 36px rgba(20, 20, 24, 0.28), 0 0 0 7px rgba(20, 20, 24, 0.12);
 }
 @media (max-width: 768px) {
   .goar-sim-launch-card {
-    max-width: min(330px, 84vw);
-  }
-  .goar-sim-launch-scrim {
-    padding-bottom: 100px;
+    max-width: min(320px, calc(100vw - 40px));
   }
 }
 

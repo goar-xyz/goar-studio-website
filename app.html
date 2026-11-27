@@ -25,10 +25,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=5.7.0" />
-  <link rel="stylesheet" href="css/website.css?v=5.7.0" />
-  <link rel="stylesheet" href="css/commercial.css?v=5.7.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.7.0" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.8.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Goar Studio for Android","applicationCategory":"DeveloperApplication","operatingSystem":"Android 10+","softwareVersion":"2.2.0","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0","description":"Local-first Android AI studio featuring multi-model BYOK chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, Private Studio Browser Shield, 1-Box Quick Connect OAuth 2.1, and Android Keystore AES-256-GCM encryption.","publisher":{"@type":"Organization","name":"Goar Studio","url":"https://goarxyz.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -61,7 +61,7 @@
           <span data-theme-toggle-icon></span>
         </button>
         <span data-account-slot></span>
-        <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Start building</a>
+        <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Try our demo</a>
         <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -90,7 +90,7 @@
           </p>
 
           <div class="cm-cta-row" style="margin-bottom:28px">
-            <a href="simulator.html" class="btn-primary btn-lg">Launch Full-Screen Simulator →</a>
+            <a href="#showcase" class="btn-primary btn-lg">Explore Capabilities →</a>
             <a href="#architecture" class="btn-secondary btn-lg">Technical Architecture</a>
           </div>
 
@@ -182,18 +182,15 @@
           </div>
 
           <div class="cm-app-phone-sticky">
-            <a id="app-preview-launch" href="simulator.html" class="goar-sim-launch-card" aria-label="Launch Goar Studio Full-Screen Interactive Simulator">
+            <a id="app-preview-launch" href="simulator.html" class="goar-sim-launch-card" aria-label="Try our interactive Goar Studio demo">
               <div class="goar-sim-launch-frame">
                 <img id="app-preview-img-dark" src="assets/simulator/sim-home-dark.webp?v=5.6.0" alt="Goar Studio Android preview" class="goar-sim-preview-img goar-sim-img-dark" width="474" height="1024" loading="eager" />
                 <img id="app-preview-img-light" src="assets/simulator/sim-home-light.webp?v=5.6.0" alt="Goar Studio Android preview" class="goar-sim-preview-img goar-sim-img-light" width="474" height="1024" loading="eager" />
-                <div class="goar-sim-launch-scrim">
-                  <span class="goar-sim-launch-pill">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                    <span id="app-preview-pill-label">Open Full-Screen Simulator</span>
-                  </span>
-                </div>
+                <span class="goar-sim-screen-cta">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                  <span id="app-preview-pill-label">Try our demo</span>
+                </span>
               </div>
-              <span class="goar-sim-launch-hint" id="app-preview-hint">Tap the preview to launch full screen →</span>
             </a>
           </div>
         </div>
@@ -208,11 +205,11 @@
             <div class="cm-kicker">Session Media Pipeline · Inline Generation &amp; Live Playback</div>
             <h2 class="cm-h2">Created in chat. Pinned to your session.</h2>
           </div>
-          <a href="index.html#simulator" class="btn-secondary">Inspect in Simulator →</a>
+          <a href="simulator.html" class="btn-secondary">Try our demo →</a>
         </div>
 
         <div class="cm-media-grid reveal reveal-delay-1">
-          <a href="index.html#simulator" class="cm-media-card">
+          <a href="simulator.html" class="cm-media-card">
             <div class="cm-media-frame">
               <img src="assets/media/obsidian-monolith.webp" alt="Obsidian Monolith Study rendered via FLUX.1" loading="lazy" />
               <span class="cm-media-badge">IMAGE · FLUX.1</span>
@@ -223,7 +220,7 @@
             </div>
           </a>
 
-          <a href="index.html#simulator" class="cm-media-card">
+          <a href="simulator.html" class="cm-media-card">
             <div class="cm-media-frame is-cinema">
               <img src="assets/media/veo-pavilion.webp" alt="Rain Pavilion Dusk 1080p cinema preview rendered via Veo 3.1" loading="lazy" />
               <span class="cm-media-badge">VIDEO · VEO 3.1 HDR</span>
@@ -234,7 +231,7 @@
             </div>
           </a>
 
-          <a href="index.html#simulator" class="cm-media-card">
+          <a href="simulator.html" class="cm-media-card">
             <div class="cm-media-frame">
               <img src="assets/media/fourier-app.webp" alt="Fourier Epicycles Studio interactive web app" loading="lazy" />
               <span class="cm-media-badge">LIVE APP · BUILD IDE</span>
@@ -245,7 +242,7 @@
             </div>
           </a>
 
-          <a href="index.html#simulator" class="cm-media-card">
+          <a href="simulator.html" class="cm-media-card">
             <div class="cm-media-frame">
               <img src="assets/media/orbital-3d.webp" alt="3D Orbital Gravity Lab built with Three.js WebGL" loading="lazy" />
               <span class="cm-media-badge">3D GAME · THREE.JS</span>
@@ -409,7 +406,7 @@
           Launch the full-device interactive Android simulator — tap, type, open the drawer, and explore every screen directly inside the phone.
         </p>
         <div class="cm-cta-row">
-          <a href="simulator.html" class="btn-primary btn-lg">Open Full-Screen Simulator →</a>
+          <a href="simulator.html" class="btn-primary btn-lg">Try our demo →</a>
           <a href="privacy.html" class="btn-secondary btn-lg">Read Play Data Safety</a>
         </div>
       </div>
@@ -441,7 +438,7 @@
           <ul>
             <li><a href="index.html">Overview</a></li>
             <li><a href="app.html">Android App (v2.2)</a></li>
-            <li><a href="index.html#simulator">Live Simulator</a></li>
+            <li><a href="simulator.html">Try our demo</a></li>
             <li><a href="app.html#architecture">Local-First Architecture</a></li>
             <li><a href="index.html#pricing">Plans &amp; Pricing</a></li>
             <li><a href="index.html#brand">Brand &amp; Press Kit</a></li>
@@ -485,12 +482,12 @@
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=5.7.0"></script>
-  <script src="js/site.js?v=5.7.0"></script>
-  <script src="js/shell.js?v=5.7.0"></script>
-  <script src="js/motion.js?v=5.7.0"></script>
+  <script src="js/goar-icons.js?v=5.8.0"></script>
+  <script src="js/site.js?v=5.8.0"></script>
+  <script src="js/shell.js?v=5.8.0"></script>
+  <script src="js/motion.js?v=5.8.0"></script>
   <script>window.goarInitAppPage();</script>
-  <script src="js/account.js?v=5.7.0"></script>
-  <script src="js/analytics.js?v=5.7.0"></script>
+  <script src="js/account.js?v=5.8.0"></script>
+  <script src="js/analytics.js?v=5.8.0"></script>
 </body>
 </html>

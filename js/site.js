@@ -565,29 +565,25 @@
         href: 'simulator.html',
         dark: 'assets/simulator/sim-home-dark.webp?v=5.6.0',
         light: 'assets/simulator/sim-home-light.webp?v=5.6.0',
-        label: 'Launch Unified Chat Full Screen',
-        hint: 'Tap anywhere on the phone to launch full screen →'
+        label: 'Try our demo'
       },
       clip_build: {
         href: 'simulator.html?demo=build',
         dark: 'assets/simulator/sim-build-dark.webp?v=5.6.0',
         light: 'assets/simulator/sim-build-dark.webp?v=5.6.0',
-        label: 'Launch Build IDE Full Screen',
-        hint: 'Opens live 3D / WebGL Build IDE full screen →'
+        label: 'Try our demo'
       },
       clip_imagine: {
         href: 'simulator.html?demo=imagine',
         dark: 'assets/simulator/sim-imagine-dark.webp?v=5.6.0',
         light: 'assets/simulator/sim-imagine-dark.webp?v=5.6.0',
-        label: 'Launch Imagine Studio Full Screen',
-        hint: 'Opens Image, Video & Voice studio full screen →'
+        label: 'Try our demo'
       },
       clip_agents_voice: {
         href: 'simulator.html?demo=terminal',
         dark: 'assets/simulator/sim-terminal-dark.webp?v=5.6.0',
         light: 'assets/simulator/sim-terminal-dark.webp?v=5.6.0',
-        label: 'Launch App Sandbox Full Screen',
-        hint: 'Opens On-Device App Sandbox & Subagents full screen →'
+        label: 'Try our demo'
       }
     };
 
@@ -604,7 +600,6 @@
         if (previewDark) previewDark.setAttribute('src', cfg.dark);
         if (previewLight) previewLight.setAttribute('src', cfg.light);
         if (previewLabel) previewLabel.textContent = cfg.label;
-        if (previewHint) previewHint.textContent = cfg.hint;
       });
     });
 

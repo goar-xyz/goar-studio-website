@@ -3299,14 +3299,67 @@
 .goar-app-viewport.is-native-fullscreen {
   border-radius: 0 !important;
   width: 100% !important;
+  max-width: 100% !important;
   height: 100% !important;
+  overflow-x: hidden !important;
+}
+.goar-app-viewport.is-native-fullscreen .g-screen-host,
+.goar-app-viewport.is-native-fullscreen .g-scroll-body {
+  max-width: 100%;
+  overflow-x: hidden;
 }
 .goar-app-viewport.is-native-fullscreen .g-drawer-sheet {
   width: min(84vw, 320px);
 }
 .goar-app-viewport.is-native-fullscreen .g-vnc-overlay:not(.fullscreen),
 .goar-app-viewport.is-native-fullscreen .g-floating-wv {
-  max-width: calc(100vw - 24px);
+  max-width: calc(100% - 24px);
+}
+/* Responsive Desktop & Mobile Full-Screen Fit (Zero Horizontal Overflow) */
+@media (min-width: 768px) {
+  .goar-app-viewport.is-native-fullscreen .g-topbar,
+  .goar-app-viewport.is-native-fullscreen .g-settings-header {
+    width: 100%;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .goar-app-viewport.is-native-fullscreen .g-scroll-body,
+  .goar-app-viewport.is-native-fullscreen .g-welcome-monolith,
+  .goar-app-viewport.is-native-fullscreen .g-template-bar-wrap,
+  .goar-app-viewport.is-native-fullscreen .g-composer-wrap,
+  .goar-app-viewport.is-native-fullscreen .g-media-dock {
+    width: 100%;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .goar-app-viewport.is-native-fullscreen .g-agents-sheet {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .goar-app-viewport.is-native-fullscreen .g-media-drawer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .goar-app-viewport.is-native-fullscreen .g-apphub-grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 18px 14px;
+  }
+}
+@media (max-width: 767px) {
+  .goar-app-viewport.is-native-fullscreen .g-starter-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 0 12px 4px;
+  }
+  .goar-app-viewport.is-native-fullscreen .g-chip-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 .goar-sim-fs-bar {
   display: flex;
