@@ -519,6 +519,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       this.onThemeSync = options.onThemeSync || null;
       this.onClipStep = options.onClipStep || null;
       this.onClipStateChange = options.onClipStateChange || null;
+      this.nativeFullscreen = !!options.nativeFullscreen;
+      this.onExitFullscreen = options.onExitFullscreen || null;
       this._clipId = null;
       this._clipIndex = 0;
       this._clipTimer = null;
@@ -1283,8 +1285,10 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const snackHtml = s.snackbar ? `<div class="g-snackbar">${esc(s.snackbar)}</div>` : '';
       const modalHtml = s.legalModalKey ? this._renderLegalModal() : '';
 
+      const isNativeFs = this.nativeFullscreen;
       this.mountEl.innerHTML = `
-        <div class="goar-app-viewport" data-palette="${esc(s.paletteStyle)}">
+        <div class="goar-app-viewport ${isNativeFs ? 'is-native-fullscreen' : ''}" data-palette="${esc(s.paletteStyle)}">
+          ${isNativeFs ? '' : `
           <div class="g-statusbar">
             <span>${timeStr}</span>
             <span class="g-statusbar-camera"></span>
@@ -1296,7 +1300,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
                 <rect x="15.5" y="3.8" width="1.8" height="4.4" rx="0.8"/>
               </svg>
             </span>
-          </div>
+          </div>`}
           <div class="g-screen-host">
             ${bodyHtml}
             ${pipHtml}
@@ -1311,7 +1315,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             ${snackHtml}
             ${modalHtml}
           </div>
-          <div class="g-navbar-pill"><span></span></div>
+          ${isNativeFs ? '' : '<div class="g-navbar-pill"><span></span></div>'}
         </div>
       `;
 
@@ -2321,6 +2325,12 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
                 ${dIcon('ic_set_gear', '--m-drw-settings')}
                 <div><div style="font-weight:600">Settings</div><div style="font-size:11px;color:var(--on-surface-variant)">Providers, models, studio &amp; preferences</div></div>
               </button>
+              ${this.onExitFullscreen ? `
+                <button class="g-drawer-row" data-action="exit-fullscreen">
+                  <span class="g-boxless-icon-slot">${I('chevron_left', 19, 'var(--on-surface-variant)')}</span>
+                  <div><div style="font-weight:600">Back to goarxyz.com</div><div style="font-size:11px;color:var(--on-surface-variant)">Exit full-screen simulator</div></div>
+                </button>
+              ` : ''}
             </div>
           </div>
         </div>
@@ -3694,6 +3704,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           case 'close-drawer':
             this.state.drawerOpen = false;
             this.render();
+            break;
+          case 'exit-fullscreen':
+            if (this.onExitFullscreen) this.onExitFullscreen();
             break;
           case 'drawer-tab':
             this.state.drawerTab = btn.dataset.dtab;

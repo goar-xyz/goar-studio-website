@@ -2101,3 +2101,78 @@ select.cm-select {
 .b44-pricing-grid {
   align-items: stretch !important;
 }
+
+/* ============================================================================
+ * MOBILE END-TO-END FULL-SCREEN SIMULATOR (Edge-to-Edge 100vw x 100dvh)
+ * On phones (<= 768px), strips the fake phone bezel, outer card padding,
+ * fake status bar, and fake gesture bar so the simulator fills the exact
+ * physical screen width and height of the user's device end-to-end.
+ * ============================================================================ */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  .b44-sim-col,
+  .b44-sim-col .cm-device-stage,
+  .cm-device-stage,
+  .cm-app-phone-sticky {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .b44-sim-col .cm-device-stage {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .goar-device-bezel,
+  .cm-device-stage .goar-device-bezel,
+  .goar-sim-fullscreen .goar-device-bezel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100svh !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--bg) !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--outline-variant);
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .goar-device-bezel::before,
+  .goar-device-bezel::after {
+    display: none !important;
+  }
+  .goar-app-viewport {
+    border-radius: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .goar-app-viewport .g-statusbar,
+  .goar-app-viewport .g-navbar-pill {
+    display: none !important;
+  }
+  .goar-app-viewport .g-drawer-sheet {
+    width: min(84vw, 320px);
+  }
+  .goar-sim-fs-bar {
+    max-width: none;
+    padding: 0 16px 10px;
+    margin: 0;
+  }
+  .clip-hud-bar {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    margin: 10px auto 0 !important;
+  }
+}

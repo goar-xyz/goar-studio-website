@@ -1,21 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Goar Studio — Live 1:1 Android Simulator</title>
-  <link rel="canonical" href="https://goarxyz.com/#simulator" />
-  <meta http-equiv="refresh" content="0;url=index.html#simulator" />
-  <script>location.replace('index.html#simulator');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Goar Studio — Full-Screen Mobile Simulator</title>
+  <meta name="description" content="Experience Goar Studio full screen end-to-end on mobile — interactive multi-model AI chat, 759 DESIGN.md picker, inline &amp; floating WebViews, Alpine Linux 3.21, and 3D Web IDE." />
+  <link rel="canonical" href="https://goarxyz.com/simulator" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4.1.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/simulator.css?v=5.5.0" />
   <style>
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3F0EA;color:#17181C;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}
-    a{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:8px;background:#F35B12;color:#fff;text-decoration:none;font-weight:700}
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: var(--goar-vvh, 100dvh);
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--bg);
+      color: var(--on-surface);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .goar-fs-mount {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      width: 100%;
+      height: var(--goar-vvh, 100dvh);
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .goar-fs-mount > .goar-app-viewport {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .goar-fs-mount .g-statusbar,
+    .goar-fs-mount .g-navbar-pill {
+      display: none !important;
+    }
   </style>
 </head>
-<body>
-  <div>
-    <p>Redirecting to the live 1:1 Goar Studio Android Simulator…</p>
-    <a href="index.html#simulator">Open Simulator →</a>
-  </div>
+<body class="goar-fs-page">
+  <div id="goar-fullscreen-mount" class="goar-fs-mount"></div>
+
+  <script src="js/goar-icons.js?v=5.5.0"></script>
+  <script src="js/mock-data.js?v=5.5.0"></script>
+  <script src="js/app-simulator.js?v=5.5.0"></script>
+  <script src="js/site.js?v=5.5.0"></script>
+  <script>
+    (function () {
+      function syncViewportHeight() {
+        var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+        if (h && h > 200) {
+          document.documentElement.style.setProperty('--goar-vvh', Math.round(h) + 'px');
+        }
+      }
+      syncViewportHeight();
+      window.addEventListener('resize', syncViewportHeight);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportHeight);
+        window.visualViewport.addEventListener('scroll', syncViewportHeight);
+      }
+
+      var params = new URLSearchParams(location.search);
+      var requestedTheme = params.get('theme');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('goar_site_theme_v5'); } catch (_) {}
+      var initialTheme = (requestedTheme === 'light' || requestedTheme === 'dark')
+        ? requestedTheme
+        : (savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('goar_site_theme_v5', t); } catch (_) {}
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0A0A0C' : '#F3F0EA');
+      }
+      applyTheme(initialTheme);
+
+      var mount = document.getElementById('goar-fullscreen-mount');
+      if (mount && window.GoarAppSimulator) {
+        var sim = new window.GoarAppSimulator(mount, {
+          nativeFullscreen: true,
+          onThemeSync: function (nextTheme) {
+            applyTheme(nextTheme);
+            sim.render();
+          },
+          onExitFullscreen: function () {
+            if (document.fullscreenElement && document.exitFullscreen) {
+              document.exitFullscreen().catch(function () {});
+            }
+            try {
+              if (document.referrer && new URL(document.referrer).origin === location.origin) {
+                history.back();
+                return;
+              }
+            } catch (_) {}
+            location.href = 'index.html';
+          }
+        });
+        var demo = params.get('demo');
+        if (demo) sim.navigateToDemo(demo);
+      }
+    })();
+  </script>
 </body>
 </html>

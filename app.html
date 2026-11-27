@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Goar Studio for Android (v2.2) — Local-First AI Studio, 3D Web IDE &amp; Offline Linux</title>
   <meta name="description" content="Explore Goar Studio v2.2.0 for Android: unified multi-model chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, Private Studio Browser Shield, 1-Box Quick Connect OAuth 2.1, and hardware Android Keystore encryption." />
   <link rel="canonical" href="https://goarxyz.com/app" />
@@ -25,11 +25,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/simulator.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/website.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/commercial.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.4.0" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/simulator.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.5.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Goar Studio for Android","applicationCategory":"DeveloperApplication","operatingSystem":"Android 10+","softwareVersion":"2.2.0","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0","description":"Local-first Android AI studio featuring multi-model BYOK chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, Private Studio Browser Shield, 1-Box Quick Connect OAuth 2.1, and Android Keystore AES-256-GCM encryption.","publisher":{"@type":"Organization","name":"Goar Studio","url":"https://goarxyz.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -91,7 +91,7 @@
           </p>
 
           <div class="cm-cta-row" style="margin-bottom:28px">
-            <a href="index.html#simulator" class="btn-primary btn-lg">Launch 18-Screen Simulator →</a>
+            <a href="simulator.html" class="btn-primary btn-lg">Launch Full-Screen Simulator →</a>
             <a href="#architecture" class="btn-secondary btn-lg">Technical Architecture</a>
           </div>
 
@@ -183,6 +183,13 @@
           </div>
 
           <div class="cm-app-phone-sticky">
+            <div class="goar-sim-fs-bar">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant)">Live Android Simulator</span>
+              <a href="simulator.html" class="goar-sim-fs-link" aria-label="Open full-screen mobile simulator">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                <span>Full Screen</span>
+              </a>
+            </div>
             <div class="goar-device-bezel">
               <div id="goar-app-showcase" style="width:100%;height:100%"></div>
             </div>
@@ -407,7 +414,7 @@
           Launch the full-device interactive Android simulator — tap, type, open the drawer, and explore every screen directly inside the phone.
         </p>
         <div class="cm-cta-row">
-          <a href="index.html#simulator" class="btn-primary btn-lg">Open Interactive Simulator →</a>
+          <a href="simulator.html" class="btn-primary btn-lg">Open Full-Screen Simulator →</a>
           <a href="privacy.html" class="btn-secondary btn-lg">Read Play Data Safety</a>
         </div>
       </div>
@@ -483,12 +490,12 @@
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=5.4.0"></script>
-  <script src="js/mock-data.js?v=5.4.0"></script>
-  <script src="js/app-simulator.js?v=5.4.0"></script>
-  <script src="js/site.js?v=5.4.0"></script>
-  <script src="js/shell.js?v=5.4.0"></script>
-  <script src="js/motion.js?v=5.4.0"></script>
+  <script src="js/goar-icons.js?v=5.5.0"></script>
+  <script src="js/mock-data.js?v=5.5.0"></script>
+  <script src="js/app-simulator.js?v=5.5.0"></script>
+  <script src="js/site.js?v=5.5.0"></script>
+  <script src="js/shell.js?v=5.5.0"></script>
+  <script src="js/motion.js?v=5.5.0"></script>
   <script>window.goarInitAppPage();</script>
   <script src="js/account.js?v=5.4.0"></script>
   <script src="js/analytics.js?v=5.4.0"></script>

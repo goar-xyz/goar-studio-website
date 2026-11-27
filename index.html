@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Goar Studio — Local-First AI Studio for Android &amp; 759 Visual DESIGN.md Systems</title>
   <meta name="description" content="Goar Studio unites a local-first Android AI studio (BYOK, automatic Alpine 3.21, SSH-first headless VNC, 3D WebGL IDE, Session Media Drawer) with 759 visual DESIGN.md systems, 120 curated open-source SKILL.md playbooks, 185 REST APIs, and 31 official MCP servers." />
   <link rel="canonical" href="https://goarxyz.com/" />
@@ -25,11 +25,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/simulator.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/website.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/commercial.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.4.0" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/simulator.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.5.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.5.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://goarxyz.com/#organization","name":"Goar Studio","url":"https://goarxyz.com/","logo":{"@type":"ImageObject","url":"https://goarxyz.com/assets/icon-512.png","width":512,"height":512},"email":"support@goarxyz.com","description":"Local-first Android AI studio and open Cloudflare Edge developer ecosystem uniting 759 visual DESIGN.md specs, 120 curated open-source SKILL.md playbooks, 185 REST APIs, and 31 official MCP servers."},{"@type":"WebSite","@id":"https://goarxyz.com/#website","url":"https://goarxyz.com/","name":"Goar Studio","publisher":{"@id":"https://goarxyz.com/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://goarxyz.com/design?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","@id":"https://goarxyz.com/#app","name":"Goar Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Android","softwareVersion":"2.2.0","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0","publisher":{"@id":"https://goarxyz.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
   </script>
@@ -219,6 +219,13 @@
 
         <div class="b44-stack-grid">
           <div class="b44-sim-col">
+            <div class="goar-sim-fs-bar">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant)">Interactive Android Preview</span>
+              <a href="simulator.html" class="goar-sim-fs-link" aria-label="Open full-screen mobile simulator">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                <span>Full Screen</span>
+              </a>
+            </div>
             <div class="cm-device-stage">
               <div class="goar-device-bezel">
                 <div id="goar-hero-phone" style="width:100%;height:100%"></div>
@@ -512,12 +519,12 @@
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=5.4.0"></script>
-  <script src="js/mock-data.js?v=5.4.0"></script>
-  <script src="js/app-simulator.js?v=5.4.0"></script>
-  <script src="js/site.js?v=5.4.0"></script>
-  <script src="js/shell.js?v=5.4.0"></script>
-  <script src="js/motion.js?v=5.4.0"></script>
+  <script src="js/goar-icons.js?v=5.5.0"></script>
+  <script src="js/mock-data.js?v=5.5.0"></script>
+  <script src="js/app-simulator.js?v=5.5.0"></script>
+  <script src="js/site.js?v=5.5.0"></script>
+  <script src="js/shell.js?v=5.5.0"></script>
+  <script src="js/motion.js?v=5.5.0"></script>
   <script>
     window.goarInitHome();
     (function () {
@@ -561,6 +568,10 @@
         const q = (input ? input.value : '').trim();
         const m = modeSel ? modeSel.value : 'design';
         if (m === 'simulator') {
+          if (window.innerWidth <= 768) {
+            location.href = 'simulator.html';
+            return;
+          }
           const simEl = document.getElementById('simulator');
           if (simEl) simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
           else location.hash = '#simulator';
