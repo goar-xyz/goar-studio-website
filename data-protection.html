@@ -97,50 +97,50 @@
       </aside>
 
       <article class="legal-article">
-        <div id="verbatim" class="legal-verbatim-box" style="margin-top:0;margin-bottom:26px">Goar Studio — Data Protection & Local Privacy Overview
+        <div id="verbatim" class="legal-verbatim-box" style="margin-top:0;margin-bottom:26px">Goar Studio — Security &amp; Data Protection Overview
 
-1. Local-First Storage Architecture
-Goar Studio stores your conversations, system prompts, agent memories, tasks, notes, calendar events, and browser data locally on your device using Android Room (SQLite) and Jetpack DataStore.
+1. Account &amp; Cloud Sync Architecture
+Goar Studio uses Firebase Authentication (auth.goarxyz.com) and Cloud Firestore to sync your user profile, saved bookmarks, subscription entitlements, and non-secret connected-app status across Android and goarxyz.com.
 
-2. Credential Protection
-Provider API keys, gateway credentials, and SSH secrets are encrypted on device using Android Keystore-backed EncryptedSharedPreferences.
+2. Hardware-Backed Credential Vault
+Provider API keys, OAuth access/refresh tokens, and SSH secrets are encrypted on-device using Android Keystore-backed AES-256-GCM EncryptedSharedPreferences and are never written to Cloud Firestore.
 
-3. Network Connections
-Outbound requests are sent directly from your device only to the AI model providers, MCP servers, web search engines, SSH hosts, or API endpoints that you configure and enable. Goar Studio does not bundle third-party advertising SDKs or hidden analytics trackers in this build.
+3. Network Security &amp; Product Telemetry
+All traffic uses TLS 1.2/1.3. External OAuth connections use our HMAC-SHA256 signed Hybrid OAuth Broker (api.goarxyz.com / auth.goarxyz.com) or device-native OAuth 2.1 PKCE. Standard product analytics (Firebase Analytics, GA4, Cloudflare Web Analytics) and diagnostics help maintain commercial reliability and speed.
 
-4. Your Data Controls
-From Settings → Data Control, you can export encrypted-optional backups (ZIP), import conversation archives, configure automatic local backups, or delete stored histories and keys at any time.</div>
+4. Account &amp; Data Controls
+From Settings → Data Control, you can export workspace backups (ZIP), clear local histories and credentials, sign out, or request full Goar Account deletion at any time.</div>
 
         <h2 id="keystore">1. Hardware-Backed Secret Storage (Android Keystore AES-256-GCM)</h2>
-        <p>Every user-supplied API key, OAuth 2.1 PKCE bearer/refresh token, and SSH key is encrypted locally using <strong>AES-256-GCM</strong> with non-exportable master keys generated inside the Android hardware-backed Keystore (TEE / StrongBox when available). Secrets are never written in plaintext to external storage or cloud backups (<code>android:allowBackup="false"</code>).</p>
+        <p>Every user-supplied API key, OAuth bearer/refresh token, and SSH key is encrypted locally using <strong>AES-256-GCM</strong> with non-exportable master keys generated inside the Android hardware-backed Keystore (TEE / StrongBox when available). Secrets are never written in plaintext to external storage, Cloud Firestore, or cloud backups (<code>android:allowBackup="false"</code>).</p>
 
-        <h2 id="network-ssrf">2. Network Isolation, OAuth 2.1 &amp; SSRF / DNS-Rebinding Protection</h2>
+        <h2 id="network-ssrf">2. Network Security, Hybrid OAuth Broker &amp; SSRF Protection</h2>
         <ul>
-          <li><strong>TLS 1.2 / 1.3 Enforcement:</strong> Outbound connector calls use OkHttp and Ktor with strict TLS certificate validation.</li>
-          <li><strong>Device-Native OAuth 2.1 PKCE:</strong> Connector logins resolve directly via <code>goar://oauth/callback</code> or loopback with zero intermediary proxy servers.</li>
-          <li><strong>SSRF &amp; Private-Range Guard:</strong> Autonomous HTTP/OpenAPI/MCP tool calls validate resolved IPv4/IPv6 addresses to block untrusted prompts from probing link-local metadata endpoints (<code>169.254.169.254</code>) or unauthorized loopback interfaces unless explicitly targeting user-configured local inference servers.</li>
-          <li><strong>Zero Dynamic Code Loading (DCL):</strong> Goar Studio never downloads external <code>.dex</code>, <code>.jar</code>, rootfs tarballs, or untrusted <code>.so</code> binaries at runtime. The bundled <strong>Alpine Linux 3.21</strong> minirootfs is embedded inside the signed APK and SHA-256 verified before extraction.</li>
+          <li><strong>TLS 1.2 / 1.3 Enforcement:</strong> Outbound API and connector calls use OkHttp and Ktor with strict TLS certificate validation.</li>
+          <li><strong>Signed Hybrid OAuth Broker + Native OAuth 2.1 PKCE:</strong> First-party OAuth flows authenticate through <code>auth.goarxyz.com</code> and <code>api.goarxyz.com</code> with RS256 Firebase JWT verification and HMAC-SHA256 signed state tokens so provider client secrets never reside in the APK.</li>
+          <li><strong>SSRF &amp; Private-Range Guard:</strong> Autonomous HTTP/OpenAPI/MCP tool calls validate resolved IPv4/IPv6 addresses to block untrusted prompts from probing link-local metadata endpoints (<code>169.254.169.254</code>) or unauthorized loopback interfaces.</li>
+          <li><strong>Zero Dynamic Code Loading (DCL):</strong> Goar Studio never downloads external <code>.dex</code>, <code>.jar</code>, or untrusted <code>.so</code> binaries at runtime. The bundled on-device <strong>App Sandbox</strong> runtime is packaged inside the signed APK and SHA-256 verified before extraction.</li>
         </ul>
 
-        <h2 id="browser-shield">3. Private Studio Browser Per-Origin Shield</h2>
+        <h2 id="browser-shield">3. Built-In Studio Browser Controls</h2>
         <ul>
-          <li><strong>Ad &amp; Tracker Host Blocking:</strong> Bundled domain blocklists (<code>hosts.txt</code> &amp; <code>malware.txt</code>) block known ad-tech and malware hosts with per-site allowlist controls.</li>
-          <li><strong>HTTPS-Only &amp; Global Privacy Control:</strong> Automatic HTTPS upgrade plus <code>DNT: 1</code> and <code>Sec-GPC: 1</code> request headers and DOM signals.</li>
-          <li><strong>Per-Host JavaScript Gate &amp; Incognito Isolation:</strong> Toggle JavaScript per domain in one tap; closing Incognito tabs wipes all session state and leaves zero history footprint.</li>
+          <li><strong>Built-In Host &amp; Malware Filtering:</strong> Bundled domain filter lists help block malicious hosts with per-site allowlist controls inside Studio Browser.</li>
+          <li><strong>HTTPS-Only Upgrades:</strong> Automatic HTTPS upgrades and safe browsing isolation for agent-driven web sessions.</li>
+          <li><strong>Per-Host JavaScript Gate &amp; Incognito Tabs:</strong> Toggle JavaScript per domain in one tap or run isolated temporary tabs for testing web apps.</li>
         </ul>
 
         <h2 id="hardening">4. Bytecode Hardening, 16 KB NDK Binaries &amp; AppIntegrityShield</h2>
-        <p>Release builds compile through <strong>R8 whole-program shrinking, dictionary identifier obfuscation, resource shrinking, debug log stripping, and 16 KB page-aligned stripped C/C++ shared libraries</strong> across all 14 <code>arm64-v8a</code> and <code>x86_64</code> JNI binaries (<code>libgoar_llama.so</code>, <code>libgoar_whisper.so</code>, <code>libproot_exec.so</code>, atomic file JNI). At startup, <code>AppIntegrityShield</code> verifies X.509 APK signing certificates and runtime hook integrity.</p>
+        <p>Release builds compile through <strong>R8 whole-program shrinking, identifier obfuscation, resource shrinking, debug log stripping, Firebase App Check (Play Integrity), and 16 KB page-aligned stripped C/C++ shared libraries</strong> across native JNI binaries. At startup, <code>AppIntegrityShield</code> verifies X.509 APK signing certificates and runtime integrity.</p>
 
-        <h2 id="deletion">5. Instant Data &amp; Credential Deletion Guide (Google Play User Data Policy)</h2>
+        <h2 id="deletion">5. Account &amp; Data Deletion Guide (Google Play User Data Policy)</h2>
         <div class="legal-callout">
-          <strong>Zero Cloud Account Required:</strong> Because 100% of your workspace lives locally on your device, you can delete individual records or wipe everything instantaneously without waiting on support approval.
+          <strong>Full Account &amp; Device Erasure:</strong> You control both your on-device workspace data and your synced Goar Account in Firebase Authentication &amp; Cloud Firestore.
         </div>
         <ol>
-          <li><strong>Granular In-App Deletion (Keep App Installed):</strong> Long-press any thread in the Drawer to delete chats; clear API keys or OAuth tokens in <strong>Settings → API Hub &amp; OAuth 2.1</strong>; clear site storage inside the Studio Browser's Shield menu; or delete apps in <strong>App Screen</strong>.</li>
-          <li><strong>Complete Instantaneous Wipe via Android OS:</strong> Open system <strong>Settings → Apps → Goar Studio → Storage &amp; cache → Clear storage</strong> (or uninstall). Android immediately and irreversibly destroys all local Room SQLite databases, Alpine sandbox files, cached media, and hardware-backed Android Keystore keys.</li>
-          <li><strong>Revoke Optional Connector Grants:</strong> Disconnect any OAuth 2.1 MCP or API provider in one tap inside <strong>Settings → API Hub</strong>.</li>
-          <li><strong>Delete Optional Support Messages:</strong> Email <a href="mailto:support@goarxyz.com?subject=Delete%20Support%20Record" style="color:var(--on-bg);text-decoration:underline"><code>support@goarxyz.com</code></a> with subject <code>Delete Support Record</code> to permanently purge any past support correspondence within 7 business days.</li>
+          <li><strong>Granular In-App Deletion:</strong> Long-press any thread in the Drawer to delete chats; disconnect services or clear keys in <strong>Settings → Connected Apps</strong>; clear site data inside Studio Browser; or remove projects in <strong>App Screen</strong>.</li>
+          <li><strong>Delete Your Goar Cloud Account &amp; Synced Data:</strong> Email <a href="mailto:support@goarxyz.com?subject=Delete%20Goar%20Account" style="color:var(--on-bg);text-decoration:underline"><code>support@goarxyz.com</code></a> from your registered account email with subject <code>Delete Goar Account</code>. We permanently purge your Firebase Auth account, Cloud Firestore profile, saved library bookmarks, and synced connection metadata within 7 business days.</li>
+          <li><strong>Complete Local Wipe via Android OS:</strong> Open system <strong>Settings → Apps → Goar Studio → Storage &amp; cache → Clear storage</strong> (or uninstall) to immediately destroy all local SQLite databases, App Sandbox files, cached media, and Android Keystore keys.</li>
+          <li><strong>Revoke External OAuth Grants:</strong> Disconnect any connected OAuth app in one tap inside <strong>Settings → Connected Apps</strong>.</li>
         </ol>
 
         <h2 id="disclosure">6. Coordinated Vulnerability Disclosure</h2>
@@ -159,7 +159,7 @@ From Settings → Data Control, you can export encrypted-optional backups (ZIP),
             <span>Goar Studio</span>
           </a>
           <p class="cm-footer-brand-desc">
-            Own your intelligence. Keep your data. Local-first Android AI studio and open Cloudflare Edge ecosystem.
+            Commercial AI studio for Android synced via Goar Account — powered by Firebase &amp; Cloudflare Edge.
           </p>
           <a href="developers.html" class="cm-status-pill">
             <span class="cm-live-dot"></span>
@@ -173,7 +173,7 @@ From Settings → Data Control, you can export encrypted-optional backups (ZIP),
             <li><a href="index.html">Overview</a></li>
             <li><a href="app.html">Android App (v2.2)</a></li>
             <li><a href="simulator.html">Try our demo</a></li>
-            <li><a href="app.html#architecture">Local-First Architecture</a></li>
+            <li><a href="app.html#architecture">Platform Architecture</a></li>
             <li><a href="index.html#pricing">Plans &amp; Pricing</a></li>
             <li><a href="index.html#brand">Brand &amp; Press Kit</a></li>
           </ul>
@@ -221,7 +221,7 @@ From Settings → Data Control, you can export encrypted-optional backups (ZIP),
   <script src="js/shell.js?v=5.4.0"></script>
   <script src="js/motion.js?v=5.4.0"></script>
   <script>window.goarInitTheme();</script>
-  <script src="js/account.js?v=5.8.0"></script>
+  <script src="js/account.js?v=5.9.0"></script>
   <script src="js/analytics.js?v=5.4.0"></script>
 </body>
 </html>

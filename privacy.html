@@ -72,10 +72,9 @@
         How Goar Studio handles local storage, Android Keystore encryption, Android permissions, and user data rights.
       </p>
       <div class="legal-meta-pills">
-        <span class="legal-meta-pill">Effective: November 25, 2026</span>
+        <span class="legal-meta-pill">Effective: November 28, 2026</span>
         <span class="legal-meta-pill">Version 2.2.0</span>
-        
-        <span class="legal-meta-pill">Zero Ad-ID · Local-First</span>
+        <span class="legal-meta-pill">Goar Account · Play Data Safety</span>
       </div>
     </div>
 
@@ -83,12 +82,12 @@
       <aside class="legal-toc" aria-label="Document Navigation">
         <div class="legal-toc-title">On This Page</div>
         <a href="#verbatim">In-App Notice</a>
-        <a href="#storage">1. Local Storage &amp; Vault</a>
+        <a href="#storage">1. Account, Sync &amp; Vault</a>
         <a href="#play-safety">2. Google Play Data Safety</a>
         <a href="#limited-use">3. Google API Limited Use</a>
         <a href="#permissions">4. Permissions &amp; Scoped Storage</a>
-        <a href="#offline">5. Offline Execution &amp; BYOK</a>
-        <a href="#rights">6. GDPR, CCPA &amp; Erasure</a>
+        <a href="#offline">5. On-Device &amp; Cloud Execution</a>
+        <a href="#rights">6. GDPR, CCPA &amp; Account Deletion</a>
         <a href="#children">7. Children's Privacy</a>
         <a href="#contact">8. Privacy Contact</a>
         <div style="height:1px;background:var(--outline-variant);margin:12px 0"></div>
@@ -100,26 +99,27 @@
 
       <article class="legal-article">
         <div class="legal-callout">
-          <strong>Core Privacy Guarantee:</strong> Goar Studio is architected as a <strong>local-first, Bring-Your-Own-Key (BYOK)</strong> workstation. Your conversations, workspaces, Studio Browser history, custom <code>SKILL.md</code> playbooks, API keys, Google OAuth tokens, and MCP credentials remain stored locally on your Android device and are never sold, rented, or monetized for advertising.
+          <strong>Commercial Security &amp; Transparency:</strong> Goar Studio pairs a cloud-synced <strong>Goar Account</strong> (Firebase Authentication &amp; Cloud Firestore) with hardware-backed <strong>Android Keystore AES-256-GCM</strong> encryption for your credentials. We use standard product analytics (Firebase Analytics, Google Analytics 4, and Cloudflare Web Analytics) to measure stability and improve the product — while never selling your conversations, code, or API keys.
         </div>
 
         <div id="verbatim" class="legal-verbatim-box" style="margin-top:0;margin-bottom:26px">Goar Studio Privacy Policy
 
-Goar Studio stores conversations, workspace files, task schedules, and provider API keys locally on your device using Android Room and EncryptedSharedPreferences.
+Account &amp; Cloud Sync:
+Signing in with your Goar Account (Google Sign-In or Email via auth.goarxyz.com) syncs your account profile, saved library bookmarks, subscription entitlements, and non-secret connected-app status across Android and goarxyz.com via Cloud Firestore.
 
-Network Requests:
-Network traffic is sent only to the model providers, search backends, MCP servers, or endpoints that you explicitly configure and invoke.
+On-Device Storage &amp; Credentials:
+Conversations, workspace projects, App Sandbox files, and provider API keys / OAuth tokens are stored on your device using Android Room and hardware-backed Android Keystore (AES-256-GCM). Raw API keys and OAuth tokens are never stored in Cloud Firestore.
 
-Telemetry:
-Diagnostic logging remains local unless you explicitly export a diagnostic bundle.</div>
+Product Analytics &amp; Diagnostics:
+Goar Studio uses Firebase Analytics, Google Analytics 4, and diagnostic performance/crash telemetry to improve app reliability, speed, and product features. Your private prompts, workspace code, and API keys are never sent to analytics.</div>
 
-        <h2 id="storage">1. Summary of Data Collection &amp; Local Storage</h2>
-        <p>Goar Studio does not require a Goar cloud account. All primary records live strictly inside Android's sandboxed app-private storage (<code>context.filesDir</code>, Android Room SQLite, and Jetpack DataStore) with <code>android:allowBackup="false"</code>:</p>
+        <h2 id="storage">1. Data We Collect &amp; How It Is Stored</h2>
+        <p>Goar Studio combines secure cloud account synchronization with hardware-encrypted on-device storage (<code>android:allowBackup="false"</code>):</p>
         <ul>
-          <li><strong>API Keys, OAuth 2.1 PKCE Tokens &amp; MCP Credentials:</strong> Encrypted at rest using 256-bit AES-GCM keys backed by hardware <strong>Android Keystore</strong> (TEE / StrongBox when available). Requests connect directly over TLS 1.2/1.3 from your device to endpoints you explicitly configure (Anthropic, OpenAI, Google Gemini, NVIDIA NIM, xAI, DeepSeek, Cloudflare, GitHub, Vercel, Supabase, Stripe, Google Drive, or local Ollama/LM Studio).</li>
-          <li><strong>Conversations, Skills, Web Apps &amp; 3D Games:</strong> Stored locally on your device. You may export or erase them at any time.</li>
-          <li><strong>Studio Browser Data:</strong> Tabs, bookmarks, and offline <code>.mht</code> archives live exclusively on-device. Incognito tabs never write to history and wipe session state upon tab closure.</li>
-          <li><strong>Zero Advertising Identifier (<code>AD_ID</code>):</strong> Goar Studio explicitly strips <code>com.google.android.gms.permission.AD_ID</code> and Android AdServices permissions in <code>AndroidManifest.xml</code>.</li>
+          <li><strong>Goar Account &amp; Cloud Firestore Sync:</strong> Authentication runs via <code>auth.goarxyz.com</code> (Firebase Authentication). Cloud Firestore stores your user profile (display name, email, avatar URL, theme preference), saved catalog bookmarks, subscription entitlement tier, and non-secret Connected Apps status metadata.</li>
+          <li><strong>API Keys, OAuth Tokens &amp; MCP Credentials:</strong> Encrypted at rest using 256-bit AES-GCM keys backed by hardware <strong>Android Keystore</strong> (TEE / StrongBox when available). Third-party OAuth flows are routed via our signed Hybrid OAuth Broker (<code>api.goarxyz.com</code> / <code>auth.goarxyz.com</code>) or device-native OAuth 2.1 PKCE.</li>
+          <li><strong>Conversations, Workspaces &amp; App Sandbox:</strong> Stored inside Android app-private storage (Room SQLite and sandbox directories). You can export or delete them at any time.</li>
+          <li><strong>Product Analytics &amp; Web Metrics:</strong> We use <strong>Firebase Analytics</strong> in the Android app and <strong>Google Analytics 4 (G-0LSX2P657V)</strong> + <strong>Cloudflare Web Analytics</strong> on <code>goarxyz.com</code> to understand feature usage, page performance (Core Web Vitals), and error rates.</li>
         </ul>
 
         <h2 id="play-safety">2. Google Play Data Safety Table</h2>
@@ -128,53 +128,53 @@ Diagnostic logging remains local unless you explicitly export a diagnostic bundl
             <thead>
               <tr>
                 <th>Data Category</th>
-                <th>Collected by Goar Servers?</th>
+                <th>Collected by Goar Infrastructure?</th>
                 <th>Shared with Third Parties?</th>
                 <th>Purpose &amp; User Control</th>
               </tr>
             </thead>
             <tbody>
               <tr>
+                <td><strong>Account Info (Name, Email, User ID)</strong></td>
+                <td>Yes (Firebase Authentication &amp; Cloud Firestore)</td>
+                <td>Processed by Google Firebase / Cloudflare infrastructure</td>
+                <td>Account sign-in, cross-device sync, entitlement management, and support</td>
+              </tr>
+              <tr>
+                <td><strong>App Activity, Analytics &amp; Diagnostics</strong></td>
+                <td>Yes (Firebase Analytics, GA4 &amp; crash/performance metrics)</td>
+                <td>Processed by Google Analytics / Cloudflare Web Analytics</td>
+                <td>Product analytics, crash stability, and performance monitoring; toggleable in Settings</td>
+              </tr>
+              <tr>
                 <td><strong>Prompts, Chat Messages &amp; Attached Files</strong></td>
-                <td>No (Stored locally on device)</td>
-                <td>Only sent directly to AI/API endpoints explicitly configured &amp; invoked by you</td>
-                <td>Core AI/Agent functionality; user chooses provider &amp; model per request</td>
+                <td>Stored locally on device</td>
+                <td>Sent to the AI model or API endpoints invoked by your request</td>
+                <td>Core AI chat, app building, and media generation functionality</td>
               </tr>
               <tr>
                 <td><strong>API Keys, OAuth &amp; Connector Secrets</strong></td>
-                <td>No (Never leaves device except in Authorization headers to target API)</td>
-                <td>Never shared with Goar or analytics</td>
-                <td>Encrypted locally via Android Keystore AES-256-GCM</td>
+                <td>No (Stored in Android Keystore; non-secret status synced in Firestore)</td>
+                <td>Sent only in Authorization headers to target API/MCP providers</td>
+                <td>Encrypted locally via Android Keystore AES-256-GCM; revocable anytime</td>
               </tr>
               <tr>
-                <td><strong>Google Drive Files (Optional OAuth)</strong></td>
-                <td>No (Direct device ↔ Google Drive API v3)</td>
+                <td><strong>Google Workspace / Drive Files (Optional OAuth)</strong></td>
+                <td>No (Direct device ↔ Google APIs after OAuth authorization)</td>
                 <td>No</td>
-                <td>Strictly user-initiated website/workspace file import &amp; sync; revocable anytime</td>
+                <td>User-initiated import/export and workspace actions; revocable anytime</td>
               </tr>
               <tr>
-                <td><strong>Photos, Videos &amp; Documents</strong></td>
+                <td><strong>Photos, Videos, Camera &amp; Microphone</strong></td>
                 <td>No</td>
-                <td>No (Selected per-file via Android zero-permission Photo Picker / SAF)</td>
-                <td>Used only when you attach a reference in Ask, Imagine, Build, or Support</td>
+                <td>Processed on-device or sent only to your selected AI/voice provider when active</td>
+                <td>Zero-permission Photo Picker / runtime permission requested only when used</td>
               </tr>
               <tr>
-                <td><strong>Camera &amp; Microphone Audio</strong></td>
+                <td><strong>Support Inquiries (Optional)</strong></td>
+                <td>Yes, when submitted by you</td>
                 <td>No</td>
-                <td>Processed locally (Whisper JNI / Android Speech) or sent to your chosen voice model while active</td>
-                <td>Runtime permission requested only when you tap Camera or Voice mode</td>
-              </tr>
-              <tr>
-                <td><strong>Support Messages (Optional)</strong></td>
-                <td>Only when you press "Send to Admin" on the Support screen</td>
-                <td>No</td>
-                <td>Used solely to reply to your support inquiry</td>
-              </tr>
-              <tr>
-                <td><strong>Crash Logs &amp; Diagnostics</strong></td>
-                <td><strong>Disabled by default</strong> (Strictly Opt-In)</td>
-                <td>No</td>
-                <td>Toggleable anytime in Settings → General &amp; Privacy</td>
+                <td>Used to respond to customer support and account deletion requests</td>
               </tr>
             </tbody>
           </table>
@@ -182,20 +182,20 @@ Diagnostic logging remains local unless you explicitly export a diagnostic bundl
 
         <h2 id="limited-use">3. Google API Services User Data Policy (Limited Use Disclosure)</h2>
         <div class="legal-callout cobalt">
-          <strong>Google Workspace &amp; Google Drive Limited Use Commitment:</strong> Goar Studio's use and transfer to any other app of information received from Google APIs (including the optional <code>https://www.googleapis.com/auth/drive</code> scope) adheres strictly to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:var(--on-bg);text-decoration:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.
+          <strong>Google Workspace &amp; Google Drive Limited Use Commitment:</strong> Goar Studio's use and transfer to any other app of information received from Google APIs (including optional <code>drive.file</code> scope) adheres strictly to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:var(--on-bg);text-decoration:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.
         </div>
         <ul>
-          <li>Google Drive access is requested <strong>only</strong> when you explicitly tap <em>Connect Google Drive</em> in Build or API Hub.</li>
-          <li>OAuth access tokens stay locally on your device, are never transmitted to Goar servers, are never used for serving advertisements, and are never used to train generalized AI/ML models.</li>
-          <li>Revoke Goar Studio's Google Drive access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="color:var(--on-bg);text-decoration:underline">Google Account Permissions</a>.</li>
+          <li>Google Workspace / Drive scopes are requested <strong>only</strong> when you explicitly tap <em>Connect</em> in Connected Apps.</li>
+          <li>OAuth tokens are stored hardware-encrypted in Android Keystore, are never used for advertising, and are never used to train generalized AI/ML models.</li>
+          <li>Revoke Goar Studio's access at any time in Connected Apps or via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="color:var(--on-bg);text-decoration:underline">Google Account Permissions</a>.</li>
         </ul>
 
         <h2 id="permissions">4. Android Permissions &amp; Scoped Storage Minimization</h2>
         <ul>
-          <li><strong>No Broad Storage Permissions:</strong> Goar Studio does <strong>not</strong> request <code>MANAGE_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, or <code>READ_MEDIA_VIDEO</code>. Media attachments use the zero-permission Android Photo Picker (<code>PickVisualMedia</code>) and Storage Access Framework (<code>OpenDocument</code>).</li>
-          <li><strong>System Files Integration:</strong> Workspace and offline Alpine Linux 3.21 sandbox files are exposed safely via Android's standard <code>DocumentsProvider</code>.</li>
+          <li><strong>No Broad Storage Permissions:</strong> Goar Studio does <strong>not</strong> request <code>MANAGE_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, or <code>READ_MEDIA_VIDEO</code>. Media attachments use the Android Photo Picker (<code>PickVisualMedia</code>) and Storage Access Framework (<code>OpenDocument</code>).</li>
+          <li><strong>System Files Integration:</strong> Workspace and on-device App Sandbox files are exposed safely via Android's standard <code>DocumentsProvider</code>.</li>
           <li><strong>Camera &amp; Microphone:</strong> Optional runtime permissions requested strictly when initiating visual capture or live voice input.</li>
-          <li><strong>Notifications &amp; Foreground Data Sync:</strong> Used to keep user-scheduled autonomous tasks and local builds alive reliably with a visible status notification.</li>
+          <li><strong>Notifications &amp; Foreground Data Sync:</strong> Used to keep scheduled automations and on-device app builds running reliably with a visible status notification.</li>
         </ul>
 
         <h2 id="offline">5. Local On-Device Execution &amp; Third-Party BYOK Endpoints</h2>
@@ -223,7 +223,7 @@ Diagnostic logging remains local unless you explicitly export a diagnostic bundl
             <span>Goar Studio</span>
           </a>
           <p class="cm-footer-brand-desc">
-            Own your intelligence. Keep your data. Local-first Android AI studio and open Cloudflare Edge ecosystem.
+            Commercial AI studio for Android synced via Goar Account — powered by Firebase &amp; Cloudflare Edge.
           </p>
           <a href="developers.html" class="cm-status-pill">
             <span class="cm-live-dot"></span>
@@ -237,7 +237,7 @@ Diagnostic logging remains local unless you explicitly export a diagnostic bundl
             <li><a href="index.html">Overview</a></li>
             <li><a href="app.html">Android App (v2.2)</a></li>
             <li><a href="simulator.html">Try our demo</a></li>
-            <li><a href="app.html#architecture">Local-First Architecture</a></li>
+            <li><a href="app.html#architecture">Platform Architecture</a></li>
             <li><a href="index.html#pricing">Plans &amp; Pricing</a></li>
             <li><a href="index.html#brand">Brand &amp; Press Kit</a></li>
           </ul>
@@ -285,7 +285,7 @@ Diagnostic logging remains local unless you explicitly export a diagnostic bundl
   <script src="js/shell.js?v=5.4.0"></script>
   <script src="js/motion.js?v=5.4.0"></script>
   <script>window.goarInitTheme();</script>
-  <script src="js/account.js?v=5.8.0"></script>
+  <script src="js/account.js?v=5.9.0"></script>
   <script src="js/analytics.js?v=5.4.0"></script>
 </body>
 </html>

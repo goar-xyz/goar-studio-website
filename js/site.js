@@ -144,7 +144,7 @@
       icon: 'provider_anthropic',
       color: '#F35B12',
       score: '5.0',
-      quote: '“Combining <strong>Claude Sonnet 4.5</strong> with <strong>759 visual DESIGN.md systems</strong> and <strong>120 open-source SKILL.md playbooks</strong> directly on Android — zero middleman proxy — feels like carrying a full studio.”',
+      quote: '“Combining <strong>Claude Sonnet 4.5</strong> with <strong>759 visual DESIGN.md systems</strong> and <strong>120 curated SKILL.md playbooks</strong> directly on Android feels like carrying a full commercial studio.”',
       tag: 'Direct API · 120 Open Skills',
       role: 'Staff Platform Architect'
     },

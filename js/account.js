@@ -97,15 +97,24 @@
     if (fb) return fb;
     if (state.sdkLoading) return state.sdkLoading;
     state.sdkLoading = (async () => {
-      const [appMod, authMod, fsMod] = await Promise.all([
+      const [appMod, authMod, fsMod, analyticsMod] = await Promise.all([
         import(`https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-app.js`),
         import(`https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-auth.js`),
-        import(`https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-firestore.js`)
+        import(`https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-firestore.js`),
+        import(`https://www.gstatic.com/firebasejs/${SDK_VER}/firebase-analytics.js`).catch(() => null)
       ]);
       const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(APP_CFG);
       const auth = authMod.getAuth(app);
       const db = fsMod.getFirestore(app, DB_NAME);
-      fb = { app, auth, db, authMod, fsMod };
+      let analytics = null;
+      if (analyticsMod && typeof analyticsMod.isSupported === "function") {
+        try {
+          if (await analyticsMod.isSupported()) {
+            analytics = analyticsMod.getAnalytics(app);
+          }
+        } catch (_) {}
+      }
+      fb = { app, auth, db, authMod, fsMod, analytics, analyticsMod };
 
       authMod.onAuthStateChanged(auth, async (user) => {
         state.user = user || null;
@@ -114,11 +123,17 @@
         if (unsubEntitlement) { unsubEntitlement(); unsubEntitlement = null; }
 
         if (user) {
+          if (analytics && analyticsMod) {
+            try {
+              analyticsMod.setUserId(analytics, user.uid);
+              analyticsMod.logEvent(analytics, "goar_account_active", { platform: "web" });
+            } catch (_) {}
+          }
           syncProfile(user).catch(() => {});
           subscribeCloudLibrary(user.uid);
           subscribeEntitlement(user.uid);
         } else {
-          state.entitlement = { plan: "Free · Local BYOK", tier: "free", dailyCredits: null };
+          state.entitlement = { plan: "Free", tier: "free", dailyCredits: null };
         }
         notify();
       });
