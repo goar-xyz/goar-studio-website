@@ -1,11 +1,11 @@
 {
   "apiVersion": "1.0.0",
-  "generatedAt": "2026-11-26T06:05:00Z",
+  "generatedAt": "2026-11-27T19:27:08Z",
   "endpoint": "https://goarxyz.com/api/v1/skills/index.json",
   "mdBaseUrl": "https://goarxyz.com/api/v1/skills/md/",
-  "totalCount": 120,
-  "repoCount": 16,
-  "bundledCount": 24,
+  "totalCount": 124,
+  "repoCount": 17,
+  "bundledCount": 124,
   "categories": [
     {
       "id": "engineering",
@@ -49,6 +49,7 @@
     }
   ],
   "repos": [
+    "Goar Studio Craft",
     "Goar Open Library",
     "anthropics/claude-cookbooks",
     "anthropics/skills",
@@ -67,6 +68,62 @@
     "vercel-labs/agent-skills"
   ],
   "skills": [
+    {
+      "slug": "goar-styled-cards-and-microinteractions",
+      "title": "Flagship Styled Cards & 60fps Micro-Interactions",
+      "category": "design",
+      "repo": "Goar Studio Craft",
+      "license": "MIT",
+      "stars": 0,
+      "bundled": true,
+      "file": "goar-styled-cards-and-microinteractions.md",
+      "mdPath": "api/v1/skills/md/goar-styled-cards-and-microinteractions.md",
+      "mdUrl": "https://goarxyz.com/api/v1/skills/md/goar-styled-cards-and-microinteractions.md",
+      "sourceUrl": "https://goarxyz.com/api/v1/skills/md/goar-styled-cards-and-microinteractions.md",
+      "description": "Design Figma-grade layered showcase cards with dedicated visual stages, hairline specular borders, pointer-tracked glow, equal-height grid symmetry, and GPU-composited micro-interactions."
+    },
+    {
+      "slug": "goar-jsdelivr-cdn-libraries-and-apis",
+      "title": "Verified jsDelivr CDN Libraries & Live APIs",
+      "category": "frontend",
+      "repo": "Goar Studio Craft",
+      "license": "MIT",
+      "stars": 0,
+      "bundled": true,
+      "file": "goar-jsdelivr-cdn-libraries-and-apis.md",
+      "mdPath": "api/v1/skills/md/goar-jsdelivr-cdn-libraries-and-apis.md",
+      "mdUrl": "https://goarxyz.com/api/v1/skills/md/goar-jsdelivr-cdn-libraries-and-apis.md",
+      "sourceUrl": "https://goarxyz.com/api/v1/skills/md/goar-jsdelivr-cdn-libraries-and-apis.md",
+      "description": "Authoritative registry of pinned jsDelivr ESM/UMD libraries (Three.js, Phaser, PixiJS, GSAP, ECharts, Chart.js, D3, MapLibre, Tone.js, Lucide, Phosphor) paired with offline-resilient caching and Goar zero-key live APIs."
+    },
+    {
+      "slug": "goar-figma-design-systems",
+      "title": "Figma Design Systems & Resource Libraries",
+      "category": "design",
+      "repo": "Goar Studio Craft",
+      "license": "MIT",
+      "stars": 0,
+      "bundled": true,
+      "file": "goar-figma-design-systems.md",
+      "mdPath": "api/v1/skills/md/goar-figma-design-systems.md",
+      "mdUrl": "https://goarxyz.com/api/v1/skills/md/goar-figma-design-systems.md",
+      "sourceUrl": "https://goarxyz.com/api/v1/skills/md/goar-figma-design-systems.md",
+      "description": "Extract real Figma variables, frames, and Auto Layout systems via Figma Official MCP, map Figma Community resource patterns to 3-tier semantic CSS tokens, and enforce strict visual symmetry and light/dark parity."
+    },
+    {
+      "slug": "goar-stark-knight-3d-game-craft",
+      "title": "StarKnightt-Grade 3D Worlds & Action Game Craft",
+      "category": "design",
+      "repo": "Goar Studio Craft",
+      "license": "MIT",
+      "stars": 0,
+      "bundled": true,
+      "file": "goar-stark-knight-3d-game-craft.md",
+      "mdPath": "api/v1/skills/md/goar-stark-knight-3d-game-craft.md",
+      "mdUrl": "https://goarxyz.com/api/v1/skills/md/goar-stark-knight-3d-game-craft.md",
+      "sourceUrl": "https://goarxyz.com/api/v1/skills/md/goar-stark-knight-3d-game-craft.md",
+      "description": "Build StarKnightt/island-grade 3D open worlds and juicy 2D/2.5D games with Three.js jsDelivr ESM, custom GLSL ocean & sky shaders, procedural biome terrain, InstancedMesh wind foliage, day/night weather squalls, procedural Web Audio soundscapes, and Android WebView 60fps touch controls."
+    },
     {
       "slug": "grill-me",
       "title": "Adversarial Design Interview",
