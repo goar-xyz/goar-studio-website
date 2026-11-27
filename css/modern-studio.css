@@ -1245,6 +1245,15 @@ select.cm-select {
 .api-icon-tile {
   background: var(--bg) !important;
   border: 1px solid var(--cm-hairline) !important;
+  color: var(--on-bg) !important;
+}
+.api-icon-tile.is-favicon img {
+  filter: grayscale(1) contrast(1.18);
+  opacity: 0.90;
+}
+[data-theme="dark"] .api-icon-tile.is-favicon img {
+  filter: grayscale(1) brightness(1.32) contrast(1.18);
+  opacity: 0.92;
 }
 .api-icon-tile.is-brand-goar {
   background: var(--cm-card-bg) !important;
