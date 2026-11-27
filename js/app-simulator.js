@@ -2302,8 +2302,8 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
 
       return `
-        <div class="g-drawer-overlay">
-          <div class="g-drawer-sheet">
+        <div class="g-drawer-overlay" data-action="close-drawer">
+          <div class="g-drawer-sheet" data-stop-prop="1">
             <div class="g-drawer-header">
               <img src="assets/ic_goar_mark.png?v=4.1.0" alt="" width="22" height="22" class="goar-mark-img goar-mark-dark-only"/>
               <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="" width="22" height="22" class="goar-mark-img goar-mark-light-only"/>
