@@ -730,6 +730,13 @@ export default {
       return proxyFirebaseAuth(request, url);
     }
 
+    // Consolidated Android App page redirects cleanly to the unified homepage
+    if (host === "goarxyz.com" || host === "www.goarxyz.com") {
+      if (url.pathname === "/app" || url.pathname === "/app.html") {
+        return Response.redirect("https://goarxyz.com/", 301);
+      }
+    }
+
     // 2. Never expose internal /health endpoints publicly
     if (url.pathname === "/health" || url.pathname === "/v1/health" || url.pathname === "/api/v1/health") {
       return jsonResponse({ error: "Not Found" }, 404, 0);
