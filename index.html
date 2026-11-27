@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/simulator.css?v=5.5.0" />
   <link rel="stylesheet" href="css/website.css?v=5.5.0" />
   <link rel="stylesheet" href="css/commercial.css?v=5.5.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.5.1" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.6.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://goarxyz.com/#organization","name":"Goar Studio","url":"https://goarxyz.com/","logo":{"@type":"ImageObject","url":"https://goarxyz.com/assets/icon-512.png","width":512,"height":512},"email":"support@goarxyz.com","description":"Local-first Android AI studio and open Cloudflare Edge developer ecosystem uniting 759 visual DESIGN.md specs, 120 curated open-source SKILL.md playbooks, 185 REST APIs, and 31 official MCP servers."},{"@type":"WebSite","@id":"https://goarxyz.com/#website","url":"https://goarxyz.com/","name":"Goar Studio","publisher":{"@id":"https://goarxyz.com/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://goarxyz.com/design?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","@id":"https://goarxyz.com/#app","name":"Goar Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Android","softwareVersion":"2.2.0","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0","publisher":{"@id":"https://goarxyz.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
   </script>
@@ -61,7 +61,7 @@
           <span data-theme-toggle-icon></span>
         </button>
         <span data-account-slot></span>
-        <a href="#simulator" class="btn-primary site-nav-cta-desktop">Start building</a>
+        <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Start building</a>
         <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -213,24 +213,25 @@
         <div style="margin-bottom:44px;max-width:680px">
           <h2 class="b44-h2">The whole stack.<br />No setup slowdown.</h2>
           <p class="b44-body" style="margin:0;max-width:58ch">
-            Try the <strong>1:1 interactive Goar Studio Android app</strong> right here — tap any starter prompt above the top bar, pick a <code>DESIGN.md</code> style, approve a build plan, or explore the drawer, 2D/3D builder, and movable VNC overlay hands-on.
+            Tap the preview below to launch the <strong>full-screen Goar Studio simulator</strong> — try starter templates, pick a <code>DESIGN.md</code> style, connect APIs &amp; MCPs, or explore the 3D builder and offline Alpine terminal edge-to-edge.
           </p>
         </div>
 
         <div class="b44-stack-grid">
           <div class="b44-sim-col">
-            <div class="goar-sim-fs-bar">
-              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant)">Interactive Android Preview</span>
-              <a href="simulator.html" class="goar-sim-fs-link" aria-label="Open full-screen mobile simulator">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                <span>Full Screen</span>
-              </a>
-            </div>
-            <div class="cm-device-stage">
-              <div class="goar-device-bezel">
-                <div id="goar-hero-phone" style="width:100%;height:100%"></div>
+            <a href="simulator.html" class="goar-sim-launch-card" aria-label="Launch Goar Studio Full-Screen Interactive Simulator">
+              <div class="goar-sim-launch-frame">
+                <img src="assets/simulator/sim-home-dark.webp?v=5.6.0" alt="Goar Studio Android App preview (Dark)" class="goar-sim-preview-img goar-sim-img-dark" width="474" height="1024" loading="eager" />
+                <img src="assets/simulator/sim-home-light.webp?v=5.6.0" alt="Goar Studio Android App preview (Light)" class="goar-sim-preview-img goar-sim-img-light" width="474" height="1024" loading="eager" />
+                <div class="goar-sim-launch-scrim">
+                  <span class="goar-sim-launch-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    <span>Open Full-Screen Simulator</span>
+                  </span>
+                </div>
               </div>
-            </div>
+              <span class="goar-sim-launch-hint">Tap anywhere on the phone to launch full screen →</span>
+            </a>
           </div>
 
           <div class="b44-arrow-list">
@@ -568,13 +569,7 @@
         const q = (input ? input.value : '').trim();
         const m = modeSel ? modeSel.value : 'design';
         if (m === 'simulator') {
-          if (window.innerWidth <= 768) {
-            location.href = 'simulator.html';
-            return;
-          }
-          const simEl = document.getElementById('simulator');
-          if (simEl) simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          else location.hash = '#simulator';
+          location.href = 'simulator.html';
           return;
         }
         const target = m === 'skills' ? 'skills.html' : (m === 'apis' ? 'apis.html' : 'design.html');
@@ -582,7 +577,7 @@
       });
     })();
   </script>
-  <script src="js/account.js?v=5.4.0"></script>
+  <script src="js/account.js?v=5.6.0"></script>
   <script src="js/analytics.js?v=5.4.0"></script>
 </body>
 </html>

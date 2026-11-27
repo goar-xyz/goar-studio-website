@@ -630,6 +630,43 @@
       }
     }
 
+    const previewLink = document.getElementById('app-preview-launch');
+    const previewDark = document.getElementById('app-preview-img-dark');
+    const previewLight = document.getElementById('app-preview-img-light');
+    const previewLabel = document.getElementById('app-preview-pill-label');
+    const previewHint = document.getElementById('app-preview-hint');
+
+    const APP_MODE_PREVIEWS = {
+      clip_ask: {
+        href: 'simulator.html',
+        dark: 'assets/simulator/sim-home-dark.webp?v=5.6.0',
+        light: 'assets/simulator/sim-home-light.webp?v=5.6.0',
+        label: 'Launch Unified Chat Full Screen',
+        hint: 'Tap anywhere on the phone to launch full screen →'
+      },
+      clip_build: {
+        href: 'simulator.html?demo=build',
+        dark: 'assets/simulator/sim-build-dark.webp?v=5.6.0',
+        light: 'assets/simulator/sim-build-dark.webp?v=5.6.0',
+        label: 'Launch Build IDE Full Screen',
+        hint: 'Opens live 3D / WebGL Build IDE full screen →'
+      },
+      clip_imagine: {
+        href: 'simulator.html?demo=imagine',
+        dark: 'assets/simulator/sim-imagine-dark.webp?v=5.6.0',
+        light: 'assets/simulator/sim-imagine-dark.webp?v=5.6.0',
+        label: 'Launch Imagine Studio Full Screen',
+        hint: 'Opens Image, Video & Voice studio full screen →'
+      },
+      clip_agents_voice: {
+        href: 'simulator.html?demo=terminal',
+        dark: 'assets/simulator/sim-terminal-dark.webp?v=5.6.0',
+        light: 'assets/simulator/sim-terminal-dark.webp?v=5.6.0',
+        label: 'Launch Alpine 3.21 Shell Full Screen',
+        hint: 'Opens offline Alpine Linux & Subagents full screen →'
+      }
+    };
+
     modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const clipId = btn.dataset.appMode;
@@ -638,6 +675,12 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        const cfg = APP_MODE_PREVIEWS[clipId] || APP_MODE_PREVIEWS.clip_ask;
+        if (previewLink) previewLink.setAttribute('href', cfg.href);
+        if (previewDark) previewDark.setAttribute('src', cfg.dark);
+        if (previewLight) previewLight.setAttribute('src', cfg.light);
+        if (previewLabel) previewLabel.textContent = cfg.label;
+        if (previewHint) previewHint.textContent = cfg.hint;
         if (appSim) {
           appSim.stopClip();
           if (typeof appSim._primeClipFirstFrame === 'function') {

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/simulator.css?v=5.5.0" />
   <link rel="stylesheet" href="css/website.css?v=5.5.0" />
   <link rel="stylesheet" href="css/commercial.css?v=5.5.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.5.1" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.6.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Goar Studio for Android","applicationCategory":"DeveloperApplication","operatingSystem":"Android 10+","softwareVersion":"2.2.0","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0","description":"Local-first Android AI studio featuring multi-model BYOK chat, persistent Session Media Drawer, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, Private Studio Browser Shield, 1-Box Quick Connect OAuth 2.1, and Android Keystore AES-256-GCM encryption.","publisher":{"@type":"Organization","name":"Goar Studio","url":"https://goarxyz.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -62,7 +62,7 @@
           <span data-theme-toggle-icon></span>
         </button>
         <span data-account-slot></span>
-        <a href="index.html#simulator" class="btn-primary site-nav-cta-desktop">Start building</a>
+        <a href="simulator.html" class="btn-primary site-nav-cta-desktop">Start building</a>
         <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -183,23 +183,19 @@
           </div>
 
           <div class="cm-app-phone-sticky">
-            <div class="goar-sim-fs-bar">
-              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant)">Live Android Simulator</span>
-              <a href="simulator.html" class="goar-sim-fs-link" aria-label="Open full-screen mobile simulator">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                <span>Full Screen</span>
-              </a>
-            </div>
-            <div class="goar-device-bezel">
-              <div id="goar-app-showcase" style="width:100%;height:100%"></div>
-            </div>
-            <div class="clip-hud-bar" id="app-showcase-hud">
-              <span class="clip-hud-status">
-                <span class="clip-status-dot"></span>
-                <span id="app-showcase-status">Playing live demo · Tap phone to take over</span>
-              </span>
-              <button class="clip-hud-btn" type="button" id="app-showcase-toggle">Pause</button>
-            </div>
+            <a id="app-preview-launch" href="simulator.html" class="goar-sim-launch-card" aria-label="Launch Goar Studio Full-Screen Interactive Simulator">
+              <div class="goar-sim-launch-frame">
+                <img id="app-preview-img-dark" src="assets/simulator/sim-home-dark.webp?v=5.6.0" alt="Goar Studio Android preview" class="goar-sim-preview-img goar-sim-img-dark" width="474" height="1024" loading="eager" />
+                <img id="app-preview-img-light" src="assets/simulator/sim-home-light.webp?v=5.6.0" alt="Goar Studio Android preview" class="goar-sim-preview-img goar-sim-img-light" width="474" height="1024" loading="eager" />
+                <div class="goar-sim-launch-scrim">
+                  <span class="goar-sim-launch-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    <span id="app-preview-pill-label">Open Full-Screen Simulator</span>
+                  </span>
+                </div>
+              </div>
+              <span class="goar-sim-launch-hint" id="app-preview-hint">Tap the preview to launch full screen →</span>
+            </a>
           </div>
         </div>
       </div>
@@ -493,11 +489,11 @@
   <script src="js/goar-icons.js?v=5.5.0"></script>
   <script src="js/mock-data.js?v=5.5.0"></script>
   <script src="js/app-simulator.js?v=5.5.1"></script>
-  <script src="js/site.js?v=5.5.0"></script>
+  <script src="js/site.js?v=5.6.0"></script>
   <script src="js/shell.js?v=5.5.0"></script>
   <script src="js/motion.js?v=5.5.0"></script>
   <script>window.goarInitAppPage();</script>
-  <script src="js/account.js?v=5.4.0"></script>
+  <script src="js/account.js?v=5.6.0"></script>
   <script src="js/analytics.js?v=5.4.0"></script>
 </body>
 </html>

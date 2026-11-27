@@ -2103,86 +2103,104 @@ select.cm-select {
 }
 
 /* ============================================================================
- * MOBILE END-TO-END FULL-SCREEN SIMULATOR (Edge-to-Edge 100vw x 100dvh)
- * On phones (<= 768px), strips the fake phone bezel, outer card padding,
- * fake status bar, and fake gesture bar so the simulator fills the exact
- * physical screen width and height of the user's device end-to-end.
+ * CLICKABLE PHONE PREVIEW CARD -> SEPARATE FULL-SCREEN SIMULATOR PAGE
+ * Displays a crisp, real Goar Studio screenshot on index.html & app.html.
+ * Tapping/clicking opens simulator.html edge-to-edge full screen.
  * ============================================================================ */
+.goar-sim-launch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 344px;
+  margin: 0 auto;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.goar-sim-launch-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 474 / 1024;
+  border-radius: 38px;
+  padding: 8px;
+  background: linear-gradient(155deg, #272730 0%, #0E0E12 46%, #1E1E25 100%);
+  box-shadow:
+    0 32px 84px -22px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+[data-theme="light"] .goar-sim-launch-frame {
+  background: linear-gradient(155deg, #3c3934 0%, #1c1b19 50%, #2f2d29 100%);
+  box-shadow:
+    0 28px 70px -20px rgba(11, 11, 14, 0.28),
+    0 0 0 1px rgba(11, 11, 14, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+.goar-sim-launch-card:hover .goar-sim-launch-frame {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 40px 96px -22px rgba(0, 0, 0, 0.80),
+    0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.goar-sim-launch-card:active .goar-sim-launch-frame {
+  transform: scale(0.985);
+}
+.goar-sim-preview-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30px;
+}
+[data-theme="light"] .goar-sim-img-dark { display: none; }
+[data-theme="dark"] .goar-sim-img-light { display: none; }
+.goar-sim-launch-scrim {
+  position: absolute;
+  inset: 8px;
+  border-radius: 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 112px;
+  background: linear-gradient(180deg, transparent 58%, rgba(10, 10, 12, 0.36) 100%);
+  pointer-events: none;
+  transition: background 200ms ease;
+}
+.goar-sim-launch-card:hover .goar-sim-launch-scrim {
+  background: linear-gradient(180deg, transparent 48%, rgba(10, 10, 12, 0.48) 100%);
+}
+.goar-sim-launch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(14, 14, 18, 0.86);
+  color: #F6F3EE;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+.goar-sim-launch-hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
 @media (max-width: 768px) {
-  html,
-  body {
-    overflow-x: clip;
+  .goar-sim-launch-card {
+    max-width: min(330px, 84vw);
   }
-  #simulator,
-  #showcase {
-    scroll-margin-top: 74px;
-  }
-  .b44-sim-col,
-  .cm-app-phone-sticky {
-    width: calc(100% + 32px) !important;
-    max-width: none !important;
-    margin-left: -16px !important;
-    margin-right: -16px !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    scroll-margin-top: 74px;
-  }
-  .b44-sim-col .cm-device-stage,
-  .cm-device-stage {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-  }
-  .goar-device-bezel,
-  .cm-device-stage .goar-device-bezel,
-  .goar-sim-fullscreen .goar-device-bezel {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: calc(100dvh - 74px) !important;
-    min-height: calc(100svh - 74px) !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: var(--bg) !important;
-    box-shadow: none !important;
-    border-top: 1px solid var(--outline-variant);
-    border-bottom: 1px solid var(--outline-variant);
-  }
-  .goar-device-bezel::before,
-  .goar-device-bezel::after {
-    display: none !important;
-  }
-  .goar-app-viewport {
-    border-radius: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  .goar-app-viewport .g-statusbar,
-  .goar-app-viewport .g-navbar-pill {
-    display: none !important;
-  }
-  .goar-app-viewport .g-drawer-sheet {
-    width: min(84vw, 320px);
-  }
-  .goar-sim-fs-bar {
-    max-width: none;
-    padding: 0 16px 10px;
-    margin: 0;
-  }
-  .clip-hud-bar {
-    width: calc(100% - 24px) !important;
-    max-width: calc(100% - 24px) !important;
-    margin: 10px auto 0 !important;
+  .goar-sim-launch-scrim {
+    padding-bottom: 100px;
   }
 }

@@ -1,10 +1,22 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model — Goar Studio (goarxyz.com)
+// Assumed Data Model — Goar Studio (Android APK + goarxyz.com)
 // ===============================================================
 //
-// This security rules file assumes the following data structures:
+// Shared Cloud Firestore named database:
+//   ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7
+// Shared clients:
+//   - Android APK: com.aistudio.goarstudio.kxrqvn (GoarAccountManager.kt)
+//   - Web:         https://goarxyz.com (website/js/account.js)
+//
+// Authentication Policy:
+//   All authenticated rules require a real, non-anonymous Firebase Auth
+//   session (`request.auth != null` and
+//   `request.auth.token.firebase.sign_in_provider != 'anonymous'`),
+//   such as Google Sign-In ('google.com') or Email/Password ('password').
+//   Anonymous sessions are strictly denied access to all user-scoped,
+//   entitlement, submission, and waitlist documents.
 //
 // Collection: users
 // Document ID: {userId} (must match request.auth.uid)
@@ -13,20 +25,22 @@ rules_version = '2';
 //   - displayName: string (optional, 0..120 chars) - User display name
 //   - email: string (optional, 0..200 chars, empty or valid email format) - User email (PII)
 //   - photoURL: string (optional, 0..500 chars, empty or valid https:// URL) - Avatar URL
-//   - theme: string (optional, enum: ['dark', 'light']) - Synced website theme preference
-//   - updatedAt: timestamp (required) - Last profile synchronization timestamp
+//   - theme: string (optional, enum: ['dark', 'light']) - Synced theme preference
+//   - platform: string (optional, enum: ['android', 'web']) - Last active client platform
+//   - updatedAt: timestamp (required; server timestamp request.time on create or when updated)
 //
 // Subcollection: users/{userId}/bookmarks
 // Document ID: {bookmarkId} (1..160 chars)
 // Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId).
-//         Parent existence check is intentionally omitted so newly signed-in users can
-//         subscribe to and save bookmarks without profile-creation race conditions.
+//         Parent existence check is intentionally omitted so newly signed-in users on
+//         Android and Web can subscribe to and save bookmarks concurrently with profile
+//         sync without create-order race conditions.
 // Fields:
 //   - kind: string (required, enum: ['skill', 'design', 'api', 'mcp']) - Catalog item type
 //   - slug: string (required, 1..120 chars) - Canonical catalog item slug
 //   - title: string (required, 1..160 chars) - Display title of saved item
 //   - apiUrl: string (optional, 0..400 chars, empty, https:// URL, or safe relative path)
-//   - createdAt: timestamp (required, IMMUTABLE on update) - Bookmark creation timestamp
+//   - createdAt: timestamp (required, server timestamp request.time on create, IMMUTABLE on update)
 //
 // Subdocument: users/{userId}/account/entitlement
 // Document ID: literal 'entitlement'
@@ -36,16 +50,19 @@ rules_version = '2';
 //         self-grant Pro status or extra daily token credits.
 // Expected server-maintained fields (read-only to owner):
 //   - plan: string - Active plan tier (e.g., 'free', 'pro', 'team')
+//   - planLabel: string (optional) - Display plan label
+//   - tier: string (optional) - Normalized tier ('free', 'pro', 'team')
 //   - isPro: bool - Active Pro entitlement flag
 //   - dailyTokenAllowance: number - Daily managed token quota
+//   - dailyTokenLimit: number (optional) - Web display token quota
 //   - tokensUsedToday: number - Server-tracked daily usage counter
 //   - billingProvider: string (optional) - Billing source ('stripe', 'google_play', 'none')
 //   - renewsAt: timestamp (optional) - Current subscription renewal/expiry timestamp
 //   - updatedAt: timestamp - Last webhook/server synchronization timestamp
 //
 // Collection: submissions
-// Document ID: {submissionId} (auto-generated or client-assigned)
-// Access: Authenticated users may create submissions attributed strictly to their own uid
+// Document ID: {submissionId} (1..160 chars, auto-generated or client-assigned)
+// Access: Real authenticated users may create submissions attributed strictly to their own uid
 //         with status == 'pending' and server timestamp (createdAt == request.time).
 //         Users may read only their own submissions (resource.data.uid == request.auth.uid).
 //         Client updates and deletes are denied (moderation occurs via Admin SDK only).
@@ -60,7 +77,7 @@ rules_version = '2';
 //
 // Collection: waitlist
 // Document ID: {entryId} (1..160 chars, auto-generated or client-assigned)
-// Access: Create-only Pro Early Access waitlist signups by authenticated users attributed
+// Access: Create-only Pro Early Access waitlist signups by real authenticated users attributed
 //         strictly to their own uid with validated email and server timestamp
 //         (createdAt == request.time). Owner-only read (resource.data.uid == request.auth.uid);
 //         no public reads, no cross-user reads, and all client updates and deletes are denied.
@@ -91,9 +108,14 @@ service cloud.firestore {
     // Helper Functions
     // ===============================================================
 
-    // Check if the request is authenticated via Firebase Auth
+    // Require real, non-anonymous Firebase Authentication (blocks anonymous sessions)
     function isAuthenticated() {
-      return request.auth != null;
+      return request.auth != null &&
+        'firebase' in request.auth.token &&
+        'sign_in_provider' in request.auth.token.firebase &&
+        request.auth.token.firebase.sign_in_provider is string &&
+        request.auth.token.firebase.sign_in_provider.size() > 0 &&
+        request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
 
     // Check if the authenticated user owns the path-scoped resource
@@ -133,27 +155,37 @@ service cloud.firestore {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
     }
 
-    // Validate standard email format
+    // Validate document ID length bounds
+    function isValidDocumentId(docId) {
+      return docId is string &&
+        docId.size() >= 1 &&
+        docId.size() <= 160;
+    }
+
+    // Validate standard email format with bounded length
     function isValidEmail(email) {
       return email is string &&
+        email.size() <= 200 &&
         email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
 
-    // Validate HTTPS URL format (blocks http://, javascript:, data:, whitespace, and bare https://)
+    // Validate strict HTTPS URL format (blocks http://, javascript:, data:, credentials, whitespace)
     function isValidHttpsUrl(url) {
       return url is string &&
         url.size() >= 10 &&
-        url.matches("^https://[^\\s/]+\\.[^\\s]+$");
+        url.size() <= 500 &&
+        url.matches("^https://[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)+(:[0-9]{1,5})?([/?#][^\\s]*)?$");
     }
 
-    // Validate bookmark apiUrl: empty, HTTPS URL, or safe relative path (no protocol-relative or '..')
+    // Validate bookmark apiUrl: empty, HTTPS URL, or safe relative path (no protocol-relative or traversal)
     function isValidBookmarkApiUrl(url) {
       return url is string &&
         url.size() <= 400 &&
         (url.size() == 0 ||
           isValidHttpsUrl(url) ||
-          (url.matches("^/[a-zA-Z0-9._@-][a-zA-Z0-9._@/+?=&%#-]*$") && !url.matches(".*\\.\\..*")) ||
-          (url.matches("^(\\./)?[a-zA-Z0-9_@-][a-zA-Z0-9._@/+?=&%#-]*$") && !url.matches(".*\\.\\..*")));
+          ((url.matches("^/[a-zA-Z0-9._@-][a-zA-Z0-9._@/+?=&%#-]*$") ||
+            url.matches("^(\\./)?[a-zA-Z0-9_@-][a-zA-Z0-9._@/+?=&%#-]*$")) &&
+           !url.lower().matches(".*(\\.\\.|%2e%2e|\\.%2e|%2e\\.).*")));
     }
 
     // Validate catalog item kind enum
@@ -166,7 +198,7 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidUser(data) {
-      return hasOnlyAllowedFields(['displayName', 'email', 'photoURL', 'theme', 'updatedAt']) &&
+      return hasOnlyAllowedFields(['displayName', 'email', 'photoURL', 'theme', 'platform', 'updatedAt']) &&
         hasRequiredFields(['updatedAt']) &&
         data.updatedAt is timestamp &&
         (!('displayName' in data) ||
@@ -178,13 +210,9 @@ service cloud.firestore {
           (data.photoURL is string && data.photoURL.size() <= 500 &&
             (data.photoURL.size() == 0 || isValidHttpsUrl(data.photoURL)))) &&
         (!('theme' in data) ||
-          (data.theme is string && data.theme in ['dark', 'light']));
-    }
-
-    function isValidBookmarkId(bookmarkId) {
-      return bookmarkId is string &&
-        bookmarkId.size() >= 1 &&
-        bookmarkId.size() <= 160;
+          (data.theme is string && data.theme in ['dark', 'light'])) &&
+        (!('platform' in data) ||
+          (data.platform is string && data.platform in ['android', 'web']));
     }
 
     function isValidBookmark(data) {
@@ -211,12 +239,6 @@ service cloud.firestore {
         data.createdAt is timestamp && data.createdAt == request.time;
     }
 
-    function isValidWaitlistId(entryId) {
-      return entryId is string &&
-        entryId.size() >= 1 &&
-        entryId.size() <= 160;
-    }
-
     function isValidWaitlistEntry(data) {
       return hasOnlyAllowedFields([
           'uid', 'email', 'displayName', 'plan', 'platform', 'source', 'note', 'status', 'createdAt'
@@ -224,7 +246,7 @@ service cloud.firestore {
         hasRequiredFields(['uid', 'email', 'createdAt']) &&
         data.uid is string && data.uid == request.auth.uid &&
         uidUnchanged() &&
-        data.email is string && data.email.size() <= 200 && isValidEmail(data.email) &&
+        isValidEmail(data.email) &&
         (!('displayName' in data) ||
           (data.displayName is string && data.displayName.size() <= 120)) &&
         (!('plan' in data) ||
@@ -244,21 +266,28 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
-    // 1. User profiles (contains PII — strictly owner-only access)
+    // 1. User profiles (contains PII — strictly owner-only access, non-anonymous auth required)
     match /users/{userId} {
       allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && isValidUser(request.resource.data);
-      allow update: if isOwner(userId) && isValidUser(request.resource.data) && uidNotModified();
+      allow create: if isOwner(userId) &&
+        isValidUser(request.resource.data) &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(userId) &&
+        isValidUser(request.resource.data) &&
+        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['updatedAt']) ||
+          request.resource.data.updatedAt == request.time) &&
+        uidNotModified();
       allow delete: if isOwner(userId);
 
       // 2. User saved bookmarks (Skills, Design.md systems, APIs, MCPs)
       match /bookmarks/{bookmarkId} {
         allow read: if isOwner(userId);
         allow create: if isOwner(userId) &&
-          isValidBookmarkId(bookmarkId) &&
-          isValidBookmark(request.resource.data);
+          isValidDocumentId(bookmarkId) &&
+          isValidBookmark(request.resource.data) &&
+          request.resource.data.createdAt == request.time;
         allow update: if isOwner(userId) &&
-          isValidBookmarkId(bookmarkId) &&
+          isValidDocumentId(bookmarkId) &&
           isValidBookmark(request.resource.data) &&
           areImmutableFieldsUnchanged(['createdAt']);
         allow delete: if isOwner(userId);
@@ -273,19 +302,21 @@ service cloud.firestore {
       }
     }
 
-    // 4. Community catalog submissions (create-only by authenticated users, owner-read only)
+    // 4. Community catalog submissions (create-only by non-anonymous authenticated users, owner-read only)
     match /submissions/{submissionId} {
       allow read: if isDocOwner();
-      allow create: if isAuthenticated() && isValidSubmission(request.resource.data);
+      allow create: if isAuthenticated() &&
+        isValidDocumentId(submissionId) &&
+        isValidSubmission(request.resource.data);
       allow update: if false;
       allow delete: if false;
     }
 
-    // 5. Pro Early Access waitlist signups (create-only by authenticated owner, no public reads)
+    // 5. Pro Early Access waitlist signups (create-only by non-anonymous authenticated owner, no public reads)
     match /waitlist/{entryId} {
       allow read: if isDocOwner();
       allow create: if isAuthenticated() &&
-        isValidWaitlistId(entryId) &&
+        isValidDocumentId(entryId) &&
         isValidWaitlistEntry(request.resource.data);
       allow update: if false;
       allow delete: if false;
@@ -294,7 +325,9 @@ service cloud.firestore {
     // 6. Public read-only catalog counters (non-PII, server-maintained)
     match /public_stats/{docId} {
       allow read: if true;
-      allow write: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     // 7. Default deny-all fallback for all other collections and subcollections
