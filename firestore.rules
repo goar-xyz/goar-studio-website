@@ -60,6 +60,27 @@ rules_version = '2';
 //   - renewsAt: timestamp (optional) - Current subscription renewal/expiry timestamp
 //   - updatedAt: timestamp - Last webhook/server synchronization timestamp
 //
+// Subcollection: users/{userId}/connections
+// Document ID: {connectionId} (1..120 chars; lowercase alphanumeric + '_', '-', '.', no '..' or reserved '__*__')
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent existence check is intentionally
+//         omitted so newly signed-in users on Android and Web can sync connection metadata
+//         concurrently with profile sync without create-order race conditions.
+// Security invariant: NON-SECRET metadata ONLY. Raw OAuth access tokens, refresh tokens,
+//         client secrets, and API keys are NEVER stored in Firestore (retained strictly in
+//         hardware-backed Android Keystore). Strict allowlist (hasOnlyAllowedFields) plus
+//         explicit key exclusion blocks accessToken, refreshToken, secret, token, and apiKey.
+// Fields:
+//   - providerId: string (required, 1..64 chars) - Provider or MCP server identifier (e.g., 'github', 'google', 'notion', 'slack', 'stripe')
+//   - displayName: string (required, 1..120 chars) - Human-readable connection label
+//   - kind: string (required, enum: ['oauth_broker', 'mcp_oauth', 'api_key']) - Connection mechanism type
+//   - scope: string (optional, 0..400 chars) - Granted OAuth scopes summary
+//   - accountLabel: string (optional, 0..160 chars) - Non-secret connected account identifier/handle (PII, owner-only)
+//   - endpointUrl: string (optional, 0..400 chars, empty or valid https:// URL) - Remote MCP or API endpoint URL
+//   - platform: string (optional, enum: ['android', 'web']) - Client platform that last updated the metadata
+//   - connectedAt: timestamp (required, server timestamp request.time on create, IMMUTABLE on update)
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
 // Collection: submissions
 // Document ID: {submissionId} (1..160 chars, auto-generated or client-assigned)
 // Access: Real authenticated users may create submissions attributed strictly to their own uid
@@ -193,6 +214,22 @@ service cloud.firestore {
       return kind is string && kind in ['skill', 'design', 'api', 'mcp'];
     }
 
+    // Validate connection document ID (1..120 chars; lowercase alphanumeric + '_', '-', '.')
+    function isValidConnectionId(connectionId) {
+      return connectionId is string &&
+        connectionId.size() >= 1 &&
+        connectionId.size() <= 120 &&
+        connectionId.matches("^[a-z0-9._-]+$") &&
+        connectionId != '.' &&
+        !connectionId.matches(".*\\.\\..*") &&
+        !connectionId.matches("^__.*__$");
+    }
+
+    // Validate connection metadata kind enum
+    function isValidConnectionKind(kind) {
+      return kind is string && kind in ['oauth_broker', 'mcp_oauth', 'api_key'];
+    }
+
     // ===============================================================
     // Domain Validators (Used in BOTH create and update rules)
     // ===============================================================
@@ -223,6 +260,29 @@ service cloud.firestore {
         data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
         (!('apiUrl' in data) || isValidBookmarkApiUrl(data.apiUrl)) &&
         data.createdAt is timestamp;
+    }
+
+    function isValidConnection(data) {
+      return hasOnlyAllowedFields([
+          'providerId', 'displayName', 'kind', 'scope', 'accountLabel',
+          'endpointUrl', 'platform', 'connectedAt', 'updatedAt'
+        ]) &&
+        !data.keys().hasAny(['accessToken', 'refreshToken', 'secret', 'token', 'apiKey']) &&
+        hasRequiredFields(['providerId', 'displayName', 'kind', 'connectedAt', 'updatedAt']) &&
+        data.providerId is string && data.providerId.size() >= 1 && data.providerId.size() <= 64 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        isValidConnectionKind(data.kind) &&
+        (!('scope' in data) ||
+          (data.scope is string && data.scope.size() <= 400)) &&
+        (!('accountLabel' in data) ||
+          (data.accountLabel is string && data.accountLabel.size() <= 160)) &&
+        (!('endpointUrl' in data) ||
+          (data.endpointUrl is string && data.endpointUrl.size() <= 400 &&
+            (data.endpointUrl.size() == 0 || isValidHttpsUrl(data.endpointUrl)))) &&
+        (!('platform' in data) ||
+          (data.platform is string && data.platform in ['android', 'web'])) &&
+        data.connectedAt is timestamp &&
+        data.updatedAt is timestamp;
     }
 
     function isValidSubmission(data) {
@@ -300,9 +360,26 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if false;
       }
+
+      // 4. Connected external OAuth / MCP / API metadata (non-secret only; strictly owner-only access)
+      match /connections/{connectionId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidConnectionId(connectionId) &&
+          isValidConnection(request.resource.data) &&
+          request.resource.data.connectedAt == request.time &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) &&
+          isValidConnectionId(connectionId) &&
+          isValidConnection(request.resource.data) &&
+          areImmutableFieldsUnchanged(['connectedAt']) &&
+          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['updatedAt']) ||
+            request.resource.data.updatedAt == request.time);
+        allow delete: if isOwner(userId);
+      }
     }
 
-    // 4. Community catalog submissions (create-only by non-anonymous authenticated users, owner-read only)
+    // 5. Community catalog submissions (create-only by non-anonymous authenticated users, owner-read only)
     match /submissions/{submissionId} {
       allow read: if isDocOwner();
       allow create: if isAuthenticated() &&
@@ -312,7 +389,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 5. Pro Early Access waitlist signups (create-only by non-anonymous authenticated owner, no public reads)
+    // 6. Pro Early Access waitlist signups (create-only by non-anonymous authenticated owner, no public reads)
     match /waitlist/{entryId} {
       allow read: if isDocOwner();
       allow create: if isAuthenticated() &&
@@ -322,7 +399,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 6. Public read-only catalog counters (non-PII, server-maintained)
+    // 7. Public read-only catalog counters (non-PII, server-maintained)
     match /public_stats/{docId} {
       allow read: if true;
       allow create: if false;
@@ -330,7 +407,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // 7. Default deny-all fallback for all other collections and subcollections
+    // 8. Default deny-all fallback for all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;
     }

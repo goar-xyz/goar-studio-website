@@ -26,7 +26,8 @@ const OAUTH_PROVIDERS = {
     tokenUrl: "https://github.com/login/oauth/access_token",
     scopes: "read:user user:email repo",
     clientIdEnv: "OAUTH_GITHUB_CLIENT_ID",
-    clientSecretEnv: "OAUTH_GITHUB_CLIENT_SECRET"
+    clientSecretEnv: "OAUTH_GITHUB_CLIENT_SECRET",
+    tokenAuthStyle: "body"
   },
   google: {
     name: "Google Workspace",
@@ -34,7 +35,8 @@ const OAUTH_PROVIDERS = {
     tokenUrl: "https://oauth2.googleapis.com/token",
     scopes: "openid email profile https://www.googleapis.com/auth/drive.file",
     clientIdEnv: "OAUTH_GOOGLE_CLIENT_ID",
-    clientSecretEnv: "OAUTH_GOOGLE_CLIENT_SECRET"
+    clientSecretEnv: "OAUTH_GOOGLE_CLIENT_SECRET",
+    tokenAuthStyle: "body"
   },
   notion: {
     name: "Notion",
@@ -42,7 +44,8 @@ const OAUTH_PROVIDERS = {
     tokenUrl: "https://api.notion.com/v1/oauth/token",
     scopes: "",
     clientIdEnv: "OAUTH_NOTION_CLIENT_ID",
-    clientSecretEnv: "OAUTH_NOTION_CLIENT_SECRET"
+    clientSecretEnv: "OAUTH_NOTION_CLIENT_SECRET",
+    tokenAuthStyle: "basic_json"
   },
   slack: {
     name: "Slack",
@@ -50,7 +53,8 @@ const OAUTH_PROVIDERS = {
     tokenUrl: "https://slack.com/api/oauth.v2.access",
     scopes: "channels:read chat:write users:read",
     clientIdEnv: "OAUTH_SLACK_CLIENT_ID",
-    clientSecretEnv: "OAUTH_SLACK_CLIENT_SECRET"
+    clientSecretEnv: "OAUTH_SLACK_CLIENT_SECRET",
+    tokenAuthStyle: "body"
   },
   stripe: {
     name: "Stripe",
@@ -58,9 +62,111 @@ const OAUTH_PROVIDERS = {
     tokenUrl: "https://connect.stripe.com/oauth/token",
     scopes: "read_write",
     clientIdEnv: "OAUTH_STRIPE_CLIENT_ID",
-    clientSecretEnv: "OAUTH_STRIPE_CLIENT_SECRET"
+    clientSecretEnv: "OAUTH_STRIPE_CLIENT_SECRET",
+    tokenAuthStyle: "body"
   }
 };
+
+function bytesToBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function constantTimeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function getOAuthStateKey(env, cfg) {
+  const secretSeed = (env && env.OAUTH_STATE_SECRET)
+    || ((env && env[cfg.clientSecretEnv]) ? `goar-state:${FIREBASE_PROJECT_ID}:${env[cfg.clientSecretEnv]}` : null);
+  if (!secretSeed) return null;
+  return crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secretSeed),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"]
+  );
+}
+
+async function signOAuthState(payloadObj, env, cfg) {
+  const key = await getOAuthStateKey(env, cfg);
+  if (!key) throw new Error("Missing OAuth signing secret");
+  const payloadB64 = bytesToBase64Url(new TextEncoder().encode(JSON.stringify(payloadObj)));
+  const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
+  const sigB64 = bytesToBase64Url(new Uint8Array(sigBuf));
+  return `${payloadB64}.${sigB64}`;
+}
+
+async function verifyOAuthState(stateToken, env, cfg) {
+  if (!stateToken || typeof stateToken !== "string") return null;
+  const parts = stateToken.split(".");
+  if (parts.length !== 2) return null;
+  const [payloadB64, sigB64] = parts;
+  const key = await getOAuthStateKey(env, cfg);
+  if (!key) return null;
+  const expectedBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
+  const expectedB64 = bytesToBase64Url(new Uint8Array(expectedBuf));
+  if (!constantTimeEqual(sigB64, expectedB64)) return null;
+  try {
+    const parsed = JSON.parse(new TextDecoder().decode(base64UrlToUint8Array(payloadB64)));
+    if (!parsed || typeof parsed.exp !== "number" || Date.now() > parsed.exp) return null;
+    return parsed;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function requestProviderToken(cfg, clientId, clientSecret, params) {
+  const headers = { "Accept": "application/json" };
+  let body;
+  if (cfg.tokenAuthStyle === "basic_json") {
+    headers["Authorization"] = "Basic " + btoa(`${clientId}:${clientSecret}`);
+    headers["Content-Type"] = "application/json";
+    body = JSON.stringify(params);
+  } else {
+    headers["Content-Type"] = "application/x-www-form-urlencoded";
+    const form = new URLSearchParams({
+      ...params,
+      client_id: clientId,
+      client_secret: clientSecret
+    });
+    body = form.toString();
+  }
+  const tokenRes = await fetch(cfg.tokenUrl, { method: "POST", headers, body });
+  const rawText = await tokenRes.text();
+  let parsed = {};
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (_) {
+    // Some OAuth providers return form-encoded payloads unless Accept header is respected
+    parsed = Object.fromEntries(new URLSearchParams(rawText).entries());
+  }
+  if (!tokenRes.ok || parsed.error || parsed.ok === false) {
+    return {
+      ok: false,
+      status: tokenRes.ok ? 400 : tokenRes.status,
+      error: parsed.error_description || parsed.error || "Provider token exchange failed"
+    };
+  }
+  const accessToken = parsed.access_token || (parsed.authed_user && parsed.authed_user.access_token) || "";
+  if (!accessToken) {
+    return { ok: false, status: 502, error: "Provider did not return an access_token" };
+  }
+  return {
+    ok: true,
+    accessToken,
+    refreshToken: parsed.refresh_token || (parsed.authed_user && parsed.authed_user.refresh_token) || "",
+    tokenType: parsed.token_type || "Bearer",
+    expiresIn: Number(parsed.expires_in || 0) || 0,
+    scope: parsed.scope || (parsed.authed_user && parsed.authed_user.scope) || cfg.scopes || "",
+    accountLabel: parsed.workspace_name || (parsed.team && parsed.team.name) || parsed.stripe_user_id || ""
+  };
+}
 
 let jwksCache = { keys: null, expiresAt: 0 };
 
@@ -255,14 +361,16 @@ async function handleApiAuthAndOAuth(request, url, env) {
     const list = Object.entries(OAUTH_PROVIDERS).map(([id, cfg]) => ({
       id,
       name: cfg.name,
-      configured: Boolean(env && env[cfg.clientIdEnv]),
+      configured: Boolean(env && env[cfg.clientIdEnv] && env[cfg.clientSecretEnv]),
       startUrl: `https://api.goarxyz.com/v1/oauth/${id}/start`,
+      exchangeUrl: `https://api.goarxyz.com/v1/oauth/${id}/exchange`,
+      refreshUrl: `https://api.goarxyz.com/v1/oauth/${id}/refresh`,
       callbackUrl: `https://auth.goarxyz.com/oauth/${id}/callback`
     }));
     return jsonResponse({ providers: list }, 200, 60);
   }
 
-  // Hybrid OAuth Start: validates Firebase ID token and redirects to provider consent
+  // Hybrid OAuth Start: validates Firebase ID token, signs HMAC-SHA256 state, and redirects to consent
   const startMatch = p.match(/^\/(?:api\/)?v1\/oauth\/([a-z0-9_-]+)\/start$/i);
   if (startMatch) {
     const providerId = startMatch[1].toLowerCase();
@@ -270,7 +378,8 @@ async function handleApiAuthAndOAuth(request, url, env) {
     if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
 
     const clientId = env && env[cfg.clientIdEnv];
-    if (!clientId) {
+    const clientSecret = env && env[cfg.clientSecretEnv];
+    if (!clientId || !clientSecret) {
       return jsonResponse({
         error: `${cfg.name} OAuth client is not configured yet on api.goarxyz.com`,
         provider: providerId,
@@ -287,50 +396,178 @@ async function handleApiAuthAndOAuth(request, url, env) {
     }
 
     const platform = url.searchParams.get("platform") === "android" ? "android" : "web";
-    const statePayload = btoa(JSON.stringify({
+    const stateToken = await signOAuthState({
       uid: user.uid,
       provider: providerId,
       platform,
       nonce: crypto.randomUUID(),
-      ts: Date.now()
-    }));
+      exp: Date.now() + 10 * 60 * 1000
+    }, env, cfg);
 
     const authorize = new URL(cfg.authorizeUrl);
     authorize.searchParams.set("client_id", clientId);
     authorize.searchParams.set("redirect_uri", `https://auth.goarxyz.com/oauth/${providerId}/callback`);
     authorize.searchParams.set("response_type", "code");
     if (cfg.scopes) authorize.searchParams.set("scope", cfg.scopes);
-    authorize.searchParams.set("state", statePayload);
+    authorize.searchParams.set("state", stateToken);
     if (providerId === "google") {
       authorize.searchParams.set("access_type", "offline");
       authorize.searchParams.set("prompt", "consent");
     }
+    if (providerId === "notion") {
+      authorize.searchParams.set("owner", "user");
+    }
     return Response.redirect(authorize.toString(), 302);
   }
 
-  // Hybrid OAuth Callback on auth.goarxyz.com or api.goarxyz.com -> hands back to APK or Web
+  // Hybrid OAuth Callback on auth.goarxyz.com -> verifies HMAC state & returns code+state to APK/Web
   const cbMatch = p.match(/^\/(?:(?:api\/)?v1\/)?oauth\/([a-z0-9_-]+)\/callback$/i);
   if (cbMatch) {
     const providerId = cbMatch[1].toLowerCase();
+    const cfg = OAUTH_PROVIDERS[providerId];
+    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
+
     const code = url.searchParams.get("code") || "";
     const error = url.searchParams.get("error") || "";
-    let stateObj = { platform: "web" };
-    try {
-      stateObj = JSON.parse(atob(url.searchParams.get("state") || ""));
-    } catch (_) {}
+    const rawState = url.searchParams.get("state") || "";
+    const stateObj = await verifyOAuthState(rawState, env, cfg);
+    if (!stateObj || stateObj.provider !== providerId) {
+      return jsonResponse({ error: "Invalid or expired OAuth state parameter." }, 400, 0);
+    }
 
     if (stateObj.platform === "android") {
       const deepLink = new URL("goar://oauth/done");
       deepLink.searchParams.set("provider", providerId);
       if (code) deepLink.searchParams.set("code", code);
+      if (rawState) deepLink.searchParams.set("state", rawState);
       if (error) deepLink.searchParams.set("error", error);
       return Response.redirect(deepLink.toString(), 302);
     }
 
-    const webDone = new URL("https://goarxyz.com/apis.html");
-    webDone.searchParams.set("oauth_provider", providerId);
-    webDone.searchParams.set("oauth_status", error ? "error" : "connected");
-    return Response.redirect(webDone.toString(), 302);
+    // Use hash fragment on Web so OAuth authorization code never enters server logs or Referer headers
+    const frag = new URLSearchParams();
+    frag.set("oauth_provider", providerId);
+    if (code) frag.set("oauth_code", code);
+    if (rawState) frag.set("oauth_state", rawState);
+    if (error) frag.set("oauth_error", error);
+    return Response.redirect(`https://goarxyz.com/apis.html#${frag.toString()}`, 302);
+  }
+
+  // Hybrid OAuth Code -> Token Exchange (POST): verifies Firebase JWT + HMAC state + UID ownership
+  const exchangeMatch = p.match(/^\/(?:api\/)?v1\/oauth\/([a-z0-9_-]+)\/exchange$/i);
+  if (exchangeMatch) {
+    if (request.method !== "POST") {
+      return jsonResponse({ error: "Method Not Allowed — use POST" }, 405, 0);
+    }
+    const providerId = exchangeMatch[1].toLowerCase();
+    const cfg = OAUTH_PROVIDERS[providerId];
+    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
+
+    const clientId = env && env[cfg.clientIdEnv];
+    const clientSecret = env && env[cfg.clientSecretEnv];
+    if (!clientId || !clientSecret) {
+      return jsonResponse({
+        error: `${cfg.name} OAuth client secrets are not configured on api.goarxyz.com`,
+        requiredSecrets: [cfg.clientIdEnv, cfg.clientSecretEnv]
+      }, 503, 0);
+    }
+
+    const authHeader = request.headers.get("Authorization") || "";
+    const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    const user = await verifyFirebaseIdToken(idToken);
+    if (!user) {
+      return jsonResponse({ error: "Valid non-anonymous Firebase Auth token required." }, 401, 0);
+    }
+
+    let bodyObj = {};
+    try {
+      bodyObj = await request.json();
+    } catch (_) {
+      return jsonResponse({ error: "Invalid JSON request body." }, 400, 0);
+    }
+    const code = typeof bodyObj.code === "string" ? bodyObj.code.trim() : "";
+    const rawState = typeof bodyObj.state === "string" ? bodyObj.state.trim() : "";
+    if (!code || !rawState) {
+      return jsonResponse({ error: "Missing required 'code' or 'state' field." }, 400, 0);
+    }
+
+    const stateObj = await verifyOAuthState(rawState, env, cfg);
+    if (!stateObj || stateObj.provider !== providerId || stateObj.uid !== user.uid) {
+      return jsonResponse({ error: "OAuth state verification failed or user mismatch." }, 403, 0);
+    }
+
+    const exchanged = await requestProviderToken(cfg, clientId, clientSecret, {
+      grant_type: "authorization_code",
+      code,
+      redirect_uri: `https://auth.goarxyz.com/oauth/${providerId}/callback`
+    });
+    if (!exchanged.ok) {
+      return jsonResponse({ error: exchanged.error, provider: providerId }, exchanged.status || 400, 0);
+    }
+
+    return jsonResponse({
+      connected: true,
+      provider: providerId,
+      providerName: cfg.name,
+      accessToken: exchanged.accessToken,
+      refreshToken: exchanged.refreshToken,
+      tokenType: exchanged.tokenType,
+      expiresIn: exchanged.expiresIn,
+      scope: exchanged.scope,
+      accountLabel: exchanged.accountLabel
+    }, 200, 0);
+  }
+
+  // Hybrid OAuth Refresh Token Exchange (POST): silently refreshes expired access tokens server-side
+  const refreshMatch = p.match(/^\/(?:api\/)?v1\/oauth\/([a-z0-9_-]+)\/refresh$/i);
+  if (refreshMatch) {
+    if (request.method !== "POST") {
+      return jsonResponse({ error: "Method Not Allowed — use POST" }, 405, 0);
+    }
+    const providerId = refreshMatch[1].toLowerCase();
+    const cfg = OAUTH_PROVIDERS[providerId];
+    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
+
+    const clientId = env && env[cfg.clientIdEnv];
+    const clientSecret = env && env[cfg.clientSecretEnv];
+    if (!clientId || !clientSecret) {
+      return jsonResponse({ error: `${cfg.name} OAuth client secrets are not configured.` }, 503, 0);
+    }
+
+    const authHeader = request.headers.get("Authorization") || "";
+    const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    const user = await verifyFirebaseIdToken(idToken);
+    if (!user) {
+      return jsonResponse({ error: "Valid non-anonymous Firebase Auth token required." }, 401, 0);
+    }
+
+    let bodyObj = {};
+    try {
+      bodyObj = await request.json();
+    } catch (_) {
+      return jsonResponse({ error: "Invalid JSON request body." }, 400, 0);
+    }
+    const refreshToken = typeof bodyObj.refreshToken === "string" ? bodyObj.refreshToken.trim() : "";
+    if (!refreshToken) {
+      return jsonResponse({ error: "Missing required 'refreshToken' field." }, 400, 0);
+    }
+
+    const refreshed = await requestProviderToken(cfg, clientId, clientSecret, {
+      grant_type: "refresh_token",
+      refresh_token: refreshToken
+    });
+    if (!refreshed.ok) {
+      return jsonResponse({ error: refreshed.error, provider: providerId }, refreshed.status || 400, 0);
+    }
+
+    return jsonResponse({
+      provider: providerId,
+      accessToken: refreshed.accessToken,
+      refreshToken: refreshed.refreshToken || refreshToken,
+      tokenType: refreshed.tokenType,
+      expiresIn: refreshed.expiresIn,
+      scope: refreshed.scope
+    }, 200, 0);
   }
 
   return null;
