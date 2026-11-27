@@ -1,0 +1,23 @@
+{
+  "client_id": "https://goarxyz.com/.well-known/oauth-client.json",
+  "client_name": "Goar Studio for Android",
+  "client_uri": "https://goarxyz.com",
+  "logo_uri": "https://goarxyz.com/assets/icon-512.png",
+  "policy_uri": "https://goarxyz.com/privacy",
+  "tos_uri": "https://goarxyz.com/terms",
+  "redirect_uris": [
+    "goar://oauth/callback",
+    "https://auth.goarxyz.com/oauth/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "code_challenge_methods_supported": [
+    "S256"
+  ]
+}

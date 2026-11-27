@@ -6,10 +6,7 @@
   "hosting": {
     "public": ".",
     "cleanUrls": true,
-    "redirects": [
-      { "source": "/app", "destination": "/", "type": 301 },
-      { "source": "/app.html", "destination": "/", "type": 301 }
-    ],
+    "redirects": [],
     "rewrites": [
       { "source": "/connectors", "destination": "/apis.html" },
       { "source": "/connectors/**", "destination": "/apis.html" },
@@ -27,9 +24,18 @@
       ".git/**",
       ".github/**",
       "**/.*",
+      "!.well-known/**",
       "**/node_modules/**"
     ],
     "headers": [
+      {
+        "source": "/.well-known/**",
+        "headers": [
+          { "key": "Access-Control-Allow-Origin", "value": "*" },
+          { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      },
       {
         "source": "**/*.html",
         "headers": [

@@ -1,13 +1,713 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <title>Goar Studio for Android</title>
-  <meta http-equiv="refresh" content="0; url=/" />
-  <link rel="canonical" href="https://goarxyz.com/" />
-  <script>location.replace('/');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Goar Studio for Android (v2.2) — Commercial AI Studio, 3D Web IDE &amp; App Sandbox</title>
+  <meta name="description" content="Goar Studio v2.2 for Android: A complete commercial AI workstation. Multi-model chat, on-device App Sandbox, 3D WebGL IDE, Session Media Library, Studio Browser, and 196 MCP-first connectors." />
+  <link rel="canonical" href="https://goarxyz.com/app" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Goar Studio" />
+  <meta property="og:title" content="Goar Studio for Android (v2.2) — Commercial AI Studio, 3D Web IDE &amp; App Sandbox" />
+  <meta property="og:description" content="A complete AI workstation engineered for Android. Unified multi-model chat, on-device App Sandbox, StarKnightt 3D WebGL IDE, Session Media Drawer, and 196 MCP-first connectors." />
+  <meta property="og:url" content="https://goarxyz.com/app" />
+  <meta property="og:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=7.4.0" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Goar Studio for Android (v2.2) — Commercial AI Studio, 3D Web IDE &amp; App Sandbox" />
+  <meta name="twitter:description" content="A complete AI workstation engineered for Android. Unified multi-model chat, on-device App Sandbox, StarKnightt 3D WebGL IDE, Session Media Drawer, and 196 MCP-first connectors." />
+  <meta name="twitter:image" content="https://goarxyz.com/assets/og-goar-studio.png?v=7.4.0" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4.1.0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3F0EA" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=7.4.0" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Goar Studio for Android","applicationCategory":"DeveloperApplication","operatingSystem":"Android 10+","softwareVersion":"2.2.0","url":"https://goarxyz.com/","image":"https://goarxyz.com/assets/og-goar-studio.png?v=7.4.0","description":"Commercial Android AI studio featuring multi-model chat, on-device App Sandbox, self-healing Three.js 3D WebGL IDE, APK-bundled Alpine Linux 3.21, Private Studio Browser Shield, 1-Box Quick Connect OAuth 2.1, and Android Keystore AES-256-GCM encryption.","publisher":{"@type":"Organization","name":"Goar Studio","url":"https://goarxyz.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
 </head>
 <body>
-  <p>Redirecting to <a href="/">Goar Studio</a>…</p>
+
+  <!-- ══ UNIFIED COMMERCIAL TOP BAR ══ -->
+  <header class="site-nav">
+    <div class="site-container site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <img src="assets/ic_goar_mark.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+        <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+        <span>Goar Studio</span>
+        <span class="site-brand-tag">v2.2</span>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary">
+        <a href="#showcase" class="site-nav-link active">Capabilities</a>
+        <a href="#how-it-works" class="site-nav-link">How It Works</a>
+        <a href="#features" class="site-nav-link">Features</a>
+        <a href="#architecture" class="site-nav-link">Architecture</a>
+        <a href="#compare" class="site-nav-link">Compare</a>
+        <a href="apis.html" class="site-nav-link">Connectors</a>
+        <a href="skills.html" class="site-nav-link">Skills</a>
+      </nav>
+      <div class="site-nav-actions">
+        <button type="button" class="cm-cmd-trigger" data-action="open-cmd-palette" aria-label="Search site and open API">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+          <span class="cm-cmd-text">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode">
+          <span data-theme-toggle-icon></span>
+        </button>
+        <button type="button" class="cm-mobile-btn" data-action="toggle-mobile-nav" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ ANDROID APP WORKSTATION HERO ══ -->
+    <section class="cm-hero">
+      <div class="site-container">
+        <div class="cm-hero-center">
+          <div class="cm-eyebrow">
+            <span>Goar Studio v2.2.0 for Android (arm64-v8a &amp; x86_64, Android 7.0+)</span>
+          </div>
+
+          <h1 class="cm-h1">
+            A complete AI workstation.<br />
+            <span>Engineered for Android.</span>
+          </h1>
+
+          <p class="cm-lead">
+            One commercial-grade Android AI studio uniting multi-model chat, an on-device App Sandbox, Session Media, 3D app building, and cloud-synced Goar Account connections — with hardware-encrypted credentials.
+          </p>
+
+          <div class="cm-stat-ribbon">
+            <span class="cm-stat-item"><strong>21+</strong> providers (16 free defaults + BYOK + local C++)</span>
+            <span class="cm-stat-item"><strong>App Sandbox</strong> on-device full-stack runtime</span>
+            <span class="cm-stat-item"><strong>AES-256-GCM</strong> Android Keystore</span>
+            <span class="cm-stat-item"><strong>196</strong> connectors &amp; 60 official MCPs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ INTERACTIVE 4-MODE PRODUCT SHOWCASE (Single Balanced Device Rig) ══ -->
+    <section id="showcase" class="cm-section">
+      <div class="site-container">
+        <div class="cm-section-head reveal">
+          <div>
+            <div class="cm-kicker">Interactive Walkthrough — Tap Any Mode or Control the Phone</div>
+            <h2 class="cm-h2">Four core capabilities, one calm workspace.</h2>
+          </div>
+        </div>
+
+        <div class="cm-app-rig">
+          <div class="cm-mode-list" role="tablist" aria-label="Goar Studio Android Modes">
+            <button type="button" class="cm-mode-item active" data-app-mode="clip_ask" role="tab" aria-selected="true">
+              <div class="cm-mode-head">
+                <span class="cm-mode-num">01 / UNIFIED CHAT, FREE DEFAULTS &amp; WEBVIEW WINDOWS</span>
+                <span class="cm-tag">21+ Providers</span>
+              </div>
+              <h3 class="cm-mode-title">Built-in free models, BYOK freedom, and floating WebViews.</h3>
+              <p class="cm-mode-desc">
+                Start chatting immediately with built-in keyless Kilo Gateway, OVHcloud, and Free.ai models — or connect Claude, GPT, Gemini, DeepSeek, or offline <code>llama.cpp</code> GGUF with auto-optimized context compaction.
+              </p>
+              <ul class="cm-mode-bullets">
+                <li><strong>Scrollable In-Chat 759 DESIGN.md &amp; API Connectors:</strong> Pick visual styles, authorize OAuth/API keys, or open live URLs in inline &amp; draggable floating WebView windows right inside chat.</li>
+                <li><strong>Session Media Drawer:</strong> Generated images, videos, audio, and runnable apps stay pinned to your active chat thread.</li>
+                <li><strong>Unified App-Wide Proxy &amp; Slash Commands:</strong> Route all APK network stacks through your HTTP/SOCKS5 proxy, or type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (759 specs), <code>/skill</code> (130 playbooks) &amp; <code>/subagent</code>.</li>
+              </ul>
+            </button>
+
+            <button type="button" class="cm-mode-item" data-app-mode="clip_build" role="tab" aria-selected="false">
+              <div class="cm-mode-head">
+                <span class="cm-mode-num">02 / BUILD IDE, 3D WEBGL &amp; APP SCREEN</span>
+                <span class="cm-tag">Three.js + Phaser 3</span>
+              </div>
+              <h3 class="cm-mode-title">Prompt, self-heal, and run live apps on-device.</h3>
+              <p class="cm-mode-desc">
+                Generate interactive HTML5, Three.js 3D WebGL (including StarKnightt-grade open-world islands), and Phaser 3 apps validated by an offscreen engine that repairs JS/DOM errors automatically — organized inside your full-screen App Screen launcher.
+              </p>
+              <ul class="cm-mode-bullets">
+                <li><strong>Live Preview | Code:</strong> Edit source with Sora Editor syntax highlighting and preview changes instantly.</li>
+                <li><strong>App Screen &amp; .ICO Studio:</strong> Import ZIP web apps, customize squircle icon palettes, and export multi-res <code>.ICO</code> packages.</li>
+                <li><strong>Instant Local ZIP Export:</strong> Export any built web app, 3D scene, or workspace as a clean self-contained ZIP archive directly on-device.</li>
+              </ul>
+            </button>
+
+            <button type="button" class="cm-mode-item" data-app-mode="clip_imagine" role="tab" aria-selected="false">
+              <div class="cm-mode-head">
+                <span class="cm-mode-num">03 / IMAGINE MEDIA &amp; LIVE VOICE</span>
+                <span class="cm-tag">Video, Image &amp; Audio</span>
+              </div>
+              <h3 class="cm-mode-title">Direct video, image, and speech from chat.</h3>
+              <p class="cm-mode-desc">
+                Synthesize images, 1080p reference-to-video clips, and neural voice narrations using Veo 3.1, FLUX.1, Imagen 3, Eleven v3, or Goar’s On-Device Creative Engine — plus hands-free Live Voice via <code>whisper.cpp</code>.
+              </p>
+              <ul class="cm-mode-bullets">
+                <li><strong>Reference-to-Video Pipeline:</strong> Attach any generated frame or photo and animate straight into 1080p video.</li>
+                <li><strong>Static-Until-Talking Voice Orb:</strong> Hold the 6-bar wave for full-duplex hands-free voice with local Whisper STT.</li>
+                <li><strong>Direct Export to Build IDE:</strong> Send sprites, textures, and SFX straight into your local web and 3D game projects.</li>
+              </ul>
+            </button>
+
+            <button type="button" class="cm-mode-item" data-app-mode="clip_agents_voice" role="tab" aria-selected="false">
+              <div class="cm-mode-head">
+                <span class="cm-mode-num">04 / SUBAGENTS, ALPINE 3.21 &amp; NETWORK TOOLS</span>
+                <span class="cm-tag">Offline PRoot Linux</span>
+              </div>
+              <h3 class="cm-mode-title">Parallel subagents, offline Linux, and 3-tab recon.</h3>
+              <p class="cm-mode-desc">
+                Dispatch parallel tool-enabled subagents backed by a persistent Task Ledger, flip on the on-device App Sandbox for full-stack web apps, or run inline network &amp; document reviews inside chat.
+              </p>
+              <ul class="cm-mode-bullets">
+                <li><strong>On-Device App Sandbox:</strong> Built-in local runtime for full-stack Node/Python web apps &amp; live previews — zero remote binary downloads.</li>
+                <li><strong>Inline Chat Docs &amp; Network Cards:</strong> Review documents with redlines or run DNS/TLS/LAN diagnostics straight inside your chat thread.</li>
+                <li><strong>Private Studio Browser Shield:</strong> Per-host tracker blocking, <code>Sec-GPC: 1</code>, DevTools Console, and agent takeover.</li>
+              </ul>
+            </button>
+          </div>
+
+          <div class="cm-app-phone-sticky">
+            <a id="app-preview-launch" href="simulator.html" class="goar-sim-launch-card" aria-label="Tap the phone screen to try the live Goar Studio demo">
+              <div class="goar-sim-launch-frame">
+                <img id="app-preview-img-dark" src="assets/simulator/sim-home-dark.webp?v=5.6.0" alt="Goar Studio Android preview (Dark)" class="goar-sim-preview-img goar-sim-img-dark" width="474" height="1024" loading="eager" />
+                <img id="app-preview-img-light" src="assets/simulator/sim-home-light.webp?v=5.6.0" alt="Goar Studio Android preview (Light)" class="goar-sim-preview-img goar-sim-img-light" width="474" height="1024" loading="eager" />
+                <span class="goar-sim-screen-cta">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                  <span id="app-preview-pill-label">Try our demo</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 2. HOW IT WORKS: UNIFORM 3-COLUMN VISUAL FLOW ══ -->
+    <section id="how-it-works" class="gs-home-section is-band">
+      <div class="site-container">
+        <div class="gs-home-head">
+          <h2 class="gs-editorial-h2">From a casual conversation to something real.</h2>
+          <p class="gs-home-sub">No prompt engineering, no complex menus — just speak or type like you would in a group chat.</p>
+        </div>
+
+        <div class="gs-grid-3">
+          <article class="gs-step-card">
+            <div class="gs-step-media">
+              <img src="assets/media/obsidian-monolith.webp" alt="Describe an idea or create studio imagery in chat" loading="lazy" />
+            </div>
+            <div class="gs-step-body">
+              <span class="gs-step-num">Step 1</span>
+              <h3 class="gs-card-title">Describe your vision</h3>
+              <p class="gs-card-desc">Talk or type naturally about what you want to make — whether that is a 3D island game, an illustration, a workout tracker, or a quick summary of a PDF.</p>
+            </div>
+          </article>
+
+          <article class="gs-step-card">
+            <div class="gs-step-media">
+              <img src="assets/media/fourier-app.webp" alt="Goar builds interactive apps and visuals live" loading="lazy" />
+            </div>
+            <div class="gs-step-body">
+              <span class="gs-step-num">Step 2</span>
+              <h3 class="gs-card-title">Watch it take shape</h3>
+              <p class="gs-card-desc">Goar plans the steps, writes the code, designs the visuals, and tests the preview in real time right on your screen without leaving the conversation.</p>
+            </div>
+          </article>
+
+          <article class="gs-step-card">
+            <div class="gs-step-media">
+              <img src="assets/media/orbital-3d.webp" alt="Play interactive 3D worlds and share creations with friends" loading="lazy" />
+            </div>
+            <div class="gs-step-body">
+              <span class="gs-step-num">Step 3</span>
+              <h3 class="gs-card-title">Play, save, or share</h3>
+              <p class="gs-card-desc">Open and interact with your new creation instantly, save photos and videos directly to your camera roll, or share the link with friends in one tap.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 3. FEATURES: STRICTLY UNIFORM 3x2 CONSUMER BENEFIT GRID WITH 156PX VISUAL STAGES ══ -->
+    <section id="features" class="gs-home-section">
+      <div class="site-container">
+        <div class="gs-home-head">
+          <h2 class="gs-editorial-h2">Why Goar Studio feels different.</h2>
+          <p class="gs-home-sub">Thoughtfully crafted features designed for real life on Android, not a crowded desktop terminal.</p>
+        </div>
+
+        <div class="gs-grid-3">
+          <!-- Card 1: Multi-Model Gateway -->
+          <article class="gs-benefit-card">
+            <div class="gs-card-stage gs-stage-models" aria-hidden="true">
+              <div class="gs-stage-models-header">
+                <span class="gs-models-badge">16 Free Models</span>
+                <span class="gs-models-ping">⚡ 42ms response</span>
+              </div>
+              <div class="gs-models-chips">
+                <span class="gs-model-chip">GPT-4o</span>
+                <span class="gs-model-chip">Claude 3.7</span>
+                <span class="gs-model-chip">Gemini 2.5</span>
+                <span class="gs-model-chip is-active">Grok 3</span>
+                <span class="gs-model-chip">Local Llama</span>
+              </div>
+            </div>
+            <div class="gs-card-body">
+              <h3 class="gs-card-title">All top models in one place</h3>
+              <p class="gs-card-desc">Switch between OpenAI, Claude, Gemini, and Grok whenever you want, or start immediately with 16 free built-in models without entering an API key.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: StarKnightt 3D Games -->
+          <article class="gs-benefit-card">
+            <div class="gs-card-stage gs-stage-game" aria-hidden="true">
+              <div class="gs-game-skyline">
+                <div class="gs-game-sun"></div>
+                <div class="gs-game-waves"></div>
+              </div>
+              <div class="gs-game-meta">
+                <span class="gs-game-title-pill">🎮 StarKnightt 3D Island (60 FPS)</span>
+                <span class="gs-game-stats-pill">Three.js WebGPU / Touch Joystick</span>
+              </div>
+            </div>
+            <div class="gs-card-body">
+              <h3 class="gs-card-title">Playable 3D games &amp; apps</h3>
+              <p class="gs-card-desc">Create rich Three.js island adventures, custom trackers, and interactive tools that launch instantly inside your private on-device library.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Live Voice & Studio Media -->
+          <article class="gs-benefit-card">
+            <div class="gs-card-stage gs-stage-voice" aria-hidden="true">
+              <span class="gs-voice-status">
+                <span>Live Voice Mode — Zero Delay</span>
+              </span>
+              <div class="gs-eq-spectrum">
+                <span class="gs-eq-bar" style="height: 45%;"></span>
+                <span class="gs-eq-bar" style="height: 70%;"></span>
+                <span class="gs-eq-bar" style="height: 35%;"></span>
+                <span class="gs-eq-bar" style="height: 85%;"></span>
+                <span class="gs-eq-bar" style="height: 60%;"></span>
+                <span class="gs-eq-bar" style="height: 78%;"></span>
+                <span class="gs-eq-bar" style="height: 40%;"></span>
+                <span class="gs-eq-bar" style="height: 65%;"></span>
+                <span class="gs-eq-bar" style="height: 30%;"></span>
+              </div>
+            </div>
+            <div class="gs-card-body">
+              <h3 class="gs-card-title">Live voice &amp; studio media</h3>
+              <p class="gs-card-desc">Have natural back-and-forth spoken conversations hands-free, generate high-resolution imagery, and compose soundtrack audio on the fly.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: 196 Connectors & MCP Hub -->
+          <article class="gs-benefit-card">
+            <div class="gs-card-stage gs-stage-connectors" aria-hidden="true">
+              <span class="gs-connectors-badge">196 Connectors + 60 Official MCPs</span>
+              <div class="gs-connectors-cloud">
+                <span class="gs-conn-chip is-mcp">Google Drive</span>
+                <span class="gs-conn-chip is-mcp">Notion</span>
+                <span class="gs-conn-chip is-mcp">Slack</span>
+                <span class="gs-conn-chip">Spotify</span>
+                <span class="gs-conn-chip is-mcp">GitHub</span>
+                <span class="gs-conn-chip">Stripe</span>
+              </div>
+            </div>
+            <div class="gs-card-body">
+              <h3 class="gs-card-title">Connect 196 everyday tools</h3>
+              <p class="gs-card-desc">Link Drive, Notion, Slack, Spotify, and GitHub with official MCP and live APIs so your agent can take action across your favorite digital workspaces.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Zero Signal Offline Engine -->
+          <article class="gs-benefit-card">
+            <div class="gs-card-stage gs-stage-offline" aria-hidden="true">
+              <span class="gs-offline-badge">✈ Offline Local AI Engine</span>
+              <div class="gs-offline-telemetry">
+                <div class="gs-offline-meter-label">
+                  <span>GGUF 4-bit Quant</span>
+                  <span>1.8 GB RAM</span>
+                </div>
+                <div class="gs-offline-meter-bar">
+                  <div class="gs-offline-meter-fill"></div>
+                </div>
+              </div>
+              <span class="gs-offline-footnote">Runs on Planes &amp; Subways with Zero Signal</span>
+            </div>
+            <div class="gs-card-body">
+              <h3 class="gs-card-title">Works completely offline</h3>
+              <p class="gs-card-desc">Keep chatting, brainstorming, and running private voice recognition on planes, subways, or camping trips with no cellular signal or Wi-Fi needed.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Android Keystore Privacy Vault -->
+          <article class="gs-benefit-card">
+            <div class="gs-card-stage gs-stage-vault" aria-hidden="true">
+              <span class="gs-vault-shield">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Android Keystore Encrypted</span>
+              </span>
+              <div class="gs-vault-grid">
+                <div class="gs-vault-stat">
+                  <span class="gs-vault-val">7,357</span>
+                  <span class="gs-vault-lbl">Trackers Blocked</span>
+                </div>
+                <div class="gs-vault-stat">
+                  <span class="gs-vault-val">0 Bytes</span>
+                  <span class="gs-vault-lbl">Cloud Logs Stored</span>
+                </div>
+              </div>
+            </div>
+            <div class="gs-card-body">
+              <h3 class="gs-card-title">Locked inside your device</h3>
+              <p class="gs-card-desc">Your conversations, passwords, and private API keys remain encrypted in Android Keystore with built-in ad and tracker blocking on every link.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BESPOKE STUDIO MEDIA & INLINE ARTIFACTS SHOWCASE ══ -->
+    <section id="media" class="cm-section cm-section-band">
+      <div class="site-container">
+        <div class="cm-section-head reveal">
+          <div>
+            <div class="cm-kicker">Session Media Pipeline — Inline Generation &amp; Live Playback</div>
+            <h2 class="cm-h2">Created in chat. Pinned to your session.</h2>
+          </div>
+        </div>
+
+        <div class="cm-media-grid reveal reveal-delay-1">
+          <a href="simulator.html?demo=imagine" class="cm-media-card">
+            <div class="cm-media-frame">
+              <img src="assets/media/obsidian-monolith.webp" alt="Obsidian Monolith Study rendered via FLUX.1" loading="lazy" />
+              <span class="cm-media-badge">IMAGE / FLUX.1</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>Obsidian Monolith Study</h3>
+              <p>Generated inline via <code>/imagine</code> and pinned directly into Session Media for instant remix or Veo animation.</p>
+            </div>
+          </a>
+
+          <a href="simulator.html?demo=imagine" class="cm-media-card">
+            <div class="cm-media-frame is-cinema">
+              <img src="assets/media/veo-pavilion.webp" alt="Rain Pavilion Dusk 1080p cinema preview rendered via Veo 3.1" loading="lazy" />
+              <span class="cm-media-badge">VIDEO / VEO 3.1 HDR</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>Rain Pavilion Dusk 1080p</h3>
+              <p>Image-to-video synthesis played inside the full-screen HDR media viewer with zero external player apps.</p>
+            </div>
+          </a>
+
+          <a href="simulator.html?demo=build" class="cm-media-card">
+            <div class="cm-media-frame">
+              <img src="assets/media/fourier-app.webp" alt="Fourier Epicycles Studio interactive web app" loading="lazy" />
+              <span class="cm-media-badge">LIVE APP / BUILD IDE</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>Fourier Epicycles Studio</h3>
+              <p>Self-healing HTML5 &amp; Canvas app compiled on-device with live Preview | Code editing and ZIP export.</p>
+            </div>
+          </a>
+
+          <a href="simulator.html?demo=build" class="cm-media-card">
+            <div class="cm-media-frame">
+              <img src="assets/media/orbital-3d.webp" alt="3D Orbital Gravity Lab built with Three.js WebGL" loading="lazy" />
+              <span class="cm-media-badge">3D GAME / THREE.JS</span>
+            </div>
+            <div class="cm-media-body">
+              <h3>3D Orbital Gravity Lab</h3>
+              <p>Interactive WebGL physics sandbox launched from App Screen with custom squircle icons and <code>.ICO</code> studio.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ HARDWARE & RUNTIME ARCHITECTURE (Balanced 3×2 Grid) ══ -->
+    <section id="architecture" class="cm-section">
+      <div class="site-container">
+        <div class="cm-section-head reveal">
+          <div>
+            <div class="cm-kicker">Engineering &amp; Security Specifications</div>
+            <h2 class="cm-h2">Built like systems software, not a web wrapper.</h2>
+          </div>
+          <a href="data-protection.html" class="btn-secondary">Full Security Spec →</a>
+        </div>
+
+        <div class="cm-grid-3 reveal reveal-delay-1">
+          <article class="cm-spec-card">
+            <span class="cm-kicker" style="margin:0">Cryptography</span>
+            <h3>Android Keystore AES-256-GCM</h3>
+            <p>All provider API keys, OAuth 2.1 PKCE tokens, and SSH secrets encrypt at rest inside TEE / StrongBox hardware Keystore with <code>allowBackup="false"</code>.</p>
+          </article>
+
+          <article class="cm-spec-card">
+            <span class="cm-kicker" style="margin:0">On-Device Inference</span>
+            <h3>Native llama.cpp &amp; whisper.cpp</h3>
+            <p>Stripped, 16 KB page-aligned C/C++ JNI libraries (<code>arm64-v8a</code> &amp; <code>x86_64</code>) run local GGUF models and Whisper voice transcription completely offline.</p>
+          </article>
+
+          <article class="cm-spec-card">
+            <span class="cm-kicker" style="margin:0">Sandboxed Shell</span>
+            <h3>SHA-256 Verified Alpine 3.21</h3>
+            <p>Embedded 3.7 MB Alpine minirootfs verified against SHA-256 prior to extraction — zero Dynamic Code Loading (DCL), full Play System Integrity compliance.</p>
+          </article>
+
+          <article class="cm-spec-card">
+            <span class="cm-kicker" style="margin:0">Web Isolation</span>
+            <h3>Private Studio Browser Shield</h3>
+            <p>Bundled tracker/malware blocklists, HTTPS-only upgrades, <code>Sec-GPC: 1</code>, per-host JS toggles, and zero-trace Incognito tabs shared safely with agents.</p>
+          </article>
+
+          <article class="cm-spec-card">
+            <span class="cm-kicker" style="margin:0">Connectors</span>
+            <h3>1-Box Quick Connect &amp; OAuth 2.1</h3>
+            <p>Auto-detects MCP URLs, OpenAPI 3.1.0 specs (including <code>goarxyz.com/api/v1</code>), and API keys with SSRF DNS-rebinding guards on every outbound tool call.</p>
+          </article>
+
+          <article class="cm-spec-card">
+            <span class="cm-kicker" style="margin:0">Governance</span>
+            <h3>Zero Ad-ID &amp; Play Data Safety</h3>
+            <p>Manifest strips <code>AD_ID</code> and broad storage permissions. Uses zero-permission Android Photo Picker and provides 4-way instant on-device data erasure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ARCHITECTURAL & CONSUMER COMPARISON TABLE ══ -->
+    <section id="compare" class="cm-section cm-section-band">
+      <div class="site-container">
+        <div class="cm-section-head centered reveal">
+          <div class="cm-kicker">Architecture &amp; Value Comparison</div>
+          <h2 class="cm-h2">Why people choose Goar Studio over Manus.</h2>
+          <p class="cm-sub">
+            Most AI agents are locked to desktop browsers, charge by the step, or force you into a single company’s closed ecosystem.
+          </p>
+        </div>
+
+        <div class="compare-wrap reveal reveal-delay-1">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th style="width:28%">What matters every day</th>
+                <th class="col-goar" style="width:22%">Goar Studio v2.2</th>
+                <th style="width:16%">Manus</th>
+                <th style="width:18%">ChatGPT &amp; Claude</th>
+                <th style="width:16%">Grok</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="compare-cap">Runs directly as an Android APK<span>Native phone performance with hardware acceleration</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ Native on your phone</span></td>
+                <td><span class="cmp-no">✕ Web browser only</span></td>
+                <td><span class="cmp-partial">△ Mobile chat only</span></td>
+                <td><span class="cmp-partial">△ Mobile chat only</span></td>
+              </tr>
+              <tr>
+                <td class="compare-cap">Multiple top AI models<span>Switch freely between providers or start with free defaults</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ 16 free + BYOK all</span></td>
+                <td><span class="cmp-no">✕ Fixed backend</span></td>
+                <td><span class="cmp-no">✕ Single family</span></td>
+                <td><span class="cmp-no">✕ xAI models only</span></td>
+              </tr>
+              <tr>
+                <td class="compare-cap">Full offline capability<span>Keep working on flights, subways, or camping trips</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ Local GGUF &amp; voice</span></td>
+                <td><span class="cmp-no">✕ Cloud required</span></td>
+                <td><span class="cmp-no">✕ Cloud required</span></td>
+                <td><span class="cmp-no">✕ Cloud required</span></td>
+              </tr>
+              <tr>
+                <td class="compare-cap">Creates playable games &amp; apps<span>Self-healing 3D WebGL, StarKnightt games &amp; tools</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ 3D WebGL &amp; games</span></td>
+                <td><span class="cmp-partial">△ Slides &amp; text</span></td>
+                <td><span class="cmp-partial">△ Basic snippets</span></td>
+                <td><span class="cmp-no">✕ Text only</span></td>
+              </tr>
+              <tr>
+                <td class="compare-cap">196 app &amp; service connectors<span>Connect your real tools via official MCPs &amp; live APIs</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ 60 MCPs + 136 APIs</span></td>
+                <td><span class="cmp-partial">△ Limited cloud apps</span></td>
+                <td><span class="cmp-partial">△ Paid plans only</span></td>
+                <td><span class="cmp-no">✕ Very few</span></td>
+              </tr>
+              <tr>
+                <td class="compare-cap">On-device security &amp; encryption<span>Hardware-isolated keys and zero cloud logs</span></td>
+                <td class="col-goar"><span class="cmp-yes">✓ Android Keystore</span></td>
+                <td><span class="cmp-no">✕ Cloud server logs</span></td>
+                <td><span class="cmp-partial">✕ Cloud by default</span></td>
+                <td><span class="cmp-no">✕ Tied to social</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ NATIVE RUNTIME & ECOSYSTEM STACK ══ -->
+    <section class="cm-section">
+      <div class="site-container">
+        <div id="ecosystem" class="eco-panel reveal" style="background:var(--cm-card-bg);border-color:var(--cm-hairline)">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px">
+            <div>
+              <div class="cm-kicker" style="margin-bottom:4px">Native Protocol &amp; Engine Inventory</div>
+              <div style="font-size:19px;font-weight:700;letter-spacing:-0.025em;color:var(--on-bg)">Providers, On-Device Engines &amp; OAuth 2.1 Connectors</div>
+            </div>
+            <div class="eco-tabs">
+              <button class="eco-tab-btn active" type="button" data-eco-tab="providers">18+ AI Providers</button>
+              <button class="eco-tab-btn" type="button" data-eco-tab="runtime">12 On-Device Engines</button>
+              <button class="eco-tab-btn" type="button" data-eco-tab="mcp">Official MCP &amp; OAuth</button>
+            </div>
+          </div>
+          <div id="eco-pills-wrap" class="eco-pills-wrap"></div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--cm-hairline);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <span style="font-size:13.5px;color:var(--on-surface-variant)">Want to inspect every API, MCP server, or agent skill directly?</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="skills.html" class="btn-secondary">130 Skills Hub →</a>
+              <a href="apis.html" class="btn-secondary">196 Connectors (60 MCPs) →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SIMPLE PLANS: MATCHED 2-COLUMN CARDS ══ -->
+    <section id="pricing" class="gs-home-section is-band">
+      <div class="site-container">
+        <div class="gs-home-head">
+          <h2 class="gs-editorial-h2">Start free. Keep full freedom.</h2>
+          <p class="gs-home-sub">Download Goar Studio on Android and start creating right away — upgrade only if you want hosted Pro credits.</p>
+        </div>
+
+        <div class="gs-grid-2">
+          <article class="gs-plan-card">
+            <span class="gs-plan-name">Goar Studio Free</span>
+            <div class="gs-plan-price">$0 <span>to start</span></div>
+            <p class="gs-card-desc">Everything you need to chat, build apps, generate media, and connect tools on your Android phone.</p>
+            <ul class="gs-plan-list">
+              <li><span class="gs-plan-check">✓</span><span>16 free out-of-the-box AI models ready on first launch</span></li>
+              <li><span class="gs-plan-check">✓</span><span>Bring your own keys for unlimited frontier access</span></li>
+              <li><span class="gs-plan-check">✓</span><span>Local offline engine and built-in voice recognition</span></li>
+              <li><span class="gs-plan-check">✓</span><span>Full access to all 196 app connectors and skills</span></li>
+            </ul>
+          </article>
+
+          <article class="gs-plan-card is-featured">
+            <span class="gs-plan-name">Goar Studio Pro</span>
+            <div class="gs-plan-price">Early Access <span>Managed AI</span></div>
+            <p class="gs-card-desc">Managed high-speed cloud intelligence and automated sync across your devices with zero configuration.</p>
+            <ul class="gs-plan-list">
+              <li><span class="gs-plan-check">✓</span><span>Everything in Free with no restrictions or ads</span></li>
+              <li><span class="gs-plan-check">✓</span><span>Built-in frontier intelligence pool with no separate bills</span></li>
+              <li><span class="gs-plan-check">✓</span><span>Encrypted cloud backup for created apps and settings</span></li>
+              <li><span class="gs-plan-check">✓</span><span>Priority access to new skill cartridges and engine updates</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CLOSING CTA ══ -->
+    <section class="cm-closing">
+      <div class="site-container cm-closing-box reveal">
+        <h2 class="cm-h2">Test every Android screen right now.</h2>
+        <p class="cm-sub" style="margin-bottom:26px">
+          Launch the full-device interactive Android simulator — tap, type, open the drawer, and explore every screen directly inside the phone.
+        </p>
+        <div class="cm-cta-row">
+          <a href="#showcase" class="btn-primary btn-lg">Open Interactive Phone Preview ↑</a>
+          <a href="privacy.html" class="btn-secondary btn-lg">Read Play Data Safety</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ BALANCED 5-COLUMN COMMERCIAL FOOTER ══ -->
+  <footer class="cm-footer">
+    <div class="site-container">
+      <div class="cm-footer-grid">
+        <div>
+          <a href="index.html" class="site-brand">
+            <img src="assets/ic_goar_mark.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+            <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+            <span>Goar Studio</span>
+          </a>
+          <p class="cm-footer-brand-desc">
+            Commercial AI workstation for Android synced via Goar Account — powered by Firebase &amp; Cloudflare Edge.
+          </p>
+          <a href="developers.html" class="cm-status-pill">
+            <span>Public Catalog API v2</span>
+          </a>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="app.html">Android App (v2.2)</a></li>
+            <li><a href="simulator.html">Interactive Demo</a></li>
+            <li><a href="#architecture">Platform Architecture</a></li>
+            <li><a href="#pricing">Plans &amp; Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="design.html">DESIGN.md Library (759)</a></li>
+            <li><a href="skills.html">Skills Hub (130)</a></li>
+            <li><a href="apis.html">Connectors (196)</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="developers.html">Open API Portal</a></li>
+            <li><a href="api/v1/openapi.json">OpenAPI 3.1.0 Schema</a></li>
+            <li><a href="_webmcp/manifest.json">WebMCP Manifest</a></li>
+            <li><a href="llms.txt">llms.txt Discovery</a></li>
+          </ul>
+        </div>
+
+        <div class="cm-footer-col">
+          <h4>Trust &amp; Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy &amp; Data Safety</a></li>
+            <li><a href="data-protection.html">Security &amp; Deletion</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="licenses.html">Open Source Licenses</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cm-footer-bottom">
+        <span>© 2026 Goar Studio — <a href="https://goarxyz.com">goarxyz.com</a></span>
+        <span>Contact: <a href="mailto:support@goarxyz.com">support@goarxyz.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/goar-icons.js?v=5.8.0"></script>
+  <script src="js/site.js?v=5.8.0"></script>
+  <script src="js/shell.js?v=7.2.0"></script>
+  <script src="js/motion.js?v=7.4.0"></script>
+  <script>
+    window.goarInitHome && window.goarInitHome();
+    window.goarInitAppPage && window.goarInitAppPage();
+  </script>
+  <script src="js/analytics.js?v=5.8.0"></script>
 </body>
 </html>
