@@ -2363,9 +2363,48 @@ select.cm-select {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 12.5px;
   color: var(--on-surface-variant);
+}
+.b44-apk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  letter-spacing: -0.01em;
+}
+.b44-apk-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.b44-apk-spec-card {
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  border-radius: 20px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.b44-apk-spec-val {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--on-bg);
+  line-height: 1.05;
+}
+.b44-apk-spec-label {
+  font-size: 13.5px;
+  color: var(--on-surface-variant);
+  line-height: 1.45;
 }
 .b44-arrow-grid-2 {
   display: grid;
@@ -2373,6 +2412,9 @@ select.cm-select {
   gap: 0 40px;
 }
 @media (max-width: 940px) {
+  .b44-apk-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .b44-apk-hero {
     padding: 36px 0 48px !important;
   }

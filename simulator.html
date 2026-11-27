@@ -6,8 +6,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Goar Studio — Interactive Demo</title>
-  <meta name="description" content="Try Goar Studio interactive demo full screen on desktop and mobile — multi-model AI chat, Session Media, App Screen, 759 DESIGN.md styles, and App Sandbox." />
+  <title>Goar Studio — Interactive Android Phone Demo</title>
+  <meta name="description" content="Try Goar Studio for Android in an interactive phone simulator — multi-model AI chat, Session Media, App Library, and 196 MCP-first connectors." />
   <link rel="canonical" href="https://goarxyz.com/simulator" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4.1.0" />
@@ -34,17 +34,37 @@
       overscroll-behavior: none;
       background: var(--bg);
       color: var(--on-surface);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
-    .goar-fs-mount {
+
+    /* ── Mobile (default < 768px): True edge-to-edge full-screen app ── */
+    .goar-desktop-chrome {
+      display: none;
+    }
+    .goar-demo-stage {
       position: fixed;
       inset: 0;
       width: 100%;
-      max-width: 100%;
       height: var(--goar-vvh, 100dvh);
-      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
       background: var(--bg);
+      overflow: hidden;
+    }
+    .goar-demo-chassis {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .goar-fs-mount {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
@@ -58,14 +78,144 @@
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
     }
-    .goar-fs-mount .g-statusbar,
-    .goar-fs-mount .g-navbar-pill {
-      display: none !important;
+
+    /* ── Desktop (>= 768px): Centered Flagship Android Phone Frame ── */
+    @media (min-width: 768px) {
+      .goar-demo-stage {
+        align-items: center;
+        justify-content: center;
+        padding: 24px 20px;
+        background:
+          radial-gradient(ellipse 68% 58% at 50% 42%, rgba(255, 255, 255, 0.045) 0%, transparent 70%),
+          #0C0B0A;
+      }
+      [data-theme="light"] .goar-demo-stage {
+        background:
+          radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 255, 255, 0.7) 0%, transparent 72%),
+          #EAE5DC;
+      }
+
+      .goar-desktop-chrome {
+        display: flex;
+        position: fixed;
+        top: 18px;
+        left: 20px;
+        right: 20px;
+        z-index: 50;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .goar-desktop-pill {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(24, 22, 20, 0.84);
+        color: #F4F1EC;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: background 0.18s ease, transform 0.18s ease;
+      }
+      .goar-desktop-pill:hover {
+        background: rgba(38, 35, 32, 0.96);
+        transform: translateY(-1px);
+      }
+      [data-theme="light"] .goar-desktop-pill {
+        border-color: rgba(23, 24, 28, 0.12);
+        background: rgba(255, 255, 255, 0.88);
+        color: #17181C;
+      }
+      [data-theme="light"] .goar-desktop-pill:hover {
+        background: #FFFFFF;
+      }
+
+      .goar-demo-chassis {
+        position: relative;
+        width: 392px;
+        height: min(836px, calc(100dvh - 48px));
+        min-height: 580px;
+        max-width: calc(100vw - 40px);
+        border-radius: 50px;
+        padding: 10px;
+        background: linear-gradient(155deg, #2C2B31 0%, #101014 48%, #222128 100%);
+        box-shadow:
+          0 48px 110px -24px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(255, 255, 255, 0.15),
+          inset 0 1px 1px rgba(255, 255, 255, 0.18),
+          inset 0 -1px 2px rgba(0, 0, 0, 0.8);
+      }
+      [data-theme="light"] .goar-demo-chassis {
+        background: linear-gradient(155deg, #3A3733 0%, #1B1A18 48%, #2E2C28 100%);
+        box-shadow:
+          0 36px 90px -22px rgba(23, 24, 28, 0.34),
+          0 0 0 1px rgba(23, 24, 28, 0.25),
+          inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      }
+
+      /* Hardware side buttons (volume rocker + power button) */
+      .goar-demo-chassis::before {
+        content: '';
+        position: absolute;
+        right: -3.5px;
+        top: 158px;
+        width: 3.5px;
+        height: 66px;
+        border-radius: 0 3px 3px 0;
+        background: #333238;
+      }
+      .goar-demo-chassis::after {
+        content: '';
+        position: absolute;
+        right: -3.5px;
+        top: 242px;
+        width: 3.5px;
+        height: 40px;
+        border-radius: 0 3px 3px 0;
+        background: #333238;
+      }
+
+      .goar-fs-mount {
+        border-radius: 40px;
+        background: var(--bg);
+      }
+      .goar-fs-mount > .goar-app-viewport {
+        border-radius: 40px !important;
+        padding: 0 !important;
+      }
+      .goar-fs-mount .g-statusbar,
+      .goar-fs-mount .g-navbar-pill {
+        display: flex !important;
+      }
     }
   </style>
 </head>
 <body class="goar-fs-page">
-  <div id="goar-fullscreen-mount" class="goar-fs-mount"></div>
+
+  <!-- Minimal Desktop Corner Controls (hidden automatically on mobile) -->
+  <div class="goar-desktop-chrome">
+    <a href="index.html" class="goar-desktop-pill" aria-label="Back to Goar Studio">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <span>Goar Studio</span>
+    </a>
+    <button type="button" id="sim-desktop-theme-btn" class="goar-desktop-pill" aria-label="Toggle Light or Dark theme">
+      <span id="sim-desktop-theme-label">Light mode</span>
+    </button>
+  </div>
+
+  <main class="goar-demo-stage">
+    <div class="goar-demo-chassis">
+      <div id="goar-fullscreen-mount" class="goar-fs-mount"></div>
+    </div>
+  </main>
 
   <script src="js/goar-icons.js?v=5.5.0"></script>
   <script src="js/mock-data.js?v=5.5.0"></script>
@@ -73,6 +223,9 @@
   <script src="js/site.js?v=5.5.0"></script>
   <script>
     (function () {
+      function isMobileViewport() {
+        return window.innerWidth < 768;
+      }
       function syncViewportHeight() {
         var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
         if (h && h > 200) {
@@ -80,32 +233,33 @@
         }
       }
       syncViewportHeight();
-      window.addEventListener('resize', syncViewportHeight);
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', syncViewportHeight);
-        window.visualViewport.addEventListener('scroll', syncViewportHeight);
-      }
 
       var params = new URLSearchParams(location.search);
       var requestedTheme = params.get('theme');
       var savedTheme = null;
       try { savedTheme = localStorage.getItem('goar_site_theme_v5'); } catch (_) {}
-      var initialTheme = (requestedTheme === 'light' || requestedTheme === 'dark')
+      var currentTheme = (requestedTheme === 'light' || requestedTheme === 'dark')
         ? requestedTheme
         : (savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 
+      var themeBtn = document.getElementById('sim-desktop-theme-btn');
+      var themeLabel = document.getElementById('sim-desktop-theme-label');
+
       function applyTheme(t) {
+        currentTheme = t;
         document.documentElement.setAttribute('data-theme', t);
         try { localStorage.setItem('goar_site_theme_v5', t); } catch (_) {}
         var metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0A0A0C' : '#F3F0EA');
+        if (themeLabel) themeLabel.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
       }
-      applyTheme(initialTheme);
+      applyTheme(currentTheme);
 
       var mount = document.getElementById('goar-fullscreen-mount');
+      var sim = null;
       if (mount && window.GoarAppSimulator) {
-        var sim = new window.GoarAppSimulator(mount, {
-          nativeFullscreen: true,
+        sim = new window.GoarAppSimulator(mount, {
+          nativeFullscreen: isMobileViewport(),
           onThemeSync: function (nextTheme) {
             applyTheme(nextTheme);
             sim.render();
@@ -125,6 +279,32 @@
         });
         var demo = params.get('demo');
         if (demo) sim.navigateToDemo(demo);
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = currentTheme === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          if (sim) {
+            if (sim.state) sim.state.theme = next;
+            sim.render();
+          }
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        syncViewportHeight();
+        if (sim) {
+          var wantFs = isMobileViewport();
+          if (sim.nativeFullscreen !== wantFs) {
+            sim.nativeFullscreen = wantFs;
+            sim.render();
+          }
+        }
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportHeight);
+        window.visualViewport.addEventListener('scroll', syncViewportHeight);
       }
     })();
   </script>
