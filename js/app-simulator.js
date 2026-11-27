@@ -2270,25 +2270,17 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             ${I(s.drawerToolsExpanded ? 'chevron_up' : 'chevron_down', 16, 'var(--on-surface-variant)')}
           </button>
           ${s.drawerToolsExpanded ? `
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="browser">
-              ${dIcon('ic_nav_browser', '--m-drw-browser')}
-              <div><div style="font-weight:600">Studio Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">Private tracker shield &amp; live DevTools</div></div>
-            </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
               ${dIcon('ic_nav_files', '--m-drw-files')}
-              <div><div style="font-weight:600">File Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">Local, Alpine 3.21, Terminal &amp; App Screen</div></div>
+              <div><div style="font-weight:600">My Apps &amp; Files</div><div style="font-size:11px;color:var(--on-surface-variant)">Workspace, App Sandbox &amp; saved apps</div></div>
             </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
-              ${dIcon('calendar', '--m-drw-calendar')}
-              <div><div style="font-weight:600">Calendar</div><div style="font-size:11px;color:var(--on-surface-variant)">Scheduled automation &amp; briefings</div></div>
+            <button class="g-drawer-row" data-action="drawer-nav" data-dest="browser">
+              ${dIcon('ic_nav_browser', '--m-drw-browser')}
+              <div><div style="font-weight:600">Studio Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">Private browser &amp; floating WebViews</div></div>
             </button>
             <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
               ${dIcon('ic_nav_tasks', '--m-drw-tasks')}
-              <div><div style="font-weight:600">Tasks</div><div style="font-size:11px;color:var(--on-surface-variant)">Watchtower monitors &amp; Morning Digest</div></div>
-            </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="audit">
-              ${dIcon('gsgs_actions_shield_check', '--m-drw-network')}
-              <div><div style="font-weight:600">Network Tools</div><div style="font-size:11px;color:var(--on-surface-variant)">Target Lookup, /24 LAN Scan &amp; Live Traffic</div></div>
+              <div><div style="font-weight:600">Automations</div><div style="font-size:11px;color:var(--on-surface-variant)">Scheduled tasks, calendar &amp; briefings</div></div>
             </button>
           ` : ''}
           <div style="height:1px;background:var(--outline-variant);opacity:.65;margin:8px 4px"></div>

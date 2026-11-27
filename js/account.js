@@ -9,11 +9,11 @@
   const LOCAL_KEY = "goar_saved_library_v2";
   const DB_NAME = "ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7";
 
-  // Client app routing configuration (matches real goarxyz-web app on gen-lang-client-0394515538 / 643070442465)
+  // Client app routing configuration (dedicated auth.goarxyz.com subdomain on gen-lang-client-0394515538 / 643070442465)
   const APP_CFG = {
     apiKey: ["AIzaSy", "DS4gjANvPa4YrPqwyu2WVMKCh-LKxWY-4"].join(""),
     authDomain: (location.hostname === "goarxyz.com" || location.hostname === "www.goarxyz.com")
-      ? location.hostname
+      ? "auth.goarxyz.com"
       : "gen-lang-client-0394515538.firebaseapp.com",
     projectId: "gen-lang-client-0394515538",
     storageBucket: "gen-lang-client-0394515538.firebasestorage.app",

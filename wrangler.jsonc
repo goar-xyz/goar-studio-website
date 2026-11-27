@@ -3,10 +3,6 @@
   "name": "goar-studio-website",
   "main": "worker.js",
   "compatibility_date": "2026-03-01",
-  "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
-  },
   "observability": {
     "enabled": true,
     "traces": {
@@ -16,6 +12,7 @@
   "routes": [
     { "pattern": "goarxyz.com", "custom_domain": true },
     { "pattern": "www.goarxyz.com", "custom_domain": true },
-    { "pattern": "api.goarxyz.com", "custom_domain": true }
+    { "pattern": "api.goarxyz.com", "custom_domain": true },
+    { "pattern": "auth.goarxyz.com", "custom_domain": true }
   ]
 }

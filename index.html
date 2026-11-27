@@ -25,11 +25,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/goar-design-system.css?v=5.5.0" />
-  <link rel="stylesheet" href="css/simulator.css?v=5.5.0" />
-  <link rel="stylesheet" href="css/website.css?v=5.5.0" />
-  <link rel="stylesheet" href="css/commercial.css?v=5.5.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.6.0" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.7.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.7.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.7.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=5.7.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://goarxyz.com/#organization","name":"Goar Studio","url":"https://goarxyz.com/","logo":{"@type":"ImageObject","url":"https://goarxyz.com/assets/icon-512.png","width":512,"height":512},"email":"support@goarxyz.com","description":"Local-first Android AI studio and open Cloudflare Edge developer ecosystem uniting 759 visual DESIGN.md specs, 120 curated open-source SKILL.md playbooks, 185 REST APIs, and 31 official MCP servers."},{"@type":"WebSite","@id":"https://goarxyz.com/#website","url":"https://goarxyz.com/","name":"Goar Studio","publisher":{"@id":"https://goarxyz.com/#organization"},"potentialAction":{"@type":"SearchAction","target":"https://goarxyz.com/design?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"SoftwareApplication","@id":"https://goarxyz.com/#app","name":"Goar Studio","applicationCategory":"DeveloperApplication","operatingSystem":"Android","softwareVersion":"2.2.0","url":"https://goarxyz.com/app","image":"https://goarxyz.com/assets/og-goar-studio.png?v=4.1.0","publisher":{"@id":"https://goarxyz.com/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
   </script>
@@ -71,153 +70,33 @@
 
   <main>
 
-    <!-- ══ 1. BASE44 CENTERED EDITORIAL HERO + FLOATING PROMPT BOX + LIVE DESIGN.MD COVER STRIP ══ -->
-    <section class="b44-hero">
+    <!-- ══ 1. APK-FIRST HERO: VISION + SIGNATURE QUOTE + CLICKABLE PHONE PREVIEW ══ -->
+    <section id="simulator" class="b44-hero b44-apk-hero">
       <div class="site-container">
-        <div class="b44-hero-center">
-          <h1 class="b44-h1">Every builder needs a studio</h1>
-          <p class="b44-hero-sub">
-            Build apps, 3D worlds, and AI workflows locally on Android — backed by <strong>759 visual DESIGN.md systems</strong>, <strong>120 curated skills</strong>, and <strong>217 APIs &amp; MCP servers</strong>.
-          </p>
-
-          <form class="b44-prompt-card" id="b44-hero-form">
-            <textarea
-              id="b44-hero-input"
-              class="b44-prompt-input"
-              rows="2"
-              placeholder="Search 759 visual DESIGN.md styles — Aurora UI, Swiss Editorial, Brutalism, Bento Grid..."
-              aria-label="Search Goar Studio design systems, skills, APIs, or jump to live simulator"
-            ></textarea>
-            <div class="b44-prompt-bar">
-              <div class="b44-prompt-left">
-                <a href="design.html" class="b44-prompt-icon-btn" title="Browse all 759 DESIGN.md systems" aria-label="Browse all 759 DESIGN.md systems">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-                </a>
-              </div>
-              <div class="b44-prompt-right">
-                <select id="b44-hero-mode" class="b44-mode-select" aria-label="Destination">
-                  <option value="design">Design.md (759)</option>
-                  <option value="skills">Skills (120)</option>
-                  <option value="apis">APIs &amp; MCP (217)</option>
-                  <option value="simulator">Try Simulator</option>
-                </select>
-                <button type="submit" class="b44-prompt-submit" aria-label="Go">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </button>
-              </div>
+        <div class="b44-apk-hero-grid">
+          <div class="b44-apk-hero-copy">
+            <div class="cm-eyebrow" style="margin-bottom:18px">
+              <span class="cm-live-dot"></span>
+              <span>Goar Studio for Android · v2.2</span>
             </div>
-          </form>
-
-          <div class="b44-inline-tabs" role="tablist" aria-label="Quick studio jumps">
-            <button type="button" class="b44-inline-tab active" data-b44-mode="design">Design.md</button>
-            <span class="b44-sep">▪</span>
-            <button type="button" class="b44-inline-tab" data-b44-mode="skills">Skills</button>
-            <span class="b44-sep">▪</span>
-            <button type="button" class="b44-inline-tab" data-b44-mode="apis">APIs &amp; MCP</button>
-            <span class="b44-sep">▪</span>
-            <button type="button" class="b44-inline-tab" data-b44-mode="simulator">Android App</button>
+            <h1 class="b44-h1 b44-apk-h1">Every builder needs a studio.</h1>
+            <p class="b44-apk-quote">“It all starts with an idea.”</p>
+            <p class="b44-hero-sub b44-apk-sub">
+              One calm Android AI app to chat with free &amp; frontier models, build full-stack web apps and 3D games in an on-device <strong>App Sandbox</strong>, generate images, video &amp; voice, and connect your accounts — with zero setup hassle.
+            </p>
+            <div class="b44-apk-cta-row">
+              <a href="simulator.html" class="btn-primary btn-lg">Open Full-Screen Preview →</a>
+              <a href="app.html" class="btn-secondary btn-lg">Explore Android App</a>
+            </div>
+            <div class="b44-apk-meta-row">
+              <span>Built-in free AI defaults</span>
+              <span>·</span>
+              <span>On-Device App Sandbox</span>
+              <span>·</span>
+              <span>Synced via Goar Account</span>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Tick-Marked Horizontal Strip of REAL Visual DESIGN.md Cover Artworks -->
-      <div class="b44-strip-wrap" aria-label="Featured visual DESIGN.md systems">
-        <div class="b44-strip is-marquee">
-          <a href="api/v1/design-systems/html/aurora-ui.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/aurora-ui.webp?v=5.2.0" alt="Aurora UI DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Aurora UI</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/apple-hig.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/apple-hig.webp?v=5.2.0" alt="Apple HIG DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Apple HIG</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/bento-grid.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/bento-grid.webp?v=5.2.0" alt="Bento Grid DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Bento Grid</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/glassmorphism.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0" alt="Glassmorphism DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Glassmorphism</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/minimalism-swiss-style.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0" alt="Swiss Minimalism DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Swiss Minimalism</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/bauhaus.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/bauhaus.webp?v=5.2.0" alt="Bauhaus DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Bauhaus</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/editorial-brutalist-minimal.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/editorial-brutalist-minimal.webp?v=5.2.0" alt="Editorial Brutalist DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Editorial Brutalist</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/3d-hyperrealism.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/3d-hyperrealism.webp?v=5.2.0" alt="3D Hyperrealism DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">3D Hyperrealism</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/ai-native-ui.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/ai-native-ui.webp?v=5.2.0" alt="AI Native UI DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">AI Native UI</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/art-deco.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/art-deco.webp?v=5.2.0" alt="Art Deco DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Art Deco</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/aurora-ui.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/aurora-ui.webp?v=5.2.0" alt="Aurora UI DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Aurora UI</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/apple-hig.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/apple-hig.webp?v=5.2.0" alt="Apple HIG DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Apple HIG</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/bento-grid.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/bento-grid.webp?v=5.2.0" alt="Bento Grid DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Bento Grid</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/glassmorphism.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0" alt="Glassmorphism DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Glassmorphism</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/minimalism-swiss-style.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0" alt="Swiss Minimalism DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Swiss Minimalism</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/bauhaus.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/bauhaus.webp?v=5.2.0" alt="Bauhaus DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Bauhaus</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/editorial-brutalist-minimal.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/editorial-brutalist-minimal.webp?v=5.2.0" alt="Editorial Brutalist DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Editorial Brutalist</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/3d-hyperrealism.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/3d-hyperrealism.webp?v=5.2.0" alt="3D Hyperrealism DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">3D Hyperrealism</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/ai-native-ui.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/ai-native-ui.webp?v=5.2.0" alt="AI Native UI DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">AI Native UI</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-          <a href="api/v1/design-systems/html/art-deco.html" class="b44-strip-card">
-            <img src="api/v1/design-systems/covers/art-deco.webp?v=5.2.0" alt="Art Deco DESIGN.md visual cover" loading="eager" />
-            <div class="b44-strip-meta"><span class="b44-strip-title">Art Deco</span><span class="b44-strip-tag">HTML + MD</span></div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ 2. BASE44 SECTION 2: 1:1 INTERACTIVE ANDROID SIMULATOR + 1px HAIRLINE ARROW LIST ══ -->
-    <section id="simulator" class="b44-section">
-      <div class="site-container">
-        <div style="margin-bottom:44px;max-width:680px">
-          <h2 class="b44-h2">The whole stack.<br />No setup slowdown.</h2>
-          <p class="b44-body" style="margin:0;max-width:58ch">
-            Tap the preview below to launch the <strong>full-screen Goar Studio simulator</strong> — try starter templates, pick a <code>DESIGN.md</code> style, connect APIs &amp; MCPs, or explore the 3D builder and offline Alpine terminal edge-to-edge.
-          </p>
-        </div>
-
-        <div class="b44-stack-grid">
           <div class="b44-sim-col">
             <a href="simulator.html" class="goar-sim-launch-card" aria-label="Launch Goar Studio Full-Screen Interactive Simulator">
               <div class="goar-sim-launch-frame">
@@ -226,63 +105,145 @@
                 <div class="goar-sim-launch-scrim">
                   <span class="goar-sim-launch-pill">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                    <span>Open Full-Screen Simulator</span>
+                    <span>Open Full-Screen Preview</span>
                   </span>
                 </div>
               </div>
-              <span class="goar-sim-launch-hint">Tap anywhere on the phone to launch full screen →</span>
+              <span class="goar-sim-launch-hint">Tap the phone to launch full screen →</span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="b44-arrow-list">
-            <a href="design.html" class="b44-arrow-row">
-              <div>
-                <span class="b44-arrow-row-title">759 visual DESIGN.md systems</span>
-                <span class="b44-arrow-row-sub">Every style ships with its .md spec, visual cover artwork, and standalone live HTML specimen page.</span>
-              </div>
-              <span class="b44-circle-arrow" aria-hidden="true">→</span>
-            </a>
+    <!-- ══ 2. EVERYTHING LIVES INSIDE ONE CALM CHAT ══ -->
+    <section class="b44-section">
+      <div class="site-container">
+        <div style="margin-bottom:36px;max-width:680px">
+          <h2 class="b44-h2">Everything happens in chat.<br />Zero clutter.</h2>
+          <p class="b44-body" style="margin:0;max-width:58ch">
+            No bouncing between developer menus. Ask Goar to design an app, edit a document, inspect a site, or connect a service — the exact studio card appears inline right when you need it.
+          </p>
+        </div>
 
-            <a href="skills.html" class="b44-arrow-row">
-              <div>
-                <span class="b44-arrow-row-title">120 curated open-source SKILL.md playbooks</span>
-                <span class="b44-arrow-row-sub">Vetted skills across 8 balanced categories from Anthropic, Superpowers, Trail of Bits, Cloudflare, Vercel, Expo &amp; Stripe.</span>
-              </div>
-              <span class="b44-circle-arrow" aria-hidden="true">→</span>
-            </a>
+        <div class="b44-arrow-list b44-arrow-grid-2">
+          <a href="app.html" class="b44-arrow-row">
+            <div>
+              <span class="b44-arrow-row-title">On-Device App Sandbox</span>
+              <span class="b44-arrow-row-sub">Flip one switch to enable full-stack web apps, Node/Python servers, and 3D WebGL games directly on your phone.</span>
+            </div>
+            <span class="b44-circle-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a href="apis.html" class="b44-arrow-row">
-              <div>
-                <span class="b44-arrow-row-title">One-click APIs &amp; official MCPs</span>
-                <span class="b44-arrow-row-sub">185 curated REST APIs (54 zero-key testable live) plus 31 official OAuth 2.1 PKCE MCP servers.</span>
-              </div>
-              <span class="b44-circle-arrow" aria-hidden="true">→</span>
-            </a>
+          <a href="simulator.html" class="b44-arrow-row">
+            <div>
+              <span class="b44-arrow-row-title">Docs, Media &amp; WebViews inline</span>
+              <span class="b44-arrow-row-sub">Draft &amp; redline documents, generate images/video/voice, or open live WebView windows without leaving your conversation.</span>
+            </div>
+            <span class="b44-circle-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a href="app.html" class="b44-arrow-row">
-              <div>
-                <span class="b44-arrow-row-title">Automatic Alpine 3.21 &amp; SSH-first VNC</span>
-                <span class="b44-arrow-row-sub">Silent on-device PRoot sandbox, automatic SSH VPS priority, movable headless VNC overlay, and offline llama.cpp.</span>
-              </div>
-              <span class="b44-circle-arrow" aria-hidden="true">→</span>
-            </a>
+          <a href="design.html" class="b44-arrow-row">
+            <div>
+              <span class="b44-arrow-row-title">759 visual DESIGN.md styles built in</span>
+              <span class="b44-arrow-row-sub">Scroll and pick a curated visual style directly inside chat whenever you build a site or app.</span>
+            </div>
+            <span class="b44-circle-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a href="developers.html" class="b44-arrow-row">
-              <div>
-                <span class="b44-arrow-row-title">Zero-key Open Edge REST API</span>
-                <span class="b44-arrow-row-sub">Fetch every DESIGN.md, HTML specimen, skill, and MCP schema straight from goarxyz.com/api/v1.</span>
-              </div>
-              <span class="b44-circle-arrow" aria-hidden="true">→</span>
-            </a>
+          <a href="apis.html" class="b44-arrow-row">
+            <div>
+              <span class="b44-arrow-row-title">1-tap account connections &amp; 200+ APIs</span>
+              <span class="b44-arrow-row-sub">Connect GitHub, Google, Notion, Stripe, and official MCP servers effortlessly — extra APIs stay tucked away until asked.</span>
+            </div>
+            <span class="b44-circle-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a href="data-protection.html" class="b44-arrow-row">
-              <div>
-                <span class="b44-arrow-row-title">Hardware-grade local security</span>
-                <span class="b44-arrow-row-sub">Android Keystore AES-256-GCM vault, zero Ad-ID tracking, and instant one-tap local wipe.</span>
-              </div>
-              <span class="b44-circle-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
+          <a href="skills.html" class="b44-arrow-row">
+            <div>
+              <span class="b44-arrow-row-title">120 curated agent skills ready on demand</span>
+              <span class="b44-arrow-row-sub">Specialist workflows from Anthropic, Cloudflare, Vercel, and Stripe available automatically to Goar subagents.</span>
+            </div>
+            <span class="b44-circle-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="data-protection.html" class="b44-arrow-row">
+            <div>
+              <span class="b44-arrow-row-title">Hardware-grade encryption &amp; synced account</span>
+              <span class="b44-arrow-row-sub">Android Keystore AES-256-GCM vault paired with your Goar Account (auth.goarxyz.com) across Android &amp; web.</span>
+            </div>
+            <span class="b44-circle-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Supporting Depth Strip: Built-In Visual Styles Inside the APK -->
+      <div class="b44-strip-wrap" style="margin-top:52px" aria-label="Visual styles built into Goar Studio">
+        <div class="b44-strip is-marquee">
+          <a href="api/v1/design-systems/html/aurora-ui.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/aurora-ui.webp?v=5.2.0" alt="Aurora UI visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Aurora UI</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/apple-hig.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/apple-hig.webp?v=5.2.0" alt="Apple HIG visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Apple HIG</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/bento-grid.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/bento-grid.webp?v=5.2.0" alt="Bento Grid visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Bento Grid</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/glassmorphism.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0" alt="Glassmorphism visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Glassmorphism</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/minimalism-swiss-style.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0" alt="Swiss Minimalism visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Swiss Minimalism</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/bauhaus.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/bauhaus.webp?v=5.2.0" alt="Bauhaus visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Bauhaus</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/editorial-brutalist-minimal.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/editorial-brutalist-minimal.webp?v=5.2.0" alt="Editorial Brutalist visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Editorial Brutalist</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/3d-hyperrealism.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/3d-hyperrealism.webp?v=5.2.0" alt="3D Hyperrealism visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">3D Hyperrealism</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/ai-native-ui.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/ai-native-ui.webp?v=5.2.0" alt="AI Native UI visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">AI Native UI</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/art-deco.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/art-deco.webp?v=5.2.0" alt="Art Deco visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Art Deco</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/aurora-ui.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/aurora-ui.webp?v=5.2.0" alt="Aurora UI visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Aurora UI</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/apple-hig.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/apple-hig.webp?v=5.2.0" alt="Apple HIG visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Apple HIG</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/bento-grid.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/bento-grid.webp?v=5.2.0" alt="Bento Grid visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Bento Grid</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/glassmorphism.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0" alt="Glassmorphism visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Glassmorphism</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/minimalism-swiss-style.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0" alt="Swiss Minimalism visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Swiss Minimalism</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
+          <a href="api/v1/design-systems/html/bauhaus.html" class="b44-strip-card">
+            <img src="api/v1/design-systems/covers/bauhaus.webp?v=5.2.0" alt="Bauhaus visual style" loading="lazy" />
+            <div class="b44-strip-meta"><span class="b44-strip-title">Bauhaus</span><span class="b44-strip-tag">Built-in</span></div>
+          </a>
         </div>
       </div>
     </section>
@@ -520,64 +481,12 @@
     </div>
   </footer>
 
-  <script src="js/goar-icons.js?v=5.5.0"></script>
-  <script src="js/mock-data.js?v=5.5.0"></script>
-  <script src="js/app-simulator.js?v=5.5.1"></script>
-  <script src="js/site.js?v=5.5.0"></script>
-  <script src="js/shell.js?v=5.5.0"></script>
-  <script src="js/motion.js?v=5.5.0"></script>
-  <script>
-    window.goarInitHome();
-    (function () {
-      const form = document.getElementById('b44-hero-form');
-      const input = document.getElementById('b44-hero-input');
-      const modeSel = document.getElementById('b44-hero-mode');
-      const tabs = document.querySelectorAll('[data-b44-mode]');
-      const placeholders = {
-        design: 'Search 759 visual DESIGN.md styles — Aurora UI, Swiss Editorial, Brutalism, Bento Grid...',
-        skills: 'Search 120 curated open-source SKILL.md playbooks — React, Cloudflare, Security, Stripe...',
-        apis: 'Search 185 REST APIs & 31 official MCP servers — Stripe, GitHub, Weather, Finance...',
-        simulator: 'Jump straight to the 1:1 interactive Goar Studio Android simulator below...'
-      };
-      function setMode(m) {
-        if (modeSel) modeSel.value = m;
-        if (input) input.placeholder = placeholders[m] || placeholders.design;
-        tabs.forEach((b) => b.classList.toggle('active', b.dataset.b44Mode === m));
-      }
-      const cyclePrompts = [
-        'Search 759 visual DESIGN.md styles — Aurora UI, Bento Grid, Swiss Minimalism...',
-        'Try Glassmorphism, Bauhaus, or Art Deco with live HTML specimen pages...',
-        'Browse 120 curated open-source agent skills — React, Cloudflare, Stripe, Security...',
-        'Test 54 zero-key REST APIs & 31 official MCP servers live in-browser...'
-      ];
-      let cycleIdx = 0;
-      setInterval(() => {
-        if (!input || input.value.trim() || document.activeElement === input) return;
-        cycleIdx = (cycleIdx + 1) % cyclePrompts.length;
-        input.placeholder = cyclePrompts[cycleIdx];
-      }, 3600);
-      tabs.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.b44Mode)));
-      modeSel && modeSel.addEventListener('change', () => setMode(modeSel.value));
-      input && input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          form && form.requestSubmit();
-        }
-      });
-      form && form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const q = (input ? input.value : '').trim();
-        const m = modeSel ? modeSel.value : 'design';
-        if (m === 'simulator') {
-          location.href = 'simulator.html';
-          return;
-        }
-        const target = m === 'skills' ? 'skills.html' : (m === 'apis' ? 'apis.html' : 'design.html');
-        location.href = q ? `${target}?q=${encodeURIComponent(q)}` : target;
-      });
-    })();
-  </script>
-  <script src="js/account.js?v=5.6.0"></script>
-  <script src="js/analytics.js?v=5.4.0"></script>
+  <script src="js/goar-icons.js?v=5.7.0"></script>
+  <script src="js/site.js?v=5.7.0"></script>
+  <script src="js/shell.js?v=5.7.0"></script>
+  <script src="js/motion.js?v=5.7.0"></script>
+  <script>window.goarInitHome();</script>
+  <script src="js/account.js?v=5.7.0"></script>
+  <script src="js/analytics.js?v=5.7.0"></script>
 </body>
 </html>
