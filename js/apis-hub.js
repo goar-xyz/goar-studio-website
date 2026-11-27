@@ -40,10 +40,67 @@
   const countEl = document.getElementById("apis-result-count");
   if (!gridEl) return;
 
-  let activeMode = "all"; // all | zerokey | mcp | goar | saved
+  let activeMode = (location.hash === "#connect" || (window.goarAccount && window.goarAccount.getOAuthBanner()))
+    ? "oauth"
+    : "all"; // all | oauth | zerokey | mcp | goar
   let activeCat = "all";
   let sortBy = "zerokey-first";
   let query = "";
+  let brokerProviders = [];
+  let activeModalOAuthProvider = null;
+
+  const BROKER_ALIAS_MAP = {
+    google: "google", google_drive: "google", google_workspace: "google", gmail: "google",
+    google_calendar: "google", google_sheets: "google", google_docs: "google", youtube: "google", youtube_studio: "google",
+    microsoft: "microsoft", microsoft_outlook: "microsoft", onedrive: "microsoft", onedrive_sharepoint: "microsoft", microsoft_teams: "microsoft",
+    github: "github", gitlab: "gitlab", notion: "notion", slack: "slack", discord: "discord",
+    zoom: "zoom", dropbox: "dropbox", box: "box", linear: "linear", atlassian: "atlassian",
+    jira: "atlassian", confluence: "atlassian", figma: "figma", canva: "canva", miro: "miro",
+    spotify: "spotify", stripe: "stripe", paypal: "paypal", hubspot: "hubspot",
+    salesforce: "salesforce", asana: "asana", airtable: "airtable", monday: "monday",
+    clickup: "clickup", todoist: "todoist", calendly: "calendly", intercom: "intercom",
+    docusign: "docusign", linkedin: "linkedin", x: "x", twitter: "x", meta: "meta",
+    instagram: "meta", facebook: "meta", tiktok: "tiktok", reddit: "reddit",
+    pinterest: "pinterest", netlify: "netlify", huggingface: "huggingface", hugging_face: "huggingface"
+  };
+
+  function resolveBrokerProviderId(apiObj) {
+    if (!apiObj) return null;
+    const rawId = String(apiObj.id || "").toLowerCase().replace(/[^a-z0-9_]+/g, "_");
+    if (BROKER_ALIAS_MAP[rawId]) return BROKER_ALIAS_MAP[rawId];
+    const nameKey = String(apiObj.name || "").toLowerCase();
+    if (nameKey.includes("github")) return "github";
+    if (nameKey.includes("gitlab")) return "gitlab";
+    if (nameKey.includes("google drive") || nameKey.includes("google calendar") || nameKey.includes("google sheets") || nameKey.includes("google docs") || nameKey.includes("gmail") || nameKey.includes("youtube")) return "google";
+    if (nameKey.includes("notion")) return "notion";
+    if (nameKey.includes("slack")) return "slack";
+    if (nameKey.includes("discord")) return "discord";
+    if (nameKey.includes("stripe")) return "stripe";
+    if (nameKey.includes("figma")) return "figma";
+    if (nameKey.includes("spotify")) return "spotify";
+    if (nameKey.includes("dropbox")) return "dropbox";
+    if (nameKey.includes("linear")) return "linear";
+    if (nameKey.includes("hubspot")) return "hubspot";
+    if (nameKey.includes("airtable")) return "airtable";
+    if (nameKey.includes("hugging face")) return "huggingface";
+    if (nameKey.includes("netlify")) return "netlify";
+    if (nameKey.includes("reddit")) return "reddit";
+    return null;
+  }
+
+  function renderOAuthBanner() {
+    const bannerEl = document.getElementById("oauth-callback-banner");
+    const msgEl = document.getElementById("oauth-callback-msg");
+    if (!bannerEl || !msgEl) return;
+    const b = window.goarAccount && window.goarAccount.getOAuthBanner ? window.goarAccount.getOAuthBanner() : null;
+    if (!b || !b.message) {
+      bannerEl.hidden = true;
+      return;
+    }
+    bannerEl.hidden = false;
+    bannerEl.className = "goar-oauth-banner" + (b.tone === "success" ? " is-success" : (b.tone === "error" ? " is-error" : ""));
+    msgEl.textContent = b.message;
+  }
 
   if (catFilterEl && hub.categories) {
     catFilterEl.innerHTML = `<option value="all">All Categories (${hub.categories.length})</option>` +
@@ -52,6 +109,7 @@
 
   const MODES = [
     { id: "all", label: "All REST APIs", count: () => apis.length, desc: "All 186 curated REST APIs spanning AI & LLMs, Science, Finance, Geo, Cloud, DevOps, Security, Design & Socials." },
+    { id: "oauth", label: "Cloud OAuth", count: () => brokerProviders.length || 36, desc: "36 OAuth 2.0 services routed through auth.goarxyz.com & api.goarxyz.com with Firebase Auth JWT verification and live Web ↔ Android connection sync." },
     { id: "zerokey", label: "Zero-Key Instant", count: () => apis.filter((a) => a.zeroKey).length, desc: "55 zero-key public APIs that work immediately with zero credentials — click Test Live on any card to execute live requests." },
     { id: "mcp", label: "Official MCPs", count: () => mcps.length, desc: "31 official Model Context Protocol servers (Streamable HTTP & SSE) supporting OAuth 2.1 PKCE and zero-key live docs." },
     { id: "goar", label: "Built Into Goar", count: () => apis.filter((a) => a.inGoarApp).length, desc: "Pre-wired native connectors already compiled into Goar Studio Android." }
@@ -72,8 +130,62 @@
     if (descEl) descEl.textContent = modeMeta.desc;
     const q = query.trim().toLowerCase();
 
-    if (catFilterEl) catFilterEl.style.display = activeMode === "mcp" ? "none" : "";
-    if (sortEl) sortEl.style.display = activeMode === "mcp" ? "none" : "";
+    if (catFilterEl) catFilterEl.style.display = (activeMode === "mcp" || activeMode === "oauth") ? "none" : "";
+    if (sortEl) sortEl.style.display = (activeMode === "mcp" || activeMode === "oauth") ? "none" : "";
+
+    if (activeMode === "oauth") {
+      const conns = window.goarAccount && window.goarAccount.getConnections ? window.goarAccount.getConnections() : {};
+      const list = brokerProviders.filter((p) => !q || `${p.name} ${p.id} ${p.callbackUrl} ${p.scopes || ""}`.toLowerCase().includes(q));
+      if (countEl) {
+        const liveCount = brokerProviders.filter((p) => p.configured).length;
+        const connectedCount = Object.keys(conns).length;
+        countEl.textContent = brokerProviders.length
+          ? `Showing ${list.length} of ${brokerProviders.length} OAuth providers · ${liveCount} live · ${connectedCount} connected`
+          : "Loading live OAuth providers from api.goarxyz.com…";
+      }
+      if (!brokerProviders.length) {
+        gridEl.innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;border-radius:18px;background:var(--cm-card-bg);border:1px solid var(--cm-hairline)"><strong>Loading Cloud OAuth broker catalog…</strong></div>`;
+        return;
+      }
+      if (!list.length) {
+        gridEl.innerHTML = `<div style="grid-column:1/-1;padding:42px;text-align:center;border-radius:18px;background:var(--cm-card-bg);border:1px solid var(--cm-hairline)"><strong>No matching OAuth providers found</strong></div>`;
+        return;
+      }
+      gridEl.innerHTML = list.map((p) => {
+        const isConn = Boolean(conns[p.id]);
+        const badge = isConn
+          ? `<span class="goar-conn-pill">✓ Connected</span>`
+          : (p.configured
+              ? `<span class="api-zerokey-tag">1-Tap OAuth Live</span>`
+              : `<span class="api-auth-tag">Callback Ready</span>`);
+        return `
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="api-mcp-tag">${p.pkce ? "OAuth 2.0 + PKCE" : "OAuth 2.0 Broker"}</span>
+              ${badge}
+            </div>
+            <div class="api-card-title-row">
+              ${renderIcon({ id: p.id, name: p.name, domain: "auth.goarxyz.com" }, "api")}
+              <div class="api-card-title-meta">
+                <h3 class="skill-card-title">${esc(p.name)}</h3>
+                <div class="api-card-host">auth.goarxyz.com/oauth/${esc(p.id)}/callback</div>
+              </div>
+            </div>
+            <div class="api-url-line" title="${esc(p.callbackUrl)}">${esc(p.callbackUrl)}</div>
+            <p class="skill-card-desc">${p.scopes ? `Scopes: ${esc(p.scopes)}` : "Server-side code exchange & Firebase JWT verified callback routed to Web and Android."}</p>
+            <div class="skill-card-foot" style="justify-content:flex-end">
+              <div class="skill-card-actions">
+                <button type="button" class="skill-mini-btn" data-copy-text="${esc(p.callbackUrl)}">${I("copy", 12)} Callback URL</button>
+                ${isConn
+                  ? `<button type="button" class="skill-mini-btn" data-oauth-disconnect="${esc(p.id)}">Disconnect</button>`
+                  : `<button type="button" class="skill-mini-btn primary" data-oauth-connect="${esc(p.id)}">${p.configured ? "Connect →" : "Setup Info →"}</button>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      return;
+    }
 
     if (activeMode === "mcp") {
       const list = mcps.filter((m) => !q || `${m.name} ${m.summary} ${m.url} ${m.transport}`.toLowerCase().includes(q));
@@ -148,15 +260,19 @@
     }
 
     const apiCards = list.map((a) => {
-            const canTest = Boolean(a.sampleUrl);
+      const canTest = Boolean(a.sampleUrl);
       const host = resolveHost(a) || a.domain || "";
+      const brokerId = resolveBrokerProviderId(a);
+      const isConn = Boolean(brokerId && window.goarAccount && window.goarAccount.isConnected && window.goarAccount.isConnected(brokerId));
       return `
         <article class="skill-card">
           <div class="skill-card-head">
             <span class="skill-repo-badge" title="${esc(a.category)}">${esc(a.category)}</span>
-            ${a.zeroKey
-              ? `<span class="api-zerokey-tag">Zero-Key</span>`
-              : `<span class="api-auth-tag">${esc(a.authType || "API Key")}</span>`}
+            ${isConn
+              ? `<span class="goar-conn-pill">✓ Connected</span>`
+              : (a.zeroKey
+                ? `<span class="api-zerokey-tag">Zero-Key</span>`
+                : `<span class="api-auth-tag">${esc(a.authType || "API Key")}</span>`)}
           </div>
           <div class="api-card-title-row">
             ${renderIcon(a, "api")}
@@ -207,12 +323,90 @@
   const modalIcon = document.getElementById("api-modal-icon");
   const modalTitle = document.getElementById("api-modal-title");
   const modalMeta = document.getElementById("api-modal-meta");
+  const modalOAuthBar = document.getElementById("api-modal-oauth-bar");
   const testerUrl = document.getElementById("api-tester-url");
   const testerSend = document.getElementById("api-tester-send");
   const testerStatus = document.getElementById("api-tester-status");
   const testerOutput = document.getElementById("api-tester-output");
   const opsWrap = document.getElementById("api-modal-ops-wrap");
   const opsList = document.getElementById("api-modal-ops");
+
+  function renderModalOAuthBar(providerId) {
+    if (!modalOAuthBar) return;
+    if (!providerId) {
+      modalOAuthBar.hidden = true;
+      modalOAuthBar.innerHTML = "";
+      return;
+    }
+    const cfg = brokerProviders.find((p) => p.id === providerId) || {
+      id: providerId,
+      name: providerId,
+      configured: false,
+      callbackUrl: `https://auth.goarxyz.com/oauth/${providerId}/callback`
+    };
+    const isConn = Boolean(window.goarAccount && window.goarAccount.isConnected && window.goarAccount.isConnected(providerId));
+    const hasSession = Boolean(window.goarAccount && window.goarAccount.getSessionToken && window.goarAccount.getSessionToken(providerId));
+    modalOAuthBar.hidden = false;
+    modalOAuthBar.innerHTML = `
+      <div style="min-width:0;flex:1">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:13px;color:var(--on-bg)">Goar Cloud OAuth</strong>
+          ${isConn
+            ? `<span class="goar-conn-pill">✓ Connected${hasSession ? " · Live Bearer Active" : " · Synced"}</span>`
+            : (cfg.configured
+                ? `<span class="api-zerokey-tag">1-Tap Ready</span>`
+                : `<span class="api-auth-tag">Callback Ready</span>`)}
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--on-surface-variant);margin-top:3px;word-break:break-all">
+          ${esc(cfg.callbackUrl)}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${isConn
+          ? `<button type="button" class="skill-mini-btn" data-modal-oauth-disconnect="${esc(providerId)}">Disconnect</button>`
+          : `<button type="button" class="skill-mini-btn primary" data-modal-oauth-connect="${esc(providerId)}">${cfg.configured ? "Connect Account →" : "Connect / Setup →"}</button>`}
+      </div>
+    `;
+  }
+
+  async function triggerOAuthConnect(providerId) {
+    if (!window.goarAccount || !window.goarAccount.connectService) return;
+    const res = await window.goarAccount.connectService(providerId);
+    if (res && res.ok) return;
+    if (res && res.reason === "not_configured" && res.provider) {
+      openOAuthProviderModal(res.provider);
+    }
+  }
+
+  function openOAuthProviderModal(p) {
+    if (!modalBackdrop || !p) return;
+    activeModalOAuthProvider = p.id;
+    if (modalIcon) modalIcon.innerHTML = renderIcon({ id: p.id, name: p.name, domain: "auth.goarxyz.com" }, "api", 22);
+    modalTitle.textContent = p.name;
+    modalMeta.textContent = `Goar Cloud OAuth Broker · ${p.configured ? "Live 1-Tap Connect" : "Awaiting Worker Client Keys"}`;
+    testerUrl.value = p.callbackUrl;
+    opsWrap.hidden = true;
+    renderModalOAuthBar(p.id);
+    testerStatus.textContent = p.configured
+      ? "Click Connect Account above to sign in and sync this service across Web & Android."
+      : `Register this callback URL in the ${p.name} developer portal and add its Cloudflare Worker secrets — zero rebuild needed.`;
+    testerOutput.textContent = JSON.stringify({
+      provider: p.id,
+      configured: p.configured,
+      callbackUrl: p.callbackUrl,
+      startEndpoint: p.startUrl,
+      exchangeEndpoint: p.exchangeUrl,
+      refreshEndpoint: p.refreshUrl,
+      revokeEndpoint: p.revokeUrl,
+      requiredWorkerSecrets: [
+        `OAUTH_${p.id.toUpperCase()}_CLIENT_ID`,
+        `OAUTH_${p.id.toUpperCase()}_CLIENT_SECRET`
+      ],
+      defaultScopes: p.scopes || "(provider default)"
+    }, null, 2);
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
 
   async function runTesterGet() {
     if (!testerUrl || !testerStatus || !testerOutput) return;
@@ -222,12 +416,19 @@
     testerOutput.textContent = "Loading…";
     const t0 = performance.now();
     try {
-      const res = await fetch(url);
+      const fetchOpts = {};
+      if (activeModalOAuthProvider && window.goarAccount && window.goarAccount.getSessionToken) {
+        const tok = window.goarAccount.getSessionToken(activeModalOAuthProvider);
+        if (tok && tok.accessToken) {
+          fetchOpts.headers = { Authorization: `${tok.tokenType || "Bearer"} ${tok.accessToken}` };
+        }
+      }
+      const res = await fetch(url, fetchOpts);
       const ms = Math.round(performance.now() - t0);
       const raw = await res.text();
       let pretty = raw;
       try { pretty = JSON.stringify(JSON.parse(raw), null, 2); } catch (_) {}
-      testerStatus.textContent = `HTTP ${res.status} · ${ms} ms · ${(raw.length / 1024).toFixed(1)} KB`;
+      testerStatus.textContent = `HTTP ${res.status} · ${ms} ms · ${(raw.length / 1024).toFixed(1)} KB${fetchOpts.headers ? " · Authenticated via Goar OAuth" : ""}`;
       testerOutput.textContent = pretty.length > 6000 ? pretty.slice(0, 6000) + "\n\n… (truncated)" : pretty;
     } catch (err) {
       testerStatus.textContent = "Browser CORS restriction — use cURL or Goar Studio Android (native OkHttp has zero CORS limits).";
@@ -237,11 +438,13 @@
 
   function openApiModal(apiObj) {
     if (!modalBackdrop) return;
+    activeModalOAuthProvider = resolveBrokerProviderId(apiObj);
     if (modalIcon) modalIcon.innerHTML = renderIcon(apiObj, "api", 22);
     modalTitle.textContent = apiObj.name;
     modalMeta.textContent = `${apiObj.category} · ${apiObj.authType}${apiObj.inGoarApp ? " · Built into Goar Android" : ""}`;
     const targetUrl = apiObj.sampleUrl || apiObj.baseUrl || `https://${apiObj.domain}`;
     testerUrl.value = targetUrl;
+    renderModalOAuthBar(activeModalOAuthProvider);
 
     if (apiObj.operations && apiObj.operations.length) {
       opsWrap.hidden = false;
@@ -266,13 +469,15 @@
     } else {
       testerStatus.textContent = apiObj.zeroKey
         ? "Zero-key endpoint ready. Click Send Live GET or copy cURL."
-        : `Requires ${apiObj.authType}. Connect directly in Goar Studio Android → API Hub Quick Connect.`;
+        : `Requires ${apiObj.authType}. Connect via Goar Cloud OAuth above or in Goar Studio Android → API Hub.`;
       testerOutput.textContent = `curl -i "${targetUrl}"${apiObj.zeroKey ? "" : `\n  -H "Authorization: Bearer $API_KEY"`}`;
     }
   }
 
   function openMcpModal(mcpObj) {
     if (!modalBackdrop) return;
+    activeModalOAuthProvider = null;
+    renderModalOAuthBar(null);
     if (modalIcon) modalIcon.innerHTML = renderIcon(mcpObj, "mcp", 22);
     modalTitle.textContent = mcpObj.name;
     modalMeta.textContent = `MCP Server · ${mcpObj.transport} · ${mcpObj.zeroKey ? "Zero-Key" : (mcpObj.oauth21 ? "OAuth 2.1 PKCE" : "Bearer Token")}`;
@@ -296,6 +501,7 @@
     if (!modalBackdrop) return;
     modalBackdrop.hidden = true;
     document.body.style.overflow = "";
+    activeModalOAuthProvider = null;
   }
 
   modeBar && modeBar.addEventListener("click", (e) => {
@@ -309,13 +515,25 @@
   catFilterEl && catFilterEl.addEventListener("change", () => { activeCat = catFilterEl.value; renderGrid(); });
   sortEl && sortEl.addEventListener("change", () => { sortBy = sortEl.value; renderGrid(); });
 
-  gridEl.addEventListener("click", (e) => {
+  gridEl.addEventListener("click", async (e) => {
     const cpBtn = e.target.closest("[data-copy-text]");
     if (cpBtn) {
       navigator.clipboard && navigator.clipboard.writeText(cpBtn.dataset.copyText).catch(() => {});
       const prev = cpBtn.innerHTML;
       cpBtn.innerHTML = `${I("check", 12)} Copied`;
       setTimeout(() => { cpBtn.innerHTML = prev; }, 1200);
+      return;
+    }
+    const oauthConnBtn = e.target.closest("[data-oauth-connect]");
+    if (oauthConnBtn) {
+      await triggerOAuthConnect(oauthConnBtn.dataset.oauthConnect);
+      return;
+    }
+    const oauthDiscBtn = e.target.closest("[data-oauth-disconnect]");
+    if (oauthDiscBtn && window.goarAccount && window.goarAccount.disconnectService) {
+      oauthDiscBtn.disabled = true;
+      oauthDiscBtn.textContent = "Revoking…";
+      await window.goarAccount.disconnectService(oauthDiscBtn.dataset.oauthDisconnect);
       return;
     }
     const apiBtn = e.target.closest("[data-inspect-api]");
@@ -329,6 +547,25 @@
       const obj = mcps.find((m) => m.id === mcpBtn.dataset.inspectMcp);
       if (obj) openMcpModal(obj);
     }
+  });
+
+  modalOAuthBar && modalOAuthBar.addEventListener("click", async (e) => {
+    const cBtn = e.target.closest("[data-modal-oauth-connect]");
+    if (cBtn) {
+      await triggerOAuthConnect(cBtn.dataset.modalOAuthConnect);
+      return;
+    }
+    const dBtn = e.target.closest("[data-modal-oauth-disconnect]");
+    if (dBtn && window.goarAccount && window.goarAccount.disconnectService) {
+      dBtn.disabled = true;
+      dBtn.textContent = "Revoking…";
+      await window.goarAccount.disconnectService(dBtn.dataset.modalOAuthDisconnect);
+      renderModalOAuthBar(activeModalOAuthProvider);
+    }
+  });
+
+  document.getElementById("oauth-callback-dismiss")?.addEventListener("click", () => {
+    window.goarAccount && window.goarAccount.clearOAuthBanner && window.goarAccount.clearOAuthBanner();
   });
 
   testerSend && testerSend.addEventListener("click", runTesterGet);
@@ -347,7 +584,26 @@
     setTimeout(() => { e.target.textContent = "Copy cURL"; }, 1200);
   });
 
+  if (window.goarAccount && window.goarAccount.subscribe) {
+    window.goarAccount.subscribe(() => {
+      renderOAuthBanner();
+      renderModeTabs();
+      renderGrid();
+      if (activeModalOAuthProvider && modalBackdrop && !modalBackdrop.hidden) {
+        renderModalOAuthBar(activeModalOAuthProvider);
+      }
+    });
+  }
 
+  if (window.goarAccount && window.goarAccount.fetchBrokerProviders) {
+    window.goarAccount.fetchBrokerProviders().then((list) => {
+      brokerProviders = Array.isArray(list) ? list : [];
+      renderModeTabs();
+      renderGrid();
+    }).catch(() => {});
+  }
+
+  renderOAuthBanner();
   renderModeTabs();
   renderGrid();
 })();

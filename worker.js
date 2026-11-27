@@ -27,39 +27,44 @@ const mkOAuth = (id, name, authorizeUrl, tokenUrl, scopes = "", tokenAuthStyle =
 });
 
 const OAUTH_PROVIDERS = Object.fromEntries([
-  mkOAuth("google", "Google Workspace (Drive, Gmail, Calendar, Docs, Sheets, YouTube)", "https://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token", "openid email profile https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/documents https://www.googleapis.com/auth/youtube.readonly", "body", { extraAuthParams: { access_type: "offline", prompt: "consent" } }),
+  mkOAuth("google", "Google Workspace (Drive, Calendar, Docs, Sheets, YouTube)", "https://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token", "openid email profile https://www.googleapis.com/auth/drive.file", "body", {
+    extraAuthParams: { access_type: "offline", prompt: "consent", include_granted_scopes: "true" },
+    workspaceScopes: "openid email profile https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/documents https://www.googleapis.com/auth/youtube.readonly",
+    revokeUrl: "https://oauth2.googleapis.com/revoke",
+    revokeStyle: "form_token"
+  }),
   mkOAuth("microsoft", "Microsoft 365 (Outlook, OneDrive, SharePoint, Teams)", "https://login.microsoftonline.com/common/oauth2/v2.0/authorize", "https://login.microsoftonline.com/common/oauth2/v2.0/token", "offline_access openid profile email User.Read Files.ReadWrite Mail.ReadWrite Calendars.ReadWrite Chat.ReadWrite"),
   mkOAuth("github", "GitHub", "https://github.com/login/oauth/authorize", "https://github.com/login/oauth/access_token", "read:user user:email repo workflow"),
-  mkOAuth("gitlab", "GitLab", "https://gitlab.com/oauth/authorize", "https://gitlab.com/oauth/token", "api read_user"),
+  mkOAuth("gitlab", "GitLab", "https://gitlab.com/oauth/authorize", "https://gitlab.com/oauth/token", "api read_user", "body", { revokeUrl: "https://gitlab.com/oauth/revoke", revokeStyle: "form_client" }),
   mkOAuth("notion", "Notion", "https://api.notion.com/v1/oauth/authorize", "https://api.notion.com/v1/oauth/token", "", "basic_json", { extraAuthParams: { owner: "user" } }),
-  mkOAuth("slack", "Slack", "https://slack.com/oauth/v2/authorize", "https://slack.com/api/oauth.v2.access", "channels:read channels:history chat:write users:read"),
-  mkOAuth("discord", "Discord", "https://discord.com/api/oauth2/authorize", "https://discord.com/api/oauth2/token", "identify email guilds"),
-  mkOAuth("zoom", "Zoom", "https://zoom.us/oauth/authorize", "https://zoom.us/oauth/token", "", "basic_form"),
-  mkOAuth("dropbox", "Dropbox", "https://www.dropbox.com/oauth2/authorize", "https://api.dropboxapi.com/oauth2/token", "files.metadata.read files.content.read files.content.write", "body", { extraAuthParams: { token_access_type: "offline" } }),
-  mkOAuth("box", "Box", "https://account.box.com/api/oauth2/authorize", "https://api.box.com/oauth2/token"),
-  mkOAuth("linear", "Linear", "https://linear.app/oauth/authorize", "https://api.linear.app/oauth/token", "read write"),
+  mkOAuth("slack", "Slack", "https://slack.com/oauth/v2/authorize", "https://slack.com/api/oauth.v2.access", "channels:read channels:history chat:write users:read", "body", { revokeUrl: "https://slack.com/api/auth.revoke", revokeStyle: "bearer_post" }),
+  mkOAuth("discord", "Discord", "https://discord.com/api/oauth2/authorize", "https://discord.com/api/oauth2/token", "identify email guilds", "body", { revokeUrl: "https://discord.com/api/oauth2/token/revoke", revokeStyle: "form_client" }),
+  mkOAuth("zoom", "Zoom", "https://zoom.us/oauth/authorize", "https://zoom.us/oauth/token", "", "basic_form", { revokeUrl: "https://zoom.us/oauth/revoke", revokeStyle: "basic_form_token" }),
+  mkOAuth("dropbox", "Dropbox", "https://www.dropbox.com/oauth2/authorize", "https://api.dropboxapi.com/oauth2/token", "files.metadata.read files.content.read files.content.write", "body", { extraAuthParams: { token_access_type: "offline" }, revokeUrl: "https://api.dropboxapi.com/2/auth/token/revoke", revokeStyle: "bearer_post" }),
+  mkOAuth("box", "Box", "https://account.box.com/api/oauth2/authorize", "https://api.box.com/oauth2/token", "", "body", { revokeUrl: "https://api.box.com/oauth2/revoke", revokeStyle: "form_client" }),
+  mkOAuth("linear", "Linear", "https://linear.app/oauth/authorize", "https://api.linear.app/oauth/token", "read write", "body", { revokeUrl: "https://api.linear.app/oauth/revoke", revokeStyle: "form_token" }),
   mkOAuth("atlassian", "Atlassian (Jira & Confluence)", "https://auth.atlassian.com/authorize", "https://auth.atlassian.com/oauth/token", "offline_access read:me read:jira-work write:jira-work read:confluence-content.all write:confluence-content", "json_body", { extraAuthParams: { audience: "api.atlassian.com", prompt: "consent" } }),
   mkOAuth("figma", "Figma", "https://www.figma.com/oauth", "https://api.figma.com/v1/oauth/token", "files:read", "basic_form"),
-  mkOAuth("canva", "Canva", "https://www.canva.com/api/oauth/authorize", "https://api.canva.com/rest/v1/oauth/token", "design:meta:read design:content:read design:content:write asset:read", "basic_form", { pkce: true }),
+  mkOAuth("canva", "Canva", "https://www.canva.com/api/oauth/authorize", "https://api.canva.com/rest/v1/oauth/token", "design:meta:read design:content:read design:content:write asset:read", "basic_form", { pkce: true, revokeUrl: "https://api.canva.com/rest/v1/oauth/revoke", revokeStyle: "basic_form_token" }),
   mkOAuth("miro", "Miro", "https://miro.com/oauth/authorize", "https://api.miro.com/v1/oauth/token"),
   mkOAuth("spotify", "Spotify", "https://accounts.spotify.com/authorize", "https://accounts.spotify.com/api/token", "user-read-email user-read-private playlist-read-private playlist-modify-private user-read-playback-state", "basic_form"),
   mkOAuth("stripe", "Stripe", "https://connect.stripe.com/oauth/authorize", "https://connect.stripe.com/oauth/token", "read_write"),
   mkOAuth("paypal", "PayPal", "https://www.paypal.com/signin/authorize", "https://api-m.paypal.com/v1/oauth2/token", "openid email profile", "basic_form"),
   mkOAuth("hubspot", "HubSpot CRM", "https://app.hubspot.com/oauth/authorize", "https://api.hubapi.com/oauth/v1/token", "crm.objects.contacts.read crm.objects.contacts.write crm.objects.deals.read"),
-  mkOAuth("salesforce", "Salesforce CRM", "https://login.salesforce.com/services/oauth2/authorize", "https://login.salesforce.com/services/oauth2/token", "api refresh_token offline_access"),
+  mkOAuth("salesforce", "Salesforce CRM", "https://login.salesforce.com/services/oauth2/authorize", "https://login.salesforce.com/services/oauth2/token", "api refresh_token offline_access", "body", { revokeUrl: "https://login.salesforce.com/services/oauth2/revoke", revokeStyle: "form_token" }),
   mkOAuth("asana", "Asana", "https://app.asana.com/-/oauth_authorize", "https://app.asana.com/-/oauth_token", "default"),
   mkOAuth("airtable", "Airtable", "https://airtable.com/oauth2/v1/authorize", "https://airtable.com/oauth2/v1/token", "data.records:read data.records:write schema.bases:read", "basic_form", { pkce: true }),
   mkOAuth("monday", "monday.com", "https://auth.monday.com/oauth2/authorize", "https://auth.monday.com/oauth2/token", "boards:read boards:write me:read"),
   mkOAuth("clickup", "ClickUp", "https://app.clickup.com/api", "https://api.clickup.com/api/v2/oauth/token"),
   mkOAuth("todoist", "Todoist", "https://todoist.com/oauth/authorize", "https://todoist.com/oauth/access_token", "data:read_write"),
-  mkOAuth("calendly", "Calendly", "https://auth.calendly.com/oauth/authorize", "https://auth.calendly.com/oauth/token", "", "basic_form"),
+  mkOAuth("calendly", "Calendly", "https://auth.calendly.com/oauth/authorize", "https://auth.calendly.com/oauth/token", "", "basic_form", { revokeUrl: "https://auth.calendly.com/oauth/revoke", revokeStyle: "form_client" }),
   mkOAuth("intercom", "Intercom", "https://app.intercom.com/oauth", "https://api.intercom.io/auth/eagle/token", "", "json_body"),
-  mkOAuth("docusign", "DocuSign", "https://account.docusign.com/oauth/auth", "https://account.docusign.com/oauth/token", "signature extended", "basic_form"),
-  mkOAuth("linkedin", "LinkedIn", "https://www.linkedin.com/oauth/v2/authorization", "https://www.linkedin.com/oauth/v2/accessToken", "openid profile email w_member_social"),
-  mkOAuth("x", "X (Twitter)", "https://x.com/i/oauth2/authorize", "https://api.x.com/2/oauth2/token", "tweet.read tweet.write users.read offline.access", "basic_form", { pkce: true }),
+  mkOAuth("docusign", "DocuSign", "https://account.docusign.com/oauth/auth", "https://account.docusign.com/oauth/token", "signature extended", "basic_form", { revokeUrl: "https://account.docusign.com/oauth/revoke", revokeStyle: "basic_form_token" }),
+  mkOAuth("linkedin", "LinkedIn", "https://www.linkedin.com/oauth/v2/authorization", "https://www.linkedin.com/oauth/v2/accessToken", "openid profile email w_member_social", "body", { revokeUrl: "https://www.linkedin.com/oauth/v2/revoke", revokeStyle: "form_client" }),
+  mkOAuth("x", "X (Twitter)", "https://x.com/i/oauth2/authorize", "https://api.x.com/2/oauth2/token", "tweet.read tweet.write users.read offline.access", "basic_form", { pkce: true, revokeUrl: "https://api.x.com/2/oauth2/revoke", revokeStyle: "basic_form_token" }),
   mkOAuth("meta", "Meta (Instagram & Marketing Ads)", "https://www.facebook.com/v21.0/dialog/oauth", "https://graph.facebook.com/v21.0/oauth/access_token", "public_profile email pages_show_list instagram_basic ads_read"),
-  mkOAuth("tiktok", "TikTok", "https://www.tiktok.com/v2/auth/authorize/", "https://open.tiktokapis.com/v2/oauth/token/", "user.info.basic,video.list,video.publish", "tiktok_body", { clientKeyParam: "client_key", pkce: true }),
-  mkOAuth("reddit", "Reddit", "https://www.reddit.com/api/v1/authorize", "https://www.reddit.com/api/v1/access_token", "identity read submit", "basic_form", { extraAuthParams: { duration: "permanent" } }),
+  mkOAuth("tiktok", "TikTok", "https://www.tiktok.com/v2/auth/authorize/", "https://open.tiktokapis.com/v2/oauth/token/", "user.info.basic,video.list,video.publish", "tiktok_body", { clientKeyParam: "client_key", pkce: true, revokeUrl: "https://open.tiktokapis.com/v2/oauth/revoke/", revokeStyle: "tiktok_revoke" }),
+  mkOAuth("reddit", "Reddit", "https://www.reddit.com/api/v1/authorize", "https://www.reddit.com/api/v1/access_token", "identity read submit", "basic_form", { extraAuthParams: { duration: "permanent" }, revokeUrl: "https://www.reddit.com/api/v1/revoke_token", revokeStyle: "basic_form_token" }),
   mkOAuth("pinterest", "Pinterest", "https://www.pinterest.com/oauth/", "https://api.pinterest.com/v5/oauth/token", "boards:read,pins:read,pins:write,user_accounts:read", "basic_form"),
   mkOAuth("netlify", "Netlify", "https://app.netlify.com/authorize", "https://api.netlify.com/oauth/token"),
   mkOAuth("huggingface", "Hugging Face", "https://huggingface.co/oauth/authorize", "https://huggingface.co/oauth/token", "openid profile read-repos write-repos", "basic_form", { pkce: true })
@@ -247,9 +252,15 @@ async function verifyFirebaseIdToken(idToken) {
   if (!idToken || typeof idToken !== "string") return null;
   const parts = idToken.split(".");
   if (parts.length !== 3) return null;
-  const header = JSON.parse(new TextDecoder().decode(base64UrlToUint8Array(parts[0])));
-  const payload = JSON.parse(new TextDecoder().decode(base64UrlToUint8Array(parts[1])));
-  if (header.alg !== "RS256" || !header.kid) return null;
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(new TextDecoder().decode(base64UrlToUint8Array(parts[0])));
+    payload = JSON.parse(new TextDecoder().decode(base64UrlToUint8Array(parts[1])));
+  } catch (_) {
+    return null;
+  }
+  if (!header || !payload || header.alg !== "RS256" || !header.kid) return null;
 
   const nowSec = Math.floor(Date.now() / 1000);
   if (payload.aud !== FIREBASE_PROJECT_ID) return null;
@@ -404,9 +415,13 @@ async function handleApiAuthAndOAuth(request, url, env) {
       id,
       name: cfg.name,
       configured: Boolean(env && env[cfg.clientIdEnv] && env[cfg.clientSecretEnv]),
+      pkce: Boolean(cfg.pkce),
+      scopes: cfg.scopes || "",
+      supportsRevoke: Boolean(cfg.revokeUrl),
       startUrl: `https://api.goarxyz.com/v1/oauth/${id}/start`,
       exchangeUrl: `https://api.goarxyz.com/v1/oauth/${id}/exchange`,
       refreshUrl: `https://api.goarxyz.com/v1/oauth/${id}/refresh`,
+      revokeUrl: `https://api.goarxyz.com/v1/oauth/${id}/revoke`,
       callbackUrl: `https://auth.goarxyz.com/oauth/${id}/callback`
     }));
     return jsonResponse({ providers: list }, 200, 60);
@@ -459,7 +474,10 @@ async function handleApiAuthAndOAuth(request, url, env) {
     authorize.searchParams.set(cfg.clientKeyParam || "client_id", clientId);
     authorize.searchParams.set("redirect_uri", `https://auth.goarxyz.com/oauth/${providerId}/callback`);
     authorize.searchParams.set("response_type", "code");
-    if (cfg.scopes) authorize.searchParams.set("scope", cfg.scopes);
+    const requestedScopes = (url.searchParams.get("scope_tier") === "workspace" && cfg.workspaceScopes)
+      ? cfg.workspaceScopes
+      : cfg.scopes;
+    if (requestedScopes) authorize.searchParams.set("scope", requestedScopes);
     authorize.searchParams.set("state", stateToken);
     if (pkceChallenge) {
       authorize.searchParams.set("code_challenge", pkceChallenge);
@@ -627,6 +645,89 @@ async function handleApiAuthAndOAuth(request, url, env) {
       expiresIn: refreshed.expiresIn,
       scope: refreshed.scope
     }, 200, 0);
+  }
+
+  // Hybrid OAuth RFC 7009 Token Revocation (POST): revokes upstream OAuth tokens on disconnect/sign-out
+  const revokeMatch = p.match(/^\/(?:api\/)?v1\/oauth\/([a-z0-9_-]+)\/revoke$/i);
+  if (revokeMatch) {
+    if (request.method !== "POST") {
+      return jsonResponse({ error: "Method Not Allowed — use POST" }, 405, 0);
+    }
+    const providerId = revokeMatch[1].toLowerCase();
+    const cfg = OAUTH_PROVIDERS[providerId];
+    if (!cfg) return jsonResponse({ error: "Unknown OAuth provider" }, 404, 0);
+
+    const authHeader = request.headers.get("Authorization") || "";
+    const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    const user = await verifyFirebaseIdToken(idToken);
+    if (!user) {
+      return jsonResponse({ error: "Valid non-anonymous Firebase Auth token required." }, 401, 0);
+    }
+
+    let bodyObj = {};
+    try {
+      bodyObj = await request.json();
+    } catch (_) {
+      return jsonResponse({ error: "Invalid JSON request body." }, 400, 0);
+    }
+    const tokenToRevoke = typeof bodyObj.token === "string" ? bodyObj.token.trim() : "";
+    if (!tokenToRevoke) {
+      return jsonResponse({ revoked: true, provider: providerId, providerRevoked: false, reason: "no_token_supplied" }, 200, 0);
+    }
+
+    if (!cfg.revokeUrl) {
+      return jsonResponse({ revoked: true, provider: providerId, providerRevoked: false, reason: "provider_no_rfc7009_endpoint" }, 200, 0);
+    }
+
+    const clientId = (env && env[cfg.clientIdEnv]) || "";
+    const clientSecret = (env && env[cfg.clientSecretEnv]) || "";
+    const headers = { "Accept": "application/json", "User-Agent": "GoarStudio/2.2 (+https://goarxyz.com)" };
+    let body;
+
+    if (cfg.revokeStyle === "bearer_post") {
+      headers["Authorization"] = `Bearer ${tokenToRevoke}`;
+      headers["Content-Type"] = "application/x-www-form-urlencoded";
+      body = "";
+    } else if (cfg.revokeStyle === "basic_form_token") {
+      if (!clientId || !clientSecret) {
+        return jsonResponse({ revoked: true, provider: providerId, providerRevoked: false, reason: "client_not_configured" }, 200, 0);
+      }
+      headers["Authorization"] = "Basic " + btoa(`${clientId}:${clientSecret}`);
+      headers["Content-Type"] = "application/x-www-form-urlencoded";
+      body = new URLSearchParams({ token: tokenToRevoke }).toString();
+    } else if (cfg.revokeStyle === "form_client") {
+      if (!clientId || !clientSecret) {
+        return jsonResponse({ revoked: true, provider: providerId, providerRevoked: false, reason: "client_not_configured" }, 200, 0);
+      }
+      headers["Content-Type"] = "application/x-www-form-urlencoded";
+      body = new URLSearchParams({ token: tokenToRevoke, client_id: clientId, client_secret: clientSecret }).toString();
+    } else if (cfg.revokeStyle === "tiktok_revoke") {
+      if (!clientId || !clientSecret) {
+        return jsonResponse({ revoked: true, provider: providerId, providerRevoked: false, reason: "client_not_configured" }, 200, 0);
+      }
+      headers["Content-Type"] = "application/x-www-form-urlencoded";
+      body = new URLSearchParams({ token: tokenToRevoke, client_key: clientId, client_secret: clientSecret }).toString();
+    } else {
+      headers["Content-Type"] = "application/x-www-form-urlencoded";
+      body = new URLSearchParams({ token: tokenToRevoke }).toString();
+    }
+
+    try {
+      const revRes = await fetch(cfg.revokeUrl, { method: "POST", headers, body });
+      return jsonResponse({
+        revoked: true,
+        provider: providerId,
+        providerRevoked: revRes.ok,
+        upstreamStatus: revRes.status
+      }, 200, 0);
+    } catch (_) {
+      return jsonResponse({
+        revoked: true,
+        provider: providerId,
+        providerRevoked: false,
+        reason: "upstream_network_error"
+      }, 200, 0);
+    }
   }
 
   return null;

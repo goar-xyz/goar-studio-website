@@ -7,6 +7,8 @@
 (function () {
   const SDK_VER = "11.6.0";
   const LOCAL_KEY = "goar_saved_library_v2";
+  const WEB_OAUTH_SESSION_KEY = "goar_web_oauth_tokens_v1";
+  const OAUTH_API_BASE = "https://api.goarxyz.com/v1/oauth";
   const DB_NAME = "ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7";
 
   // Client app routing configuration (dedicated auth.goarxyz.com subdomain on gen-lang-client-0394515538 / 643070442465)
@@ -22,14 +24,54 @@
     measurementId: "G-0LSX2P657V"
   };
 
+  function captureOAuthCallbackFromHash() {
+    try {
+      const rawHash = (location.hash || "").replace(/^#/, "");
+      if (!rawHash || !rawHash.includes("oauth_provider=")) return null;
+      const params = new URLSearchParams(rawHash);
+      const provider = (params.get("oauth_provider") || "").trim().toLowerCase();
+      const code = (params.get("oauth_code") || "").trim();
+      const oauthState = (params.get("oauth_state") || "").trim();
+      const error = (params.get("oauth_error") || "").trim();
+      if (!provider) return null;
+      // Immediately scrub OAuth authorization code & state from URL bar / browser history
+      if (typeof history !== "undefined" && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      return { provider, code, state: oauthState, error };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function loadSessionTokens() {
+    try {
+      const raw = sessionStorage.getItem(WEB_OAUTH_SESSION_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function persistSessionTokens(map) {
+    try { sessionStorage.setItem(WEB_OAUTH_SESSION_KEY, JSON.stringify(map || {})); } catch (_) {}
+  }
+
   const state = {
     ready: false,
     sdkLoading: null,
     user: null,
     entitlement: { plan: "Free · Local BYOK", tier: "free", dailyCredits: null },
     saved: loadLocalSaved(),
+    connections: {},
+    sessionTokens: loadSessionTokens(),
+    brokerProviders: null,
+    brokerLoading: null,
+    pendingOAuthCallback: captureOAuthCallbackFromHash(),
+    oauthBanner: null,
     mode: "signin", // signin | signup | reset
-    tab: "library", // library | plan
+    tab: "library", // library | connections | plan
     waitlistJoined: false,
     listeners: new Set()
   };
@@ -37,6 +79,7 @@
   let fb = null; // { app, auth, db, fns }
   let unsubBookmarks = null;
   let unsubEntitlement = null;
+  let unsubConnections = null;
   let modalEl = null;
 
   function esc(s) {
@@ -121,6 +164,7 @@
         state.ready = true;
         if (unsubBookmarks) { unsubBookmarks(); unsubBookmarks = null; }
         if (unsubEntitlement) { unsubEntitlement(); unsubEntitlement = null; }
+        if (unsubConnections) { unsubConnections(); unsubConnections = null; }
 
         if (user) {
           if (analytics && analyticsMod) {
@@ -132,8 +176,20 @@
           syncProfile(user).catch(() => {});
           subscribeCloudLibrary(user.uid);
           subscribeEntitlement(user.uid);
+          subscribeConnections(user.uid);
+          if (state.pendingOAuthCallback) {
+            completePendingOAuthCallback(user).catch(() => {});
+          }
         } else {
           state.entitlement = { plan: "Free", tier: "free", dailyCredits: null };
+          state.connections = {};
+          if (state.pendingOAuthCallback) {
+            state.oauthBanner = {
+              tone: "info",
+              provider: state.pendingOAuthCallback.provider,
+              message: `Sign in to your Goar Studio account to finish connecting ${state.pendingOAuthCallback.provider}.`
+            };
+          }
         }
         notify();
       });
@@ -211,6 +267,249 @@
       }
       notify();
     }, () => {});
+  }
+
+  function sanitizeConnectionId(rawId) {
+    return String(rawId || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, "_")
+      .replace(/\.{2,}/g, "_")
+      .replace(/^__+|__+$/g, "")
+      .slice(0, 120) || "service";
+  }
+
+  function subscribeConnections(uid) {
+    if (!fb) return;
+    const { collection, onSnapshot } = fb.fsMod;
+    const colRef = collection(fb.db, "users", uid, "connections");
+    unsubConnections = onSnapshot(colRef, (snap) => {
+      const next = {};
+      snap.forEach((d) => {
+        const v = d.data() || {};
+        next[d.id] = {
+          id: d.id,
+          providerId: v.providerId || d.id,
+          displayName: v.displayName || v.providerId || d.id,
+          kind: v.kind || "oauth_broker",
+          scope: v.scope || "",
+          accountLabel: v.accountLabel || "",
+          endpointUrl: v.endpointUrl || "",
+          platform: v.platform || "web"
+        };
+      });
+      state.connections = next;
+      notify();
+    }, () => {});
+  }
+
+  async function upsertConnection(providerId, meta = {}) {
+    const sdk = await ensureSdk();
+    if (!state.user) throw new Error("Sign in required.");
+    const connId = sanitizeConnectionId(providerId);
+    const { doc, getDoc, setDoc, serverTimestamp } = sdk.fsMod;
+    const ref = doc(sdk.db, "users", state.user.uid, "connections", connId);
+    const existing = await getDoc(ref).catch(() => null);
+    const safeUrl = (meta.endpointUrl && /^https:\/\//i.test(meta.endpointUrl))
+      ? String(meta.endpointUrl).slice(0, 400)
+      : "";
+    const payload = {
+      providerId: String(meta.providerId || connId).slice(0, 64),
+      displayName: String(meta.displayName || connId).slice(0, 120),
+      kind: ["oauth_broker", "mcp_oauth", "api_key"].includes(meta.kind) ? meta.kind : "oauth_broker",
+      scope: String(meta.scope || "").slice(0, 400),
+      accountLabel: String(meta.accountLabel || "").slice(0, 160),
+      endpointUrl: safeUrl,
+      platform: "web",
+      updatedAt: serverTimestamp()
+    };
+    if (existing && existing.exists()) {
+      await setDoc(ref, payload, { merge: true });
+    } else {
+      await setDoc(ref, { ...payload, connectedAt: serverTimestamp() });
+    }
+    return connId;
+  }
+
+  async function fetchBrokerProviders(force = false) {
+    if (state.brokerProviders && !force) return state.brokerProviders;
+    if (state.brokerLoading && !force) return state.brokerLoading;
+    state.brokerLoading = fetch(`${OAUTH_API_BASE}/providers`, {
+      headers: { "Accept": "application/json" }
+    })
+      .then((res) => (res.ok ? res.json() : { providers: [] }))
+      .then((data) => {
+        state.brokerProviders = Array.isArray(data && data.providers) ? data.providers : [];
+        state.brokerLoading = null;
+        notify();
+        return state.brokerProviders;
+      })
+      .catch(() => {
+        state.brokerLoading = null;
+        return state.brokerProviders || [];
+      });
+    return state.brokerLoading;
+  }
+
+  async function getIdToken(forceRefresh = false) {
+    const sdk = await ensureSdk();
+    if (!state.user) return null;
+    return state.user.getIdToken(Boolean(forceRefresh));
+  }
+
+  async function completePendingOAuthCallback(user) {
+    const cb = state.pendingOAuthCallback;
+    if (!cb || !user) return;
+    state.pendingOAuthCallback = null;
+
+    if (cb.error) {
+      state.oauthBanner = {
+        tone: "error",
+        provider: cb.provider,
+        message: `Authorization declined or failed for ${cb.provider}: ${cb.error}`
+      };
+      notify();
+      return;
+    }
+    if (!cb.code || !cb.state) {
+      state.oauthBanner = {
+        tone: "error",
+        provider: cb.provider,
+        message: `Incomplete OAuth callback for ${cb.provider}. Please try connecting again.`
+      };
+      notify();
+      return;
+    }
+
+    state.oauthBanner = {
+      tone: "info",
+      provider: cb.provider,
+      message: `Completing secure server-side OAuth handshake for ${cb.provider}…`
+    };
+    notify();
+
+    try {
+      const idToken = await user.getIdToken(true);
+      const res = await fetch(`${OAUTH_API_BASE}/${encodeURIComponent(cb.provider)}/exchange`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${idToken}`
+        },
+        body: JSON.stringify({ code: cb.code, state: cb.state })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.accessToken) {
+        throw new Error(data.error || `Token exchange failed (HTTP ${res.status})`);
+      }
+
+      // Ephemeral browser-tab session token only (never written to localStorage or Firestore)
+      const expiresIn = Number(data.expiresIn || 0);
+      state.sessionTokens[cb.provider] = {
+        accessToken: data.accessToken,
+        tokenType: data.tokenType || "Bearer",
+        expiresAtMs: expiresIn > 0 ? Date.now() + expiresIn * 1000 : 0,
+        scope: data.scope || "",
+        accountLabel: data.accountLabel || ""
+      };
+      persistSessionTokens(state.sessionTokens);
+
+      // Sync non-secret connection status to Cloud Firestore (shared live with Android APK)
+      await upsertConnection(cb.provider, {
+        providerId: cb.provider,
+        displayName: data.providerName || cb.provider,
+        kind: "oauth_broker",
+        scope: data.scope || "",
+        accountLabel: data.accountLabel || user.email || "",
+        platform: "web"
+      });
+
+      state.oauthBanner = {
+        tone: "success",
+        provider: cb.provider,
+        message: `Connected ${data.providerName || cb.provider} via auth.goarxyz.com — synced to your Goar Account across Web & Android.`
+      };
+      notify();
+    } catch (err) {
+      state.oauthBanner = {
+        tone: "error",
+        provider: cb.provider,
+        message: `Could not finish connecting ${cb.provider}: ${(err && err.message) || "OAuth exchange error"}`
+      };
+      notify();
+    }
+  }
+
+  async function connectService(providerId, opts = {}) {
+    const pid = sanitizeConnectionId(providerId);
+    const sdk = await ensureSdk();
+    if (!state.user) {
+      openModal("signin");
+      setModalStatus(`Sign in to connect ${pid} to your Goar Studio account.`, "");
+      return { ok: false, reason: "auth_required" };
+    }
+    const providers = await fetchBrokerProviders();
+    const cfg = providers.find((p) => p.id === pid);
+    if (!cfg) {
+      return { ok: false, reason: "unknown_provider", message: `Unknown OAuth provider: ${pid}` };
+    }
+    if (!cfg.configured) {
+      return {
+        ok: false,
+        reason: "not_configured",
+        provider: cfg,
+        message: `${cfg.name} OAuth callback is live at ${cfg.callbackUrl}, awaiting Cloudflare Worker secrets OAUTH_${pid.toUpperCase()}_CLIENT_ID & OAUTH_${pid.toUpperCase()}_CLIENT_SECRET.`
+      };
+    }
+    const idToken = await state.user.getIdToken(true);
+    const startUrl = new URL(cfg.startUrl);
+    startUrl.searchParams.set("platform", "web");
+    startUrl.searchParams.set("token", idToken);
+    if (opts && opts.scopeTier) {
+      startUrl.searchParams.set("scope_tier", String(opts.scopeTier));
+    }
+    window.location.assign(startUrl.toString());
+    return { ok: true, redirecting: true };
+  }
+
+  async function disconnectService(providerId) {
+    const connId = sanitizeConnectionId(providerId);
+    const sdk = await ensureSdk();
+    const existingToken = state.sessionTokens[connId];
+    if (existingToken) {
+      delete state.sessionTokens[connId];
+      persistSessionTokens(state.sessionTokens);
+    }
+
+    // Best-effort RFC 7009 upstream OAuth token revocation via Cloudflare Worker
+    if (state.user && existingToken && existingToken.accessToken) {
+      try {
+        const idToken = await state.user.getIdToken();
+        await fetch(`${OAUTH_API_BASE}/${encodeURIComponent(connId)}/revoke`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ token: existingToken.accessToken })
+        });
+      } catch (_) {}
+    }
+
+    if (state.user) {
+      const { doc, deleteDoc } = sdk.fsMod;
+      await deleteDoc(doc(sdk.db, "users", state.user.uid, "connections", connId)).catch(() => {});
+    }
+    delete state.connections[connId];
+    notify();
+    return true;
+  }
+
+  function getSessionToken(providerId) {
+    const t = state.sessionTokens[sanitizeConnectionId(providerId)];
+    if (!t || !t.accessToken) return null;
+    if (t.expiresAtMs && Date.now() >= t.expiresAtMs - 30000) return null;
+    return t;
   }
 
   async function toggleSave(item) {
@@ -344,6 +643,7 @@
 
     if (state.user) {
       const items = Object.values(state.saved);
+      const conns = Object.values(state.connections);
       const display = state.user.displayName || (state.user.email || "Goar Studio Member").split("@")[0];
       const email = state.user.email || "";
       body.innerHTML = `
@@ -356,8 +656,9 @@
         </div>
 
         <div class="b44-acct-tabs">
-          <button type="button" class="b44-acct-tab ${state.tab === "library" ? "active" : ""}" data-acct-tab="library">Saved Library (${items.length})</button>
-          <button type="button" class="b44-acct-tab ${state.tab === "plan" ? "active" : ""}" data-acct-tab="plan">Plan &amp; Access</button>
+          <button type="button" class="b44-acct-tab ${state.tab === "library" ? "active" : ""}" data-acct-tab="library">Saved (${items.length})</button>
+          <button type="button" class="b44-acct-tab ${state.tab === "connections" ? "active" : ""}" data-acct-tab="connections">Connected (${conns.length})</button>
+          <button type="button" class="b44-acct-tab ${state.tab === "plan" ? "active" : ""}" data-acct-tab="plan">Plan</button>
         </div>
 
         <div id="goar-acct-status" class="b44-acct-status" hidden></div>
@@ -369,13 +670,32 @@
             <p class="b44-plan-desc">
               ${state.entitlement.tier === "pro"
                 ? `Active Goar Studio Pro entitlement${state.entitlement.dailyCredits ? ` · ${state.entitlement.dailyCredits.toLocaleString()} daily hosted AI credits` : ""}.`
-                : "Unlimited local BYOK models, offline Alpine 3.21, 759 DESIGN.md systems, and synced library across Web & Android."}
+                : "Unlimited local BYOK models, offline Alpine 3.21, 759 DESIGN.md systems, and synced library & connections across Web & Android."}
             </p>
             ${state.entitlement.tier !== "pro" ? `
               <button type="button" class="btn-orange" id="goar-waitlist-btn" style="width:100%;height:42px;margin-top:8px" ${state.waitlistJoined ? "disabled" : ""}>
                 ${state.waitlistJoined ? "✓ Reserved for Pro Early Access" : "Reserve Goar Studio Pro Early Access →"}
               </button>
             ` : ""}
+          </div>
+        ` : (state.tab === "connections" ? `
+          <div class="b44-saved-list">
+            ${conns.length ? conns.map((c) => `
+              <div class="b44-saved-row">
+                <div class="b44-saved-link" style="flex-direction:column;align-items:flex-start;gap:2px">
+                  <div style="display:flex;align-items:center;gap:6px;width:100%">
+                    <span class="b44-saved-kind">${esc((c.platform || "web").toUpperCase())}</span>
+                    <span class="b44-saved-title">${esc(c.displayName)}</span>
+                  </div>
+                  ${c.accountLabel || c.scope ? `<div style="font-size:11px;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(c.accountLabel || c.scope)}</div>` : ""}
+                </div>
+                <button type="button" class="skill-mini-btn" data-disconnect-conn="${esc(c.id)}" style="height:28px;padding:0 9px;font-size:11px">Disconnect</button>
+              </div>
+            `).join("") : `
+              <div class="b44-saved-empty">
+                No external services connected yet. Connect OAuth services in <a href="apis.html#connect" style="color:var(--on-bg);text-decoration:underline">APIs &amp; OAuth Hub</a> or in the Goar Studio Android app to sync status across devices.
+              </div>
+            `}
           </div>
         ` : `
           <div class="b44-saved-list">
@@ -398,10 +718,10 @@
               </div>
             `}
           </div>
-        `}
+        `)}
 
         <div class="b44-acct-foot">
-          <a href="design.html" class="skill-mini-btn">Browse 759 DESIGN.md</a>
+          <a href="${state.tab === "connections" ? "apis.html#connect" : "design.html"}" class="skill-mini-btn">${state.tab === "connections" ? "Connect Services →" : "Browse 759 DESIGN.md"}</a>
           <button type="button" class="skill-mini-btn" id="goar-signout-btn">Sign out</button>
         </div>
       `;
@@ -411,6 +731,14 @@
       });
       body.querySelectorAll("[data-rm-kind]").forEach((b) => {
         b.addEventListener("click", () => toggleSave({ kind: b.dataset.rmKind, slug: b.dataset.rmSlug }));
+      });
+      body.querySelectorAll("[data-disconnect-conn]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          b.disabled = true;
+          b.textContent = "Revoking…";
+          await disconnectService(b.dataset.disconnectConn);
+          setModalStatus("Disconnected and revoked session token.", "success");
+        });
       });
       const wlBtn = document.getElementById("goar-waitlist-btn");
       wlBtn && wlBtn.addEventListener("click", async () => {
@@ -425,6 +753,8 @@
       });
       const outBtn = document.getElementById("goar-signout-btn");
       outBtn && outBtn.addEventListener("click", async () => {
+        state.sessionTokens = {};
+        persistSessionTokens({});
         if (fb) await fb.authMod.signOut(fb.auth);
         closeModal();
       });
@@ -540,7 +870,7 @@
     ensureModal();
     if (modeOrTab === "signup" || modeOrTab === "signin" || modeOrTab === "reset") {
       state.mode = modeOrTab;
-    } else if (modeOrTab === "plan" || modeOrTab === "library") {
+    } else if (modeOrTab === "plan" || modeOrTab === "library" || modeOrTab === "connections") {
       state.tab = modeOrTab;
     }
     ensureSdk().catch(() => {});
@@ -582,7 +912,18 @@
     toggleSave,
     joinWaitlist,
     getUser: () => state.user,
+    getIdToken,
     getSavedCount: () => Object.keys(state.saved).length,
+    getConnections: () => ({ ...state.connections }),
+    isConnected: (providerId) => Boolean(state.connections[sanitizeConnectionId(providerId)]),
+    getSessionToken,
+    getOAuthBanner: () => state.oauthBanner,
+    clearOAuthBanner: () => { state.oauthBanner = null; notify(); },
+    fetchBrokerProviders,
+    getBrokerProviders: () => state.brokerProviders || [],
+    connectService,
+    disconnectService,
+    upsertConnection,
     refreshButtons: refreshSaveButtons,
     subscribe: (fn) => { state.listeners.add(fn); return () => state.listeners.delete(fn); }
   };
@@ -590,6 +931,17 @@
   function boot() {
     renderNavSlots();
     refreshSaveButtons();
+    if (state.pendingOAuthCallback) {
+      // Returning from auth.goarxyz.com/oauth/<provider>/callback — boot Firebase Auth immediately
+      state.oauthBanner = {
+        tone: "info",
+        provider: state.pendingOAuthCallback.provider,
+        message: `Receiving OAuth callback for ${state.pendingOAuthCallback.provider}…`
+      };
+      notify();
+      ensureSdk().catch(() => {});
+      return;
+    }
     // Quietly restore existing signed-in session without blocking first paint
     if (typeof requestIdleCallback === "function") {
       requestIdleCallback(() => ensureSdk().catch(() => {}), { timeout: 2000 });

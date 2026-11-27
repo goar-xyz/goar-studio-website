@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="css/goar-design-system.css?v=5.4.0" />
   <link rel="stylesheet" href="css/website.css?v=5.4.0" />
   <link rel="stylesheet" href="css/commercial.css?v=5.4.0" />
-  <link rel="stylesheet" href="css/modern-studio.css?v=5.4.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=6.0.0" />
 </head>
 <body>
 
@@ -139,6 +139,10 @@
     <!-- ══ DIRECTORY GRID ══ -->
     <section class="skills-directory-body">
       <div class="site-container">
+        <div id="oauth-callback-banner" class="goar-oauth-banner" hidden role="status" aria-live="polite">
+          <span id="oauth-callback-msg"></span>
+          <button type="button" id="oauth-callback-dismiss" class="skill-mini-btn" style="height:28px;padding:0 10px;font-size:11.5px">Dismiss</button>
+        </div>
         <div class="skills-cat-banner">
           <p id="apis-cat-desc" style="margin:0;font-size:14px;color:var(--on-surface-variant);max-width:740px">
             Every API and MCP server is indexed inside <code>/api/v1/apis/index.json</code> and <code>/api/v1/mcp/index.json</code>. Zero-key APIs include live in-browser testing.
@@ -171,6 +175,8 @@
       </div>
 
       <div class="design-preview-pane">
+        <div id="api-modal-oauth-bar" class="goar-oauth-modal-bar" hidden></div>
+
         <div>
           <div class="design-token-section-title">Endpoint / Live Test Request URL</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -275,8 +281,8 @@
   <script src="js/site.js?v=5.4.0"></script>
   <script src="js/shell.js?v=5.4.0"></script>
   <script src="js/motion.js?v=5.4.0"></script>
-  <script src="js/apis-hub.js?v=5.4.0"></script>
-  <script src="js/account.js?v=5.9.0"></script>
+  <script src="js/account.js?v=6.0.0"></script>
+  <script src="js/apis-hub.js?v=6.0.0"></script>
   <script src="js/analytics.js?v=5.4.0"></script>
 </body>
 </html>
