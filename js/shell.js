@@ -11,7 +11,7 @@
 (function () {
   const SITE_PAGES = [
     { title: "Overview & Live Simulator", sub: "Goar Studio homepage with 1:1 interactive Android simulator", href: "index.html", badge: "Home" },
-    { title: "Goar Studio for Android", sub: "v2.2.0 app showcase, automatic Alpine 3.21, SSH VNC & BYOK", href: "app.html", badge: "Android App" },
+    { title: "Goar Studio for Android", sub: "v2.2.0 app showcase, automatic Alpine 3.21, SSH VNC & BYOK", href: "index.html", badge: "Android App" },
     { title: "1:1 Android Simulator", sub: "Hands-on interactive Goar Studio device directly on the homepage", href: "index.html#simulator", badge: "Live Demo" },
     { title: "DESIGN.md Studio", sub: "759 visual DESIGN.md systems with covers & live HTML specimens", href: "design.html", badge: "759 Styles" },
     { title: "Skills Hub", sub: "120 curated open-source SKILL.md playbooks across 8 balanced categories", href: "skills.html", badge: "120 Skills" },
@@ -78,7 +78,7 @@
             <div class="cm-mobile-label">Product</div>
             ${mkLink("index.html", "Overview")}
             ${mkLink("index.html#simulator", "Live Simulator", "1:1")}
-            ${mkLink("app.html", "Android App", "v2.2.0")}
+            ${mkLink("index.html", "Android App", "v2.2.0")}
           </div>
 
           <div class="cm-mobile-nav-group">

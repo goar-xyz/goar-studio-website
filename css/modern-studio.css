@@ -2406,6 +2406,360 @@ select.cm-select {
   color: var(--on-surface-variant);
   line-height: 1.45;
 }
+
+/* ============================================================================
+ * UNIFIED CONSUMER APK HOMEPAGE — STRICT SYMMETRY & MANUS EDITORIAL CALM
+ * ============================================================================ */
+.gs-home-section {
+  padding: 84px 0;
+}
+.gs-home-section.is-band {
+  background: var(--cm-band-bg);
+  border-top: 1px solid var(--cm-hairline);
+  border-bottom: 1px solid var(--cm-hairline);
+}
+.gs-home-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+.gs-editorial-h1 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(44px, 5.4vw, 66px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--on-bg);
+  margin: 0 0 18px;
+}
+.gs-editorial-h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--on-bg);
+  margin: 0 0 14px;
+}
+.gs-home-sub {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Balanced Hero — zero stray CTA buttons, demo prompt strictly on phone screen */
+.gs-hero-section {
+  padding: 64px 0 80px;
+}
+.gs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 356px);
+  gap: 64px;
+  align-items: center;
+}
+.gs-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0;
+}
+.gs-hero-quote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 400;
+  color: var(--on-surface);
+  opacity: 0.84;
+  margin: 0 0 20px;
+}
+.gs-hero-lead {
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.68;
+  color: var(--on-surface-variant);
+  max-width: 48ch;
+  margin: 0 0 28px;
+}
+.gs-hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+.gs-hero-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--on-bg);
+  line-height: 1.3;
+  height: 100%;
+}
+
+/* Uniform 3-Step Showcase Grid (strictly equal image aspect & card heights) */
+.gs-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.gs-step-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.gs-step-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--cm-bg-elev);
+  border-bottom: 1px solid var(--cm-hairline);
+}
+.gs-step-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gs-step-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.gs-step-num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.gs-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--on-bg);
+}
+.gs-card-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
+
+/* Uniform 3x2 Benefit Grid (strictly equal heights & icons) */
+.gs-benefit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 28px;
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  border-radius: 22px;
+}
+.gs-benefit-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cm-bg-elev);
+  border: 1px solid var(--cm-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-bg);
+  flex-shrink: 0;
+}
+
+/* Consumer Comparison Table (uniform row padding & centered columns) */
+.gs-compare-shell {
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  border-radius: 22px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.gs-compare-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+}
+.gs-compare-table th,
+.gs-compare-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--cm-hairline);
+  font-size: 14px;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+.gs-compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.gs-compare-table thead th {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--on-surface-variant);
+  background: var(--cm-bg-elev);
+}
+.gs-compare-table th.is-goar,
+.gs-compare-table td.is-goar {
+  background: rgba(23, 24, 28, 0.035);
+  color: var(--on-bg);
+  font-weight: 600;
+}
+[data-theme="dark"] .gs-compare-table th.is-goar,
+[data-theme="dark"] .gs-compare-table td.is-goar {
+  background: rgba(255, 255, 255, 0.05);
+}
+.gs-compare-table thead th.is-goar {
+  color: var(--on-bg);
+}
+.gs-cmp-yes {
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+.gs-cmp-mid {
+  color: var(--on-surface-variant);
+}
+.gs-cmp-no {
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+
+/* Uniform 2-Column Plans Grid */
+.gs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.gs-plan-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  gap: 16px;
+}
+.gs-plan-card.is-featured {
+  border-color: var(--on-bg);
+  box-shadow: var(--cm-shadow-md);
+}
+.gs-plan-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.gs-plan-price {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--on-bg);
+  line-height: 1.05;
+}
+.gs-plan-price span {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin-left: 6px;
+}
+.gs-plan-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--cm-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.gs-plan-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--on-surface);
+}
+.gs-plan-check {
+  color: var(--accent-emerald);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Balanced 4-column Footer */
+.gs-footer-grid-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--cm-hairline);
+}
+
+@media (max-width: 960px) {
+  .gs-hero-section {
+    padding: 40px 0 60px;
+  }
+  .gs-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .gs-hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .gs-hero-lead {
+    text-align: center;
+  }
+  .gs-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .gs-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .gs-footer-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .gs-home-section {
+    padding: 60px 0;
+  }
+  .gs-hero-highlights {
+    grid-template-columns: 1fr;
+  }
+  .gs-footer-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
 .b44-arrow-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

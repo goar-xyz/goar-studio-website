@@ -6,6 +6,10 @@
   "hosting": {
     "public": ".",
     "cleanUrls": true,
+    "redirects": [
+      { "source": "/app", "destination": "/", "type": 301 },
+      { "source": "/app.html", "destination": "/", "type": 301 }
+    ],
     "rewrites": [
       { "source": "/connectors", "destination": "/apis.html" },
       { "source": "/connectors/**", "destination": "/apis.html" },
