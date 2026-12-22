@@ -1,4 +1,4 @@
-# Goar Studio — Official Commercial Website, Open Hub & Cloudflare Edge REST API
+# Goar Studio — Official Commercial Website & Open Hub
 
 Production companion website and zero-key Open REST API for **Goar Studio v2.2.0** (`https://goarxyz.com`, `https://api.goarxyz.com`).
 
@@ -9,7 +9,7 @@ Production companion website and zero-key Open REST API for **Goar Studio v2.2.0
 - **DESIGN.md Studio (`design.html`)**: Flagship gallery of **759 real `DESIGN.md` specifications** (127 global brands, 759 visual styles with self-hosted WebP covers, 6 Google Labs Stitch reference specs, 37 guides) with `⌘K` omnibox and Split-Pane Live UI Sandbox Inspector.
 - **Skills Hub (`skills.html`)**: Searchable directory of **172 curated official `SKILL.md` playbooks** across 17 official repositories (Anthropic, Vercel, Cloudflare, Trail of Bits, Superpowers, Goar Core) with lazy-loaded Markdown inspection and Firebase bookmarks.
 - **APIs & MCP Directory (`apis.html`)**: **1759 curated REST APIs** (55 zero-key instant with live in-browser GET testing) and **31 official Streamable HTTP & SSE MCP servers**.
-- **Open API & Developers (`developers.html`)**: Dedicated interactive REST API workbench (cURL / fetch / Python + `Run Live →`), Live Cloudflare Edge Search Playground (`api.goarxyz.com/v1/search`), OpenAPI 3.1.0, WebMCP, `llms.txt`, and first-party telemetry (`metrics.goarxyz.com`).
+- **Open API & Developers (`developers.html`)**: Dedicated interactive REST API workbench (cURL / fetch / Python + `Run Live →`), Live Search Playground (`api.goarxyz.com/v1/search`), OpenAPI 3.1.0, WebMCP, `llms.txt`, and first-party telemetry (`metrics.goarxyz.com`).
 - **Trust & Legal Suite (`privacy.html`, `data-protection.html`, `terms.html`, `licenses.html`)**: Google Play Data Safety table, Google Drive OAuth Limited Use disclosure, Android Keystore AES-256-GCM specs, 4-way instant deletion guide, and SPDX attributions.
 
 ## Local Preview

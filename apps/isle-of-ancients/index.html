@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/isle-of-ancients/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Isle of Ancients: 3D Open World</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+  <div id="canvas-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- Reticle & Interaction -->
+  <div id="center-reticle">
+    <div class="reticle-dot"></div>
+    <div id="interact-prompt" class="hud-interactive">[E] AWAKEN PILLAR</div>
+  </div>
+
+  <!-- Discovery Banner -->
+  <div id="discovery-banner">
+    <div class="banner-icon">✨</div>
+    <div>
+      <div id="banner-title" class="banner-title">ANCIENT RUNE AWAKENED</div>
+      <div id="banner-sub" class="banner-sub">Pillar of Dawn</div>
+    </div>
+  </div>
+
+  <!-- Top Glass HUD -->
+  <div id="hud-top" class="hud-layer">
+    <!-- Vitals -->
+    <div class="hud-pill">
+      <div class="vitals-group">
+        <div class="vital-bar-row">
+          <span class="vital-label">HP</span>
+          <div class="vital-track">
+            <div id="health-fill" class="vital-fill health-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div class="vital-bar-row">
+          <span class="vital-label">STM</span>
+          <div class="vital-track">
+            <div id="stamina-fill" class="vital-fill stamina-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compass & Quest Tracker -->
+    <div class="hud-pill center-tracker">
+      <div id="compass-val" class="compass-readout">N 0°</div>
+      <div class="quest-badge">
+        <span>RUNES:</span>
+        <span id="runes-val" class="runes-count">0 / 4</span>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="top-controls hud-interactive">
+      <div id="fps-val" class="hud-pill" style="padding: 10px 12px; font-size: 11px; font-weight: 800; color: #38bdf8;">60 FPS</div>
+      <button id="btn-tod" class="hud-btn-icon" aria-label="Toggle Time of Day">☀️</button>
+      <button id="btn-audio" class="hud-btn-icon" aria-label="Toggle Sound">🔊</button>
+      <button id="btn-settings" class="hud-btn-icon" aria-label="Open Settings">⚙️</button>
+    </div>
+  </div>
+
+  <!-- Bottom Touch Controls -->
+  <div id="hud-bottom" class="hud-layer">
+    <!-- Left Virtual Analog Joystick -->
+    <div id="joystick-zone" class="joystick-zone">
+      <div class="joystick-base">
+        <div id="joystick-stick" class="joystick-stick"></div>
+      </div>
+    </div>
+
+    <!-- Right Action Buttons Grid -->
+    <div class="action-buttons-grid">
+      <button id="btn-attack" class="btn-action btn-attack" aria-label="Attack">
+        <span class="btn-icon">⚔️</span>
+        <span class="btn-label">ATTACK</span>
+      </button>
+      <button id="btn-jump" class="btn-action" aria-label="Jump">
+        <span class="btn-icon">▲</span>
+        <span class="btn-label">JUMP</span>
+      </button>
+      <button id="btn-roll" class="btn-action" aria-label="Dodge Roll">
+        <span class="btn-icon">🌀</span>
+        <span class="btn-label">ROLL</span>
+      </button>
+      <button id="btn-sprint" class="btn-action" aria-label="Sprint">
+        <span class="btn-icon">⚡</span>
+        <span class="btn-label">SPRINT</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop Keys Help Pill -->
+  <div id="desktop-keys-help">
+    <span><span class="key-tag">WASD</span> Move</span>
+    <span><span class="key-tag">Shift</span> Sprint</span>
+    <span><span class="key-tag">Space</span> Jump</span>
+    <span><span class="key-tag">Click</span> Attack</span>
+    <span><span class="key-tag">Q</span> Roll</span>
+    <span><span class="key-tag">E</span> Awaken</span>
+    <span><span class="key-tag">Drag</span> Look</span>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Graphics & Taste Settings</div>
+        <button id="btn-close-settings" class="modal-close">&times;</button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Real-Time Gerstner Ocean</span>
+        <input type="checkbox" class="setting-toggle" checked disabled>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Dynamic Soft Shadows</span>
+        <input type="checkbox" class="setting-toggle" checked>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Atmospheric Ray Scattering</span>
+        <input type="checkbox" class="setting-toggle" checked>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Cloth Cape Simulation</span>
+        <input type="checkbox" class="setting-toggle" checked>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Lock 60 FPS Target</span>
+        <input type="checkbox" class="setting-toggle" checked>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/libs/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/knight.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

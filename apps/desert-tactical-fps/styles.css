@@ -1,0 +1,74 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+#game-canvas { display: block; width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1; }
+
+#loading {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  color: #fff; font-size: 18px; letter-spacing: 2px; z-index: 10; text-transform: uppercase;
+  pointer-events: none;
+}
+
+#hud { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+#crosshair {
+  position: absolute; top: 50%; left: 50%; width: 24px; height: 24px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(0, 255, 0, 0.85); border-radius: 2px;
+  background: rgba(0, 255, 0, 0.15);
+}
+#crosshair::after, #crosshair::before {
+  content: ''; position: absolute; background: rgba(0, 255, 0, 0.85);
+}
+#crosshair::after { top: 50%; left: -4px; width: 32px; height: 2px; transform: translateY(-50%); }
+#crosshair::before { left: 50%; top: -4px; width: 2px; height: 32px; transform: translateX(-50%); }
+
+#ammo, #health, #mode {
+  position: absolute; color: #e0e0e0; font-size: 16px; font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8); text-transform: uppercase; letter-spacing: 1px;
+}
+#ammo { bottom: 170px; right: 20px; }
+#health { bottom: 140px; left: 20px; color: #ff4444; }
+#mode { top: 20px; right: 20px; color: #ffcc00; }
+
+#touch-controls {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 155px;
+  z-index: 8; pointer-events: none; display: flex; justify-content: space-between; padding: 8px 12px;
+}
+#touch-controls > * { pointer-events: auto; }
+
+.stick {
+  position: relative; width: 110px; height: 110px;
+  background: rgba(255, 255, 255, 0.10); border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+.stick-base {
+  position: absolute; top: 50%; left: 50%; width: 70px; height: 70px;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.18); border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.stick-knob {
+  position: absolute; top: 50%; left: 50%; width: 42px; height: 42px;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 255, 0, 0.55); border-radius: 50%;
+  border: 2px solid rgba(0, 255, 0, 0.9); box-shadow: 0 0 12px rgba(0, 255, 0, 0.4);
+}
+
+.btn {
+  position: relative; width: 78px; height: 78px;
+  background: rgba(255, 255, 255, 0.12); border: 2px solid rgba(255, 255, 255, 0.30);
+  border-radius: 18px; color: #fff; font-size: 11px; font-weight: 800;
+  text-align: center; line-height: 78px; text-transform: uppercase;
+  backdrop-filter: blur(4px); user-select: none;
+}
+.btn:active { background: rgba(0, 255, 0, 0.35); border-color: rgba(0, 255, 0, 0.8); }
+
+#btn-fire { background: rgba(220, 40, 40, 0.25); border-color: rgba(220, 40, 40, 0.6); color: #ff6b6b; }
+#btn-fire:active { background: rgba(220, 40, 40, 0.55); }
+#btn-ads { background: rgba(255, 204, 0, 0.20); border-color: rgba(255, 204, 0, 0.55); color: #ffcc00; }
+#btn-ads.active { background: rgba(0, 255, 0, 0.35); border-color: rgba(0, 255, 0, 0.8); color: #ffffff; }
+
+@media (min-width: 768px) {
+  #touch-controls { display: none; }
+  #hud { cursor: crosshair; }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Gravity Simulation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; height: 100vh; }
+  header { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .badge { background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(12px); border: 1px solid #27272a; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  canvas { width: 100vw; height: 100vh; display: block; }
+  .hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(12px); border: 1px solid #27272a; border-radius: 999px; padding: 6px 16px; font-size: 12px; color: #a1a1aa; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">N-Body Gravity Simulation</div>
+</header>
+<canvas id="cv"></canvas>
+<div class="hint">Tap and drag to fling new gravitational bodies</div>
+<script>
+  const canvas = document.getElementById('cv');
+  const ctx = canvas.getContext('2d');
+  let width, height, dpr;
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const G = 0.6;
+  const bodies = [];
+
+  // Central star
+  bodies.push({
+    x: width / 2,
+    y: height / 2,
+    vx: 0,
+    vy: 0,
+    mass: 1200,
+    radius: 12,
+    color: '#ffffff',
+    fixed: true,
+    trail: []
+  });
+
+  // Spawn initial orbiting planets
+  for (let i = 0; i < 6; i++) {
+    const dist = 70 + i * 40;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.sqrt((G * 1200) / dist);
+    bodies.push({
+      x: width / 2 + Math.cos(angle) * dist,
+      y: height / 2 + Math.sin(angle) * dist,
+      vx: -Math.sin(angle) * speed,
+      vy: Math.cos(angle) * speed,
+      mass: 5 + Math.random() * 8,
+      radius: 3 + Math.random() * 2,
+      color: i % 2 === 0 ? '#38bdf8' : '#a855f7',
+      fixed: false,
+      trail: []
+    });
+  }
+
+  let dragStart = null;
+  window.addEventListener('pointerdown', (e) => {
+    dragStart = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!dragStart) return;
+    const dx = e.clientX - dragStart.x;
+    const dy = e.clientY - dragStart.y;
+    bodies.push({
+      x: dragStart.x,
+      y: dragStart.y,
+      vx: dx * 0.05,
+      vy: dy * 0.05,
+      mass: 12,
+      radius: 4,
+      color: '#34d399',
+      fixed: false,
+      trail: []
+    });
+    dragStart = null;
+  });
+
+  function update() {
+    for (let i = 0; i < bodies.length; i++) {
+      const b1 = bodies[i];
+      if (b1.fixed) continue;
+      for (let j = 0; j < bodies.length; j++) {
+        if (i === j) continue;
+        const b2 = bodies[j];
+        const dx = b2.x - b1.x;
+        const dy = b2.y - b1.y;
+        const dist = Math.hypot(dx, dy) + 8;
+        const force = (G * b1.mass * b2.mass) / (dist * dist);
+        b1.vx += (force * (dx / dist)) / b1.mass;
+        b1.vy += (force * (dy / dist)) / b1.mass;
+      }
+      b1.x += b1.vx;
+      b1.y += b1.vy;
+      b1.trail.push({ x: b1.x, y: b1.y });
+      if (b1.trail.length > 40) b1.trail.shift();
+    }
+  }
+
+  function render() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+    ctx.fillRect(0, 0, width, height);
+
+    bodies.forEach(b => {
+      if (b.trail.length > 1) {
+        ctx.beginPath();
+        for (let i = 0; i < b.trail.length; i++) {
+          if (i === 0) ctx.moveTo(b.trail[i].x, b.trail[i].y);
+          else ctx.lineTo(b.trail[i].x, b.trail[i].y);
+        }
+        ctx.strokeStyle = b.color + '44';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.shadowColor = b.color;
+      ctx.shadowBlur = b.fixed ? 16 : 6;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    update();
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+</script>
+</body>
+</html>

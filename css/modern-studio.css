@@ -2262,15 +2262,204 @@ select.cm-select {
 .goar-sim-launch-card:active .goar-sim-launch-frame {
   transform: scale(0.985);
 }
-.goar-sim-preview-img {
+.goar-sim-preview-img,
+.goar-sim-preview-video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 30px;
 }
+.goar-sim-preview-video[hidden] {
+  display: none !important;
+}
 [data-theme="light"] .goar-sim-img-dark { display: none; }
 [data-theme="dark"] .goar-sim-img-light { display: none; }
+
+/* Subtle top-left real capture indicator inside the device screen */
+.goar-real-capture-pill {
+  position: absolute;
+  left: 18px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(14, 14, 18, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F6F3EE;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  z-index: 4;
+}
+.goar-real-capture-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+/* ============================================================================
+ * REAL PLAYABLE FLAGSHIP APPS SHOWCASE (#real-apps)
+ * Displays live-tested on-device Android screenshots & real MP4 recordings
+ * ============================================================================ */
+.gs-live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 1024px) {
+  .gs-live-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .gs-live-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.gs-live-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--cm-card-bg);
+  border: 1px solid var(--cm-hairline);
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+.gs-live-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cm-shadow-md);
+  border-color: var(--cm-hairline-strong);
+}
+.gs-live-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 11;
+  background: #0B0D14;
+  overflow: hidden;
+  border-bottom: 1px solid var(--cm-hairline);
+}
+.gs-live-media img,
+.gs-live-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gs-live-card:hover .gs-live-media img,
+.gs-live-card:hover .gs-live-media video {
+  transform: scale(1.03);
+}
+.gs-live-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 13, 18, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F6F3EE;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.gs-live-verified {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(21, 128, 61, 0.88);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.gs-live-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.gs-live-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--on-bg);
+}
+.gs-live-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+  flex: 1;
+}
+.gs-live-foot {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cm-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--on-bg);
+}
+.gs-live-tech {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.gs-live-open {
+  color: var(--ms-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gs-step-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.gs-step-media img {
+  object-position: top center;
+}
 
 /* Native "Try our demo" pill placed cleanly in the open canvas beneath "It all starts with an idea." */
 .goar-sim-screen-cta {
@@ -2706,7 +2895,7 @@ select.cm-select {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-/* ── Stage 2: StarKnightt 3D Island Engine ── */
+/* ── Stage 2: 3D WebGL & Canvas Engine ── */
 .gs-stage-game {
   background: radial-gradient(circle at 50% 120%, #17384e 0%, #0c1d2e 65%, #060f18 100%);
   color: #ffffff;

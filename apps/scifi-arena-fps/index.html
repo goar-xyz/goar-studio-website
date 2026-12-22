@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/scifi-arena-fps/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sci-Fi Arena FPS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- TOP 115px = HUD ONLY -->
+  <div id="hud-top" class="hud-layer">
+    <div id="hud-health" class="hud-panel">
+      <div class="hud-label">HP</div>
+      <div id="health-bar" class="hud-bar"><div id="health-fill" class="hud-fill"></div></div>
+      <div id="health-num" class="hud-num">100</div>
+    </div>
+    <div id="hud-ammo" class="hud-panel">
+      <div id="ammo-count" class="hud-ammo-big">30 / 120</div>
+      <div id="wave-text" class="hud-wave">WAVE 1</div>
+    </div>
+    <div id="minimap" class="minimap">
+      <canvas id="minimap-canvas" width="92" height="92"></canvas>
+      <div id="minimap-label" class="minimap-label">MINI</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM 155px = TOUCH ONLY -->
+  <div id="hud-bottom" class="hud-layer">
+    <div id="left-pad" class="touch-pad">
+      <div class="pad-stick" id="left-stick"></div>
+    </div>
+    <div id="right-grid" class="touch-grid">
+      <button class="touch-btn" id="btn-fire">FIRE</button>
+      <button class="touch-btn" id="btn-ads">ADS</button>
+      <button class="touch-btn" id="btn-reload">RELOAD</button>
+      <button class="touch-btn" id="btn-jump">JUMP</button>
+    </div>
+  </div>
+
+  <div id="crosshair" class="crosshair"></div>
+  <div id="hitmarker" class="hitmarker"></div>
+  <div id="killfeed" class="killfeed"></div>
+
+  <!-- Classic global scripts ONLY — NO importmap, NO type="module" -->
+  <script src="/libs/three.min.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

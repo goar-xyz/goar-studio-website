@@ -39,9 +39,9 @@
     },
     {
       id: 'slash',
-      label: '12 Slash Commands',
+      label: 'Slash Commands',
       dot: 'var(--m-cmp-sparkle)',
-      caption: '<strong>Inline Agent Command Palette (v2.2.0):</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (892 DESIGN.md specs), <code>/skill</code> (3,291 playbooks), <code>/subagent</code>, <code>/drop</code>, <code>/plan</code> &amp; <code>/compact</code>.'
+      caption: '<strong>Inline Agent Command Palette (v2.2.0):</strong> Type <code>/</code> for <code>/imagine</code>, <code>/build</code>, <code>/design</code> (759 DESIGN.md specs), <code>/new-skill</code>, <code>/subagent</code>, <code>/plan</code> &amp; <code>/compact</code>.'
     },
     {
       id: 'voice',
@@ -53,7 +53,7 @@
       id: 'oauth',
       label: 'Quick Connect & MCP',
       dot: 'var(--m-set-apihub)',
-      caption: '<strong>1-Box Auto-Detect + 55 Zero-Key APIs &amp; 31 Official MCPs:</strong> Paste any MCP URL, <code>openapi.json</code> (including this site!), or API key — plus 1-tap OAuth 2.1 PKCE for GitHub, Cloudflare, Vercel, Supabase, Stripe &amp; Notion.'
+      caption: '<strong>1-Box Auto-Detect &amp; 70 Official MCPs:</strong> Paste any MCP server URL or API key — plus 1-tap OAuth 2.1 PKCE for GitHub, Cloudflare, Vercel, Supabase, Stripe &amp; Notion.'
     },
     {
       id: 'imagine',
@@ -113,7 +113,7 @@
       id: 'settings',
       label: 'Tiered Settings',
       dot: 'var(--m-drw-settings)',
-      caption: '<strong>Tiered v2.2.0 Settings:</strong> Quick <code>Auto | Light | Dark</code> switcher, Model card, 1-Box Quick Connect API Hub, 3,291 Skills &amp; Tools, collapsible <code>Advanced</code>, and 4 Palettes.'
+      caption: '<strong>Tiered v2.2.0 Settings:</strong> Quick <code>Auto | Light | Dark</code> switcher, Model card, 1-Box Quick Connect API Hub, Custom Skills &amp; Goar Skills Catalog, collapsible <code>Advanced</code>, and 4 Palettes.'
     },
     {
       id: 'about',
@@ -144,8 +144,8 @@
       icon: 'provider_anthropic',
       color: '#F35B12',
       score: '5.0',
-      quote: '“Combining <strong>Claude Sonnet 4.5</strong> with <strong>759 visual DESIGN.md systems</strong> and <strong>120 curated SKILL.md playbooks</strong> directly on Android feels like carrying a full commercial studio.”',
-      tag: 'Direct API · 120 Open Skills',
+      quote: '“Combining <strong>Claude Sonnet 4.5</strong> with <strong>759 visual DESIGN.md systems</strong> and <strong>123 curated SKILL.md playbooks</strong> directly on Android feels like carrying a full commercial studio.”',
+      tag: 'Direct API — 123 Open Skills',
       role: 'Staff Platform Architect'
     },
     {
@@ -154,7 +154,7 @@
       color: '#3B82F6',
       score: '5.0',
       quote: '“One-tap <strong>OAuth 2.1 PKCE sign-in</strong> connects GitHub, Vercel, and Supabase MCP servers in seconds — right beside an offline SHA-256 verified <strong>Alpine Linux 3.21</strong> shell.”',
-      tag: 'OAuth 2.1 · Alpine 3.21 PRoot',
+      tag: 'OAuth 2.1 — Alpine 3.21 PRoot',
       role: 'Principal Platform Engineer'
     },
     {
@@ -172,8 +172,8 @@
       color: '#F59E0B',
       score: '5.0',
       quote: '“Between <strong>Cloudflare &amp; Stripe OAuth</strong>, the autonomous <code>/drop</code> commerce orchestrator, and 3-tab <strong>Network Tools</strong> recon &amp; traffic auditing, nothing else on Android comes close.”',
-      tag: '3-Tab Recon · AES-256-GCM',
-      role: 'CTO · SaaS Operations'
+      tag: '3-Tab Recon — AES-256-GCM',
+      role: 'CTO — SaaS Operations'
     }
   ];
 
@@ -281,8 +281,8 @@
         hudBar.classList.toggle('is-interactive', !playing);
         if (hudStatusText) {
           hudStatusText.textContent = playing
-            ? 'Playing live demo · Tap phone to take over'
-            : 'Interactive · You control this phone';
+            ? 'Playing live demo — Tap phone to take over'
+            : 'Interactive — You control this phone';
         }
         if (hudActionBtn) {
           hudActionBtn.innerHTML = playing
@@ -554,38 +554,68 @@
    * ============================================================================ */
   window.goarInitAppPage = function () {
     const modeBtns = Array.from(document.querySelectorAll('[data-app-mode]'));
-    const previewLink = document.getElementById('app-preview-launch');
     const previewDark = document.getElementById('app-preview-img-dark');
     const previewLight = document.getElementById('app-preview-img-light');
-    const previewLabel = document.getElementById('app-preview-pill-label');
-    const previewHint = document.getElementById('app-preview-hint');
+    const previewVideo = document.getElementById('app-preview-video');
+    const previewBadge = document.getElementById('app-preview-capture-label');
 
     const APP_MODE_PREVIEWS = {
       clip_ask: {
-        href: 'simulator.html',
-        dark: 'assets/simulator/sim-home-dark.webp?v=5.6.0',
-        light: 'assets/simulator/sim-home-light.webp?v=5.6.0',
-        label: 'Try our demo'
+        type: 'image',
+        dark: 'assets/real/goar_01_home_dark.png',
+        light: 'assets/real/goar_01_home_light.png',
+        badge: 'Captured on Android — Home Chat'
       },
       clip_build: {
-        href: 'simulator.html?demo=build',
-        dark: 'assets/simulator/sim-build-dark.webp?v=5.6.0',
-        light: 'assets/simulator/sim-build-dark.webp?v=5.6.0',
-        label: 'Try our demo'
+        type: 'video',
+        video: 'assets/real/clip_horizon_drift.mp4',
+        poster: 'assets/real/live_horizon_drift.png',
+        dark: 'assets/real/live_horizon_drift.png',
+        light: 'assets/real/live_horizon_drift.png',
+        badge: 'Live Android Capture — 3D WebGL Build'
       },
       clip_imagine: {
-        href: 'simulator.html?demo=imagine',
-        dark: 'assets/simulator/sim-imagine-dark.webp?v=5.6.0',
-        light: 'assets/simulator/sim-imagine-dark.webp?v=5.6.0',
-        label: 'Try our demo'
+        type: 'image',
+        dark: 'assets/real/goar_08_media_settings.png',
+        light: 'assets/real/goar_08_media_settings.png',
+        badge: 'Captured on Android — Media & Voice'
       },
       clip_agents_voice: {
-        href: 'simulator.html?demo=terminal',
-        dark: 'assets/simulator/sim-terminal-dark.webp?v=5.6.0',
-        light: 'assets/simulator/sim-terminal-dark.webp?v=5.6.0',
-        label: 'Try our demo'
+        type: 'image',
+        dark: 'assets/real/goar_04_terminal.png',
+        light: 'assets/real/goar_03_files.png',
+        badge: 'Captured on Android — Alpine 3.21 & Files'
       }
     };
+
+    function applyAppMode(clipId) {
+      const cfg = APP_MODE_PREVIEWS[clipId] || APP_MODE_PREVIEWS.clip_ask;
+      if (previewBadge) previewBadge.textContent = cfg.badge;
+      if (cfg.type === 'video' && previewVideo) {
+        if (previewDark) previewDark.style.display = 'none';
+        if (previewLight) previewLight.style.display = 'none';
+        previewVideo.hidden = false;
+        previewVideo.poster = cfg.poster || '';
+        if (previewVideo.getAttribute('src') !== cfg.video) {
+          previewVideo.setAttribute('src', cfg.video);
+          previewVideo.load();
+        }
+        previewVideo.play().catch(() => {});
+      } else {
+        if (previewVideo) {
+          previewVideo.pause();
+          previewVideo.hidden = true;
+        }
+        if (previewDark) {
+          previewDark.style.display = '';
+          previewDark.setAttribute('src', cfg.dark);
+        }
+        if (previewLight) {
+          previewLight.style.display = '';
+          previewLight.setAttribute('src', cfg.light);
+        }
+      }
+    }
 
     modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -595,19 +625,14 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        const cfg = APP_MODE_PREVIEWS[clipId] || APP_MODE_PREVIEWS.clip_ask;
-        if (previewLink) previewLink.setAttribute('href', cfg.href);
-        if (previewDark) previewDark.setAttribute('src', cfg.dark);
-        if (previewLight) previewLight.setAttribute('src', cfg.light);
-        if (previewLabel) previewLabel.textContent = cfg.label;
+        applyAppMode(clipId);
       });
     });
 
     const I = window.goarIcon;
     const APP_ECO = {
       providers: [
-        { name: 'Kilo Gateway (Free)', icon: 'sparkles' },
-        { name: 'OVHcloud AI (Free)', icon: 'sparkles' },
+        { name: 'BYOK (Bring Your Own Key)', icon: 'lock' },
         { name: 'Anthropic Claude', icon: 'provider_anthropic' },
         { name: 'OpenAI GPT-4.1', icon: 'provider_openai' },
         { name: 'Google Gemini 2.5', icon: 'provider_gemini' },
@@ -621,8 +646,8 @@
         { name: 'App Sandbox (On-Device)', icon: 'terminal' },
         { name: 'llama.cpp (Local GGUF)', icon: 'sparkles' },
         { name: 'whisper.cpp (Voice)', icon: 'mic' },
-        { name: 'Three.js 3D WebGL IDE', icon: 'code' },
-        { name: 'Phaser 3 Game Engine', icon: 'code' },
+        { name: 'PlayCanvas 3D WebGL Engine', icon: 'code' },
+        { name: 'PolyHaven PBR Assets API', icon: 'code' },
         { name: 'Android Keystore AES-256', icon: 'lock' },
         { name: 'Studio Privacy Browser', icon: 'globe' },
         { name: 'Floating WebView Windows', icon: 'globe' }
@@ -809,7 +834,7 @@
       if (!modalBackdrop) return;
       const apiUrl = skill.mdUrl || skill.apiMdUrl || `https://goarxyz.com/api/v1/skills/md/${skill.slug}.md`;
       document.getElementById('skill-modal-title').textContent = skill.title;
-      document.getElementById('skill-modal-meta').textContent = `${skill.repo} · ${skill.license}${skill.stars ? ' · ★ ' + fmtStars(skill.stars) : ' · Open MIT Playbook'}`;
+      document.getElementById('skill-modal-meta').textContent = `${skill.repo} — ${skill.license}${skill.stars ? ' — ★ ' + fmtStars(skill.stars) : ' — Open MIT Playbook'}`;
       document.getElementById('skill-modal-code').textContent = 'Loading raw SKILL.md from static API…';
       if (modalApiLabel) modalApiLabel.textContent = apiUrl;
       const ghLink = document.getElementById('skill-modal-gh');
@@ -873,7 +898,7 @@
               ${rightTag}
             </div>
             <h3 class="skill-card-title" title="${esc(s.title)}">${esc(s.title)}</h3>
-            <div class="skill-card-slug" title="/${esc(s.slug)} · ${esc(s.license || 'MIT')}">/${esc(s.slug)} · ${esc(s.license || 'MIT')}</div>
+            <div class="skill-card-slug" title="/${esc(s.slug)} — ${esc(s.license || 'MIT')}">/${esc(s.slug)} — ${esc(s.license || 'MIT')}</div>
             <p class="skill-card-desc">${esc(s.description)}</p>
             <div class="skill-card-foot">
               <span class="skill-cat-pill">${esc(catName)}</span>

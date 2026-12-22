@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.goar.android",
+      "sha256_cert_fingerprints": [
+        "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.goar.android.fdroid",
+      "sha256_cert_fingerprints": [
+        "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96"
+      ]
+    }
+  }
+]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Desert Tactical FPS</title>
+<link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<div id="loading">Initializing desert tactical zone...</div>
+<canvas id="game-canvas" touch-action="none"></canvas>
+
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="ammo">30 / 120</div>
+  <div id="health">100 HP</div>
+  <div id="mode">HIP</div>
+</div>
+
+<div id="touch-controls">
+  <div class="stick" id="left-stick">
+    <div class="stick-base"></div>
+    <div class="stick-knob"></div>
+  </div>
+  <div class="stick" id="right-stick">
+    <div class="stick-base"></div>
+    <div class="stick-knob"></div>
+  </div>
+  <div class="btn" id="btn-jump">JUMP</div>
+  <div class="btn" id="btn-reload">RELOAD</div>
+  <div class="btn" id="btn-ads">ADS</div>
+  <div class="btn" id="btn-fire">FIRE</div>
+</div>
+
+<script src="/libs/three.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

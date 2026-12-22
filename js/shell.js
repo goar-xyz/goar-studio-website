@@ -15,7 +15,8 @@
     { title: "1:1 Android Simulator", sub: "Hands-on interactive Goar Studio device directly on the homepage", href: "index.html#simulator", badge: "Live Demo" },
     { title: "DESIGN.md Studio", sub: "759 visual DESIGN.md systems with covers & live HTML specimens", href: "design.html", badge: "759 Styles" },
     { title: "Skills Hub", sub: "120 curated open-source SKILL.md playbooks across 8 balanced categories", href: "skills.html", badge: "120 Skills" },
-    { title: "Connectors Directory", sub: "196 unified MCP-first connectors (60 official MCPs & 61 zero-key) — 100% built into Android", href: "apis.html", badge: "216 Tools" },
+    { title: "Web App & Cloud Sync", sub: "Unified Goar Studio web chat synced E2EE with Android or paired via LAN PIN", href: "chat.html", badge: "Web App" },
+    { title: "Official MCP Directory", sub: "70 verified official MCP servers — 100% pure MCP protocol built into Android", href: "apis.html", badge: "70 MCPs" },
     { title: "Open API & Developers", sub: "Public Catalog API v2 console, OpenAPI 3.1.0, WebMCP & catalog search", href: "developers.html", badge: "REST API" },
     { title: "Privacy & Data Safety", sub: "Google Play Data Safety table & local-first privacy guarantee", href: "privacy.html", badge: "Legal" },
     { title: "Security & Data Deletion", sub: "Android Keystore AES-256-GCM, SSRF defense & 4-way instant wipe", href: "data-protection.html", badge: "Security" },
@@ -79,13 +80,14 @@
             ${mkLink("index.html", "Overview")}
             ${mkLink("index.html#simulator", "Live Simulator", "1:1")}
             ${mkLink("index.html", "Android App", "v2.2.0")}
+            ${mkLink("chat.html", "Web App", "E2EE")}
           </div>
 
           <div class="cm-mobile-nav-group">
             <div class="cm-mobile-label">Open Ecosystem</div>
             ${mkLink("design.html", "DESIGN.md Studio", "759")}
             ${mkLink("skills.html", "Curated Skills", "120")}
-            ${mkLink("apis.html", "Connectors", "196")}
+            ${mkLink("apis.html", "MCP Directory", "70")}
             ${mkLink("developers.html", "Open API & Developers", "v1")}
           </div>
 
@@ -132,7 +134,7 @@
     });
   }
 
-  /* ── 2. Global ⌘K Command Palette & Live Cloudflare Edge Search ── */
+  /* ── 2. Global Cmd+K Command Palette & Static Catalog Search ── */
   function initCommandPalette() {
     let backdrop = document.getElementById("goar-cmd-backdrop");
     if (!backdrop) {
@@ -147,7 +149,7 @@
         <div class="cm-cmd-dialog">
           <div class="cm-cmd-input-row">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--on-surface-variant);flex-shrink:0"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
-            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 759 DESIGN.md, 120 skills, 185 APIs &amp; 31 MCPs…" autocomplete="off" />
+            <input id="goar-cmd-input" type="search" placeholder="Jump to any page or search 759 DESIGN.md, 120 skills &amp; 70 official MCPs…" autocomplete="off" />
             <span class="cm-kbd">ESC</span>
           </div>
           <div id="goar-cmd-body" class="cm-cmd-body"></div>
@@ -407,12 +409,22 @@
     });
   }
 
+  /* ── 6. Auto-load Goar Profile & 36-Provider OAuth Tokenization Controller ── */
+  function initAccountController() {
+    if (window.__goarAccountLoaded || document.querySelector('script[src*="js/account.js"]')) return;
+    const s = document.createElement("script");
+    s.src = "js/account.js?v=8.0.0";
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
   function boot() {
     initMobileDrawer();
     initCommandPalette();
     initQuickChipsAndQueryHydration();
     initCopyHelpers();
     initReveals();
+    initAccountController();
   }
 
   if (document.readyState === "loading") {

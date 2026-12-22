@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mediterranean Coast Drive</title>
+<link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<canvas id="glcanvas" touch-action="none"></canvas>
+
+<div id="overlay">
+  <div id="start-screen">
+    <div class="brand">MEDITERRANEAN COAST DRIVE</div>
+    <div class="subtitle">Open-world coastal driving &bull; Drift physics &bull; AI traffic</div>
+    <button id="start-btn">Start Driving</button>
+    <div class="controls-hint">Desktop: WASD drive &bull; Space handbrake &bull; C change view</div>
+  </div>
+
+  <div id="hud" style="display:none">
+    <div id="speedo">0</div>
+    <div id="speed-unit">km/h</div>
+    <div id="gear">D</div>
+    <div id="view-label">CHASE</div>
+  </div>
+
+  <div id="touch-controls">
+    <div class="analog-wrap" id="analog-left">
+      <div class="analog-base" id="base-left"></div>
+      <div class="analog-knob" id="knob-left"></div>
+    </div>
+    <div class="right-pad">
+      <div class="pedal" id="pedal-throttle">THROTTLE</div>
+      <div class="pedal" id="pedal-brake">BRAKE</div>
+      <div class="action" id="btn-handbrake">DRIFT</div>
+      <div class="action" id="btn-camera">VIEW</div>
+    </div>
+  </div>
+</div>
+
+<script src="/libs/three.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'"></script>
+<script src="js/textures.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

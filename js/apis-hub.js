@@ -108,25 +108,25 @@
       id: "all",
       label: "All Connectors",
       count: () => connectors.length,
-      desc: `All ${connectors.length} unified connectors (100% compiled into Goar Studio Android) — Official MCP servers are prioritized ahead of raw REST APIs.`
+      desc: `All ${connectors.length} unified connectors compiled directly into Goar Studio Android — discovered and managed autonomously by the agent in chat.`
     },
     {
       id: "mcp",
       label: "Official MCPs",
       count: () => mcpCount,
-      desc: `${mcpCount} official vendor-hosted Streamable HTTP & SSE Model Context Protocol servers (plus 3 on-device PRoot MCPs) with OAuth 2.1 PKCE and zero-key support.`
+      desc: `${mcpCount} official vendor-hosted Streamable HTTP & SSE Model Context Protocol servers with deep link OAuth 2.1 PKCE and zero manual setup.`
     },
     {
-      id: "zerokey",
-      label: "Zero-Key Instant",
-      count: () => zeroKeyCount,
-      desc: `${zeroKeyCount} zero-key connectors (official zero-key MCPs + public REST APIs) that work immediately with zero credentials — click Test Live on REST cards.`
+      id: "oauth",
+      label: "OAuth 2.1 & Cloud",
+      count: () => connectors.filter((c) => c.oauth21 || (c.authType && c.authType.toLowerCase().includes("oauth"))).length,
+      desc: `Cloud and developer platforms supporting seamless OAuth 2.1 PKCE authentication intents and automatic custom-tab callback return to Goar chat.`
     },
     {
       id: "rest",
-      label: "REST & Native",
+      label: "Developer APIs",
       count: () => restCount,
-      desc: `${restCount} non-MCP REST APIs and native device/cloud suites — deduplicated so services with an official MCP use MCP instead.`
+      desc: `${restCount} high-throughput developer platform APIs integrated natively into the agent's autonomous tool engine.`
     }
   ];
 
@@ -147,7 +147,7 @@
 
     let list = connectors.filter((c) => {
       if (activeMode === "mcp" && c.kind !== "mcp") return false;
-      if (activeMode === "zerokey" && !c.zeroKey) return false;
+      if (activeMode === "oauth" && !(c.oauth21 || (c.authType && c.authType.toLowerCase().includes("oauth")))) return false;
       if (activeMode === "rest" && c.kind === "mcp") return false;
       if (activeCat !== "all" && c.category !== activeCat) return false;
       if (q) {
@@ -160,15 +160,13 @@
     if (sortBy === "mcp-first") {
       list = list.slice().sort((a, b) =>
         ((b.kind === "mcp") ? 1 : 0) - ((a.kind === "mcp") ? 1 : 0) ||
-        (b.zeroKey ? 1 : 0) - (a.zeroKey ? 1 : 0) ||
         (b.oauth21 ? 1 : 0) - (a.oauth21 ? 1 : 0) ||
         a.name.localeCompare(b.name)
       );
-    } else if (sortBy === "zerokey-first") {
+    } else if (sortBy === "oauth-first") {
       list = list.slice().sort((a, b) =>
-        (b.zeroKey ? 1 : 0) - (a.zeroKey ? 1 : 0) ||
+        (b.oauth21 ? 1 : 0) - (a.oauth21 ? 1 : 0) ||
         ((b.kind === "mcp") ? 1 : 0) - ((a.kind === "mcp") ? 1 : 0) ||
-        (b.sampleUrl ? 1 : 0) - (a.sampleUrl ? 1 : 0) ||
         a.name.localeCompare(b.name)
       );
     } else {
@@ -194,11 +192,13 @@
       const canTest = !isMcp && Boolean(c.sampleUrl);
       const host = resolveHost(c) || c.domain || "localhost";
       const primaryBadge = isMcp
-        ? `<span class="api-mcp-tag">Official MCP · ${esc(c.transport === "STREAMABLE_HTTP" ? "HTTP" : c.transport)}</span>`
+        ? `<span class="api-mcp-tag">Official MCP — ${esc(c.transport === "STREAMABLE_HTTP" ? "HTTP" : c.transport)}</span>`
         : `<span class="skill-repo-badge" title="${esc(c.category)}">${esc(c.category)}</span>`;
-      const authBadge = c.zeroKey
-        ? `<span class="api-zerokey-tag">${isMcp ? "Zero-Key MCP" : "Zero-Key"}</span>`
-        : `<span class="api-auth-tag">${esc(c.authType || "API Key")}</span>`;
+      const authBadge = c.oauth21
+        ? `<span class="api-zerokey-tag">OAuth 2.1 PKCE</span>`
+        : (c.zeroKey
+          ? `<span class="api-zerokey-tag">Pre-Authorized</span>`
+          : `<span class="api-auth-tag">${esc(c.authType || "API Key")}</span>`);
 
       return `
         <article class="skill-card">
@@ -210,7 +210,7 @@
             ${renderIcon(c, isMcp ? "mcp" : "api")}
             <div class="api-card-title-meta">
               <h3 class="skill-card-title">${esc(c.name)}</h3>
-              <div class="api-card-host">${esc(host)} · ${esc(c.category)}</div>
+              <div class="api-card-host">${esc(host)} — ${esc(c.category)}</div>
             </div>
           </div>
           <div class="api-url-line" title="${esc(c.url || c.domain)}">${esc(c.url || c.domain)}</div>
@@ -219,7 +219,7 @@
             <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--on-surface-variant)">In Goar Android</span>
             <div class="skill-card-actions">
               <button type="button" class="skill-mini-btn" data-copy-text="${esc(c.sampleUrl || c.url)}">${I("copy", 12)} Copy URL</button>
-              <button type="button" class="skill-mini-btn primary" data-inspect-connector="${esc(c.id)}">${canTest ? "Test Live →" : (isMcp ? "MCP Config →" : "Inspect →")}</button>
+              <button type="button" class="skill-mini-btn primary" data-inspect-connector="${esc(c.id)}">${isMcp ? "MCP Specs →" : "Inspect →"}</button>
             </div>
           </div>
         </article>
@@ -253,7 +253,7 @@
       const raw = await res.text();
       let pretty = raw;
       try { pretty = JSON.stringify(JSON.parse(raw), null, 2); } catch (_) {}
-      testerStatus.textContent = `HTTP ${res.status} · ${ms} ms · ${(raw.length / 1024).toFixed(1)} KB`;
+      testerStatus.textContent = `HTTP ${res.status} — ${ms} ms — ${(raw.length / 1024).toFixed(1)} KB`;
       testerOutput.textContent = pretty.length > 6000 ? pretty.slice(0, 6000) + "\n\n… (truncated)" : pretty;
     } catch (err) {
       testerStatus.textContent = "Browser CORS restriction — use cURL or Goar Studio Android (native OkHttp has zero CORS limits).";
@@ -267,7 +267,7 @@
     const isMcp = conn.kind === "mcp";
     if (modalIcon) modalIcon.innerHTML = renderIcon(conn, isMcp ? "mcp" : "api", 22);
     modalTitle.textContent = conn.name;
-    modalMeta.textContent = `${isMcp ? `Official MCP (${conn.transport})` : conn.protocol} · ${conn.category} · ${conn.authType} · Built into Goar Android`;
+    modalMeta.textContent = `${isMcp ? `Official MCP (${conn.transport})` : conn.protocol} — ${conn.category} — ${conn.authType} — Built into Goar Android`;
 
     if (isMcp) {
       testerUrl.value = conn.url;
@@ -310,14 +310,25 @@
     modalBackdrop.hidden = false;
     document.body.style.overflow = "hidden";
 
-    if (conn.sampleUrl) {
-      runTesterGet();
-    } else {
-      testerStatus.textContent = conn.zeroKey
-        ? "Zero-key endpoint ready. Click Send Live GET or activate 1-tap in Goar Android → Settings → Connectors."
-        : `Requires ${conn.authType}. Built directly into Goar Studio Android → Settings → Connectors.`;
-      testerOutput.textContent = `curl -i "${targetUrl}"${conn.zeroKey ? "" : `\n  -H "Authorization: Bearer $API_KEY"`}`;
+    if (testerSend) {
+      testerSend.textContent = "Copy Endpoint URL";
+      testerSend.onclick = () => {
+        navigator.clipboard && navigator.clipboard.writeText(targetUrl).catch(() => {});
+        testerSend.textContent = "Copied!";
+        setTimeout(() => { testerSend.textContent = "Copy Endpoint URL"; }, 1200);
+      };
     }
+    testerStatus.textContent = conn.oauth21
+      ? "Configured with OAuth 2.1 PKCE and Android Intent deep link (goar://oauth/callback)."
+      : `Pre-configured in Goar Studio Android. Autonomous agent calls this connector directly in chat.`;
+    testerOutput.textContent = JSON.stringify({
+      connectorId: conn.id,
+      protocol: conn.protocol,
+      endpoint: targetUrl,
+      authType: conn.authType,
+      agentMode: "Autonomous (in-chat discovery)",
+      deepLinkRedirect: conn.oauth21 ? "goar://oauth/callback" : null
+    }, null, 2);
   }
 
   function closeModal() {

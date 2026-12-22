@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authorizing Service — Goar Studio</title>
+  <link rel="icon" type="image/png" href="/assets/icon-512.png" />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(18, 20, 29, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .oauth-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1.25rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      color: var(--muted);
+      font-size: 0.925rem;
+      line-height: 1.5;
+      margin-bottom: 1.75rem;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1.5rem;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .return-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.875rem 1.25rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 0.75rem;
+      transition: background 0.15s ease;
+    }
+    .return-btn:hover {
+      background: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="oauth-box">
+    <img src="/assets/icon-512.png" alt="Goar Studio" class="logo" />
+    <div class="spinner" id="spinner"></div>
+    <h1 id="title">Connecting to Goar Studio</h1>
+    <p id="desc">Exchanging authentication tokens securely via PKCE. You will be redirected back into Goar Studio automatically.</p>
+    <a href="#" id="return-link" class="return-btn">Return to Goar Studio</a>
+  </div>
+
+  <script>
+    (function() {
+      const search = window.location.search || "";
+      const hash = window.location.hash || "";
+      const appUri = "goar://oauth/callback" + search + hash;
+      const returnBtn = document.getElementById("return-link");
+      returnBtn.href = appUri;
+
+      // Immediate redirect attempt
+      try {
+        window.location.href = appUri;
+      } catch (e) {
+        console.warn("Direct intent redirect blocked", e);
+      }
+
+      // Close window if opened in a popup
+      setTimeout(function() {
+        if (window.opener) {
+          window.close();
+        }
+      }, 3500);
+    })();
+  </script>
+</body>
+</html>

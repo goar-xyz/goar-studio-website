@@ -6,8 +6,8 @@
   "policy_uri": "https://goarxyz.com/privacy",
   "tos_uri": "https://goarxyz.com/terms",
   "redirect_uris": [
-    "goar://oauth/callback",
-    "https://auth.goarxyz.com/oauth/callback"
+    "https://auth.goarxyz.com/oauth/callback",
+    "goar://oauth/callback"
   ],
   "grant_types": [
     "authorization_code",

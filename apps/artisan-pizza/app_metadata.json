@@ -1,0 +1,17 @@
+{
+    "slug": "artisan-pizza",
+    "title": "Artisan Pizza Co.",
+    "category": "TOOL",
+    "description": "Web app project",
+    "icon": "APP",
+    "author": "AI Agent",
+    "entryFile": "index.html",
+    "createdAt": 1795965795603,
+    "updatedAt": 1795965860528,
+    "isFavorite": false,
+    "tags": [],
+    "fileCount": 6,
+    "sizeBytes": 46960,
+    "dirPath": "/data/user/0/com.aistudio.goarstudio.kxrqvn/files/workspace/projects/artisan-pizza",
+    "iconStyleSpec": ""
+}

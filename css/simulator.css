@@ -186,50 +186,11 @@
   background: color-mix(in srgb, var(--on-surface) 8%, transparent);
 }
 
-/* MainTopTabSegmentedPill (height 38dp, rounded-full, surfaceContainer 72%, 3dp inner padding) */
-.g-topbar-tabs {
-  width: 224px;
-  max-width: 100%;
-  height: 38px;
-  border-radius: 999px;
-  background: var(--topbar-pill-bg);
-  border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-}
-
-.g-topbar-tab {
-  flex: 1;
-  background: transparent;
-  border: none;
-  border-radius: 999px;
-  padding: 0 8px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-.g-topbar-tab.active {
-  background: var(--topbar-pill-active-bg);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-}
-.g-topbar-tab-label {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.1px;
-  color: var(--topbar-inactive-text);
-  white-space: nowrap;
-}
-.g-topbar-tab.active .g-topbar-tab-label {
-  font-weight: 600;
-  color: var(--topbar-active-text);
-}
+/* MainTopTabSegmentedPill: top tabs removed - clean unified header */
+.g-topbar-tabs,
+.g-topbar-tab,
 .g-topbar-tab-bar {
-  display: none;
+  display: none !important;
 }
 
 /* ── v2.2.0 Session Media Drawer Pill & Sheet (SessionMediaDrawer.kt) ── */
@@ -324,49 +285,7 @@
  * DesignMdPicker, 2D/3D Game Picker, Universal Connector & Floating VNC)
  * ============================================================================ */
 
-/* Ephemeral Starter Prompts Bar ABOVE ChatTopBar (disappears on tap/send) */
-.g-starter-rail {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex-shrink: 0;
-  background: var(--bg);
-  border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
-}
-.g-starter-rail::-webkit-scrollbar { display: none; }
-.g-starter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--outline-variant);
-  background: var(--surface);
-  color: var(--on-surface);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
-}
-.g-starter-chip:hover {
-  border-color: var(--ms-accent, #F35B12);
-  background: color-mix(in srgb, var(--ms-accent, #F35B12) 10%, var(--surface));
-}
-.g-starter-chip:active { transform: scale(0.96); }
-.g-starter-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ms-accent, #F35B12);
-  flex-shrink: 0;
-}
+/* Ephemeral Starter Prompts Bar (Single horizontal scroll row) */
 
 /* Interactive Starter Brief Card (in-chat guided setup, never locks session) */
 .g-starter-brief-wrap {
@@ -417,6 +336,105 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
+}
+.g-brief-design-scroll-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  margin-bottom: 2px;
+}
+.g-brief-design-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 1px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.g-brief-design-card {
+  flex: 0 0 118px;
+  width: 118px;
+  height: 84px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  padding: 0;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.g-brief-design-card.active {
+  border: 1.5px solid var(--ms-accent, #F35B12);
+  background: color-mix(in srgb, var(--ms-accent, #F35B12) 8%, var(--surface));
+}
+.g-brief-card-cover {
+  width: 100%;
+  height: 42px;
+  position: relative;
+  overflow: hidden;
+}
+.g-brief-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.g-brief-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ms-accent, #F35B12);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.g-brief-card-meta {
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.g-brief-card-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g-brief-card-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.g-brief-card-dots i {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 0.5px solid rgba(0,0,0,0.15);
+}
+.g-brief-card-cat {
+  font-size: 9px;
+  color: var(--on-surface-variant);
+  margin-left: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .g-brief-design-opt {
   display: flex;
@@ -1319,7 +1337,7 @@
   50% { transform: scale(1.15); opacity: 1; }
 }
 
-/* ── Exact Agora Bottom Composer Bar (ChatBottomBar.kt + ComposerActionRow.kt) ── */
+/* ── Exact Goar Bottom Composer Bar (ChatBottomBar.kt + ComposerActionRow.kt) ── */
 .g-composer-wrap {
   position: relative;
   padding: 4px 6px 2px;
@@ -2153,11 +2171,27 @@
   padding: 12px;
 }
 .g-template-chips {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
   padding-bottom: 4px;
+  white-space: nowrap !important;
+}
+.g-template-chips::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 .g-template-refresh {
   width: 36px;
@@ -2175,14 +2209,15 @@
   border-radius: 999px;
   background: var(--topbar-btn-bg);
   padding: 0 13px;
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: nowrap !important;
   cursor: pointer;
-  flex-shrink: 0;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
   transition: transform 120ms ease;
 }
 .g-template-chip:active { transform: scale(0.96); }
@@ -3352,13 +3387,17 @@
 }
 @media (max-width: 767px) {
   .goar-app-viewport.is-native-fullscreen .g-starter-rail {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
     padding: 0 12px 4px;
+    scrollbar-width: none;
   }
   .goar-app-viewport.is-native-fullscreen .g-chip-scroll {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
 }
 .goar-sim-fs-bar {
@@ -3412,6 +3451,11 @@
 .g-template-bar-wrap {
   padding: 0 0 8px;
   flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .g-template-bar-label {
   font-size: 12.5px;
@@ -3420,15 +3464,27 @@
   padding: 0 14px 8px;
 }
 .g-starter-rail {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 0 12px 2px;
-  scrollbar-width: none;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 14px 4px !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
 }
 .g-starter-rail::-webkit-scrollbar {
-  display: none;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 .g-starter-shuffle-btn {
   width: 38px;
@@ -3456,11 +3512,12 @@
   color: var(--on-surface);
   font-size: 12.5px;
   font-weight: 600;
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   gap: 7px;
-  white-space: nowrap;
-  flex-shrink: 0;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
   cursor: pointer;
   transition: background 140ms ease, transform 120ms ease;
 }
@@ -3479,7 +3536,8 @@
   min-width: 0;
   flex: 1;
 }
-.g-composer-circle-btn {
+.g-composer-circle-btn,
+.g-composer-ctx-ring-btn {
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -3493,7 +3551,8 @@
   flex-shrink: 0;
   transition: transform 120ms ease, background 140ms ease;
 }
-.g-composer-circle-btn:active {
+.g-composer-circle-btn:active,
+.g-composer-ctx-ring-btn:active {
   transform: scale(0.92);
 }
 .g-model-pill-standalone {

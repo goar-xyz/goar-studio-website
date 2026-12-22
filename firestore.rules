@@ -81,6 +81,128 @@ rules_version = '2';
 //   - connectedAt: timestamp (required, server timestamp request.time on create, IMMUTABLE on update)
 //   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
 //
+// Subcollection: users/{userId}/sync_state
+// Document ID: {docId} (strict allowlist: 'settings', 'browser', 'prompts_memory', 'key_vault')
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent existence check is intentionally
+//         omitted so newly signed-in devices can sync state snapshots concurrently with profile
+//         creation without create-order race conditions.
+// Security invariant: Top-level plaintext credential keys (apiKey, accessToken, refreshToken,
+//         password, secret, token) are explicitly blocked alongside strict field allowlisting.
+//         When docId == 'key_vault', encoding MUST be 'aes256gcm_base64' (client-side
+//         AES-256-GCM encrypted vault ciphertext only; plaintext JSON/gzip is strictly denied).
+// Fields:
+//   - schemaVersion: int (required, 1..100) - Sync envelope schema version
+//   - encoding: string (required, enum: ['gzip_base64', 'json', 'aes256gcm_base64']; MUST be 'aes256gcm_base64' for 'key_vault') - Payload encoding format
+//   - payload: string (required, 0..750000 chars) - Encoded state snapshot or AES-256-GCM ciphertext payload
+//   - checksum: string (required, 0..128 chars) - Integrity digest of payload
+//   - itemCount: int (required, 0..100000) - Number of synced items in snapshot
+//   - platform: string (required, enum: ['android', 'web']) - Client platform that last wrote state
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
+// Subcollection: users/{userId}/chats
+// Document ID: {chatId} (1..160 chars)
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent existence check is intentionally
+//         omitted for concurrent and batched sync operations.
+// Security invariant: Top-level credential keys are explicitly blocked alongside strict allowlisting.
+// Fields:
+//   - schemaVersion: int (required, 1..100) - Chat manifest schema version
+//   - chatId: string (required, must equal document ID {chatId}, IMMUTABLE on update) - Chat ID
+//   - title: string (required, 0..300 chars) - Conversation title
+//   - modelId: string (optional, 0..200 chars) - Active model identifier
+//   - systemPromptId: string (optional, 0..160 chars) - Bound system prompt identifier
+//   - messageCount: int (required, 0..100000) - Total messages in chat
+//   - chunkCount: int (required, 0..200) - Number of chunk documents under chats/{chatId}/chunks
+//   - checksum: string (required, 0..128 chars) - Integrity digest of synced chat content
+//   - lastMessageAtMs: int (required, >= 0) - Last message epoch timestamp in milliseconds
+//   - deleted: bool (optional) - Soft-delete tombstone flag for cross-device sync
+//   - platform: string (required, enum: ['android', 'web']) - Client platform that last updated chat
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
+// Nested Subcollection: users/{userId}/chats/{chatId}/chunks
+// Document ID: {chunkId} (1..64 chars)
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent chat existence check is intentionally
+//         omitted so clients can upload chunks before or in the same batch as the parent manifest.
+// Security invariant: Top-level credential keys are explicitly blocked alongside strict allowlisting.
+// Fields:
+//   - index: int (required, 0..200) - Zero-based chunk sequence index
+//   - encoding: string (required, enum: ['gzip_base64', 'json', 'aes256gcm_base64']) - Payload encoding format
+//   - payload: string (required, 0..750000 chars) - Encoded chat chunk payload
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
+// Subcollection: users/{userId}/builds
+// Document ID: {slug} (1..120 chars; lowercase alphanumeric + '_', '-', '.', no '..' or reserved '__*__')
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent existence check is intentionally
+//         omitted for concurrent and batched sync operations.
+// Security invariant: Top-level credential keys are explicitly blocked alongside strict allowlisting;
+//         entryFile disallows path traversal ('..'), leading '/', and backslashes.
+// Fields:
+//   - schemaVersion: int (required, 1..100) - Build manifest schema version
+//   - slug: string (required, must equal document ID {slug}, IMMUTABLE on update) - Build project slug
+//   - title: string (required, 1..200 chars) - Build display title
+//   - category: string (required, 1..64 chars) - App Hub category label
+//   - description: string (required, 0..600 chars) - Build summary description
+//   - entryFile: string (required, 1..120 chars, safe relative path) - HTML entry point path
+//   - fileCount: int (required, 0..5000) - Total files in build bundle
+//   - sizeBytes: int (required, 0..50000000) - Total uncompressed bundle size in bytes
+//   - chunkCount: int (required, 0..100) - Number of chunk documents under builds/{slug}/chunks
+//   - checksum: string (required, 0..128 chars) - Integrity digest of synced build bundle
+//   - isFavorite: bool (required) - User favorite pin flag
+//   - buildUpdatedAtMs: int (required, >= 0) - Last local build modification epoch in milliseconds
+//   - platform: string (required, enum: ['android', 'web']) - Client platform that last updated build
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
+// Nested Subcollection: users/{userId}/builds/{slug}/chunks
+// Document ID: {chunkId} (1..64 chars)
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent build existence check is intentionally
+//         omitted so clients can upload chunks before or in the same batch as the parent manifest.
+// Security invariant: Top-level credential keys are explicitly blocked alongside strict allowlisting.
+// Fields:
+//   - index: int (required, 0..100) - Zero-based chunk sequence index
+//   - encoding: string (required, enum: ['gzip_base64', 'json', 'aes256gcm_base64']) - Payload encoding format
+//   - payload: string (required, 0..750000 chars) - Encoded build bundle chunk payload
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
+// Subcollection: users/{userId}/media
+// Document ID: {mediaId} (1..160 chars)
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent existence check is intentionally
+//         omitted for concurrent and batched sync operations.
+// Security invariant: Top-level credential keys are explicitly blocked alongside strict allowlisting;
+//         projectSlug and fileName disallow path traversal ('.', '..', '/', and '\').
+// Fields:
+//   - schemaVersion: int (required, 1..100) - Media manifest schema version
+//   - mediaId: string (required, must equal document ID {mediaId}, IMMUTABLE on update) - Media item ID
+//   - conversationId: string (required, 0..160 chars) - Source conversation identifier
+//   - kind: string (required, enum: ['IMAGE', 'VIDEO', 'AUDIO', 'APP', 'GAME', 'DOCUMENT']) - Creation type
+//   - title: string (required, 1..200 chars) - Display title of generated media or creation
+//   - subtitle: string (optional, 0..400 chars) - Secondary caption or metadata summary
+//   - mimeType: string (optional, 0..120 chars) - Media MIME type (e.g., 'image/png', 'audio/wav')
+//   - projectSlug: string (optional, 0..120 chars, safe single segment) - Linked App Hub project slug
+//   - fileName: string (optional, 0..200 chars, safe single segment) - Local artifact filename
+//   - sizeBytes: int (required, 0..50000000) - Total uncompressed media size in bytes
+//   - chunkCount: int (required, 0..60) - Number of chunk documents under media/{mediaId}/chunks
+//   - checksum: string (required, 0..128 chars) - Integrity digest of synced media payload
+//   - createdAtMs: int (required, >= 0) - Creation epoch timestamp in milliseconds
+//   - platform: string (required, enum: ['android', 'web']) - Client platform that last updated media
+//   - updatedAt: timestamp (required, server timestamp request.time on create or when updated)
+//
+// Nested Subcollection: users/{userId}/media/{mediaId}/chunks
+// Document ID: {chunkId} (1..64 chars)
+// Access: Strictly owner-only read/create/update/delete (request.auth.uid == userId,
+//         real non-anonymous Firebase Auth required). Parent media existence check is intentionally
+//         omitted so clients can upload chunks before or in the same batch as the parent manifest.
+// Security invariant: Top-level credential keys are explicitly blocked alongside strict allowlisting.
+// Fields:
+//   - index: int (required, 0..60) - Zero-based chunk sequence index
+//   - encoding: string (required, enum: ['gzip_base64', 'json', 'aes256gcm_base64']) - Payload encoding format
+//   - payload: string (required, 0..750000 chars) - Encoded media chunk payload
+//   - updatedAt: timestamp (required, server timestamp request.time on create and update)
+//
 // Collection: submissions
 // Document ID: {submissionId} (1..160 chars, auto-generated or client-assigned)
 // Access: Real authenticated users may create submissions attributed strictly to their own uid
@@ -230,6 +352,68 @@ service cloud.firestore {
       return kind is string && kind in ['oauth_broker', 'mcp_oauth', 'api_key'];
     }
 
+    // Validate Cloud Sync state document ID allowlist
+    function isValidSyncStateDocId(docId) {
+      return docId is string && docId in ['settings', 'browser', 'prompts_memory', 'key_vault'];
+    }
+
+    // Validate Cloud Sync chunk document ID (1..64 chars)
+    function isValidChunkId(chunkId) {
+      return isValidDocumentId(chunkId) && chunkId.size() <= 64;
+    }
+
+    // Validate Cloud Sync payload encoding enum
+    function isValidSyncEncoding(encoding) {
+      return encoding is string && encoding in ['gzip_base64', 'json', 'aes256gcm_base64'];
+    }
+
+    // Validate Cloud Sync generated media / creation kind enum
+    function isValidMediaKind(kind) {
+      return kind is string && kind in ['IMAGE', 'VIDEO', 'AUDIO', 'APP', 'GAME', 'DOCUMENT'];
+    }
+
+    // Validate single-segment safe optional filename or slug (blocks path traversal and separators)
+    function isValidSafeSegment(value, maxLen) {
+      return value is string &&
+        value.size() <= maxLen &&
+        value != '.' &&
+        value != '..' &&
+        !value.matches("(?s).*[/\\\\].*");
+    }
+
+    // Validate Cloud Sync client platform enum
+    function isValidSyncPlatform(platform) {
+      return platform is string && platform in ['android', 'web'];
+    }
+
+    // Validate Cloud Sync schemaVersion bounds
+    function isValidSyncSchemaVersion(version) {
+      return version is int && version >= 1 && version <= 100;
+    }
+
+    // Explicitly block secret/credential top-level keys (defense in depth alongside field allowlists)
+    function hasNoSecretSyncKeys(data) {
+      return !data.keys().hasAny([
+        'apiKey', 'accessToken', 'refreshToken', 'password', 'secret', 'token'
+      ]);
+    }
+
+    // Validate build entryFile as a bounded safe relative path (blocks traversal, leading '/', and '\')
+    function isValidBuildEntryFile(entryFile) {
+      return entryFile is string &&
+        entryFile.size() >= 1 &&
+        entryFile.size() <= 120 &&
+        !entryFile.matches("(?s).*\\.\\..*") &&
+        !entryFile.matches("(?s)^/.*") &&
+        !entryFile.matches("(?s).*\\\\.*");
+    }
+
+    // Require server timestamp request.time whenever updatedAt is modified on update
+    function isValidUpdatedAtOnUpdate() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['updatedAt']) ||
+        request.resource.data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Domain Validators (Used in BOTH create and update rules)
     // ===============================================================
@@ -282,6 +466,124 @@ service cloud.firestore {
         (!('platform' in data) ||
           (data.platform is string && data.platform in ['android', 'web'])) &&
         data.connectedAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSyncState(data, docId) {
+      return hasOnlyAllowedFields([
+          'schemaVersion', 'encoding', 'payload', 'checksum',
+          'itemCount', 'platform', 'updatedAt'
+        ]) &&
+        hasNoSecretSyncKeys(data) &&
+        hasRequiredFields([
+          'schemaVersion', 'encoding', 'payload', 'checksum',
+          'itemCount', 'platform', 'updatedAt'
+        ]) &&
+        isValidSyncSchemaVersion(data.schemaVersion) &&
+        isValidSyncEncoding(data.encoding) &&
+        (docId != 'key_vault' || data.encoding == 'aes256gcm_base64') &&
+        data.payload is string && data.payload.size() <= 750000 &&
+        data.checksum is string && data.checksum.size() <= 128 &&
+        data.itemCount is int && data.itemCount >= 0 && data.itemCount <= 100000 &&
+        isValidSyncPlatform(data.platform) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChat(data, chatId) {
+      return hasOnlyAllowedFields([
+          'schemaVersion', 'chatId', 'title', 'modelId', 'systemPromptId',
+          'messageCount', 'chunkCount', 'checksum', 'lastMessageAtMs',
+          'deleted', 'platform', 'updatedAt'
+        ]) &&
+        hasNoSecretSyncKeys(data) &&
+        hasRequiredFields([
+          'schemaVersion', 'chatId', 'title', 'messageCount', 'chunkCount',
+          'checksum', 'lastMessageAtMs', 'platform', 'updatedAt'
+        ]) &&
+        isValidSyncSchemaVersion(data.schemaVersion) &&
+        data.chatId is string && data.chatId == chatId &&
+        data.title is string && data.title.size() <= 300 &&
+        (!('modelId' in data) ||
+          (data.modelId is string && data.modelId.size() <= 200)) &&
+        (!('systemPromptId' in data) ||
+          (data.systemPromptId is string && data.systemPromptId.size() <= 160)) &&
+        data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 100000 &&
+        data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 200 &&
+        data.checksum is string && data.checksum.size() <= 128 &&
+        data.lastMessageAtMs is int && data.lastMessageAtMs >= 0 &&
+        (!('deleted' in data) || data.deleted is bool) &&
+        isValidSyncPlatform(data.platform) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBuild(data, slug) {
+      return hasOnlyAllowedFields([
+          'schemaVersion', 'slug', 'title', 'category', 'description',
+          'entryFile', 'fileCount', 'sizeBytes', 'chunkCount', 'checksum',
+          'isFavorite', 'buildUpdatedAtMs', 'platform', 'updatedAt'
+        ]) &&
+        hasNoSecretSyncKeys(data) &&
+        hasRequiredFields([
+          'schemaVersion', 'slug', 'title', 'category', 'description',
+          'entryFile', 'fileCount', 'sizeBytes', 'chunkCount', 'checksum',
+          'isFavorite', 'buildUpdatedAtMs', 'platform', 'updatedAt'
+        ]) &&
+        isValidSyncSchemaVersion(data.schemaVersion) &&
+        data.slug is string && data.slug == slug &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+        data.description is string && data.description.size() <= 600 &&
+        isValidBuildEntryFile(data.entryFile) &&
+        data.fileCount is int && data.fileCount >= 0 && data.fileCount <= 5000 &&
+        data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 50000000 &&
+        data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 100 &&
+        data.checksum is string && data.checksum.size() <= 128 &&
+        data.isFavorite is bool &&
+        data.buildUpdatedAtMs is int && data.buildUpdatedAtMs >= 0 &&
+        isValidSyncPlatform(data.platform) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMedia(data, mediaId) {
+      return hasOnlyAllowedFields([
+          'schemaVersion', 'mediaId', 'conversationId', 'kind', 'title',
+          'subtitle', 'mimeType', 'projectSlug', 'fileName', 'sizeBytes',
+          'chunkCount', 'checksum', 'createdAtMs', 'platform', 'updatedAt'
+        ]) &&
+        hasNoSecretSyncKeys(data) &&
+        hasRequiredFields([
+          'schemaVersion', 'mediaId', 'conversationId', 'kind', 'title',
+          'sizeBytes', 'chunkCount', 'checksum', 'createdAtMs', 'platform',
+          'updatedAt'
+        ]) &&
+        isValidSyncSchemaVersion(data.schemaVersion) &&
+        data.mediaId is string && data.mediaId == mediaId &&
+        data.conversationId is string && data.conversationId.size() <= 160 &&
+        isValidMediaKind(data.kind) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        (!('subtitle' in data) ||
+          (data.subtitle is string && data.subtitle.size() <= 400)) &&
+        (!('mimeType' in data) ||
+          (data.mimeType is string && data.mimeType.size() <= 120)) &&
+        (!('projectSlug' in data) ||
+          isValidSafeSegment(data.projectSlug, 120)) &&
+        (!('fileName' in data) ||
+          isValidSafeSegment(data.fileName, 200)) &&
+        data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 50000000 &&
+        data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 60 &&
+        data.checksum is string && data.checksum.size() <= 128 &&
+        data.createdAtMs is int && data.createdAtMs >= 0 &&
+        isValidSyncPlatform(data.platform) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSyncChunk(data, maxIndex) {
+      return hasOnlyAllowedFields(['index', 'encoding', 'payload', 'updatedAt']) &&
+        hasNoSecretSyncKeys(data) &&
+        hasRequiredFields(['index', 'encoding', 'payload', 'updatedAt']) &&
+        data.index is int && data.index >= 0 && data.index <= maxIndex &&
+        isValidSyncEncoding(data.encoding) &&
+        data.payload is string && data.payload.size() <= 750000 &&
         data.updatedAt is timestamp;
     }
 
@@ -376,6 +678,114 @@ service cloud.firestore {
           (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['updatedAt']) ||
             request.resource.data.updatedAt == request.time);
         allow delete: if isOwner(userId);
+      }
+
+      // 4a. Cloud Sync state snapshots (settings, browser, prompts_memory, and client-side encrypted key_vault; strictly owner-only)
+      match /sync_state/{docId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidSyncStateDocId(docId) &&
+          isValidSyncState(request.resource.data, docId) &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) &&
+          isValidSyncStateDocId(docId) &&
+          isValidSyncState(request.resource.data, docId) &&
+          isValidUpdatedAtOnUpdate();
+        allow delete: if isOwner(userId) &&
+          isValidSyncStateDocId(docId);
+      }
+
+      // 4b. Cloud Sync chat manifests and chunked conversation payloads (strictly owner-only)
+      match /chats/{chatId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidDocumentId(chatId) &&
+          isValidChat(request.resource.data, chatId) &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) &&
+          isValidDocumentId(chatId) &&
+          isValidChat(request.resource.data, chatId) &&
+          areImmutableFieldsUnchanged(['chatId']) &&
+          isValidUpdatedAtOnUpdate();
+        allow delete: if isOwner(userId);
+
+        // Chunked chat message payloads (0..200 chunks per chat)
+        match /chunks/{chunkId} {
+          allow read: if isOwner(userId);
+          allow create: if isOwner(userId) &&
+            isValidDocumentId(chatId) &&
+            isValidChunkId(chunkId) &&
+            isValidSyncChunk(request.resource.data, 200) &&
+            request.resource.data.updatedAt == request.time;
+          allow update: if isOwner(userId) &&
+            isValidDocumentId(chatId) &&
+            isValidChunkId(chunkId) &&
+            isValidSyncChunk(request.resource.data, 200) &&
+            isValidUpdatedAtOnUpdate();
+          allow delete: if isOwner(userId);
+        }
+      }
+
+      // 4c. Cloud Sync App Hub build manifests and chunked bundle payloads (strictly owner-only)
+      match /builds/{slug} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidConnectionId(slug) &&
+          isValidBuild(request.resource.data, slug) &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) &&
+          isValidConnectionId(slug) &&
+          isValidBuild(request.resource.data, slug) &&
+          areImmutableFieldsUnchanged(['slug']) &&
+          isValidUpdatedAtOnUpdate();
+        allow delete: if isOwner(userId);
+
+        // Chunked build bundle payloads (0..100 chunks per build)
+        match /chunks/{chunkId} {
+          allow read: if isOwner(userId);
+          allow create: if isOwner(userId) &&
+            isValidConnectionId(slug) &&
+            isValidChunkId(chunkId) &&
+            isValidSyncChunk(request.resource.data, 100) &&
+            request.resource.data.updatedAt == request.time;
+          allow update: if isOwner(userId) &&
+            isValidConnectionId(slug) &&
+            isValidChunkId(chunkId) &&
+            isValidSyncChunk(request.resource.data, 100) &&
+            isValidUpdatedAtOnUpdate();
+          allow delete: if isOwner(userId);
+        }
+      }
+
+      // 4d. Cloud Sync generated media & creations manifests and chunked payloads (strictly owner-only)
+      match /media/{mediaId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+          isValidDocumentId(mediaId) &&
+          isValidMedia(request.resource.data, mediaId) &&
+          request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId) &&
+          isValidDocumentId(mediaId) &&
+          isValidMedia(request.resource.data, mediaId) &&
+          areImmutableFieldsUnchanged(['mediaId']) &&
+          isValidUpdatedAtOnUpdate();
+        allow delete: if isOwner(userId);
+
+        // Chunked generated media & creations payloads (0..60 chunks per media item)
+        match /chunks/{chunkId} {
+          allow read: if isOwner(userId);
+          allow create: if isOwner(userId) &&
+            isValidDocumentId(mediaId) &&
+            isValidChunkId(chunkId) &&
+            isValidSyncChunk(request.resource.data, 60) &&
+            request.resource.data.updatedAt == request.time;
+          allow update: if isOwner(userId) &&
+            isValidDocumentId(mediaId) &&
+            isValidChunkId(chunkId) &&
+            isValidSyncChunk(request.resource.data, 60) &&
+            request.resource.data.updatedAt == request.time;
+          allow delete: if isOwner(userId);
+        }
       }
     }
 

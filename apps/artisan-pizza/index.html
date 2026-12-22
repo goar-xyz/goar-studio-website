@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/artisan-pizza/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Artisan Pizza Co. | Handcrafted Wood-Fired Pies</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">ARTISAN <span class="brand-dot">PIZZA</span></div>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#build">Build Your Pie</a>
+        <a href="#order">Order</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Elite Artisan Pizza</h1>
+      <p class="hero-sub">Hand-stretched dough. Wood-fired oven. Premium toppings. Built by you.</p>
+      <a href="#build" class="btn btn-primary">Build Your Pie</a>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-pizza" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="crustGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d4a373"/>
+            <stop offset="70%" stop-color="#a67c52"/>
+            <stop offset="100%" stop-color:#7a5a3c"/>
+          </radialGradient>
+          <radialGradient id="cheeseGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color:#fff59d"/>
+            <stop offset="100%" stop-color:#fbc02d"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="85" fill="url(#crustGrad)" stroke="#8d6e63" stroke-width="6"/>
+        <circle cx="100" cy="100" r="70" fill="url(#cheeseGrad)"/>
+        <circle cx="100" cy="100" r="62" fill="#e57373" opacity="0.85"/>
+        <circle cx="100" cy="100" r="58" fill="#4caf50" opacity="0.9"/>
+        <circle cx="70" cy="70" r="6" fill="#ffeb3b"/>
+        <circle cx="130" cy="110" r="6" fill="#ffeb3b"/>
+        <circle cx="90" cy="130" r="5" fill="#ffeb3b"/>
+        <circle cx="115" cy="85" r="5" fill="#ffeb3b"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <h2 class="section-title">Signature Pies</h2>
+      <div class="menu-grid" id="menu-grid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section id="build" class="build-section">
+    <div class="container">
+      <h2 class="section-title">Build Your Own Pie</h2>
+      <div class="build-layout">
+        <div class="build-preview">
+          <div class="preview-card">
+            <svg id="pizza-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="p-crust" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#d4a373"/>
+                  <stop offset="70%" stop-color="#a67c52"/>
+                  <stop offset="100%" stop-color="#7a5a3c"/>
+                </radialGradient>
+                <radialGradient id="p-cheese" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff59d"/>
+                  <stop offset="100%" stop-color="#fbc02d"/>
+                </radialGradient>
+              </defs>
+              <circle id="crust" cx="100" cy="100" r="85" fill="url(#p-crust)" stroke="#8d6e63" stroke-width="6"/>
+              <circle id="cheese" cx="100" cy="100" r="70" fill="url(#p-cheese)"/>
+              <circle id="sauce" cx="100" cy="100" r="62" fill="#e57373" opacity="0.85"/>
+              <g id="toppings"></g>
+            </svg>
+            <div class="price-box">
+              <span class="price-label">Total</span>
+              <span id="pizza-price" class="price-value">$14.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="build-controls">
+          <div class="control-group">
+            <label class="group-title">Crust</label>
+            <div class="option-row" id="crust-options"></div>
+          </div>
+          <div class="control-group">
+            <label class="group-title">Sauce</label>
+            <div class="option-row" id="sauce-options"></div>
+          </div>
+          <div class="control-group">
+            <label class="group-title">Cheese</label>
+            <div class="option-row" id="cheese-options"></div>
+          </div>
+          <div class="control-group">
+            <label class="group-title">Toppings</label>
+            <div class="option-row" id="topping-options"></div>
+          </div>
+          <button class="btn btn-primary btn-full" id="add-to-cart">Add to Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="order-section">
+    <div class="container">
+      <h2 class="section-title">Your Order</h2>
+      <div class="order-cart" id="order-cart">
+        <p class="empty-cart">Your cart is empty. Build a pie to get started.</p>
+      </div>
+      <div class="order-total">
+        <span>Order Total</span>
+        <span id="order-total" class="order-total-value">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkout-btn">Checkout</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 Artisan Pizza Co. Handcrafted with care.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -189,77 +189,79 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     clip_build: {
       steps: [
         {
-          id: 'fourier',
-          label: 'Fourier Live',
-          duration: 5000,
+          id: 'playcanvas-chat',
+          label: '3D PlayCanvas Game',
+          duration: 5200,
           play: async function (sim, v) {
             sim.closePopovers();
             sim.state.drawerOpen = false;
             sim.state.voiceOpen = false;
-            sim.state.screen = 'build';
-            sim.state.builderPane = 'preview';
-            sim._ensureBuilderTemplate('fourier-drawing');
+            sim.state.webviewWindow = null;
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_playcanvas';
             sim.render();
+            await v.wait(1000);
+            await v.scrollEl('[data-el="g-msg-scroll"]', 140, 900);
+            await v.wait(1200);
+            await v.tap('[data-action="apphub-launch"][data-slug="desert-tactical-fps"]');
+            await v.wait(1800);
+          }
+        },
+        {
+          id: 'playcanvas-webview',
+          label: 'Live WebGL Play',
+          duration: 4800,
+          play: async function (sim, v) {
+            sim.closePopovers();
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_playcanvas';
+            const app = (sim.state.builderProjects || []).find(p => p.slug === 'desert-tactical-fps')
+              || { title: 'Desert Tactical FPS (PlayCanvas 3D)', slug: 'desert-tactical-fps', url: 'apps/desert-tactical-fps/index.html' };
+            sim.state.webviewWindow = {
+              title: app.title,
+              slug: app.slug,
+              url: app.url,
+              mode: 'expanded'
+            };
+            sim.render();
+            await v.wait(800);
+            await v.tapIframePoint('.g-builder-iframe', 0.5, 0.5);
+            await v.wait(1500);
+            await v.tap('[data-action="webview-close"]');
+            await v.wait(1200);
+          }
+        },
+        {
+          id: 'designmd-site',
+          label: 'DESIGN.md Storefront',
+          duration: 5000,
+          play: async function (sim, v) {
+            sim.closePopovers();
+            sim.state.webviewWindow = null;
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_designmd_site';
+            sim.render();
+            await v.wait(800);
+            await v.scrollEl('[data-el="g-msg-scroll"]', 160, 900);
+            await v.wait(1200);
+            await v.tap('[data-action="apphub-launch"][data-slug="editorial-atelier"]');
+            await v.wait(1800);
+          }
+        },
+        {
+          id: 'mcp-oauth-connect',
+          label: 'MCP OAuth 2.1 Intent',
+          duration: 4800,
+          play: async function (sim, v) {
+            sim.closePopovers();
+            sim.state.webviewWindow = null;
+            sim.state.screen = 'ask';
+            sim.state.activeConvId = 'conv_mcp_stripe';
+            sim.render();
+            await v.wait(800);
+            await v.scrollEl('[data-el="g-msg-scroll"]', 120, 800);
             await v.wait(1100);
-            // Tap inside the live Fourier canvas ("Change Curve" button position)
-            await v.tapIframeBtn('.g-builder-iframe', '#s', 0.42, 0.85);
-            await v.wait(1450);
-            await v.tapIframeBtn('.g-builder-iframe', '#v', 0.61, 0.85);
-            await v.wait(1300);
-          }
-        },
-        {
-          id: 'code-view',
-          label: 'Edit & Run Code',
-          duration: 4800,
-          play: async function (sim, v) {
-            sim.closePopovers();
-            sim.state.screen = 'build';
-            sim.state.builderPane = 'preview';
-            sim._ensureBuilderTemplate('fourier-drawing');
-            sim.render();
-            await v.wait(350);
-            await v.tap('[data-action="builder-pane"][data-pane="code"]');
-            await v.wait(650);
-            await v.scrollEl('[data-el="g-builder-code-editor"]', 260, 1200);
-            await v.wait(700);
-            await v.tap('[data-action="builder-apply-code"]');
-            await v.wait(900);
-          }
-        },
-        {
-          id: 'gravity',
-          label: 'Gravity Sim',
-          duration: 5400,
-          play: async function (sim, v) {
-            sim.closePopovers();
-            sim.state.screen = 'build';
-            sim.state.builderPane = 'preview';
-            sim._ensureBuilderTemplate('fourier-drawing');
-            sim.render();
-            await v.wait(350);
-            await v.tap('[data-action="builder-template"][data-slug="gravity-sim"]');
-            await v.wait(950);
-            // Spawn two orbiting planets live inside the Gravity canvas!
-            await v.tapIframePoint('.g-builder-iframe', 0.30, 0.34);
-            await v.wait(900);
-            await v.tapIframePoint('.g-builder-iframe', 0.72, 0.66);
-            await v.wait(1400);
-          }
-        },
-        {
-          id: 'apphub',
-          label: 'App Screen Hub',
-          duration: 4800,
-          play: async function (sim, v) {
-            sim.closePopovers();
-            sim.state.screen = 'apphub';
-            sim.state.appHubSearch = '';
-            sim.render();
-            await v.wait(850);
-            await v.tap('[data-action="apphub-cycle-icon"][data-slug="solar-system-3d"]');
-            await v.wait(950);
-            await v.tap('[data-action="apphub-launch"][data-slug="solar-system-3d"]');
+            await v.tap('[data-action="widget-connect-now"]');
             await v.wait(1800);
           }
         }
@@ -594,6 +596,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             slug: D.BUILDER_TEMPLATES[0].slug,
             title: D.BUILDER_TEMPLATES[0].title,
             html: D.BUILDER_TEMPLATES[0].html,
+            url: D.BUILDER_TEMPLATES[0].url,
             updated: 'Just now'
           }
         ],
@@ -723,9 +726,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         this.state.activeConvId = null;
         this.state.draft = '';
       } else if (clipId === 'clip_build') {
-        this.state.screen = 'build';
-        this.state.builderPane = 'preview';
-        this._ensureBuilderTemplate('fourier-drawing');
+        this.state.screen = 'ask';
+        this.state.activeConvId = 'conv_playcanvas';
+        this.state.webviewWindow = null;
       } else if (clipId === 'clip_imagine') {
         this.state.screen = 'ask';
         this.state.activeConvId = 'conv_arch';
@@ -747,7 +750,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const tpl = D.BUILDER_TEMPLATES.find(t => t.slug === slug);
       if (!tpl) return;
       if (!this.state.builderProjects.find(p => p.slug === tpl.slug)) {
-        this.state.builderProjects.unshift({ slug: tpl.slug, title: tpl.title, html: tpl.html, updated: 'Just now' });
+        this.state.builderProjects.unshift({ slug: tpl.slug, title: tpl.title, html: tpl.html, url: tpl.url, updated: 'Just now' });
       }
       this.state.builderActiveSlug = tpl.slug;
     }
@@ -1156,19 +1159,29 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           this.state.voiceCaption = '“Summarize today’s Watchtower alerts and check my Alpine sandbox disk usage.”';
           break;
         case 'imagine':
-          this.state.screen = 'imagine';
-          this.state.imagineMode = 'image';
-          if (this.state.imagineAssets.length === 0) {
-            this._createMockImagineAsset('Monochrome obsidian architecture in warm studio fog', 'image');
-          }
+        case 'media':
+          this.state.screen = 'ask';
+          this.state.activeConvId = 'conv_arch';
+          this.state.mediaDrawerOpen = true;
+          this.state.mediaDrawerFilter = 'all';
           break;
         case 'build':
-          this.state.screen = 'build';
-          this.state.builderPane = 'preview';
+        case 'game':
+          this.state.screen = 'ask';
+          this.state.activeConvId = 'conv_playcanvas';
+          break;
+        case 'website':
+          this.state.screen = 'ask';
+          this.state.activeConvId = 'conv_designmd_site';
+          break;
+        case 'mcp':
+        case 'connect':
+          this.state.screen = 'ask';
+          this.state.activeConvId = 'conv_mcp_stripe';
           break;
         case 'apphub':
-          this.state.screen = 'apphub';
-          this.state.appHubSearch = '';
+          this.state.screen = 'ask';
+          this.state.activeConvId = 'conv_playcanvas';
           break;
         case 'agents':
           this.state.screen = 'ask';
@@ -1219,6 +1232,14 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       if (this.onTourChange) this.onTourChange(demoId);
     }
 
+    switchConversation(convId) {
+      this.closePopovers();
+      this.state.screen = 'ask';
+      this.state.activeConvId = convId;
+      this.state.drawerOpen = false;
+      this.render();
+    }
+
     showSnackbar(msg) {
       this.state.snackbar = msg;
       clearTimeout(this.state.snackbarTimer);
@@ -1246,9 +1267,10 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
     getContextStats() {
       const conv = this.getCurrentConv();
+      const hasMessages = conv && Array.isArray(conv.messages) && conv.messages.length > 0;
       const model = this.getSelectedModelObj();
-      const used = conv ? conv.tokens : 480;
-      const budget = Math.min(model.context, 128000);
+      const used = hasMessages ? (conv.tokens || 0) : 0;
+      const budget = model.context || 131072;
       return { used, budget, pct: Math.min(1, used / budget) };
     }
 
@@ -1262,9 +1284,6 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
       let bodyHtml = '';
       if (s.screen === 'ask') bodyHtml = this._renderAskScreen();
-      else if (s.screen === 'imagine') bodyHtml = this._renderImagineScreen();
-      else if (s.screen === 'build') bodyHtml = this._renderBuildScreen();
-      else if (s.screen === 'apphub') bodyHtml = this._renderAppHubScreen();
       else if (s.screen === 'browser') bodyHtml = this._renderBrowserScreen();
       else if (s.screen === 'files') bodyHtml = this._renderFilesScreen();
       else if (s.screen === 'terminal') bodyHtml = this._renderTerminalScreen();
@@ -1272,9 +1291,10 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       else if (s.screen === 'tasks') bodyHtml = this._renderTasksScreen();
       else if (s.screen === 'audit') bodyHtml = this._renderNetworkAuditScreen();
       else if (s.screen === 'settings') bodyHtml = this._renderSettingsScreen();
+      else bodyHtml = this._renderAskScreen();
 
       const drawerHtml = s.drawerOpen ? this._renderDrawer() : '';
-      const mediaDrawerHtml = s.mediaDrawerOpen ? this._renderMediaDrawer() : '';
+      const mediaDrawerHtml = '';
       const mediaLightboxHtml = s.mediaLightboxId ? this._renderMediaLightbox() : '';
       const sysPromptHtml = s.systemPromptOpen ? this._renderSystemPromptSheet() : '';
       const agentsHtml = s.agentsSheetOpen ? this._renderAgentsSheet() : '';
@@ -1326,38 +1346,43 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     /* ── ChatTopBar.kt 1:1 Mirror (Left Drawer · Center "Goar" Wordmark · Right Media Badge + New Chat + Kebab) ── */
     _renderMainTopHeaderBar(activeTab) {
       const s = this.state;
-      const drawerGlyph = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>';
       const mediaCount = (s.sessionMedia && s.sessionMedia.length) || 0;
+      const conv = this.getCurrentConv();
+      const isNewChat = !conv;
+
+      const titleMap = {
+        ask: 'Goar',
+        imagine: 'Media Studio',
+        build: 'App Builder'
+      };
+      const centerTitle = titleMap[activeTab] || 'Goar';
+
+      const moreMenu = s.topMoreOpen ? `
+        <div class="g-topbar-dropdown" data-stop-prop="1">
+          ${!isNewChat ? `
+            <button class="g-topbar-drop-item" data-action="top-menu-search">
+              ${I('search', 16, 'var(--on-surface-variant)')}
+              <span>Search in Chat</span>
+            </button>
+          ` : ''}
+          <button class="g-topbar-drop-item" data-action="open-sysprompt">
+            ${I('ic_goar_brain', 16, 'var(--on-surface-variant)')}
+            <span>System Prompt</span>
+          </button>
+          ${!isNewChat ? `
+            <button class="g-topbar-drop-item" data-action="fork-msg">
+              ${I('ic_nav_fork', 16, 'var(--on-surface-variant)')}
+              <span>Fork Conversation</span>
+            </button>
+            <button class="g-topbar-drop-item" data-action="top-menu-share">
+              ${I('share', 16, 'var(--on-surface-variant)')}
+              <span>Share Thread</span>
+            </button>
+          ` : ''}
+        </div>
+      ` : '';
 
       if (activeTab === 'ask') {
-        const conv = this.getCurrentConv();
-        const isNewChat = !conv;
-        const centerTitle = 'Goar';
-        const moreMenu = s.topMoreOpen ? `
-          <div class="g-topbar-dropdown" data-stop-prop="1">
-            ${!isNewChat ? `
-              <button class="g-topbar-drop-item" data-action="top-menu-search">
-                ${I('search', 16, 'var(--on-surface-variant)')}
-                <span>Search in Chat</span>
-              </button>
-            ` : ''}
-            <button class="g-topbar-drop-item" data-action="open-sysprompt">
-              ${I('ic_goar_brain', 16, 'var(--on-surface-variant)')}
-              <span>System Prompt</span>
-            </button>
-            ${!isNewChat ? `
-              <button class="g-topbar-drop-item" data-action="fork-msg">
-                ${I('ic_nav_fork', 16, 'var(--on-surface-variant)')}
-                <span>Fork Conversation</span>
-              </button>
-              <button class="g-topbar-drop-item" data-action="top-menu-share">
-                ${I('share', 16, 'var(--on-surface-variant)')}
-                <span>Share Thread</span>
-              </button>
-            ` : ''}
-          </div>
-        ` : '';
-
         return `
           <div class="g-topbar">
             <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
@@ -1365,12 +1390,6 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             </button>
             <div class="g-topbar-center-title" style="${isNewChat ? 'opacity:0;pointer-events:none' : ''}">${esc(centerTitle)}</div>
             <div class="g-topbar-right-group">
-              ${(!isNewChat || mediaCount > 0) ? `
-                <button class="g-topbar-circle-btn g-topbar-pill-circle g-topbar-media-btn" data-action="toggle-media-drawer" title="Session Media" aria-label="Session Media" style="color:var(--icon-chrome)">
-                  ${I('image', 17, 'var(--icon-chrome)')}
-                  ${mediaCount > 0 ? `<span class="g-topbar-media-badge">${mediaCount > 99 ? '99' : mediaCount}</span>` : ''}
-                </button>
-              ` : ''}
               <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="top-right-action" title="New Chat" aria-label="New Chat" style="color:var(--icon-chrome)">
                 ${I('edit', 18, 'var(--icon-chrome)')}
               </button>
@@ -1385,157 +1404,39 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         `;
       }
 
-      const rightIcon = activeTab === 'imagine' ? 'refresh' : 'edit';
-      const rightLabel = activeTab === 'imagine' ? 'Attach Reference' : 'New App';
+      // Non-ask screens (Media Studio, App Builder, etc.) — completely clean header with zero tabs
+      const rightActionBtn = activeTab === 'imagine'
+        ? `<button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="top-right-action" title="${s.imagineRefAttached ? 'Remove Reference' : 'Attach Reference'}" aria-label="${s.imagineRefAttached ? 'Remove Reference' : 'Attach Reference'}" style="color:var(--icon-chrome)">
+             ${I('refresh', 18, 'var(--icon-chrome)')}
+           </button>`
+        : `<button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="top-right-action" title="New App" aria-label="New App" style="color:var(--icon-chrome)">
+             ${I('add', 18, 'var(--icon-chrome)')}
+           </button>`;
+
       return `
         <div class="g-topbar">
-          <button class="g-topbar-circle-btn" data-action="open-drawer" title="Open menu" aria-label="Open menu" style="color:var(--icon-chrome)">
-            ${drawerGlyph}
+          <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="go-home" title="Back to Chat" aria-label="Back to Chat" style="color:var(--icon-chrome)">
+            ${I('chevron_left', 20, 'var(--icon-chrome)')}
           </button>
-          <div class="g-topbar-tabs" role="tablist">
-            <button class="g-topbar-tab ${activeTab === 'ask' ? 'active' : ''}" data-tab="ask" data-action="switch-tab">
-              <span class="g-topbar-tab-label">Chat</span>
-            </button>
-            <button class="g-topbar-tab ${activeTab === 'imagine' ? 'active' : ''}" data-tab="imagine" data-action="switch-tab">
-              <span class="g-topbar-tab-label">Media</span>
-            </button>
-            <button class="g-topbar-tab ${activeTab === 'build' ? 'active' : ''}" data-tab="build" data-action="switch-tab">
-              <span class="g-topbar-tab-label">App View</span>
+          <div class="g-topbar-center-title">${esc(centerTitle)}</div>
+          <div class="g-topbar-right-group">
+            ${rightActionBtn}
+            <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="go-home" title="Return to Chat" aria-label="Return to Chat" style="color:var(--icon-chrome)">
+              ${I('edit', 18, 'var(--icon-chrome)')}
             </button>
           </div>
-          <button class="g-topbar-circle-btn" data-action="top-right-action" title="${rightLabel}" aria-label="${rightLabel}" style="color:var(--icon-chrome)">
-            ${I(rightIcon, 19, 'var(--icon-chrome)')}
-          </button>
         </div>
       `;
     }
 
-    /* ── Persistent Session Media Inline Dock (1:1 Mirror of SessionMediaInlineDock in SessionMediaDrawer.kt) ── */
+    /* ── Persistent Session Media Inline Dock ── */
     _renderSessionMediaInlineDock() {
-      const s = this.state;
-      const items = s.sessionMedia || [];
-      if (!items.length) return '';
-      return `
-        <div class="g-media-inline-dock">
-          <div class="g-media-dock-head">
-            <button type="button" class="g-media-dock-title-btn" data-action="toggle-media-drawer">
-              ${I('image', 14, 'var(--on-surface)')}
-              <span>Session Media</span>
-              <span class="g-media-dock-count">${items.length}</span>
-            </button>
-            <div class="g-media-dock-actions">
-              <button type="button" class="g-media-dock-icon-btn" data-action="toggle-media-drawer" title="Open full Session Media Drawer">
-                ${I('ic_goar_maximize', 13)}
-              </button>
-              <button type="button" class="g-media-dock-icon-btn" data-action="toggle-media-dock" title="${s.mediaDockCollapsed ? 'Expand media strip' : 'Collapse media strip'}">
-                ${I(s.mediaDockCollapsed ? 'chevron_up' : 'chevron_down', 15)}
-              </button>
-            </div>
-          </div>
-          ${!s.mediaDockCollapsed ? `
-            <div class="g-media-dock-row">
-              ${items.map(it => {
-                if (it.kind === 'image' && it.image) {
-                  return `
-                    <button type="button" class="g-media-dock-chip img-only" data-action="media-open-item" data-mid="${esc(it.id)}" title="${esc(it.title)}">
-                      <img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />
-                    </button>
-                  `;
-                }
-                const isPlaying = it.kind === 'audio' && s.playingAudioId === it.id;
-                const thumbInner = it.image
-                  ? `<img src="${esc(it.image)}" alt="" loading="lazy" />`
-                  : (it.kind === 'audio'
-                    ? `<span class="g-audio-bars ${isPlaying ? 'playing' : ''}"><span></span><span></span><span></span><span></span></span>`
-                    : I(it.kind === 'video' ? 'movie' : 'apps', 15, 'var(--on-surface)'));
-                return `
-                  <button type="button" class="g-media-dock-chip" data-action="media-open-item" data-mid="${esc(it.id)}">
-                    <span class="g-media-dock-thumb-mini">${thumbInner}</span>
-                    <span class="g-media-dock-meta">
-                      <strong>${esc(it.title)}</strong>
-                      <span>${isPlaying ? 'Playing… ' + esc(it.duration || '0:18') : esc(it.model)}</span>
-                    </span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `;
+      return '';
     }
 
-    /* ── Persistent Session Media Drawer Sheet (1:1 Mirror of SessionMediaDrawerSheet.kt) ── */
+    /* ── Persistent Session Media Drawer Sheet ── */
     _renderMediaDrawer() {
-      const s = this.state;
-      const allItems = s.sessionMedia || [];
-      const items = allItems.filter(it => s.mediaDrawerFilter === 'all' || it.kind === s.mediaDrawerFilter);
-      const countKind = (k) => k === 'all' ? allItems.length : allItems.filter(x => x.kind === k).length;
-      const filters = [
-        ['all', `All (${countKind('all')})`],
-        ['image', `Image (${countKind('image')})`],
-        ['video', `Video (${countKind('video')})`],
-        ['audio', `Audio (${countKind('audio')})`],
-        ['app', `Live Apps (${countKind('app')})`]
-      ];
-      return `
-        <div class="g-agents-sheet-overlay" data-action="close-media-drawer">
-          <div class="g-agents-sheet" style="max-height:80%" data-stop-prop="1">
-            <div class="g-agents-sheet-handle"></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px">
-              <div>
-                <div style="display:flex;align-items:center;gap:7px">
-                  <span style="font-size:15.5px;font-weight:700">Session Media</span>
-                  <span class="g-media-dock-count">${allItems.length}</span>
-                </div>
-                <div style="font-size:11px;color:var(--on-surface-variant);margin-top:2px">Everything created in this chat stays synced to this session</div>
-              </div>
-              <button class="g-drawer-close-btn" data-action="close-media-drawer">${I('close', 18)}</button>
-            </div>
-            <div class="g-chip-scroll" style="padding:2px 0">
-              ${filters.map(([k, lbl]) => `
-                <button class="g-engine-chip ${s.mediaDrawerFilter === k ? 'active' : ''}" data-action="media-filter" data-mfilter="${k}">${lbl}</button>
-              `).join('')}
-            </div>
-            <div class="g-agents-sheet-scroll">
-              <div class="g-media-drawer-grid">
-                ${items.map(it => {
-                  const isPlaying = it.kind === 'audio' && s.playingAudioId === it.id;
-                  return `
-                    <div class="g-media-tile">
-                      <div class="g-media-tile-thumb" style="background:${it.grad};cursor:pointer" data-action="media-open-item" data-mid="${esc(it.id)}">
-                        ${it.image ? `<img class="g-media-tile-img" src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />` : ''}
-                        <div class="g-media-tile-scrim"></div>
-                        ${it.kind === 'audio' ? `
-                          <div style="position:relative;z-index:2;margin:auto;display:flex;flex-direction:column;align-items:center;gap:6px">
-                            <span class="g-audio-bars ${isPlaying ? 'playing' : ''}" style="height:22px"><span></span><span></span><span></span><span></span><span></span></span>
-                            <span style="font-family:var(--font-mono);font-size:10px;color:#F4F4F6;opacity:0.85">${isPlaying ? 'PLAYING · ' : ''}${esc(it.duration || '0:18')}</span>
-                          </div>
-                        ` : ''}
-                        <div class="g-media-tile-badges">
-                          <span class="g-media-tile-pill">${esc(it.badge)}</span>
-                          <span class="g-media-tile-pill">${it.kind === 'video' ? '▶ ' + esc(it.duration || '0:10') : (it.kind === 'app' ? 'RUN ↗' : (it.kind === 'audio' ? (isPlaying ? 'PAUSE' : 'PLAY') : 'VIEW'))}</span>
-                        </div>
-                      </div>
-                      <div class="g-media-tile-meta">
-                        <div class="g-media-tile-title">${esc(it.title)}</div>
-                        <div class="g-media-tile-sub">${esc(it.model)}</div>
-                      </div>
-                      <div class="g-media-tile-actions-row">
-                        <button type="button" class="g-media-card-action primary" data-action="media-open-item" data-mid="${esc(it.id)}">${it.kind === 'app' ? 'Launch' : (it.kind === 'audio' ? (isPlaying ? 'Pause' : 'Play') : (it.kind === 'video' ? 'Play HD' : 'Inspect'))}</button>
-                        <button type="button" class="g-media-card-action" data-action="media-remix-item" data-mid="${esc(it.id)}">Remix</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-            <div class="g-bot-toolbar" style="margin-top:6px">
-              <button class="g-bot-action-btn primary" data-action="media-quick-prompt" data-prompt="/imagine Obsidian glass neon prism in rain">${I('image', 14)} Gen Media in Chat</button>
-              <button class="g-bot-action-btn" data-action="media-quick-prompt" data-prompt="/build Interactive Pomodoro Timer">${I('apps', 14)} Build App in Chat</button>
-            </div>
-          </div>
-        </div>
-      `;
+      return '';
     }
 
     /* ── Full-Screen Animated Media & Veo 3.1 Cinema Player Lightbox ── */
@@ -1635,9 +1536,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const items = base.slice(shift).concat(base.slice(0, shift));
       return `
         <div class="g-template-bar-wrap">
-          <div class="g-template-bar-label">Create from Template</div>
-          <div class="g-starter-rail" role="list" aria-label="Create from Template">
-            <button type="button" class="g-starter-shuffle-btn" data-action="starter-shuffle" title="Cycle templates" aria-label="Cycle templates">
+          <div class="g-template-bar-label">Quick Pick (DESIGN.md &amp; Engines)</div>
+          <div class="g-starter-rail" role="list" aria-label="Quick Pick (DESIGN.md &amp; Engines)">
+            <button type="button" class="g-starter-shuffle-btn" data-action="starter-shuffle" title="Cycle quick picks" aria-label="Cycle quick picks">
               ${I('refresh', 16, 'currentColor')}
             </button>
             ${items.map(it => `
@@ -1669,26 +1570,62 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
       if (mode === 'website') {
         controlsHtml = `
-          <div class="g-brief-design-grid">
+          <div class="g-brief-design-scroll-header">
+            <span>DESIGN.MD CATALOG · 759 STYLES</span>
+            <span>Scroll across →</span>
+          </div>
+          <div class="g-brief-design-scroll" role="region" aria-label="DESIGN.md Visual Systems">
             ${designs.map(d => `
-              <button type="button" class="g-brief-design-opt ${s.starterDesignSlug === d.slug ? 'active' : ''}" data-action="starter-design-pick" data-slug="${esc(d.slug)}">
-                <span class="g-brief-swatch" style="background:${d.bg}"><i style="background:${d.accent}"></i></span>
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.name)}</span>
+              <button type="button" class="g-brief-design-card ${s.starterDesignSlug === d.slug ? 'active' : ''}" data-action="starter-design-pick" data-slug="${esc(d.slug)}">
+                <div class="g-brief-card-cover" style="background:${d.bg}">
+                  ${d.cover ? `<img src="${d.cover}" alt="${esc(d.name)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+                  ${s.starterDesignSlug === d.slug ? '<span class="g-brief-check">✓</span>' : ''}
+                </div>
+                <div class="g-brief-card-meta">
+                  <span class="g-brief-card-name">${esc(d.name)}</span>
+                  <div class="g-brief-card-dots">
+                    ${(d.colors || [d.bg, d.accent]).slice(0, 4).map(c => `<i style="background:${c}"></i>`).join('')}
+                    <span class="g-brief-card-cat">${esc(d.category || 'Design')}</span>
+                  </div>
+                </div>
               </button>
             `).join('')}
           </div>
           <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="Optional brand name, products, or copy..." />
         `;
       } else if (mode === 'game') {
+        const games = [
+          { title: 'Desert Tactical FPS', dim: '3D', desc: 'Tactical combat with dual weapons & bots' },
+          { title: 'Super Pixel Hero', dim: '2D', desc: 'Retro platformer with coins & flagpole' },
+          { title: 'Golden Hour Drift', dim: '3D', desc: 'Open-world city & drift physics' },
+          { title: 'Neon Space Shooter', dim: '2D', desc: 'Bullet hell arcade with wave bosses' },
+          { title: 'Solar System 3D', dim: '3D', desc: 'Real-time orbital mechanics simulation' },
+        ];
         controlsHtml = `
-          <div class="g-brief-seg">
-            <button type="button" class="g-brief-seg-btn ${s.starterGameDim === '2d' ? 'active' : ''}" data-action="starter-game-dim" data-dim="2d">
-              <strong>2D Arcade</strong>
-              <span>Canvas / Phaser 3 · 60fps</span>
+          <div class="g-brief-sub" style="margin-bottom:6px;font-size:10px;font-weight:700;letter-spacing:0.5px;color:var(--on-surface-variant);text-transform:uppercase">Flagship Examples · Tap to Remix</div>
+          <div class="g-brief-design-scroll" role="region" aria-label="Flagship Game Examples" style="margin-bottom:8px">
+            ${games.map(g => {
+              const isSelected = s.starterNotes === g.title;
+              return `
+                <button type="button" class="g-brief-game-card ${isSelected ? 'active' : ''}" data-action="starter-game-pick" data-game="${esc(g.title)}" data-dim="${g.dim}" style="flex:0 0 140px;padding:8px;border-radius:10px;background:${isSelected ? 'color-mix(in srgb, var(--primary) 12%, var(--surface))' : 'var(--surface)'};border:1px solid ${isSelected ? 'var(--primary)' : 'var(--outline-variant)'};text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+                    <span style="font-size:9px;font-weight:700;padding:1px 4px;border-radius:4px;background:${g.dim === '3D' ? 'color-mix(in srgb, var(--primary) 18%, transparent)' : 'rgba(46,125,50,0.18)'};color:${g.dim === '3D' ? 'var(--primary)' : '#2E7D32'}">${g.dim}</span>
+                    <span style="font-size:9px;font-weight:600;color:var(--primary)">Pick</span>
+                  </div>
+                  <div style="font-size:11.5px;font-weight:700;color:var(--on-surface);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.title)}</div>
+                  <div style="font-size:9.5px;color:var(--on-surface-variant);line-height:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(g.desc)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+            <button type="button" class="g-brief-design-opt ${s.starterGameDim === '2d' ? 'active' : ''}" data-action="starter-game-dim" data-gdim="2d" style="flex-direction:column;align-items:flex-start;padding:6px 10px;height:auto">
+              <span style="font-size:12px;font-weight:700">2D Arcade</span>
+              <span style="font-size:10px;color:var(--on-surface-variant)">Canvas · 60fps</span>
             </button>
-            <button type="button" class="g-brief-seg-btn ${s.starterGameDim === '3d' ? 'active' : ''}" data-action="starter-game-dim" data-dim="3d">
-              <strong>3D WebGL</strong>
-              <span>Three.js · PBR &amp; Touch</span>
+            <button type="button" class="g-brief-design-opt ${s.starterGameDim === '3d' ? 'active' : ''}" data-action="starter-game-dim" data-gdim="3d" style="flex-direction:column;align-items:flex-start;padding:6px 10px;height:auto">
+              <span style="font-size:12px;font-weight:700">3D PlayCanvas</span>
+              <span style="font-size:10px;color:var(--on-surface-variant)">PlayCanvas WebGL · PBR</span>
             </button>
           </div>
           <input type="text" class="g-brief-input" data-el="g-starter-notes" value="${esc(s.starterNotes)}" placeholder="Optional genre, controls, or theme..." />
@@ -1780,16 +1717,17 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       }
       if (w.type === 'connector_connect') {
         const connected = !!w.connected;
+        const authUrl = w.authUrl || `https://auth.goarxyz.com/oauth/authorize?client_id=goar_android&service=${encodeURIComponent(String(w.service || 'service').toLowerCase())}&redirect_uri=app.goar%3A%2F%2Foauth%2Fcallback&response_type=code`;
         return `
           <div class="g-inline-widget">
             <div class="g-widget-head">
               <span class="g-widget-title">${esc(w.service)} Connector</span>
-              <span class="g-widget-badge ${connected ? 'done' : ''}">${connected ? 'CONNECTED' : esc(w.protocol || 'OAUTH 2.1 / MCP')}</span>
+              <span class="g-widget-badge ${connected ? 'done' : ''}">${connected ? 'CONNECTED' : esc(w.protocol || 'MCP OAUTH 2.1 PKCE')}</span>
             </div>
             <div style="font-size:11.5px;color:var(--on-surface-variant);line-height:1.45">${esc(w.detail || 'Discovered automatically and ready to authorize directly inside this conversation.')}</div>
             <div class="g-widget-btn-row">
-              <button type="button" class="g-widget-btn" data-action="webview-open" data-wv-title="${esc(w.service)} Auth" data-wv-url="https://${esc(String(w.service || 'goarxyz').toLowerCase().replace(/[^a-z0-9]/g, ''))}.com/developers">Floating Auth Window ↗</button>
-              <button type="button" class="g-widget-btn ${connected ? '' : 'approve'}" data-action="widget-connect-now" data-idx="${idx}">${connected ? 'Connected ✓' : `Connect ${esc(w.service)} →`}</button>
+              <button type="button" class="g-widget-btn" data-action="webview-open" data-wv-title="${esc(w.service)} Auth" data-wv-url="${esc(authUrl)}">Authorize in Webview ↗</button>
+              <button type="button" class="g-widget-btn ${connected ? '' : 'approve'}" data-action="widget-connect-now" data-idx="${idx}">${connected ? 'Connected ✓' : `Authorize via Intent (Browser) →`}</button>
             </div>
           </div>
         `;
@@ -1849,12 +1787,16 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             </div>
           </div>
           <div class="g-inline-wv-bar" style="padding:5px 10px">${esc((wv.url || 'https://goarxyz.com').replace(/^https?:\/\//, ''))}</div>
-          <div class="g-vnc-screen" style="min-height:175px">
-            <div class="g-vnc-term-card">
-              <div style="color:#F6F3EE;font-weight:700;margin-bottom:4px">${esc(wv.title)} · Live WebView</div>
-              <div>Agent-spawned interactive window with app-wide proxy &amp; session cookies.</div>
-              <div style="margin-top:4px;opacity:0.75">Minimize to pill · Expand full-screen · ✕ closes cleanly</div>
-            </div>
+          <div class="g-vnc-screen" style="flex:1;min-height:260px;position:relative;background:#050505;display:flex;flex-direction:column;">
+            ${(wv.html || wv.url) ? `
+              <iframe class="g-builder-iframe" style="flex:1;width:100%;height:100%;min-height:300px;border:none;display:block;" sandbox="allow-scripts allow-same-origin allow-modals" ${wv.url ? `src="${esc(wv.url)}"` : `srcdoc="${esc(wv.html)}"`}></iframe>
+            ` : `
+              <div class="g-vnc-term-card">
+                <div style="color:#F6F3EE;font-weight:700;margin-bottom:4px">${esc(wv.title)} · Live WebView</div>
+                <div>Interactive window running inside chat with app-wide proxy &amp; session state.</div>
+                <div style="margin-top:4px;opacity:0.75">Minimize to pill · Expand full-screen · ✕ closes cleanly</div>
+              </div>
+            `}
           </div>
         </div>
       `;
@@ -1910,11 +1852,12 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
     _renderAskScreen() {
       const s = this.state;
       const conv = this.getCurrentConv();
-      const showStarterBar = !conv && !s.starterDismissed && !s.activeStarter;
+      const hasMessages = conv && Array.isArray(conv.messages) && conv.messages.length > 0;
+      const showStarterBar = !hasMessages && !s.starterDismissed && !s.activeStarter;
       let centerHtml = '';
-      if (!conv && s.activeStarter) {
+      if (!hasMessages && s.activeStarter) {
         centerHtml = this._renderStarterBriefCard();
-      } else if (!conv) {
+      } else if (!hasMessages) {
         centerHtml = `
           <div class="g-welcome-monolith">
             <div class="g-welcome-logo-stage">
@@ -1975,12 +1918,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         centerHtml = `<div class="g-messages-scroll" data-el="g-msg-scroll">${msgsHtml}</div>`;
       }
 
-      const inlineDockHtml = conv ? this._renderSessionMediaInlineDock() : '';
-
       return `
         ${this._renderMainTopHeaderBar('ask')}
         ${centerHtml}
-        ${inlineDockHtml}
         ${showStarterBar ? this._renderStarterPromptsBar() : ''}
         ${this._renderComposer({
           placeholder: 'Ask anything...',
@@ -1991,7 +1931,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Unified Agora Composer Bar (ChatBottomBar.kt + GoarUnifiedComposerBar.kt) ── */
+    /* ── Unified Goar Composer Bar (ChatBottomBar.kt + GoarUnifiedComposerBar.kt) ── */
     _renderComposer({ placeholder, value, mode, isLoading }) {
       const s = this.state;
       const model = this.getSelectedModelObj();
@@ -2067,6 +2007,17 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
                   ${I(model.icon, 13, 'var(--icon-primary)')}
                   <span class="g-model-pill-label">${esc(model.label)}</span>
                   ${I('ic_goar_chevron_down', 10, 'var(--on-surface-variant)')}
+                </button>
+                ${ctx.used > 0 ? `
+                  <button class="g-composer-ctx-ring-btn" data-action="toggle-pop" data-pop="context" title="Context usage (${formatTokens(ctx.used)} / ${formatTokens(ctx.budget)} tokens)">
+                    <svg width="18" height="18" viewBox="0 0 20 20">
+                      <circle cx="10" cy="10" r="8" fill="none" stroke="var(--outline-variant)" stroke-width="2.2"/>
+                      <circle cx="10" cy="10" r="8" fill="none" stroke="${ringColor}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/>
+                    </svg>
+                  </button>
+                ` : ''}
+                <button class="g-composer-circle-btn" data-action="toggle-pop" data-pop="settings" title="Agent modifiers & tools">
+                  ${I('tune', 16, 'var(--icon-chrome)')}
                 </button>
               </div>
               <div class="g-composer-right">
@@ -2265,26 +2216,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
       const contentHtml = `
         ${!q ? `
-          <button class="g-drawer-section-toggle" data-action="drawer-toggle-tools">
-            <span>MODULES</span>
-            ${I(s.drawerToolsExpanded ? 'chevron_up' : 'chevron_down', 16, 'var(--on-surface-variant)')}
-          </button>
-          ${s.drawerToolsExpanded ? `
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
-              ${dIcon('ic_nav_files', '--m-drw-files')}
-              <div><div style="font-weight:600">My Apps &amp; Files</div><div style="font-size:11px;color:var(--on-surface-variant)">Workspace, App Sandbox &amp; saved apps</div></div>
-            </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="browser">
-              ${dIcon('ic_nav_browser', '--m-drw-browser')}
-              <div><div style="font-weight:600">Studio Browser</div><div style="font-size:11px;color:var(--on-surface-variant)">Private browser &amp; floating WebViews</div></div>
-            </button>
-            <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
-              ${dIcon('ic_nav_tasks', '--m-drw-tasks')}
-              <div><div style="font-weight:600">Automations</div><div style="font-size:11px;color:var(--on-surface-variant)">Scheduled tasks, calendar &amp; briefings</div></div>
-            </button>
-          ` : ''}
-          <div style="height:1px;background:var(--outline-variant);opacity:.65;margin:8px 4px"></div>
-          <div class="g-drawer-section-lbl">HISTORY</div>
+          <div class="g-drawer-section-lbl" style="margin-top:6px">HISTORY</div>
         ` : ''}
         ${filteredConvs.length ? filteredConvs.map(c => `
           <button class="g-conv-item ${s.activeConvId === c.id && s.screen === 'ask' ? 'selected' : ''}" data-action="open-conv" data-id="${c.id}">
@@ -2558,7 +2490,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               </div>
               ${s.builderPane === 'preview' ? `
                 <div class="g-builder-viewport">
-                  <iframe class="g-builder-iframe" sandbox="allow-scripts allow-same-origin" srcdoc="${esc(proj.html)}"></iframe>
+                  <iframe class="g-builder-iframe" sandbox="allow-scripts allow-same-origin" ${proj.url ? `src="${esc(proj.url)}"` : `srcdoc="${esc(proj.html)}"`}></iframe>
                 </div>
               ` : `
                 <textarea class="g-builder-code" data-el="g-builder-code-editor" spellcheck="false">${esc(proj.html)}</textarea>
@@ -2575,7 +2507,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           </div>
 
           <div>
-            <div style="font-size:15px;font-weight:600;margin-bottom:8px">Create from Template</div>
+            <div style="font-size:15px;font-weight:600;margin-bottom:8px">Design Systems (DESIGN.md)</div>
             <div class="g-template-chips">
               <button class="g-template-refresh" data-action="builder-shuffle" style="background:${hexToRgba('--m-cmp-expand', 0.14)};border:1px solid ${hexToRgba('--m-cmp-expand', 0.42)};${s.builderSpinning ? 'transform:rotate(360deg)' : ''}" title="Shuffle templates">
                 ${I('refresh', 17, 'var(--m-cmp-expand)')}
@@ -2905,10 +2837,10 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── App Screen / App Hub (AppHubScreen.kt @ 8b8e678) ── */
+    /* ── App Screen / App Hub ── */
     _renderAppHubScreen() {
       const s = this.state;
-      const q = (s.appHubSearch || '').trim().toLowerCase();
+      const q = s.appHubSearch.trim().toLowerCase();
       const apps = s.appHubApps.filter(a => !q || a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q));
       const drawerGlyph = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>';
 
@@ -3706,7 +3638,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             break;
           case 'switch-tab':
             this.closePopovers();
-            this.state.screen = btn.dataset.tab;
+            this.state.screen = 'ask';
             this.render();
             break;
           case 'top-right-action':
@@ -4110,12 +4042,27 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             this.state.agentsSheetOpen = false;
             this.render();
             break;
-          case 'apphub-launch':
-            this.state.screen = 'build';
-            this.state.builderPane = 'preview';
-            this._ensureBuilderTemplate(btn.dataset.slug);
+          case 'apphub-launch': {
+            const slug = btn.dataset.slug;
+            const template = (D.BUILDER_TEMPLATES || []).find(t => t.slug === slug)
+              || (D.APPHUB_STARTER_APPS || []).find(x => x.slug === slug)
+              || (D.STARTER_DESIGN_PRESETS || []).find(d => d.slug === slug);
+            const app = (this.state.builderProjects || []).find(p => p.slug === slug)
+              || template
+              || (this.state.appHubApps || []).find(x => x.slug === slug);
+            const title = (app && (app.title || app.name)) || (template && (template.title || template.name)) || 'Live Preview';
+            const html = (app && app.html) || (template && template.html) || '';
+            const url = (app && app.url) || (template && template.url) || (slug ? `apps/${slug}/index.html` : '');
+            this.state.webviewWindow = {
+              title: title,
+              slug: slug,
+              html: html,
+              url: url,
+              mode: 'expanded'
+            };
             this.render();
             break;
+          }
           case 'apphub-cycle-icon': {
             const grads = [
               'linear-gradient(135deg,#2563EB,#06B6D4)',
@@ -4198,8 +4145,13 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             this.state.starterDesignSlug = btn.dataset.slug;
             this.render();
             break;
+          case 'starter-game-pick':
+            this.state.starterNotes = btn.dataset.game;
+            if (btn.dataset.dim) this.state.starterGameDim = btn.dataset.dim.toLowerCase();
+            this.render();
+            break;
           case 'starter-game-dim':
-            this.state.starterGameDim = btn.dataset.dim;
+            this.state.starterGameDim = (btn.dataset.dim || btn.dataset.gdim || '3d').toLowerCase();
             this.render();
             break;
           case 'starter-media-kind':
@@ -4372,10 +4324,17 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             if (!it) break;
             if (it.kind === 'app') {
               this.state.mediaDrawerOpen = false;
-              this.state.screen = 'build';
-              this.state.builderPane = 'preview';
-              if (it.slug) this._ensureBuilderTemplate(it.slug);
-              this.showSnackbar(`Launched '${it.title}' live`);
+              const app = (this.state.builderProjects || []).find(p => p.slug === it.slug)
+                || (D.BUILDER_TEMPLATES || []).find(t => t.slug === it.slug)
+                || (D.APPHUB_STARTER_APPS || []).find(x => x.slug === it.slug);
+              this.state.webviewWindow = {
+                title: it.title || (app ? app.title : 'Live App'),
+                slug: it.slug,
+                html: app ? app.html : '',
+                url: app ? app.url : '',
+                mode: 'expanded'
+              };
+              this.showSnackbar(`Launched '${it.title}' in Live WebView`);
             } else if (it.kind === 'audio') {
               this.state.playingAudioId = this.state.playingAudioId === it.id ? null : it.id;
               this.showSnackbar(this.state.playingAudioId ? `Playing '${it.title}' (Eleven v3)` : 'Audio paused');
@@ -4581,22 +4540,23 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         );
       } else if (mode === 'game') {
         const is3d = s.starterGameDim === '3d';
-        const engine = is3d ? '3D WebGL (Three.js)' : '2D Arcade (Phaser 3 / Canvas)';
+        const engine = is3d ? '3D PlayCanvas (WebGL 60fps + PolyHaven PBR)' : '2D Arcade (Canvas / 60fps)';
         const userText = notes
           ? `Build a ${engine} game: ${notes}`
-          : `Build a playable ${engine} game (let AI design mechanics & visuals)`;
+          : `Build a playable ${engine} game using PlayCanvas and PolyHaven PBR assets`;
         this._sendMockChatMessage(
           userText,
-          `Prepared a **${engine}** build plan with mobile touch controls and 60fps loop. Approve below to compile and launch live.`,
+          `Prepared a **${engine}** build plan with mobile touch controls, PolyHaven PBR materials, and 60fps loop. Approve below to compile and launch live.`,
           {
             type: 'plan_approval',
-            title: `${is3d ? '3D WebGL' : '2D Arcade'} Game Plan`,
+            title: `${is3d ? '3D PlayCanvas' : '2D Arcade'} Game Plan`,
             status: 'pending',
-            launchSlug: is3d ? 'solar-system-3d' : 'gravity-sim',
+            launchSlug: 'desert-tactical-fps',
             steps: [
               { text: `Initialize ${engine} renderer with fixed-timestep physics`, done: false },
-              { text: 'Wire touch + keyboard controls, HUD score & synthesized audio', done: false },
-              { text: 'Launch playable build & pin to Session Media', done: false }
+              { text: 'Fetch PolyHaven PBR environment maps & textures via API', done: false },
+              { text: 'Wire touch + keyboard controls, HUD score & WebGL loop', done: false },
+              { text: 'Launch playable build in floating WebView & pin to Session Media', done: false }
             ]
           }
         );
@@ -4674,7 +4634,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           id: 'conv_' + Date.now(),
           title: userText.slice(0, 34),
           model: this.state.selectedModel,
-          tokens: 1840,
+          tokens: 0,
           messages: []
         };
         this.state.conversations.unshift(conv);

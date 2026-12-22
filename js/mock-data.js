@@ -56,22 +56,20 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
   };
 
   const MODELS = [
-    { id: 'Kilo Gateway:nvidia/nemotron-3.5-super-vl:free', provider: 'Kilo Gateway (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Nemotron 3.5 Super VL', context: 1000000, freeDefault: true },
-    { id: 'Kilo Gateway:nvidia/nemotron-3-ultra-550b-a55b:free', provider: 'Kilo Gateway (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Nemotron 3 Ultra 550B', context: 1000000, freeDefault: true },
-    { id: 'Kilo Gateway:nvidia/nemotron-3.5-lightning:free', provider: 'Kilo Gateway (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Nemotron 3.5 Lightning', context: 1000000, freeDefault: true },
-    { id: 'OVHcloud:gpt-oss-120b', provider: 'OVHcloud (Built-in Free)', icon: 'ic_goar_sparkle', label: 'GPT-OSS 120B (OVH)', context: 131072, freeDefault: true },
-    { id: 'OVHcloud:Qwen3.5-397B-A17B', provider: 'OVHcloud (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Qwen 3.5 397B (OVH)', context: 262144, freeDefault: true },
-    { id: 'Free.ai:qwen-coder', provider: 'Free.ai (Built-in Free)', icon: 'ic_goar_sparkle', label: 'Qwen Coder (Free.ai)', context: 32768, freeDefault: true },
-    { id: 'Anthropic:claude-sonnet-4-5', provider: 'Anthropic (BYOK)', icon: 'provider_anthropic', label: 'Claude Sonnet 4.5', context: 200000 },
-    { id: 'Anthropic:claude-opus-4-1', provider: 'Anthropic (BYOK)', icon: 'provider_anthropic', label: 'Claude Opus 4.1', context: 200000 },
-    { id: 'Google:gemini-2.5-pro', provider: 'Google (BYOK)', icon: 'provider_gemini', label: 'Gemini 2.5 Pro', context: 1000000 },
-    { id: 'Google:gemini-2.5-flash', provider: 'Google (BYOK)', icon: 'provider_gemini', label: 'Gemini 2.5 Flash', context: 1000000 },
-    { id: 'OpenAI:gpt-5', provider: 'OpenAI (BYOK)', icon: 'provider_openai', label: 'GPT-5', context: 128000 },
-    { id: 'OpenAI:o3-mini', provider: 'OpenAI (BYOK)', icon: 'provider_openai', label: 'o3-mini', context: 200000 },
-    { id: 'DeepSeek:deepseek-r1', provider: 'DeepSeek (BYOK)', icon: 'provider_deepseek', label: 'DeepSeek R1', context: 128000 },
-    { id: 'xAI:grok-3', provider: 'xAI (BYOK)', icon: 'provider_xai', label: 'Grok 3', context: 131072 },
-    { id: 'Mistral:mistral-large-latest', provider: 'Mistral AI (BYOK)', icon: 'provider_mistral', label: 'Mistral Large', context: 128000 },
-    { id: 'Local:llama-3.3-8b-q4', provider: 'Local (GGUF)', icon: 'ic_goar_mark_mono', label: 'Llama 3.3 8B (On-Device)', context: 32768 }
+    { id: 'NVIDIA:nvidia/nemotron-3.5-super-vl', provider: 'NVIDIA', icon: 'ic_goar_sparkle', label: 'Nemotron 3.5 Super VL', context: 1000000, defaultActive: true },
+    { id: 'NVIDIA:nvidia/nemotron-3-ultra-550b', provider: 'NVIDIA', icon: 'ic_goar_sparkle', label: 'Nemotron 3 Ultra 550B', context: 1000000 },
+    { id: 'Qwen:qwen-3.5-397b', provider: 'Qwen', icon: 'ic_goar_sparkle', label: 'Qwen 3.5 397B', context: 262144 },
+    { id: 'OpenSource:gpt-oss-120b', provider: 'Open Source', icon: 'ic_goar_sparkle', label: 'GPT-OSS 120B', context: 131072 },
+    { id: 'Anthropic:claude-sonnet-4-5', provider: 'Anthropic', icon: 'provider_anthropic', label: 'Claude Sonnet 4.5', context: 200000 },
+    { id: 'Anthropic:claude-opus-4-1', provider: 'Anthropic', icon: 'provider_anthropic', label: 'Claude Opus 4.1', context: 200000 },
+    { id: 'Google:gemini-2.5-pro', provider: 'Google', icon: 'provider_gemini', label: 'Gemini 2.5 Pro', context: 1000000 },
+    { id: 'Google:gemini-2.5-flash', provider: 'Google', icon: 'provider_gemini', label: 'Gemini 2.5 Flash', context: 1000000 },
+    { id: 'OpenAI:gpt-5', provider: 'OpenAI', icon: 'provider_openai', label: 'GPT-5', context: 128000 },
+    { id: 'OpenAI:o3-mini', provider: 'OpenAI', icon: 'provider_openai', label: 'o3-mini', context: 200000 },
+    { id: 'DeepSeek:deepseek-r1', provider: 'DeepSeek', icon: 'provider_deepseek', label: 'DeepSeek R1', context: 128000 },
+    { id: 'xAI:grok-3', provider: 'xAI', icon: 'provider_xai', label: 'Grok 3', context: 131072 },
+    { id: 'Mistral:mistral-large-latest', provider: 'Mistral AI', icon: 'provider_mistral', label: 'Mistral Large', context: 128000 },
+    { id: 'Local:llama-3.3-8b-q4', provider: 'Local GGUF', icon: 'ic_goar_mark_mono', label: 'Llama 3.3 8B (On-Device)', context: 32768 }
   ];
 
   const BOTS = [
@@ -165,12 +163,15 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
   ];
 
   const STARTER_DESIGN_PRESETS = [
-    { slug: 'minimalism-swiss-style', name: 'Swiss Minimalism', bg: '#F7F5F0', ink: '#17181C', accent: '#F35B12', cover: 'api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0' },
-    { slug: 'glassmorphism', name: 'Glassmorphism', bg: '#EEF4FF', ink: '#141B2D', accent: '#3B82F6', cover: 'api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0' },
-    { slug: 'bauhaus', name: 'Bauhaus Grid', bg: '#FAF4E8', ink: '#161616', accent: '#E03C24', cover: 'api/v1/design-systems/covers/bauhaus.webp?v=5.2.0' },
-    { slug: 'editorial-brutalist-minimal', name: 'Editorial Brutalist', bg: '#F1EFEA', ink: '#111111', accent: '#111111', cover: 'api/v1/design-systems/covers/editorial-brutalist-minimal.webp?v=5.2.0' },
-    { slug: 'ai-native-ui', name: 'AI Native UI', bg: '#13151B', ink: '#F4F5F7', accent: '#FF6E26', cover: 'api/v1/design-systems/covers/ai-native-ui.webp?v=5.2.0' },
-    { slug: 'art-deco', name: 'Art Deco Luxe', bg: '#171411', ink: '#F4E7CE', accent: '#D4A553', cover: 'api/v1/design-systems/covers/art-deco.webp?v=5.2.0' }
+    { slug: 'minimalism-swiss-style', name: 'Swiss Minimalism', category: 'Minimal', bg: '#F7F5F0', ink: '#17181C', accent: '#F35B12', cover: 'api/v1/design-systems/covers/minimalism-swiss-style.webp?v=5.2.0', colors: ['#F7F5F0', '#17181C', '#F35B12', '#E5E5E5'] },
+    { slug: 'glassmorphism', name: 'Glassmorphism', category: 'SaaS', bg: '#EEF4FF', ink: '#141B2D', accent: '#3B82F6', cover: 'api/v1/design-systems/covers/glassmorphism.webp?v=5.2.0', colors: ['#EEF4FF', '#141B2D', '#3B82F6', '#93C5FD'] },
+    { slug: 'bauhaus', name: 'Bauhaus Grid', category: 'Editorial', bg: '#FAF4E8', ink: '#161616', accent: '#E03C24', cover: 'api/v1/design-systems/covers/bauhaus.webp?v=5.2.0', colors: ['#FAF4E8', '#161616', '#E03C24', '#F4D03F'] },
+    { slug: 'editorial-brutalist-minimal', name: 'Editorial Brutalist', category: 'Brutalist', bg: '#F1EFEA', ink: '#111111', accent: '#111111', cover: 'api/v1/design-systems/covers/editorial-brutalist-minimal.webp?v=5.2.0', colors: ['#F1EFEA', '#111111', '#555555', '#E5E5E5'] },
+    { slug: 'ai-native-ui', name: 'AI Native UI', category: 'Dark', bg: '#13151B', ink: '#F4F5F7', accent: '#FF6E26', cover: 'api/v1/design-systems/covers/ai-native-ui.webp?v=5.2.0', colors: ['#13151B', '#F4F5F7', '#FF6E26', '#1F2430'] },
+    { slug: 'art-deco', name: 'Art Deco Luxe', category: 'Luxury', bg: '#171411', ink: '#F4E7CE', accent: '#D4A553', cover: 'api/v1/design-systems/covers/art-deco.webp?v=5.2.0', colors: ['#171411', '#F4E7CE', '#D4A553', '#8C6D31'] },
+    { slug: 'obsidian-saas-studio', name: 'Obsidian SaaS', category: 'SaaS', bg: '#0E0E11', ink: '#F4F4F6', accent: '#10B981', cover: 'api/v1/design-systems/covers/obsidian-saas-studio.webp?v=5.2.0', colors: ['#0E0E11', '#18181D', '#F4F4F6', '#10B981'] },
+    { slug: 'artisan-boutique-commerce', name: 'Artisan Store', category: 'Commerce', bg: '#F7F3EC', ink: '#2B2622', accent: '#D96B27', cover: 'api/v1/design-systems/covers/artisan-boutique-commerce.webp?v=5.2.0', colors: ['#F7F3EC', '#FFFFFF', '#2B2622', '#D96B27'] },
+    { slug: 'neo-brutalist-pop', name: 'Neo-Brutalist Pop', category: 'Brutalist', bg: '#FFFDF7', ink: '#111111', accent: '#FF6E26', cover: 'api/v1/design-systems/covers/neo-brutalist-pop.webp?v=5.2.0', colors: ['#FFFDF7', '#111111', '#FF6E26', '#FFD166'] }
   ];
 
   const SKILLS = [
@@ -195,7 +196,7 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
   const PLAYGROUND_MODELS = {
     video: [
       { id: 'OnDevice:goar-motion', name: 'Goar On-Device Motion', provider: 'On-Device Engine', badge: 'Local' },
-      { id: 'Pollinations:veo', name: 'Veo 3.1 Fast', provider: 'Google / BYOK', badge: 'Veo' },
+      { id: 'Pollinations:veo', name: 'Veo 3.1 Fast', provider: 'Google Veo', badge: 'Veo' },
       { id: 'Pollinations:kling', name: 'Kling 1.6 Pro', provider: 'Kuaishou', badge: 'Pro' },
       { id: 'Pollinations:luma', name: 'Luma Ray 2', provider: 'Luma AI', badge: 'Ray 2' },
       { id: 'Pollinations:seedance-pro', name: 'Seedance Pro', provider: 'ByteDance', badge: 'Pro' }
@@ -204,245 +205,133 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
       { id: 'OnDevice:goar-canvas', name: 'Goar On-Device Creative', provider: 'On-Device Engine', badge: 'Local' },
       { id: 'Pollinations:flux', name: 'FLUX.1 Schnell', provider: 'Black Forest Labs', badge: 'Fast' },
       { id: 'Pollinations:kontext', name: 'FLUX Kontext (Edit)', provider: 'Edit Model', badge: 'Edit' },
-      { id: 'OpenAI:gpt-image-1', name: 'GPT Image 1', provider: 'OpenAI', badge: 'BYOK' },
-      { id: 'Google:imagen-3.0-generate-002', name: 'Imagen 3', provider: 'Google', badge: 'BYOK' },
+      { id: 'OpenAI:gpt-image-1', name: 'GPT Image 1', provider: 'OpenAI', badge: 'HQ' },
+      { id: 'Google:imagen-3.0-generate-002', name: 'Imagen 3', provider: 'Google', badge: 'HQ' },
       { id: 'BFL:flux-1-dev', name: 'FLUX.1 Dev Studio', provider: 'Black Forest Labs', badge: 'Pro' }
     ],
     audio: [
       { id: 'OnDevice:goar-tts', name: 'Goar On-Device Speech', provider: 'Local Neural TTS', badge: 'Local' },
-      { id: 'OpenAI:gpt-4o-mini-tts', name: 'GPT-4o Mini TTS', provider: 'OpenAI', badge: 'BYOK' },
+      { id: 'OpenAI:gpt-4o-mini-tts', name: 'GPT-4o Mini TTS', provider: 'OpenAI', badge: 'HQ' },
       { id: 'ElevenLabs:eleven_v3', name: 'Eleven v3', provider: 'ElevenLabs', badge: 'v3' },
       { id: 'ElevenLabs:sound-generation', name: 'ElevenLabs Sound Effects', provider: 'ElevenLabs', badge: 'SFX' }
     ]
   };
 
   /* ── Real Runnable Built-in Web App Builder Templates (mirroring WebAppBuilderTemplates.kt) ── */
-  const BUILDER_TEMPLATES = [
-    {
-      slug: 'fourier-drawing',
-      title: 'Fourier drawing',
-      subtitle: 'Epicycle curve generator',
-      icon: 'add',
-      chipVar: '--m-chip-0',
-      html: `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#E8E2D6;font-family:system-ui,sans-serif;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
-.badge{position:fixed;top:10px;left:10px;background:rgba(24,24,27,.85);border:1px solid #27272a;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
-.ctrls{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:rgba(24,24,27,.85);border:1px solid #27272a;padding:5px 10px;border-radius:999px}
-button{background:#E8E2D6;color:#000;border:none;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
-canvas{width:100%;height:100%;display:block}
-</style></head><body>
-<div class="badge">Fourier Epicycles</div>
-<canvas id="c"></canvas>
-<div class="ctrls"><button id="s">Change Curve</button><button id="v">Speed 1x</button></div>
-<script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let w=0,h=0,t=0,path=[],mode=0,spd=1;
-function rz(){const nw=innerWidth||340,nh=innerHeight||248;if(nw!==w||nh!==h){w=c.width=nw;h=c.height=nh;path=[];}}
-addEventListener('resize',rz);rz();
-function pts(m){const a=[],N=96;for(let i=0;i<N;i++){const th=i/N*Math.PI*2;let px,py;
-if(m===0){const r=62*(1+.38*Math.sin(3*th));px=r*Math.cos(th);py=r*Math.sin(th);}
-else if(m===1){px=55*Math.pow(Math.sin(th),3);py=-46*(13*Math.cos(th)-5*Math.cos(2*th)-2*Math.cos(3*th)-Math.cos(4*th))/16;}
-else{px=68*Math.pow(Math.cos(th),3);py=68*Math.pow(Math.sin(th),3);}
-a.push({x:px,y:py});}return a;}
-function dft(p){const X=[],N=p.length;for(let k=0;k<N;k++){let re=0,im=0;for(let n=0;n<N;n++){const ph=2*Math.PI*k*n/N;re+=p[n].x*Math.cos(ph)+p[n].y*Math.sin(ph);im+=-p[n].x*Math.sin(ph)+p[n].y*Math.cos(ph);}re/=N;im/=N;X.push({freq:k,amp:Math.hypot(re,im),phase:Math.atan2(im,re)});}return X.sort((a,b)=>b.amp-a.amp);}
-let F=dft(pts(0));
-document.getElementById('s').onclick=()=>{mode=(mode+1)%3;F=dft(pts(mode));path=[];t=0;};
-document.getElementById('v').onclick=(e)=>{spd=spd===1?2:1;e.target.textContent='Speed '+spd+'x';};
-function step(){
-  if(w<10||h<10)rz();
-  let cx=w/2,cy=h/2;
-  for(let i=0;i<Math.min(18,F.length);i++){const f=F[i];cx+=f.amp*Math.cos(f.freq*t+f.phase);cy+=f.amp*Math.sin(f.freq*t+f.phase);}
-  path.unshift({x:cx,y:cy});if(path.length>220)path.pop();
-  t+=0.03*spd;if(t>Math.PI*2){t=0;path=[];}
-}
-for(let k=0;k<55;k++)step();
-(function loop(){
-  rz();
-  x.fillStyle='#000';x.fillRect(0,0,w,h);
-  let cx=w/2,cy=h/2;
-  for(let i=0;i<Math.min(18,F.length);i++){
-    const f=F[i],px=cx,py=cy;
-    cx+=f.amp*Math.cos(f.freq*t+f.phase);cy+=f.amp*Math.sin(f.freq*t+f.phase);
-    x.strokeStyle='rgba(232,226,214,0.2)';x.lineWidth=1;x.beginPath();x.arc(px,py,f.amp,0,Math.PI*2);x.stroke();
-    x.strokeStyle='rgba(91,155,255,0.65)';x.beginPath();x.moveTo(px,py);x.lineTo(cx,cy);x.stroke();
-  }
-  path.unshift({x:cx,y:cy});if(path.length>220)path.pop();
-  x.strokeStyle='#FF7A45';x.lineWidth=2.5;x.beginPath();
-  path.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();
-  t+=0.025*spd;if(t>Math.PI*2){t=0;path=[];}
-  requestAnimationFrame(loop);
-})();
-</script></body></html>`
-    },
-    {
-      slug: 'gravity-sim',
-      title: 'Gravity sim',
-      subtitle: 'N-body orbital mechanics',
-      icon: 'science',
-      chipVar: '--m-chip-1',
-      html: `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#05070b;color:#E8E2D6;font-family:system-ui,sans-serif;overflow:hidden;height:100vh}
-.hud{position:fixed;top:10px;left:10px;font-size:11px;background:rgba(20,20,24,.8);border:1px solid #27272a;padding:4px 10px;border-radius:999px}
-canvas{width:100%;height:100%;display:block;cursor:crosshair}
-</style></head><body>
-<div class="hud">Tap anywhere to spawn planet</div>
-<canvas id="c"></canvas>
-<script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let w=0,h=0;
-function rz(){const nw=innerWidth||340,nh=innerHeight||248;if(nw!==w||nh!==h){w=c.width=nw;h=c.height=nh;}}
-rz();
-const cols=['#38D0E8','#FF7A45','#4ADE80','#DA77F2','#FFD43B'];
-const bodies=[
-  {x:w/2,y:h/2,vx:0,vy:0,m:420,r:12,col:'#FFD43B',star:true},
-  {x:w/2+68,y:h/2,vx:0,vy:2.45,m:8,r:4.5,col:'#38D0E8'},
-  {x:w/2-96,y:h/2,vx:0,vy:-2.05,m:12,r:5.5,col:'#FF7A45'},
-  {x:w/2,y:h/2-52,vx:2.8,vy:0,m:6,r:3.8,col:'#4ADE80'}
-];
-c.addEventListener('click',e=>{
-  const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
-  const dx=px-w/2,dy=py-h/2,d=Math.max(28,Math.hypot(dx,dy)),v=Math.sqrt(420/d)*1.02;
-  bodies.push({x:px,y:py,vx:-dy/d*v,vy:dx/d*v,m:7,r:4,col:cols[bodies.length%cols.length]});
-});
-(function loop(){
-  rz();
-  bodies[0].x=w/2;bodies[0].y=h/2;
-  x.fillStyle='rgba(5,7,11,0.16)';x.fillRect(0,0,w,h);
-  for(let i=0;i<bodies.length;i++){
-    const a=bodies[i];
-    if(!a.star){
-      for(let j=0;j<bodies.length;j++){if(i===j)continue;const b=bodies[j];const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+48,f=b.m/d2;const d=Math.sqrt(d2);a.vx+=f*dx/d;a.vy+=f*dy/d;}
-      a.x+=a.vx;a.y+=a.vy;
-    }
-    x.beginPath();x.fillStyle=a.col;x.arc(a.x,a.y,a.r,0,Math.PI*2);x.fill();
-  }
-  requestAnimationFrame(loop);
-})();
-</script></body></html>`
-    },
-    {
-      slug: 'matrix-rain',
-      title: 'Matrix rain',
-      subtitle: 'Digital terminal stream',
-      icon: 'ic_nav_terminal',
-      chipVar: '--m-chip-2',
-      html: `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-*{margin:0;padding:0}body{background:#000;overflow:hidden;height:100vh}canvas{display:block;width:100%;height:100%}
-</style></head><body><canvas id="c"></canvas><script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let w=c.width=innerWidth||340,h=c.height=innerHeight||248;
-const fs=13,cols=Math.max(16,Math.floor(w/fs));
-const drops=Array.from({length:cols},()=>Math.floor(Math.random()*14)+1),chars='01GOARSTUDIOアイウエオカキクケコ';
-function tick(){
-  if(innerWidth>10&&(innerWidth!==w||innerHeight!==h)){w=c.width=innerWidth;h=c.height=innerHeight;}
-  x.fillStyle='rgba(0,0,0,0.09)';x.fillRect(0,0,w,h);
-  x.fillStyle='#4ADE80';x.font=fs+'px monospace';
-  for(let i=0;i<drops.length;i++){
-    const ch=chars[Math.floor(Math.random()*chars.length)];
-    x.fillText(ch,i*fs,drops[i]*fs);
-    if(drops[i]*fs>h&&Math.random()>0.95)drops[i]=0;
-    drops[i]++;
-  }
-}
-for(let k=0;k<12;k++)tick();
-setInterval(tick,48);
-</script></body></html>`
-    },
-    {
-      slug: 'audio-visualizer',
-      title: 'Audio visualizer',
-      subtitle: 'Web Audio reactive spectrum',
-      icon: 'graphic_eq',
-      chipVar: '--m-chip-3',
-      html: `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-*{margin:0;padding:0}body{background:#06070a;color:#E8E2D6;font-family:system-ui,sans-serif;overflow:hidden;height:100vh}
-.b{position:fixed;top:10px;left:10px;background:rgba(20,20,24,.82);border:1px solid #2a2a2f;border-radius:999px;padding:4px 10px;font-size:11px}
-canvas{width:100%;height:100%;display:block}
-</style></head><body><div class="b">Reactive Spectrum · 32-Band</div><canvas id="c"></canvas><script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let w=c.width=innerWidth||340,h=c.height=innerHeight||248,t=0;
-(function loop(){
-  if(innerWidth>10&&(innerWidth!==w||innerHeight!==h)){w=c.width=innerWidth;h=c.height=innerHeight;}
-  x.fillStyle='#06070a';x.fillRect(0,0,w,h);
-  const bars=32,bw=(w-40)/bars;
-  for(let i=0;i<bars;i++){
-    const v=0.2+0.68*Math.abs(Math.sin(t*1.8+i*0.34)*Math.cos(t*0.7-i*0.18));
-    const bh=v*(h*0.65),px=20+i*bw+2,py=(h-bh)/2;
-    const g=x.createLinearGradient(0,py,0,py+bh);
-    g.addColorStop(0,'#5B9BFF');g.addColorStop(0.5,'#38D0E8');g.addColorStop(1,'#4ADE80');
-    x.fillStyle=g;x.beginPath();x.roundRect(px,py,Math.max(3,bw-4),bh,4);x.fill();
-  }
-  t+=0.035;requestAnimationFrame(loop);
-})();
-</script></body></html>`
-    },
-    {
-      slug: 'solar-system-3d',
-      title: '3D solar system',
-      subtitle: 'Elliptical planetary orbits',
-      icon: 'public',
-      chipVar: '--m-chip-4',
-      html: `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-*{margin:0;padding:0}body{background:#030408;overflow:hidden;height:100vh}canvas{width:100%;height:100%;display:block}
-</style></head><body><canvas id="c"></canvas><script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let w=c.width=innerWidth||340,h=c.height=innerHeight||248,t=0.8;
-const pl=[{r:30,s:2.1,sz:3,c:'#D4CDBF'},{r:48,s:1.4,sz:4.5,c:'#FF7A45'},{r:68,s:1,sz:5,c:'#5B9BFF'},{r:90,s:.72,sz:4,c:'#C76D6D'},{r:118,s:.45,sz:7,c:'#D49B55'}];
-(function loop(){
-  if(innerWidth>10&&(innerWidth!==w||innerHeight!==h)){w=c.width=innerWidth;h=c.height=innerHeight;}
-  x.fillStyle='#030408';x.fillRect(0,0,w,h);
-  const cx=w/2,cy=h/2;
-  pl.forEach(p=>{x.strokeStyle='rgba(232,226,214,0.14)';x.beginPath();x.ellipse(cx,cy,p.r,p.r*0.48,0,0,Math.PI*2);x.stroke();});
-  x.fillStyle='#FFD43B';x.beginPath();x.arc(cx,cy,13,0,Math.PI*2);x.fill();
-  pl.forEach(p=>{
-    const px=cx+Math.cos(t*p.s)*p.r,py=cy+Math.sin(t*p.s)*p.r*0.48;
-    x.fillStyle=p.c;x.beginPath();x.arc(px,py,p.sz,0,Math.PI*2);x.fill();
-  });
-  t+=0.018;requestAnimationFrame(loop);
-})();
-</script></body></html>`
-    },
-    {
-      slug: 'particle-life',
-      title: 'Particle life',
-      subtitle: 'Primordial cellular physics',
-      icon: 'grain',
-      chipVar: '--m-chip-5',
-      html: `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-*{margin:0;padding:0}body{background:#050507;overflow:hidden;height:100vh}canvas{width:100%;height:100%;display:block}
-</style></head><body><canvas id="c"></canvas><script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let w=c.width=innerWidth||340,h=c.height=innerHeight||248;
-const cols=['#4ADE80','#FF5E9C','#5B9BFF','#FFB830'];
-const ps=Array.from({length:75},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,c:cols[i%4]}));
-(function loop(){
-  if(innerWidth>10&&(innerWidth!==w||innerHeight!==h)){w=c.width=innerWidth;h=c.height=innerHeight;}
-  x.fillStyle='rgba(5,5,7,0.18)';x.fillRect(0,0,w,h);
-  for(const p of ps){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<6||p.x>w-6)p.vx*=-1;if(p.y<6||p.y>h-6)p.vy*=-1;
-    x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,3,0,Math.PI*2);x.fill();
-  }
-  for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
-    const d=Math.hypot(ps[i].x-ps[j].x,ps[i].y-ps[j].y);
-    if(d<42){x.strokeStyle='rgba(232,226,214,0.09)';x.beginPath();x.moveTo(ps[i].x,ps[i].y);x.lineTo(ps[j].x,ps[j].y);x.stroke();}
-  }
-  requestAnimationFrame(loop);
-})();
-</script></body></html>`
-    }
-  ];
+  /* ── Dynamic Synthesis Only: No Canned Templates (DESIGN.md for Web, PlayCanvas Engine + PolyHaven for Games) ── */
+  const BUILDER_TEMPLATES = [];
 
   /* ── Pre-seeded Interactive Conversations (Drawer History) ── */
   const CONVERSATIONS = [
+    {
+      id: 'conv_playcanvas',
+      title: '3D Desert Patrol · PlayCanvas & PolyHaven',
+      model: 'Google:gemini-2.5-pro',
+      tokens: 28450,
+      messages: [
+        {
+          role: 'user',
+          text: 'Build an open-world 3D tactical desert patrol game using PlayCanvas Engine with PolyHaven PBR sand, rock, and environment textures.'
+        },
+        {
+          role: 'assistant',
+          model: 'Gemini 2.5 Pro',
+          thoughtTime: '3.2s',
+          thought: 'Initializing PlayCanvas Engine WebGL 2.0 context. Stream PolyHaven desert_sand_01 and red_mud_stones 2K PBR materials via PolyHaven API. Configuring camera orbit, touch virtual joystick, and 60fps physics simulation.',
+          tools: [
+            { name: 'playcanvas_engine_init', detail: 'WebGL 2.0 · 60fps fixed timestep' },
+            { name: 'polyhaven_fetch_pbr', detail: 'desert_sand_01_2k · aerial_rocks_02_2k' },
+            { name: 'virtual_joystick_bind', detail: 'Dual-analog touch HUD' }
+          ],
+          markdown: `I built your **3D Tactical Desert Patrol** game with the **PlayCanvas Engine** and live **PolyHaven PBR Assets API**:
+
+- **Engine Runtime**: PlayCanvas WebGL with dynamic forward rendering & cascaded shadow maps
+- **PBR Shading**: PolyHaven \`desert_sand_01\` and \`aerial_rocks_02\` diffuse, roughness, and normal maps
+- **Controls**: Dual-analog virtual touch joysticks for mobile + WASD/mouse for desktop
+- **Performance**: Rock-solid 60 FPS with deterministic delta-time physics loop`,
+          widget: {
+            type: 'plan_approval',
+            title: 'PlayCanvas 3D Game · Desert Patrol',
+            status: 'approved',
+            launchSlug: 'desert-tactical-fps',
+            steps: [
+              { text: 'Initialize PlayCanvas Engine WebGL 2.0 canvas with shadow cascades', done: true },
+              { text: 'Stream PolyHaven PBR textures & HDR sky lighting via asset API', done: true },
+              { text: 'Bind dual touch joysticks, minimap HUD, and weapon physics', done: true }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: 'conv_designmd_site',
+      title: 'Swiss Minimalism Storefront · DESIGN.md',
+      model: 'Anthropic:claude-sonnet-4-5',
+      tokens: 21900,
+      messages: [
+        {
+          role: 'user',
+          text: 'Build a luxury boutique storefront using Swiss Minimalism from the 759 DESIGN.md systems. No templates.'
+        },
+        {
+          role: 'assistant',
+          model: 'Claude Sonnet 4.5',
+          thoughtTime: '2.1s',
+          thought: 'Loading Swiss Minimalism DESIGN.md tokens: asymmetric grid, stark typographic hierarchy, hairline dividers (#222), high-contrast editorial photography, and zero pre-baked template bloat.',
+          tools: [
+            { name: 'designmd_compile_tokens', detail: 'slug: minimalism-swiss-style' },
+            { name: 'cart_state_engine', detail: 'Local-first reactive state store' }
+          ],
+          markdown: `Compiled **Swiss Minimalism** directly from the **759 DESIGN.md Visual Systems** library (zero generic templates):
+
+- **Grid System**: 12-column asymmetric typographic grid with hairline borders (\`1px solid rgba(255,255,255,0.08)\`)
+- **Typography**: Large grotesque display headers paired with high-legibility monospace numerals
+- **Interactions**: Fluid smooth-scrolling product showcase with instant client-side cart checkout`,
+          widget: {
+            type: 'plan_approval',
+            title: 'DESIGN.md Website · Swiss Minimalism',
+            status: 'approved',
+            launchSlug: 'editorial-atelier',
+            steps: [
+              { text: 'Compile Swiss Minimalism design tokens & fluid typographic scale', done: true },
+              { text: 'Render asymmetric hero, curated editorial catalog, and cart drawer', done: true },
+              { text: 'Validate mobile touch targets & responsive breakpoints', done: true }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id: 'conv_mcp_stripe',
+      title: 'Stripe Connector · MCP OAuth 2.1',
+      model: 'Anthropic:claude-sonnet-4-5',
+      tokens: 11400,
+      messages: [
+        {
+          role: 'user',
+          text: 'Connect Stripe to this chat so you can inspect subscription renewals and webhook health.'
+        },
+        {
+          role: 'assistant',
+          model: 'Claude Sonnet 4.5',
+          thoughtTime: '1.4s',
+          thought: 'Discovering Stripe MCP server protocol. Constructing OAuth 2.1 PKCE authorization Intent URI with custom tab redirect callback.',
+          tools: [
+            { name: 'mcp_discover_connector', detail: 'Stripe API v2024-12-18' },
+            { name: 'oauth_intent_prepare', detail: 'PKCE challenge · app.goar://oauth/callback' }
+          ],
+          markdown: `Located **Stripe** via the **Universal MCP Connector**. To authorize, tap **Authorize via Intent (Browser)** to complete OAuth 2.1 in your browser, or tap **Authorize in Webview** for a floating window inside Goar. Tokens are encrypted directly in your device's **Android Keystore**.`,
+          widget: {
+            type: 'connector_connect',
+            service: 'Stripe',
+            protocol: 'MCP OAUTH 2.1 PKCE',
+            connected: false,
+            authUrl: 'https://auth.goarxyz.com/oauth/authorize?client_id=goar_android&service=stripe&redirect_uri=app.goar%3A%2F%2Foauth%2Fcallback&response_type=code&scope=read_products,read_subscriptions',
+            detail: 'Requires read_subscriptions and read_products scopes. Once authorized, Goar invokes Stripe MCP tools live in this chat.'
+          }
+        }
+      ]
+    },
     {
       id: 'conv_arch',
       title: 'Audit API latency & PRoot build',
@@ -569,7 +458,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
       items: [
         { key: 'provider', title: 'Providers & API Keys', desc: 'Cloud endpoints, API keys, and local hosts', icon: 'ic_set_cloud', colorVar: '--m-set-provider' },
         { key: 'models', title: 'Models', desc: 'Sync catalogs, set defaults, and add custom IDs', icon: 'ic_set_boxes', colorVar: '--m-set-models' },
-        { key: 'imagegen', title: 'Media Generation', desc: 'On-device & BYOK Veo video, FLUX & Imagen 3', icon: 'gsgs_actions_aiimage', colorVar: '--m-set-imagegen' },
+        { key: 'imagegen', title: 'Media Generation', desc: 'On-device & Cloud Veo video, FLUX & Imagen 3', icon: 'gsgs_actions_aiimage', colorVar: '--m-set-imagegen' },
         { key: 'transcription', title: 'Voice & Speech', desc: 'Local whisper.cpp STT and neural voice output', icon: 'ic_set_mic', colorVar: '--m-set-transcription' }
       ]
     },
@@ -648,17 +537,11 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
   ];
 
   /* ── App Screen / App Hub Squircle Catalog (AppHubScreen.kt @ 8b8e678) ── */
-  const APP_HUB_APPS = [
-    { slug: 'fourier-drawing', title: 'Fourier Epicycles', glyph: 'FE', bg: 'linear-gradient(135deg,#2563EB,#06B6D4)', fg: '#FFFFFF', category: 'Math Studio' },
-    { slug: 'gravity-sim', title: 'Orbital Gravity', glyph: 'OG', bg: 'linear-gradient(135deg,#10B981,#0891B2)', fg: '#FFFFFF', category: '2D Physics' },
-    { slug: 'solar-system-3d', title: '3D Solar System', glyph: '3D', bg: 'linear-gradient(135deg,#F59E0B,#EF4444)', fg: '#FFFFFF', category: 'Three.js' },
-    { slug: 'sound-synth', title: 'Audio Synth', glyph: 'AS', bg: 'linear-gradient(135deg,#7C3AED,#EC4899)', fg: '#FFFFFF', category: 'Web Audio' },
-    { slug: 'particle-forge', title: 'Particle Forge', glyph: 'PF', bg: 'linear-gradient(135deg,#0EA5E9,#6366F1)', fg: '#FFFFFF', category: 'WebGL' },
-    { slug: 'markdown-desk', title: 'Markdown Desk', glyph: 'MD', bg: 'linear-gradient(135deg,#3F3F46,#18181B)', fg: '#F4F4F6', category: 'Utility' }
-  ];
+  const APP_HUB_APPS = [];
 
   /* ── Ecosystem Showcase Lists for Website (v2.1.0 @ 8b8e678) ── */
   const PROVIDERS_SHOWCASE = [
+    { name: 'BYOK (Bring Your Own Key)', icon: 'ic_set_lock' },
     { name: 'Anthropic Claude', icon: 'provider_anthropic' },
     { name: 'OpenAI', icon: 'provider_openai' },
     { name: 'Google Gemini', icon: 'provider_gemini' },
@@ -683,7 +566,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     { name: 'Alpine Linux 3.21 (3.7 MB Offline)', icon: 'ic_alpine_linux' },
     { name: 'llama.cpp JNI (GGUF Offline)', icon: 'ic_set_cpu' },
     { name: 'whisper.cpp JNI (Offline Voice)', icon: 'ic_set_mic' },
-    { name: 'Three.js + Phaser 3 Game IDE', icon: 'ic_goar_build' },
+    { name: 'PlayCanvas 3D WebGL + PolyHaven PBR', icon: 'ic_goar_build' },
     { name: 'App Screen & .ICO Icon Studio', icon: 'apps' },
     { name: 'Private Studio Browser', icon: 'ic_nav_browser' },
     { name: 'Android Keystore AES-256-GCM', icon: 'ic_set_lock' },

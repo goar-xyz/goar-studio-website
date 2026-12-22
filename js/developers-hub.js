@@ -2,7 +2,7 @@
  * GOAR STUDIO — PUBLIC CATALOG API & DEVELOPER PORTAL CONTROLLER (developers.html)
  * Powers:
  *   1. Interactive Public Catalog Endpoint Console (cURL / fetch / Python + Run Live)
- *   2. Instant Client-Side Catalog Search Playground (/api/v1/*/index.json)
+ *   2. Instant Client-Side Catalog Search Playground (/api/v1/*-endpoint/index.json)
  * ============================================================================ */
 
 (function () {

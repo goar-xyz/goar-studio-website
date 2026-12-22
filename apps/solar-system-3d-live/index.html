@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/solar-system-3d-live/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Solar System 3D</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #050508; color: #e8eaf2; font-family: system-ui, -apple-system, sans-serif; }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    .hud { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 10; pointer-events: none; font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .pill { background: rgba(10,25,47,0.72); border: 1px solid rgba(232,234,242,0.12); padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+    #overlay { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(5,5,8,0.85); backdrop-filter: blur(10px); text-align: center; padding: 24px; }
+    #overlay h1 { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    #overlay p { font-size: 13px; color: #9aa3b8; max-width: 340px; line-height: 1.5; }
+    #start-btn { background: #0A192F; color: #e8eaf2; border: 1px solid rgba(232,234,242,0.2); border-radius: 999px; padding: 12px 28px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    #start-btn:hover { filter: brightness(1.15); }
+    .controls-hint { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; z-index: 10; font-size: 12px; color: #6b7280; pointer-events: none; }
+    .controls-hint kbd { border: 1px solid rgba(107,114,128,0.35); padding: 1px 6px; border-radius: 4px; background: rgba(17,24,39,0.6); margin: 0 4px; }
+  </style>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+  <div class="hud">
+    <div class="pill" id="hud-target">Target: Sun</div>
+    <div class="pill" id="hud-time">Time: 1x</div>
+    <div class="pill" id="hud-date">Day 0</div>
+  </div>
+  <div id="stage"></div>
+  <div class="controls-hint">
+    Left drag / touch: rotate &bull; Scroll: zoom &bull; Click planet: focus &bull; 1-8: jump to planet &bull; Space: pause &bull; +/-: time speed
+  </div>
+  <div id="overlay">
+    <h1>Solar System 3D</h1>
+    <p>An interactive WebGL solar system. Drag to orbit, scroll to zoom, click a planet to focus it. Use keys 1-8 to jump to Mercury through Neptune.</p>
+    <button id="start-btn">Launch Mission</button>
+  </div>
+  <script src="/libs/three.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';document.head.appendChild(s);"></script>
+  <script src="config.js"></script>
+  <script src="levels.js"></script>
+  <script src="entities.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

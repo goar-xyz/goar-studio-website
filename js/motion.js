@@ -4,7 +4,7 @@
  *   1. Damped 3D Hero Phone Tilt & Specular Sheen (Desktop)
  *   2. Demo Launch Button Specular Beacon (Strictly on phone screen)
  *   3. Specular Hairline Pointer Tracking on All Showcase Cards
- *   4. Animated Mini-UI Stages (Audio EQ visualizer, StarKnightt 3D contours)
+ *   4. Animated Mini-UI Stages (Audio EQ visualizer, 3D WebGL canvas preview)
  *   5. Architectural Hero Ambient Canvas (Offscreen Auto-Pausing)
  *   6. EaseOutExpo KPI Number Counters ([data-count-to])
  * ============================================================================ */

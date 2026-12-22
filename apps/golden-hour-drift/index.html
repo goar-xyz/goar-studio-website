@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/golden-hour-drift/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Golden Hour Drift</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+  <div id="app"></div>
+  <canvas id="hud-canvas"></canvas>
+
+  <!-- Top HUD: Speedometer + Minimap -->
+  <div id="hud-top" class="hud-layer">
+    <div id="speedometer" class="gauge">
+      <canvas class="gauge-canvas"></canvas>
+      <div class="gauge-readout">
+        <span id="speed-value">0</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+      <div id="gear-display" class="gear">N</div>
+      <div id="nitro-bar" class="nitro-bar"><div id="nitro-fill"></div></div>
+    </div>
+    <div id="minimap" class="minimap">
+      <canvas class="minimap-canvas"></canvas>
+      <div class="minimap-legend">MINIMAP</div>
+    </div>
+    <button id="cam-toggle" class="hud-btn" aria-label="Toggle Camera">CAM</button>
+  </div>
+
+  <!-- Bottom Touch Controls -->
+  <div id="controls-bottom" class="hud-layer">
+    <div class="control-group left">
+      <button class="touch-btn" id="btn-left" data-action="left"><span class="btn-icon">◀</span></button>
+      <button class="touch-btn" id="btn-right" data-action="right"><span class="btn-icon">▶</span></button>
+    </div>
+    <div class="control-group center">
+      <button class="touch-btn large gas" id="btn-gas" data-action="gas"><span class="btn-label">GAS</span></button>
+      <button class="touch-btn large" id="btn-brake" data-action="brake"><span class="btn-label">BRAKE</span></button>
+    </div>
+    <div class="control-group right">
+      <button class="touch-btn" id="btn-nitro" data-action="nitro"><span class="btn-label">NITRO</span></button>
+      <button class="touch-btn" id="btn-drift" data-action="drift"><span class="btn-label">DRIFT</span></button>
+    </div>
+  </div>
+
+  <script src="/libs/three.min.js"></script>
+  <script src="js/debug-three.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/car.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/test-load.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

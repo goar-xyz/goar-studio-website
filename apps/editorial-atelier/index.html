@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/editorial-atelier/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Editorial Atelier | Luxury Fashion Lookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <!-- TOP 115px = HEADER / HUD -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Editorial Atelier">EDITORIAL <span class="brand-dot">ATELIER</span></a>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-search" aria-label="Search">&#x1F50D;</button>
+        <button class="icon-btn" id="btn-wishlist" aria-label="Wishlist" data-count="0">&#x2665;</button>
+        <button class="icon-btn bag-btn" id="btn-bag" aria-label="Shopping Bag" data-count="0">&#x1F6D2;</button>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Lookbook Hero -->
+  <section class="lookbook-hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Autumn / Winter 2024</span>
+      <h1 class="hero-title">The Architecture of Stillness</h1>
+      <p class="hero-sub">Tailored silhouettes. Noble fabrics. Quiet confidence.</p>
+      <a href="#collections" class="btn btn-outline">Explore Collection</a>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-garment" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#141413"/>
+            <stop offset="100%" stop-color="#2a2826"/>
+          </linearGradient>
+        </defs>
+        <path d="M 60 20 Q 100 20 140 20 L 150 60 L 140 100 L 130 180 L 110 240 L 90 240 L 70 180 L 60 100 L 50 60 Z" fill="url(#hero-grad)"/>
+        <path d="M 70 40 L 90 60 L 110 40 L 90 20 Z" fill="#6E6962" opacity="0.3"/>
+        <path d="M 85 100 L 115 100 L 110 140 L 85 140 Z" fill="#141413"/>
+        <line x1="85" y1="100" x2="115" y2="100" stroke="#6E6962" stroke-width="1"/>
+        <line x1="85" y1="140" x2="115" y2="140" stroke="#6E6962" stroke-width="1"/>
+        <line x1="100" y1="100" x2="100" y2="140" stroke="#6E6962" stroke-width="1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Collection Pills -->
+  <section id="collections" class="collection-section">
+    <div class="container">
+      <h2 class="section-title">Collections</h2>
+      <div class="pill-bar" role="tablist">
+        <button class="pill active" data-col="all">All</button>
+        <button class="pill" data-col="outerwear">Outerwear</button>
+        <button class="pill" data-col="knitwear">Knitwear</button>
+        <button class="pill" data-col="tailoring">Tailoring</button>
+        <button class="pill" data-col="essentials">Essentials</button>
+        <button class="pill" data-col="accessories">Accessories</button>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickview-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="qv-backdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="qv-close" aria-label="Close">&#215;</button>
+      <div class="qv-content">
+        <div class="qv-visual">
+          <svg id="qv-garment" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="qv-colorways" id="qv-colorways"></div>
+        </div>
+        <div class="qv-details">
+          <h3 id="qv-name" class="qv-name">Garment Name</h3>
+          <p id="qv-category" class="qv-category">Category</p>
+          <p id="qv-desc" class="qv-desc">Description</p>
+          <div class="qv-price" id="qv-price">$0.00</div>
+          <div class="qv-size-matrix" id="qv-sizes">
+            <!-- XS-XXL buttons -->
+          </div>
+          <p id="qv-stock" class="qv-stock"></p>
+          <div class="qv-fabric" id="qv-fabric"></div>
+          <button class="btn btn-primary btn-full" id="qv-add">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag Slide-Out Drawer -->
+  <div class="bag-drawer" id="bag-drawer" aria-hidden="true">
+    <div class="bag-backdrop" id="bag-backdrop"></div>
+    <div class="bag-panel">
+      <div class="bag-header">
+        <h3>Shopping Bag</h3>
+        <button class="bag-close" id="bag-close" aria-label="Close Bag">&#215;</button>
+      </div>
+      <div class="bag-items" id="bag-items">
+        <!-- cart items -->
+      </div>
+      <div class="bag-summary">
+        <div class="free-shipping-bar" id="ship-bar">
+          <span id="ship-text">Free shipping on orders over $150</span>
+          <div class="ship-progress"><div class="ship-fill" id="ship-fill"></div></div>
+        </div>
+        <div class="promo-row">
+          <input type="text" id="promo-input" placeholder="Promo code (ATELIER15)">
+          <button class="btn btn-outline-sm" id="promo-apply">Apply</button>
+        </div>
+        <div class="bag-totals">
+          <div class="tot-row"><span>Subtotal</span><span id="tot-subtotal">$0.00</span></div>
+          <div class="tot-row"><span>Shipping</span><span id="tot-shipping">$0.00</span></div>
+          <div class="tot-row"><span>Tax</span><span id="tot-tax">$0.00</span></div>
+          <div class="tot-row tot-final"><span>Total</span><span id="tot-total">$0.00</span></div>
+        </div>
+        <div class="bag-actions">
+          <button class="btn btn-outline btn-full" id="bag-continue">Continue Shopping</button>
+          <button class="btn btn-primary btn-full" id="bag-checkout">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PayPal Express Review Sheet -->
+  <div class="modal" id="paypal-sheet" aria-hidden="true">
+    <div class="modal-backdrop" id="pp-backdrop"></div>
+    <div class="modal-panel pp-panel">
+      <button class="modal-close" id="pp-close" aria-label="Close">&#215;</button>
+      <h3 class="pp-title">Review Your Purchase</h3>
+      <div class="pp-order-summary" id="pp-order-summary"></div>
+      <div class="pp-fields">
+        <label>Email</label>
+        <input type="email" id="pp-email" placeholder="you@example.com">
+        <label>Shipping Address</label>
+        <input type="text" id="pp-address" placeholder="123 Atelier Lane">
+      </div>
+      <div class="pp-funding">
+        <label>Funding Source</label>
+        <div class="pp-funding-options">
+          <button class="pp-funding-opt active" data-src="balance">PayPal Balance</button>
+          <button class="pp-funding-opt" data-src="card">Visa &bull;&bull;&bull;&bull; 4829</button>
+          <button class="pp-funding-opt" data-src="pay4">Pay in 4</button>
+        </div>
+      </div>
+      <div class="pp-note">You'll be redirected to PayPal to complete the purchase.</div>
+      <button class="btn btn-primary btn-full" id="pp-complete">Complete Purchase</button>
+      <div id="pp-spinner" class="pp-spinner" style="display:none;">Processing...</div>
+    </div>
+  </div>
+
+  <!-- UCP Receipt -->
+  <div class="modal" id="ucp-receipt" aria-hidden="true">
+    <div class="modal-backdrop" id="ucp-backdrop"></div>
+    <div class="modal-panel receipt-panel">
+      <div class="receipt-header">
+        <span class="receipt-badge">PAYID-XXXX</span>
+        <h2>Order Confirmed</h2>
+      </div>
+      <div class="receipt-items" id="receipt-items"></div>
+      <div class="receipt-total">
+        <span>Total Paid</span>
+        <span id="receipt-total">$0.00</span>
+      </div>
+      <button class="btn btn-outline btn-full" id="receipt-done">Done</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <!-- BOTTOM 155px = TOUCH -->
+  <div class="bottom-touch">
+    <button class="touch-btn bag-touch" id="touch-bag" aria-label="Bag">&#x1F6D2;</button>
+    <button class="touch-btn home-touch" id="touch-home">Home</button>
+    <button class="touch-btn wish-touch" id="touch-wish" aria-label="Wishlist">&#x2665;</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -152,7 +152,7 @@
         </div>
         <div class="ds-bp-ui-row">
           <span class="ds-bp-cta" style="background:${esc(tk.accent)};color:${esc(tk.accentFg)}">${badge}</span>
-          <span class="ds-bp-mini-card">${esc(tk.bg)} · ${esc(tk.accent)}</span>
+          <span class="ds-bp-mini-card">${esc(tk.bg)} — ${esc(tk.accent)}</span>
         </div>
       </div>
     `;
@@ -371,7 +371,7 @@
         </div>
         <div class="ds-sb-body">
           <div>
-            <span style="display:inline-block;font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--sb-border);opacity:0.82;margin-bottom:8px">${esc(it.type)} · ${esc(it.era)}</span>
+            <span style="display:inline-block;font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--sb-border);opacity:0.82;margin-bottom:8px">${esc(it.type)} — ${esc(it.era)}</span>
             <div style="font-size:24px;font-weight:800;letter-spacing:-0.035em;line-height:1.1;margin-bottom:6px">${esc(cleanName)} Interface System</div>
             <p style="margin:0;font-size:12.5px;line-height:1.55;opacity:0.78">${esc(it.whenToUse || it.description)}</p>
           </div>
@@ -385,8 +385,8 @@
               <div style="font-size:14px;font-weight:700;margin-top:3px">${esc(fontLabel)}</div>
             </div>
             <div class="ds-sb-card">
-              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.65">SURFACE · ACCENT</div>
-              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;margin-top:3px">${esc(tk.bg)} · ${esc(tk.accent)}</div>
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.65">SURFACE — ACCENT</div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;margin-top:3px">${esc(tk.bg)} — ${esc(tk.accent)}</div>
             </div>
           </div>
           <div style="display:flex;gap:8px">
@@ -416,8 +416,8 @@
     const typoHtml = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:var(--surface-container);border:1px solid var(--outline-variant)">
         <div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:0.06em">Typography Specimen · ${esc((it.fonts || []).join(" · ") || "System Default")}</div>
-          <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;color:var(--on-bg);margin-top:2px">Aa Bb Cc · 0123456789</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:0.06em">Typography Specimen — ${esc((it.fonts || []).join(" — ") || "System Default")}</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;color:var(--on-bg);margin-top:2px">Aa Bb Cc — 0123456789</div>
         </div>
         ${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="skill-mini-btn">Source ↗</a>` : ""}
       </div>
@@ -477,7 +477,7 @@
     modalRadius = "12px";
 
     modalTitle.textContent = it.title.replace(/\s*DESIGN\.md\s*$/i, "");
-    modalMeta.textContent = `${it.type} · ${it.era} · ${it.sourceRepo || "designmd.app"} · ${Math.max(1, Math.round((it.bytes || 2000) / 1024))} KB`;
+    modalMeta.textContent = `${it.type} — ${it.era} — ${it.sourceRepo || "designmd.app"} — ${Math.max(1, Math.round((it.bytes || 2000) / 1024))} KB`;
     modalPreview.style.display = "flex";
     document.getElementById("ds-studio-split").style.gridTemplateColumns = "";
     modalTabs.style.display = "flex";
@@ -502,7 +502,7 @@
         activeModalMd = md;
         modalCode.textContent = md;
         const lines = md.split("\n").length;
-        if (modalStats) modalStats.textContent = `${lines} lines · ${(md.length / 1024).toFixed(1)} KB`;
+        if (modalStats) modalStats.textContent = `${lines} lines — ${(md.length / 1024).toFixed(1)} KB`;
       }
     } catch (err) {
       modalCode.textContent = `Failed to load ${it.mdPath}: ${err.message}`;
@@ -516,7 +516,7 @@
     activeModalMd = "";
 
     modalTitle.textContent = doc.title;
-    modalMeta.textContent = `${SECTION_LABELS[doc.section] || doc.section} · Extracted Reference Guide`;
+    modalMeta.textContent = `${SECTION_LABELS[doc.section] || doc.section} — Extracted Reference Guide`;
     modalPreview.style.display = "none";
     document.getElementById("ds-studio-split").style.gridTemplateColumns = "1fr";
     modalTabs.style.display = "none";

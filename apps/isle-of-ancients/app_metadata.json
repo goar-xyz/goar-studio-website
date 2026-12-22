@@ -1,0 +1,19 @@
+{
+  "id": "isle-of-ancients",
+  "title": "Isle of Ancients: 3D Open World",
+  "category": "3D Action RPG",
+  "version": "1.0.0",
+  "engine": "Three.js / WebGL",
+  "author": "Goar Studio Engine",
+  "description": "Console-grade open-world 3D island exploration action RPG built with Goar Studio. Features dynamic Gerstner wave ocean shaders, procedural island terrain, real-time day/night atmosphere, combo combat system, cloth cape physics, and procedural Web Audio soundtrack.",
+  "features": [
+    "Open-World Tropical Island",
+    "Real-Time Gerstner Ocean Water Shader",
+    "Dynamic Day/Night Atmospheric Sky",
+    "Fully Articulated 3D Knight with Cape Physics",
+    "3-Hit Sword Combo & Dodge Roll System",
+    "Interactive Ancient Runic Obelisks",
+    "Procedural Footstep & Ambient Audio Synthesizer",
+    "Responsive Desktop & Mobile Touch Controls"
+  ]
+}

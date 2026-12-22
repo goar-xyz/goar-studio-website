@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Desert Compound Tactical FPS</title>
+<link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<div id="app">
+  <canvas id="glcanvas" class="webgl-canvas"></canvas>
+
+  <!-- HUD telemetry top 115px -->
+  <div id="hud" class="hud">
+    <div class="hud-row top">
+      <div id="ammo" class="hud-ammo">12 / 48</div>
+      <div id="status" class="hud-status">READY</div>
+    </div>
+    <div id="crosshair" class="crosshair"></div>
+    <div id="hitmarker" class="hitmarker"></div>
+  </div>
+
+  <!-- Start button non-blocking -->
+  <div id="start-wrap" class="start-wrap">
+    <button id="start-btn">START DEPLOYMENT</button>
+  </div>
+
+  <!-- Touch controls bottom 155px within 360px width -->
+  <div id="touch-controls" class="touch-controls">
+    <div class="analog-wrap left">
+      <div class="analog-base" id="left-base"></div>
+      <div class="analog-stick" id="left-stick"></div>
+    </div>
+    <div class="analog-wrap right">
+      <div class="analog-base" id="right-base"></div>
+      <div class="analog-stick" id="right-stick"></div>
+    </div>
+    <div class="action-wrap">
+      <button id="btn-fire" class="action-btn fire">FIRE</button>
+      <button id="btn-ads" class="action-btn ads">ADS</button>
+      <button id="btn-reload" class="action-btn reload">RELOAD</button>
+    </div>
+  </div>
+
+  <div id="msg" class="msg">Use WASD to move, Mouse to look, Left Click to fire, Right Click to aim</div>
+</div>
+<script src="/libs/three.min.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

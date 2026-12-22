@@ -1,0 +1,17 @@
+{
+    "slug": "editorial-atelier",
+    "title": "Editorial Atelier",
+    "category": "TOOL",
+    "description": "Web app project",
+    "icon": "APP",
+    "author": "AI Agent",
+    "entryFile": "index.html",
+    "createdAt": 1795965932168,
+    "updatedAt": 1795966117120,
+    "isFavorite": false,
+    "tags": [],
+    "fileCount": 9,
+    "sizeBytes": 85521,
+    "dirPath": "/data/user/0/com.aistudio.goarstudio.kxrqvn/files/workspace/projects/editorial-atelier",
+    "iconStyleSpec": ""
+}

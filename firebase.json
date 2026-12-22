@@ -6,6 +6,7 @@
   "hosting": {
     "public": ".",
     "cleanUrls": true,
+    "trailingSlash": true,
     "redirects": [],
     "rewrites": [
       { "source": "/connectors", "destination": "/apis.html" },
@@ -15,8 +16,6 @@
     "ignore": [
       "firebase.json",
       "firestore.rules",
-      "wrangler.jsonc",
-      "worker.js",
       "README.md",
       "_headers",
       ".assetsignore",

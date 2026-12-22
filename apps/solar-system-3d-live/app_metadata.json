@@ -1,0 +1,17 @@
+﻿{
+    "slug": "solar-system-3d",
+    "title": "Solar System 3D",
+    "category": "GAME",
+    "description": "3D Three.js sandbox modular cartridge (MIT editable)",
+    "icon": "APP",
+    "author": "AI Agent",
+    "entryFile": "index.html",
+    "createdAt": 1795887747856,
+    "updatedAt": 1795887813245,
+    "isFavorite": false,
+    "tags": [],
+    "fileCount": 8,
+    "sizeBytes": 39695,
+    "dirPath": "/data/user/0/com.aistudio.goarstudio.kxrqvn/files/workspace/projects/solar-system-3d",
+    "iconStyleSpec": ""
+}

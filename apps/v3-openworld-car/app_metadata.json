@@ -1,0 +1,17 @@
+{
+    "slug": "med-coast-drive",
+    "title": "Mediterranean Coast Drive",
+    "category": "TOOL",
+    "description": "Web app project",
+    "icon": "APP",
+    "author": "AI Agent",
+    "entryFile": "index.html",
+    "createdAt": 1796123213776,
+    "updatedAt": 1796123541350,
+    "isFavorite": false,
+    "tags": [],
+    "fileCount": 11,
+    "sizeBytes": 59625,
+    "dirPath": "/data/user/0/com.aistudio.goarstudio.kxrqvn/files/workspace/projects/med-coast-drive",
+    "iconStyleSpec": ""
+}

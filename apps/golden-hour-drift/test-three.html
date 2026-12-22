@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>Three.js Test</title></head>
+<body>
+  <div id="container"></div>
+  <script src="/libs/three.min.js"></script>
+  <script>
+    console.log('Three.js test start');
+    console.log('THREE:', typeof THREE);
+    if (typeof THREE !== 'undefined') {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer();
+      renderer.setSize(100, 100);
+      document.getElementById('container').appendChild(renderer.domElement);
+      const geometry = new THREE.BoxGeometry(1, 1, 1);
+      const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+      const cube = new THREE.Mesh(geometry, material);
+      scene.add(cube);
+      camera.position.z = 5;
+      function animate() {
+        requestAnimationFrame(animate);
+        cube.rotation.x += 0.01;
+        cube.rotation.y += 0.01;
+        renderer.render(scene, camera);
+      }
+      animate();
+      console.log('Three.js test running');
+    } else {
+      console.error('THREE not loaded');
+    }
+  </script>
+</body>
+</html>

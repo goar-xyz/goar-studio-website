@@ -1,0 +1,17 @@
+{
+    "slug": "golden-hour-drift",
+    "title": "Golden Hour Drift",
+    "category": "TOOL",
+    "description": "Web app project",
+    "icon": "APP",
+    "author": "AI Agent",
+    "entryFile": "index.html",
+    "createdAt": 1795944262180,
+    "updatedAt": 1795945041806,
+    "isFavorite": false,
+    "tags": [],
+    "fileCount": 15,
+    "sizeBytes": 150748,
+    "dirPath": "/data/user/0/com.aistudio.goarstudio.kxrqvn/files/workspace/projects/golden-hour-drift",
+    "iconStyleSpec": "v1|rocket|12|halo|GH"
+}

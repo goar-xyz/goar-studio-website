@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sunlit Canvas Platformer</title>
+<link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+
+<div id="hud" class="hud">
+  <div class="hud-row">
+    <div class="stat"><span class="label">STAGE</span><span id="stageText" class="value">1</span></div>
+    <div class="stat"><span class="label">COINS</span><span id="coinText" class="value">0</span></div>
+    <div class="stat"><span class="label">SCORE</span><span id="scoreText" class="value">0</span></div>
+  </div>
+  <div id="msg" class="msg"></div>
+</div>
+
+<div id="controls" class="controls">
+  <div class="pad side left">
+    <button class="btn dir" data-action="left">L</button>
+    <button class="btn dir" data-action="right">R</button>
+  </div>
+  <div class="pad side right">
+    <button class="btn act" data-action="run">RUN</button>
+    <button class="btn act big" data-action="jump">JUMP</button>
+  </div>
+</div>
+
+<div id="overlay" class="overlay hidden">
+  <div class="panel">
+    <h1 id="ovTitle">STAGE CLEAR</h1>
+    <p id="ovSub">Coins <span id="ovCoins">0</span> &bull; Score <span id="ovScore">0</span></p>
+    <button class="btn primary" id="ovNext">NEXT STAGE</button>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/level.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

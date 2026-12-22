@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/apps/pixel-hero-platformer/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Pixel Hero Platformer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- TOP 115px = HUD ONLY -->
+  <div id="hud-top" class="hud-layer">
+    <div id="hud-score" class="hud-panel">
+      <div class="hud-label">SCORE</div>
+      <div id="score-val" class="hud-value">0</div>
+    </div>
+    <div id="hud-coins" class="hud-panel">
+      <div class="hud-label">COINS</div>
+      <div id="coins-val" class="hud-value">0</div>
+    </div>
+    <div id="hud-health" class="hud-panel">
+      <div class="hud-label">HP</div>
+      <div id="health-bar" class="hud-bar"><div id="health-fill" class="hud-fill"></div></div>
+      <div id="health-val" class="hud-value">3</div>
+    </div>
+  </div>
+
+  <!-- Game canvas -->
+  <canvas id="game-canvas" width="390" height="660"></canvas>
+
+  <!-- BOTTOM 155px = TOUCH ONLY -->
+  <div id="hud-bottom" class="hud-layer">
+    <div id="left-pad" class="touch-pad">
+      <div class="pad-stick" id="left-stick"></div>
+      <div class="pad-label">MOVE</div>
+    </div>
+    <div id="right-grid" class="touch-grid">
+      <button class="touch-btn" id="btn-jump">JUMP</button>
+      <button class="touch-btn" id="btn-dash">DASH</button>
+    </div>
+  </div>
+
+  <!-- Overlays -->
+  <div id="overlay-start" class="overlay">
+    <div class="overlay-panel">
+      <h1 class="overlay-title">PIXEL HERO</h1>
+      <p class="overlay-sub">Arrow keys / WASD to move &bull; Z or Space to jump &bull; X to dash</p>
+      <button class="btn btn-primary btn-full" id="btn-start">Start Game</button>
+    </div>
+  </div>
+
+  <div id="overlay-gameover" class="overlay" style="display:none;">
+    <div class="overlay-panel">
+      <h1 class="overlay-title">Game Over</h1>
+      <p class="overlay-sub" id="go-score">Score: 0</p>
+      <button class="btn btn-primary btn-full" id="btn-restart">Try Again</button>
+    </div>
+  </div>
+
+  <div id="overlay-win" class="overlay" style="display:none;">
+    <div class="overlay-panel">
+      <h1 class="overlay-title">Stage Cleared!</h1>
+      <p class="overlay-sub" id="win-score">Score: 0</p>
+      <button class="btn btn-primary btn-full" id="btn-next">Next Stage</button>
+    </div>
+  </div>
+
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

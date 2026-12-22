@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>3D Solar System</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000000; overflow: hidden; height: 100vh; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+  const canvas = document.getElementById('cv');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const planets = [
+    { name: 'Mercury', r: 35, size: 3, speed: 4.1, color: '#94a3b8' },
+    { name: 'Venus', r: 60, size: 5, speed: 1.6, color: '#f59e0b' },
+    { name: 'Earth', r: 95, size: 6, speed: 1.0, color: '#38bdf8' },
+    { name: 'Mars', r: 130, size: 4, speed: 0.53, color: '#ef4444' },
+    { name: 'Jupiter', r: 180, size: 10, speed: 0.08, color: '#fb923c' },
+  ];
+
+  let angle = 0;
+  function render() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    ctx.fillRect(0, 0, width, height);
+
+    const cx = width / 2;
+    const cy = height / 2;
+
+    // Sun
+    ctx.beginPath();
+    ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = '#ffffff';
+    ctx.shadowBlur = 18;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    planets.forEach(p => {
+      // Orbit Ring
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, p.r * 1.4, p.r * 0.7, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.stroke();
+
+      const theta = angle * p.speed;
+      const px = cx + Math.cos(theta) * p.r * 1.4;
+      const py = cy + Math.sin(theta) * p.r * 0.7;
+
+      ctx.beginPath();
+      ctx.arc(px, py, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    });
+
+    angle += 0.02;
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+</script>
+</body>
+</html>

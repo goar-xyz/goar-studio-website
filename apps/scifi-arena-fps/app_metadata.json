@@ -1,0 +1,17 @@
+{
+    "slug": "scifi-arena-fps",
+    "title": "Sci-Fi Arena FPS",
+    "category": "TOOL",
+    "description": "Web app project",
+    "icon": "APP",
+    "author": "AI Agent",
+    "entryFile": "index.html",
+    "createdAt": 1795965425645,
+    "updatedAt": 1795965746509,
+    "isFavorite": false,
+    "tags": [],
+    "fileCount": 11,
+    "sizeBytes": 64326,
+    "dirPath": "/data/user/0/com.aistudio.goarstudio.kxrqvn/files/workspace/projects/scifi-arena-fps",
+    "iconStyleSpec": ""
+}
