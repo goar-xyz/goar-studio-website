@@ -18,8 +18,25 @@
     briefDesignSlug: 'minimalism-swiss-style',
     briefGameDim: '2D',
     wsOpenFile: '',
-    isSending: false
+    isSending: false,
+    streamAbort: null
   };
+
+  var GATEWAY_BASE = 'https://api.goarxyz.com/v1';
+  var AUX_GATEWAY_URL = 'https://api.kilo.ai/api/gateway/chat/completions';
+  var GOAR_MODES = [
+    { value: 'goar::goar-fast', label: 'Goar Fast' },
+    { value: 'goar::goar-think', label: 'Goar Think' },
+    { value: 'goar::goar-builder', label: 'Goar Builder' }
+  ];
+  var OFFICIAL_GOAR_AGENTS = [
+    { id: 'bot_goar_prime', name: 'Goar', handle: 'goar', title: 'Everyday AI Assistant', desc: 'Fast, clear answers, writing, planning, and everyday help.', model: 'goar::goar-fast', prompt: 'You are Goar, flagship everyday AI assistant for Goar Studio. Deliver clear, accurate, consumer-friendly answers.' },
+    { id: 'bot_architect', name: 'Website & Store Builder', handle: 'architect', title: 'Websites & Online Stores', desc: 'Designs and builds complete websites, landing pages, and online stores.', model: 'goar::goar-builder', prompt: 'You are Website & Store Builder. Produce complete, responsive HTML/CSS/JS websites and online storefronts with zero placeholders.' },
+    { id: 'bot_arcade', name: 'Game Creator', handle: 'arcade', title: '2D & 3D Touch Games', desc: 'Creates playable 2D arcade and 3D WebGL games ready to play.', model: 'goar::goar-builder', prompt: 'You are Game Creator. Build complete, playable 2D HTML5 Canvas and 3D WebGL games with smooth controls and score HUDs.' },
+    { id: 'bot_atlas', name: 'Deep Researcher', handle: 'atlas', title: 'Cited Live Web Research', desc: 'Verifies facts across multiple sources and writes clear briefings.', model: 'goar::goar-think', prompt: 'You are Deep Researcher. Provide structured, thorough, well-reasoned research briefings.' },
+    { id: 'bot_muse', name: 'Creative Studio', handle: 'muse', title: 'Images, Logos & Media', desc: 'Crafts brand direction, visual prompts, copy, and creative concepts.', model: 'goar::goar-fast', prompt: 'You are Creative Studio, creative director and media specialist for Goar Studio.' },
+    { id: 'bot_aegis', name: 'Code & Automation', handle: 'aegis', title: 'Full-Stack Dev & Automations', desc: 'Writes production software, scripts, and automation workflows.', model: 'goar::goar-builder', prompt: 'You are Code & Automation, principal full-stack software and automation engineer.' }
+  ];
 
   var PROVIDER_ENDPOINTS = {
     openai: { url: 'https://api.openai.com/v1/chat/completions', defaultModel: 'gpt-4o-mini', kind: 'openai' },
@@ -251,24 +268,288 @@
     toast('Compacted conversation context');
   };
 
+  function createStreamBubble() {
+    var log = document.getElementById('chatMessages');
+    var w = document.getElementById('chatWelcome');
+    if (w) w.remove();
+    var el = document.createElement('div');
+    el.className = 'msg assistant';
+    var body = document.createElement('div');
+    body.style.whiteSpace = 'pre-wrap';
+    el.appendChild(body);
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    document.getElementById('starterPromptsWrap').hidden = true;
+    updateTopBarChrome();
+    return { el: el, body: body, log: log };
+  }
+  function setSendUi(sending) {
+    state.isSending = sending;
+    var btn = document.getElementById('sendBtn');
+    if (btn) btn.title = sending ? 'Stop' : 'Send';
+    if (!sending) state.streamAbort = null;
+  }
+  function persistWebChatTurn(modelId) {
+    if (!(window.goarAccount && window.goarAccount.sync && window.goarAccount.getUser())) return;
+    var now = Date.now();
+    var msgsDto = state.chatHistory.map(function (m, idx) {
+      return { id: m.id || ('m_' + idx), text: m.content, participant: m.role === 'user' ? 'USER' : 'MODEL', status: 'SUCCESS', timestamp: m.timestamp || now, modelName: modelId, runId: m.runId || ('web_run_' + now), runSequence: idx };
+    });
+    window.goarAccount.sync.saveChatBundle({ chatId: state.activeChatId || ('web-' + now), title: (state.chatHistory[0] && state.chatHistory[0].content || 'Web Chat').slice(0, 60), modelId: modelId, lastUpdated: now, createdAt: state.activeChatCreatedAt || now, runs: [], messages: msgsDto }).catch(function () {});
+  }
+  function streamOpenAiSse(url, headers, bodyObj, modelLabel, fallbackReq) {
+    var abortCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    state.streamAbort = abortCtrl;
+    setSendUi(true);
+    var bubble = createStreamBubble();
+    bubble.body.textContent = '...';
+    var accumulated = '';
+    function runFetch(targetUrl, targetHeaders, targetBody, canFallback) {
+      return fetch(targetUrl, {
+        method: 'POST',
+        headers: targetHeaders,
+        body: JSON.stringify(targetBody),
+        signal: abortCtrl ? abortCtrl.signal : undefined
+      }).then(function (resp) {
+        if (resp.status === 402) {
+          return resp.json().catch(function () { return {}; }).then(function (d) {
+            var reason = (d.error && d.error.message) || 'You reached today\'s Goar Token limit.';
+            bubble.body.textContent = reason;
+            window.openUpgradeModal(reason);
+            throw new Error('quota_exceeded');
+          });
+        }
+        if (canFallback && fallbackReq && (resp.status === 404 || resp.status === 502 || resp.status === 503 || resp.status === 504)) {
+          return runFetch(fallbackReq.url, fallbackReq.headers, fallbackReq.body, false);
+        }
+        if (!resp.ok) {
+          return resp.json().catch(function () { return {}; }).then(function (d) {
+            throw new Error((d.error && d.error.message) || d.error || ('HTTP ' + resp.status));
+          });
+        }
+        var ctype = resp.headers.get('content-type') || '';
+        if (ctype.indexOf('text/event-stream') === -1 || !resp.body || !resp.body.getReader) {
+          return resp.json().then(function (data) {
+            var reply = data.reply || (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || data.error || 'Empty response';
+            bubble.body.textContent = reply;
+            var now = Date.now();
+            state.chatHistory.push({ role: 'assistant', content: reply, id: 'm_a_' + now, runId: 'web_run_' + now, timestamp: now });
+            if (String(modelLabel || '').indexOf('goar-') === 0) recordLocalWebTokens(modelLabel, Math.ceil((JSON.stringify(targetBody.messages).length + reply.length) / 4));
+            persistWebChatTurn(modelLabel);
+          });
+        }
+        var reader = resp.body.getReader();
+        var decoder = new TextDecoder('utf-8');
+        var buffer = '';
+        function pump() {
+          return reader.read().then(function (chunk) {
+            if (chunk.done) {
+              var now = Date.now();
+              bubble.body.textContent = accumulated || 'Empty response';
+              state.chatHistory.push({ role: 'assistant', content: accumulated, id: 'm_a_' + now, runId: 'web_run_' + now, timestamp: now });
+              if (String(modelLabel || '').indexOf('goar-') === 0) recordLocalWebTokens(modelLabel, Math.ceil((JSON.stringify(targetBody.messages).length + accumulated.length) / 4));
+              persistWebChatTurn(modelLabel);
+              return;
+            }
+            buffer += decoder.decode(chunk.value, { stream: true });
+            var lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || '';
+            lines.forEach(function (line) {
+              if (line.indexOf('data:') !== 0) return;
+              var dataStr = line.slice(5).trim();
+              if (!dataStr || dataStr === '[DONE]') return;
+              try {
+                var obj = JSON.parse(dataStr);
+                var delta = obj.choices && obj.choices[0] && obj.choices[0].delta && obj.choices[0].delta.content;
+                if (delta) {
+                  accumulated += delta;
+                  bubble.body.textContent = accumulated;
+                  bubble.log.scrollTop = bubble.log.scrollHeight;
+                }
+              } catch (_) {}
+            });
+            return pump();
+          });
+        }
+        return pump();
+      });
+    }
+    return runFetch(url, headers, bodyObj, true).catch(function (e) {
+      if (e && e.message === 'quota_exceeded') return;
+      if (e && e.name === 'AbortError') {
+        if (accumulated) {
+          var now = Date.now();
+          state.chatHistory.push({ role: 'assistant', content: accumulated, id: 'm_a_' + now, runId: 'web_run_' + now, timestamp: now });
+        }
+        return;
+      }
+      bubble.body.textContent = 'Error: ' + e.message;
+    }).finally(function () {
+      setSendUi(false);
+    });
+  }
+
+  function utcDayStr() { return new Date().toISOString().slice(0, 10); }
+  function formatCompactTok(n) {
+    var v = Math.max(0, Number(n || 0));
+    if (v >= 1000000) return (v % 1000000 === 0 ? (v / 1000000) : (v / 1000000).toFixed(1)) + 'M';
+    if (v >= 1000) return Math.round(v / 1000) + 'K';
+    return String(v);
+  }
+  function getEffectiveWebWallet() {
+    var ent = (state.workspace && state.workspace.entitlement) || {};
+    var uid = (window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser() && window.goarAccount.getUser().uid) || 'anon';
+    var key = 'goar_web_wallet_' + uid;
+    var local = {};
+    try { local = JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) {}
+    var today = utcDayStr();
+    var localUsed = local.day === today ? Number(local.used || 0) : 0;
+    var serverUsed = Number(ent.tokensUsedToday || 0);
+    var limit = Number(ent.dailyTokenAllowance || ent.dailyTokenLimit || 50000);
+    var credits = Number(ent.creditBalanceTokens || 0);
+    var used = Math.max(serverUsed, localUsed);
+    var avail = Math.max(0, limit - used) + Math.max(0, credits);
+    return { key: key, today: today, label: ent.planLabel || ent.plan || 'Free', used: used, limit: limit, credits: credits, avail: avail };
+  }
+  function recordLocalWebTokens(modelName, rawTokens) {
+    var w = getEffectiveWebWallet();
+    var mult = (modelName.indexOf('think') !== -1 || modelName.indexOf('builder') !== -1) ? 4 : 1;
+    var nextUsed = w.used + Math.max(16, Number(rawTokens || 0)) * mult;
+    try { localStorage.setItem(w.key, JSON.stringify({ day: w.today, used: nextUsed })); } catch (_) {}
+    refreshTopBarWalletPill();
+  }
+  function refreshTopBarWalletPill() {
+    var pill = document.getElementById('webTokenWalletPill');
+    var lbl = document.getElementById('webTokenWalletLabel');
+    if (!pill || !lbl) return;
+    var signedIn = Boolean(window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser());
+    pill.hidden = !signedIn;
+    if (signedIn) {
+      var w = getEffectiveWebWallet();
+      lbl.textContent = formatCompactTok(w.avail) + ' tok';
+    }
+  }
+
+  window.openAgentsModal = function () {
+    var modal = document.getElementById('agentsModal');
+    var body = document.getElementById('agentsModalBody');
+    if (!modal || !body) return;
+    var custom = [];
+    try { custom = JSON.parse(localStorage.getItem('goar_web_custom_agents_v1') || '[]'); } catch (_) {}
+    var all = OFFICIAL_GOAR_AGENTS.concat(custom);
+    body.innerHTML = all.map(function (a) {
+      return '<div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+        '<div><strong>' + esc(a.name) + '</strong> <span class="mono muted">@' + esc(a.handle) + '</span><div class="muted" style="font-size:12px;">' + esc(a.desc || a.title) + '</div></div>' +
+        '<button type="button" class="btn-primary btn-sm" onclick="selectWebAgent(\'' + esc(a.handle) + '\')">Chat</button></div>';
+    }).join('') +
+      '<div class="card" style="padding:12px;margin-top:4px;"><strong>Create Custom Agent</strong>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+      '<input id="webNewAgentName" placeholder="Agent name (e.g. Brand Copywriter)" />' +
+      '<input id="webNewAgentPrompt" placeholder="How should this agent help you?" />' +
+      '<button type="button" class="btn-secondary btn-sm" onclick="saveWebCustomAgent()">Save &amp; Start Chat</button></div></div>';
+    modal.hidden = false;
+  };
+  window.closeAgentsModal = function () {
+    var modal = document.getElementById('agentsModal');
+    if (modal) modal.hidden = true;
+  };
+  window.selectWebAgent = function (handle) {
+    var custom = [];
+    try { custom = JSON.parse(localStorage.getItem('goar_web_custom_agents_v1') || '[]'); } catch (_) {}
+    var found = OFFICIAL_GOAR_AGENTS.concat(custom).find(function (x) { return x.handle === handle; });
+    if (!found) return;
+    state.activeAgent = found;
+    var pill = document.getElementById('webAgentPillLabel');
+    if (pill) pill.textContent = 'Agent: ' + found.name;
+    if (found.model && document.getElementById('modelSelect')) {
+      var modeObj = GOAR_MODES.find(function (m) { return m.value === found.model; });
+      if (modeObj) window.pickWebModel(modeObj.value, modeObj.label);
+    }
+    var inp = document.getElementById('chatInput');
+    if (inp) inp.placeholder = 'Message ' + found.name + '...';
+    window.closeAgentsModal();
+    window.switchTab('chat');
+  };
+  window.saveWebCustomAgent = function () {
+    var name = val('webNewAgentName').trim();
+    var prompt = val('webNewAgentPrompt').trim();
+    if (!name) return toast('Enter an agent name.');
+    var handle = name.toLowerCase().replace(/[^a-z0-9_-]/g, '_').replace(/^_+|_+$/g, '') || ('agent_' + Date.now());
+    var custom = [];
+    try { custom = JSON.parse(localStorage.getItem('goar_web_custom_agents_v1') || '[]'); } catch (_) {}
+    custom.push({ id: 'custom_' + Date.now(), name: name, handle: handle, title: 'Custom Assistant', desc: prompt || ('Custom assistant: ' + name), model: 'goar::goar-fast', prompt: prompt || ('You are ' + name + ', a helpful specialist assistant.') });
+    localStorage.setItem('goar_web_custom_agents_v1', JSON.stringify(custom));
+    window.selectWebAgent(handle);
+  };
+
+  window.openUpgradeModal = function (reason) {
+    var modal = document.getElementById('upgradeModal');
+    var box = document.getElementById('upgradeReasonBox');
+    var cur = document.getElementById('upgradeCurrentPlan');
+    if (box) {
+      box.hidden = !reason;
+      box.textContent = reason || '';
+    }
+    if (cur) {
+      var w = getEffectiveWebWallet();
+      cur.textContent = 'Current plan: ' + w.label + ' (' + formatCompactTok(w.avail) + ' tokens available, ' + formatCompactTok(w.used) + ' / ' + formatCompactTok(w.limit) + ' used today)';
+    }
+    if (modal) modal.hidden = false;
+  };
+  window.closeUpgradeModal = function () {
+    var modal = document.getElementById('upgradeModal');
+    if (modal) modal.hidden = true;
+  };
+  window.startStripeCheckout = function (productId) {
+    if (!(window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser())) {
+      toast('Sign in first to upgrade your Goar account.');
+      return;
+    }
+    window.goarAccount.getIdToken(false).then(function (idToken) {
+      if (!idToken) throw new Error('Unable to verify session.');
+      return fetch(GATEWAY_BASE + '/billing/stripe/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + idToken,
+          'X-Goar-Client': 'web'
+        },
+        body: JSON.stringify({
+          productId: productId,
+          successUrl: location.origin + '/chat?billing=success',
+          cancelUrl: location.origin + '/chat?billing=cancel'
+        })
+      });
+    }).then(function (r) {
+      return r.json().then(function (d) { if (!r.ok) throw new Error((d.error && d.error.message) || 'Checkout unavailable'); return d; });
+    }).then(function (d) {
+      if (d.url) location.href = d.url;
+    }).catch(function (e) {
+      toast(e.message);
+    });
+  };
+
   function populateModelSelect() {
     var sel = document.getElementById('modelSelect');
     var list = document.getElementById('modelPickerList');
     var lbl = document.getElementById('modelPillLabel');
     var options = [];
-    if (state.mode === 'cloud' && state.workspace) {
-      ((state.workspace.keyVault && state.workspace.keyVault.apiKeys) || []).forEach(function (entry) {
-        var p = normProv(entry.provider);
-        if (PROVIDER_ENDPOINTS[p]) options.push({ value: p + '::' + PROVIDER_ENDPOINTS[p].defaultModel, label: entry.provider + ' - ' + PROVIDER_ENDPOINTS[p].defaultModel });
-      });
+    if (state.mode === 'cloud') {
+      GOAR_MODES.forEach(function (g) { options.push(g); });
+      if (state.workspace) {
+        ((state.workspace.keyVault && state.workspace.keyVault.apiKeys) || []).forEach(function (entry) {
+          var p = normProv(entry.provider);
+          if (PROVIDER_ENDPOINTS[p]) options.push({ value: p + '::' + PROVIDER_ENDPOINTS[p].defaultModel, label: entry.provider + ' - ' + PROVIDER_ENDPOINTS[p].defaultModel });
+        });
+      }
     } else if (state.mode === 'lan' && state.workspace && state.workspace.enabledModels) {
-      state.workspace.enabledModels.forEach(function (m) { options.push({ value: m, label: m }); });
+      GOAR_MODES.forEach(function (g) { options.push({ value: 'Goar:' + g.value.split('::')[1], label: g.label }); });
+      state.workspace.enabledModels.forEach(function (m) {
+        if (!options.some(function (o) { return o.value === m; })) options.push({ value: m, label: m });
+      });
     }
     if (!options.length) {
-      sel.innerHTML = '<option value="auto">No provider key</option>';
-      list.innerHTML = '<div class="muted" style="padding:8px;">Add a key in Settings -> AI Providers & Vault.</div>';
-      lbl.textContent = 'Select model';
-      return;
+      GOAR_MODES.forEach(function (g) { options.push(g); });
     }
     sel.innerHTML = options.map(function (o) { return '<option value="' + esc(o.value) + '">' + esc(o.label) + '</option>'; }).join('');
     list.innerHTML = options.map(function (o) { return '<button type="button" class="menu-item" onclick="pickWebModel(\'' + esc(o.value) + '\',\'' + esc(o.label) + '\')">' + esc(o.label) + '</button>'; }).join('');
@@ -281,48 +562,94 @@
     closeAllPopovers();
   };
 
-  /* Send Chat (Cloud E2EE BYOK or LAN Pair) */
-  function sendCloudChat(btn) {
-    var chosen = val('modelSelect');
+  /* Send Chat (Managed Goar Gateway SSE, Cloud E2EE BYOK SSE, or LAN Pair SSE) */
+  function sendCloudChat() {
+    var chosen = val('modelSelect') || 'goar::goar-fast';
+    var wireMessages = [];
+    if (state.activeAgent && state.activeAgent.prompt) {
+      wireMessages.push({ role: 'system', content: state.activeAgent.prompt });
+    }
+    state.chatHistory.forEach(function (m) {
+      wireMessages.push({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content });
+    });
+    if (chosen.indexOf('goar::') === 0) {
+      var targetGoarModel = chosen.split('::')[1] || 'goar-fast';
+      if (!(window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser())) {
+        appendMsg('assistant', 'Sign in with your Goar account to chat with ' + targetGoarModel + ' with zero API keys.');
+        return;
+      }
+      var wallet = getEffectiveWebWallet();
+      if (wallet.avail <= 0) {
+        var outMsg = 'You used today\'s 50K Free Goar Tokens. Grab a Token Pack (from $2.99, never expires) or upgrade to Goar Plus.';
+        appendMsg('assistant', outMsg);
+        window.openUpgradeModal(outMsg);
+        return;
+      }
+      var auxModel = targetGoarModel.indexOf('builder') !== -1
+        ? 'nvidia/nemotron-3.5-super-vl:free'
+        : targetGoarModel.indexOf('think') !== -1
+          ? 'nvidia/nemotron-3-ultra-550b-a55b:free'
+          : 'nvidia/nemotron-3.5-lightning:free';
+      window.goarAccount.getIdToken(false).then(function (idToken) {
+        if (!idToken) throw new Error('Sign in required.');
+        return streamOpenAiSse(
+          GATEWAY_BASE + '/chat/completions',
+          { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken, 'X-Goar-Client': 'web' },
+          { model: targetGoarModel, messages: wireMessages, stream: true },
+          targetGoarModel,
+          {
+            url: AUX_GATEWAY_URL,
+            headers: { 'Content-Type': 'application/json', 'X-Title': 'Goar' },
+            body: { model: auxModel, messages: wireMessages, stream: true }
+          }
+        );
+      }).catch(function (e) { appendMsg('assistant', 'Error: ' + e.message); });
+      track('webchat_send', { label: 'goar_managed' });
+      return;
+    }
+
     var keys = (state.workspace && state.workspace.keyVault && state.workspace.keyVault.apiKeys) || [];
     var provider = '', model = '';
     if (chosen.indexOf('::') !== -1) {
       var parts = chosen.split('::');
       provider = normProv(parts[0]);
       model = parts[1];
-    } else if (keys.length) {
-      for (var i = 0; i < keys.length; i++) {
-        var pk = normProv(keys[i].provider);
-        if (PROVIDER_ENDPOINTS[pk]) { provider = pk; model = PROVIDER_ENDPOINTS[pk].defaultModel; break; }
-      }
     }
     var matchKey = keys.find(function (k) { return normProv(k.provider) === provider; });
     if (!provider || !matchKey || !PROVIDER_ENDPOINTS[provider]) {
-      appendMsg('assistant', 'Add an API key in Settings -> AI Providers & Vault to chat directly from the browser.');
-      btn.disabled = false;
+      window.openUpgradeModal('Select Goar Fast or add an API key in Settings -> AI Providers & Vault.');
       return;
     }
     var ep = PROVIDER_ENDPOINTS[provider];
-    var wireMessages = state.chatHistory.map(function (m) { return { role: m.role === 'user' ? 'user' : 'assistant', content: m.content }; });
-    var fetchOpts = ep.kind === 'anthropic'
-      ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': matchKey.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: model || ep.defaultModel, max_tokens: 4096, messages: wireMessages }) }
-      : { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + matchKey.key }, body: JSON.stringify({ model: model || ep.defaultModel, messages: wireMessages }) };
-    fetch(ep.url, fetchOpts).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); }).then(function (res) {
-      if (!res.ok) throw new Error((res.data.error && res.data.error.message) || 'Provider request failed');
-      var reply = ep.kind === 'anthropic' ? ((res.data.content && res.data.content[0] && res.data.content[0].text) || '') : ((res.data.choices && res.data.choices[0] && res.data.choices[0].message && res.data.choices[0].message.content) || '');
-      appendMsg('assistant', reply || 'Empty response');
-      var now = Date.now();
-      state.chatHistory.push({ role: 'assistant', content: reply, id: 'm_a_' + now, runId: 'web_run_' + now, timestamp: now });
-      if (window.goarAccount && window.goarAccount.sync) {
-        var msgsDto = state.chatHistory.map(function (m, idx) {
-          return { id: m.id || ('m_' + idx), text: m.content, participant: m.role === 'user' ? 'USER' : 'MODEL', status: 'SUCCESS', timestamp: m.timestamp || now, modelName: model, runId: m.runId || ('web_run_' + now), runSequence: idx };
-        });
-        window.goarAccount.sync.saveChatBundle({ chatId: state.activeChatId || ('web-' + now), title: (state.chatHistory[0].content || 'Web Chat').slice(0, 60), modelId: model, lastUpdated: now, createdAt: state.activeChatCreatedAt || now, runs: [], messages: msgsDto }).catch(function () {});
-      }
-      track('webchat_send', { label: provider });
-    }).catch(function (e) { appendMsg('assistant', 'Error: ' + e.message); }).finally(function () { btn.disabled = false; });
+    if (ep.kind === 'anthropic') {
+      setSendUi(true);
+      fetch(ep.url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-api-key': matchKey.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: model || ep.defaultModel, max_tokens: 4096, messages: wireMessages })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); }).then(function (res) {
+        if (!res.ok) throw new Error((res.data.error && res.data.error.message) || 'Provider request failed');
+        var reply = (res.data.content && res.data.content[0] && res.data.content[0].text) || '';
+        appendMsg('assistant', reply || 'Empty response');
+        var now = Date.now();
+        state.chatHistory.push({ role: 'assistant', content: reply, id: 'm_a_' + now, runId: 'web_run_' + now, timestamp: now });
+        persistWebChatTurn(model || ep.defaultModel);
+      }).catch(function (e) { appendMsg('assistant', 'Error: ' + e.message); }).finally(function () { setSendUi(false); });
+      return;
+    }
+    streamOpenAiSse(
+      ep.url,
+      { 'Content-Type': 'application/json', Authorization: 'Bearer ' + matchKey.key },
+      { model: model || ep.defaultModel, messages: wireMessages, stream: true },
+      model || ep.defaultModel
+    );
+    track('webchat_send', { label: provider });
   }
   window.sendChat = function () {
+    if (state.isSending) {
+      if (state.streamAbort) state.streamAbort.abort();
+      return;
+    }
     var input = document.getElementById('chatInput');
     var prompt = input.value.trim();
     if (!prompt) return;
@@ -330,16 +657,17 @@
     appendMsg('user', prompt);
     var now = Date.now();
     state.chatHistory.push({ role: 'user', content: prompt, id: 'm_u_' + now, runId: 'web_run_' + now, timestamp: now });
-    var btn = document.getElementById('sendBtn');
-    btn.disabled = true;
     if (state.mode === 'lan') {
-      lanApi('/api/chat', { method: 'POST', body: JSON.stringify({ messages: state.chatHistory }) })
-        .then(function (d) { var r = d.reply || d.error || 'No response'; appendMsg('assistant', r); state.chatHistory.push({ role: 'assistant', content: r }); })
-        .catch(function (e) { appendMsg('assistant', 'Error: ' + e.message); })
-        .finally(function () { btn.disabled = false; });
+      var base = String(state.lanBaseUrl || '').replace(/\/+$/, '');
+      streamOpenAiSse(
+        base + '/api/chat',
+        { 'Content-Type': 'application/json', 'X-Goar-Token': state.pin },
+        { model: val('modelSelect') || '', messages: state.chatHistory, stream: true },
+        val('modelSelect') || 'lan'
+      );
       return;
     }
-    sendCloudChat(btn);
+    sendCloudChat();
   };
   window.handleMicClick = function () {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -551,6 +879,11 @@
       state.workspace = ws;
       state.conversations = ws.chats || [];
       setStatus('Synced E2EE', 'online');
+      var badge = document.getElementById('webPlanBadge');
+      if (badge && ws.entitlement) {
+        badge.textContent = ws.entitlement.planLabel || ws.entitlement.plan || 'Free';
+      }
+      refreshTopBarWalletPill();
       renderSidebarHistory(state.conversations);
       renderApps(ws.builds || []);
       populateModelSelect();

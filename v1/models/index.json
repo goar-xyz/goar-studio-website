@@ -1,0 +1,26 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "goar-fast",
+      "object": "model",
+      "owned_by": "goar",
+      "title": "Goar Fast",
+      "description": "Everyday answers, instant speed"
+    },
+    {
+      "id": "goar-think",
+      "object": "model",
+      "owned_by": "goar",
+      "title": "Goar Think",
+      "description": "Deep reasoning and research"
+    },
+    {
+      "id": "goar-builder",
+      "object": "model",
+      "owned_by": "goar",
+      "title": "Goar Builder",
+      "description": "Websites, apps, and games studio"
+    }
+  ]
+}

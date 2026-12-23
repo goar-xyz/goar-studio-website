@@ -1348,6 +1348,7 @@
     open: openModal,
     close: closeModal,
     getUser: () => state.user,
+    getIdToken: async (forceRefresh = false) => state.user ? state.user.getIdToken(forceRefresh) : null,
     getConnections: () => ({ ...state.connections }),
     isConnected: (providerId) => Boolean(state.connections[sanitizeConnectionId(providerId)]),
     fetchBrokerProviders,

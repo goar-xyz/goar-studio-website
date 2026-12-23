@@ -1,0 +1,5 @@
+{
+  "status": "ok",
+  "service": "goar-agent-gateway",
+  "models": ["goar-fast", "goar-think", "goar-builder"]
+}

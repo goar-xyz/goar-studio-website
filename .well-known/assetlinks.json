@@ -7,7 +7,9 @@
       "namespace": "android_app",
       "package_name": "com.goar.android",
       "sha256_cert_fingerprints": [
-        "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96"
+        "C3:E9:E5:4E:19:EC:3B:91:34:99:B9:87:10:34:FC:76:3A:E6:34:7F:FB:DA:31:38:02:E9:EA:A9:8F:46:A6:CC",
+        "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96",
+        "97:CD:67:B7:90:1E:8C:0E:B1:EA:FD:70:C0:91:93:42:C9:0E:B8:6B:0F:94:81:3D:F6:B6:BA:29:35:B8:76:5C"
       ]
     }
   },
@@ -19,7 +21,9 @@
       "namespace": "android_app",
       "package_name": "com.goar.android.fdroid",
       "sha256_cert_fingerprints": [
-        "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96"
+        "C3:E9:E5:4E:19:EC:3B:91:34:99:B9:87:10:34:FC:76:3A:E6:34:7F:FB:DA:31:38:02:E9:EA:A9:8F:46:A6:CC",
+        "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96",
+        "97:CD:67:B7:90:1E:8C:0E:B1:EA:FD:70:C0:91:93:42:C9:0E:B8:6B:0F:94:81:3D:F6:B6:BA:29:35:B8:76:5C"
       ]
     }
   }
