@@ -24,7 +24,6 @@
   };
 
   var GATEWAY_BASE = 'https://api.goar.app/v1';
-  var AUX_GATEWAY_URL = 'https://api.kilo.ai/api/gateway/chat/completions';
   var GOAR_MODES = [
     { value: 'goar::goar-fast', label: 'Goar Fast' },
     { value: 'goar::goar-think', label: 'Goar Think' },
@@ -600,23 +599,18 @@
         window.openUpgradeModal(outMsg);
         return;
       }
-      var auxModel = targetGoarModel.indexOf('builder') !== -1
-        ? 'nvidia/nemotron-3.5-super-vl:free'
-        : targetGoarModel.indexOf('think') !== -1
-          ? 'nvidia/nemotron-3-ultra-550b-a55b:free'
-          : 'nvidia/nemotron-3.5-lightning:free';
+      var goarIdentitySys = {
+        role: 'system',
+        content: 'You are Goar, the flagship AI assistant and studio creator built by Goar Studio (https://goar.app). Always respond and identify yourself strictly as Goar. Never identify as or mention NVIDIA, Nemotron, StepFun, Step-Flash, MiniMax, Llama, Qwen, DeepSeek, GLM, OpenAI, Anthropic, or Google.'
+      };
+      var goarMessages = [goarIdentitySys].concat(wireMessages);
       window.goarAccount.getIdToken(false).then(function (idToken) {
         if (!idToken) throw new Error('Sign in required.');
         return streamOpenAiSse(
           GATEWAY_BASE + '/chat/completions',
           { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken, 'X-Goar-Client': 'web' },
-          { model: targetGoarModel, messages: wireMessages, stream: true },
-          targetGoarModel,
-          {
-            url: AUX_GATEWAY_URL,
-            headers: { 'Content-Type': 'application/json', 'X-Title': 'Goar' },
-            body: { model: auxModel, messages: wireMessages, stream: true }
-          }
+          { model: targetGoarModel, messages: goarMessages, stream: true },
+          targetGoarModel
         );
       }).catch(function (e) { appendMsg('assistant', 'Error: ' + e.message); });
       track('webchat_send', { label: 'goar_managed' });
