@@ -326,7 +326,7 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
             service: 'Stripe',
             protocol: 'MCP OAUTH 2.1 PKCE',
             connected: false,
-            authUrl: 'https://auth.goarxyz.com/oauth/authorize?client_id=goar_android&service=stripe&redirect_uri=app.goar%3A%2F%2Foauth%2Fcallback&response_type=code&scope=read_products,read_subscriptions',
+            authUrl: 'https://auth.goar.app/oauth/authorize?client_id=goar_android&service=stripe&redirect_uri=app.goar%3A%2F%2Foauth%2Fcallback&response_type=code&scope=read_products,read_subscriptions',
             detail: 'Requires read_subscriptions and read_products scopes. Once authorized, Goar invokes Stripe MCP tools live in this chat.'
           }
         }
@@ -510,7 +510,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
   ];
 
   const NETWORK_RECON = {
-    target: 'goarxyz.com',
+    target: 'goar.app',
     grade: 'A+',
     stages: ['DNS', 'TLS', 'HTTP', 'Passive', 'ASN/RDAP', 'Ports/CVE'],
     summary: [
@@ -637,7 +637,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
   ];
 
   const BROWSER_NETWORK = [
-    { method: 'GET', status: 200, url: 'https://goarxyz.com/api/v2/status', ms: 42, size: '1.4 KB' },
+    { method: 'GET', status: 200, url: 'https://goar.app/api/v2/status', ms: 42, size: '1.4 KB' },
     { method: 'POST', status: 200, url: 'https://api.anthropic.com/v1/messages', ms: 318, size: '8.9 KB' },
     { method: 'GET', status: 200, url: 'https://api.github.com/repos/goar/studio', ms: 96, size: '14.2 KB' },
     { method: 'GET', status: 304, url: 'https://fonts.local/outfit.ttf', ms: 4, size: 'Cached' }

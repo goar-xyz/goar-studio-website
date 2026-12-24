@@ -1,31 +1,31 @@
 {
   "name": "Goar Studio Public Catalog API",
   "version": "2.0.0",
-  "baseUrl": "https://goarxyz.com/api/v1",
+  "baseUrl": "https://goar.app/api/v1",
   "access": "public-read",
   "cors": "*",
   "updatedAt": "2026-11-26T10:13:10Z",
   "spec": {
-    "openapi": "https://goarxyz.com/api/v1/openapi.json",
-    "llms": "https://goarxyz.com/llms.txt",
-    "webmcp": "https://goarxyz.com/_webmcp/manifest.json"
+    "openapi": "https://goar.app/api/v1/openapi.json",
+    "llms": "https://goar.app/llms.txt",
+    "webmcp": "https://goar.app/_webmcp/manifest.json"
   },
   "catalogs": {
     "designSystems": {
       "count": 759,
       "docsCount": 37,
-      "index": "https://goarxyz.com/api/v1/design-systems/index.json",
-      "markdownTemplate": "https://goarxyz.com/api/v1/design-systems/md/{slug}.md",
-      "htmlTemplate": "https://goarxyz.com/api/v1/design-systems/html/{slug}.html",
-      "coverTemplate": "https://goarxyz.com/api/v1/design-systems/covers/{slug}.webp",
-      "docsIndex": "https://goarxyz.com/api/v1/design-systems/docs.json",
-      "docMarkdownTemplate": "https://goarxyz.com/api/v1/design-systems/docs/{slug}.md"
+      "index": "https://goar.app/api/v1/design-systems/index.json",
+      "markdownTemplate": "https://goar.app/api/v1/design-systems/md/{slug}.md",
+      "htmlTemplate": "https://goar.app/api/v1/design-systems/html/{slug}.html",
+      "coverTemplate": "https://goar.app/api/v1/design-systems/covers/{slug}.webp",
+      "docsIndex": "https://goar.app/api/v1/design-systems/docs.json",
+      "docMarkdownTemplate": "https://goar.app/api/v1/design-systems/docs/{slug}.md"
     },
     "skills": {
       "count": 120,
       "sources": 16,
-      "index": "https://goarxyz.com/api/v1/skills/index.json",
-      "markdownTemplate": "https://goarxyz.com/api/v1/skills/md/{slug}.md"
+      "index": "https://goar.app/api/v1/skills/index.json",
+      "markdownTemplate": "https://goar.app/api/v1/skills/md/{slug}.md"
     },
     "connectors": {
       "count": 196,
@@ -34,17 +34,17 @@
       "zeroKeyCount": 61,
       "mcpFirst": true,
       "inGoarAppCount": 196,
-      "index": "https://goarxyz.com/api/v1/connectors/index.json"
+      "index": "https://goar.app/api/v1/connectors/index.json"
     },
     "apis": {
       "count": 136,
       "zeroKeyCount": 52,
-      "index": "https://goarxyz.com/api/v1/apis/index.json"
+      "index": "https://goar.app/api/v1/apis/index.json"
     },
     "mcp": {
       "count": 60,
       "zeroKeyCount": 9,
-      "index": "https://goarxyz.com/api/v1/mcp/index.json"
+      "index": "https://goar.app/api/v1/mcp/index.json"
     }
   }
 }

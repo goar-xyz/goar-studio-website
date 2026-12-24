@@ -668,7 +668,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         sessionMedia: JSON.parse(JSON.stringify(D.SESSION_MEDIA_ITEMS || [])),
         quickConnectInput: '',
         quickConnected: [
-          { name: 'Goar Studio Open Hub API', kind: 'OpenAPI 3.1.0', url: 'https://goarxyz.com/api/v1/openapi.json' },
+          { name: 'Goar Studio Open Hub API', kind: 'OpenAPI 3.1.0', url: 'https://goar.app/api/v1/openapi.json' },
           { name: 'Context7 Live Docs', kind: 'Zero-Key MCP', url: 'https://mcp.context7.com/mcp' },
           { name: 'DeepWiki Repo Intel', kind: 'Zero-Key MCP', url: 'https://mcp.deepwiki.com/mcp' }
         ],
@@ -1200,7 +1200,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           break;
         case 'browser':
           this.state.screen = 'browser';
-          this.state.browserLoadedUrl = 'https://goarxyz.com';
+          this.state.browserLoadedUrl = 'https://goar.app';
           this.state.browserDevToolsOpen = true;
           break;
         case 'tasks':
@@ -1717,7 +1717,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       }
       if (w.type === 'connector_connect') {
         const connected = !!w.connected;
-        const authUrl = w.authUrl || `https://auth.goarxyz.com/oauth/authorize?client_id=goar_android&service=${encodeURIComponent(String(w.service || 'service').toLowerCase())}&redirect_uri=app.goar%3A%2F%2Foauth%2Fcallback&response_type=code`;
+        const authUrl = w.authUrl || `https://auth.goar.app/oauth/authorize?client_id=goar_android&service=${encodeURIComponent(String(w.service || 'service').toLowerCase())}&redirect_uri=app.goar%3A%2F%2Foauth%2Fcallback&response_type=code`;
         return `
           <div class="g-inline-widget">
             <div class="g-widget-head">
@@ -1737,10 +1737,10 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           <div class="g-inline-widget">
             <div class="g-widget-head">
               <span class="g-widget-title">${esc(w.title || 'Live Web Window')}</span>
-              <button type="button" class="g-widget-btn" style="padding:4px 8px;font-size:10.5px" data-action="webview-open" data-wv-title="${esc(w.title || 'Live Web Window')}" data-wv-url="${esc(w.url || 'https://goarxyz.com')}">Pop Out ↗</button>
+              <button type="button" class="g-widget-btn" style="padding:4px 8px;font-size:10.5px" data-action="webview-open" data-wv-title="${esc(w.title || 'Live Web Window')}" data-wv-url="${esc(w.url || 'https://goar.app')}">Pop Out ↗</button>
             </div>
             <div class="g-inline-wv-frame">
-              <div class="g-inline-wv-bar">${esc((w.url || 'https://goarxyz.com').replace(/^https?:\/\//, ''))}</div>
+              <div class="g-inline-wv-bar">${esc((w.url || 'https://goar.app').replace(/^https?:\/\//, ''))}</div>
               <div class="g-inline-wv-body">
                 <strong>${esc(w.title || 'Embedded Live WebView')}</strong>
                 <span>Interactive browser window embedded directly in chat. Tap Pop Out for a draggable floating window.</span>
@@ -1786,7 +1786,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               <button type="button" class="g-vnc-ctrl-btn close" data-action="webview-close" title="Close">✕</button>
             </div>
           </div>
-          <div class="g-inline-wv-bar" style="padding:5px 10px">${esc((wv.url || 'https://goarxyz.com').replace(/^https?:\/\//, ''))}</div>
+          <div class="g-inline-wv-bar" style="padding:5px 10px">${esc((wv.url || 'https://goar.app').replace(/^https?:\/\//, ''))}</div>
           <div class="g-vnc-screen" style="flex:1;min-height:260px;position:relative;background:#050505;display:flex;flex-direction:column;">
             ${(wv.html || wv.url) ? `
               <iframe class="g-builder-iframe" style="flex:1;width:100%;height:100%;min-height:300px;border:none;display:block;" sandbox="allow-scripts allow-same-origin allow-modals" ${wv.url ? `src="${esc(wv.url)}"` : `srcdoc="${esc(wv.html)}"`}></iframe>
@@ -2252,7 +2252,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               ${this.onExitFullscreen ? `
                 <button class="g-drawer-row" data-action="exit-fullscreen">
                   <span class="g-boxless-icon-slot">${I('chevron_left', 19, 'var(--on-surface-variant)')}</span>
-                  <div><div style="font-weight:600">Back to goarxyz.com</div><div style="font-size:11px;color:var(--on-surface-variant)">Exit full-screen simulator</div></div>
+                  <div><div style="font-weight:600">Back to goar.app</div><div style="font-size:11px;color:var(--on-surface-variant)">Exit full-screen simulator</div></div>
                 </button>
               ` : ''}
             </div>
@@ -2616,7 +2616,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             <div class="g-chip-scroll" style="margin-bottom:14px">
               ${engines.map(([lbl, k]) => `<button class="g-engine-chip ${s.browserEngine === k ? 'active' : ''}" data-action="browser-engine" data-eng="${k}">${lbl}</button>`).join('')}
             </div>
-            <button class="g-hero-mini-btn" data-action="browser-go" data-url="https://goarxyz.com">Open goarxyz.com</button>
+            <button class="g-hero-mini-btn" data-action="browser-go" data-url="https://goar.app">Open goar.app</button>
           </div>
         `}
         ${s.browserDevToolsOpen ? `
@@ -2985,7 +2985,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           <div class="g-pip-body">
             ${s.pipTakeover
               ? '<strong>Manual Takeover Active:</strong> Complete 2FA, login, or checkout directly, then hand control back to Goar.'
-              : '<strong>Autonomous Browser:</strong> Inspecting live DOM &amp; verifying deployment headers on <code>goarxyz.com</code>.'}
+              : '<strong>Autonomous Browser:</strong> Inspecting live DOM &amp; verifying deployment headers on <code>goar.app</code>.'}
           </div>
           <div class="g-pip-foot">
             <span style="font-size:10px;font-family:var(--font-mono);color:var(--on-surface-variant)">Studio Browser</span>
@@ -3210,11 +3210,11 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             <div class="goar-split-stack">
               <div class="goar-split-card g-settings-row" style="cursor:default">
                 ${I('ic_set_email', 20, 'var(--icon-chrome)')}
-                <div><div class="g-settings-row-title">Support</div><div class="g-settings-row-desc">support@goarxyz.com</div></div>
+                <div><div class="g-settings-row-title">Support</div><div class="g-settings-row-desc">support@goar.app</div></div>
               </div>
               <div class="goar-split-card g-settings-row" style="cursor:default">
                 ${I('public', 20, 'var(--icon-chrome)')}
-                <div><div class="g-settings-row-title">Official Website</div><div class="g-settings-row-desc">https://goarxyz.com</div></div>
+                <div><div class="g-settings-row-title">Official Website</div><div class="g-settings-row-desc">https://goar.app</div></div>
               </div>
             </div>
           </div>
@@ -4115,7 +4115,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
           case 'webview-open':
             this.state.webviewWindow = {
               title: btn.dataset.wvTitle || 'Live Web Window',
-              url: btn.dataset.wvUrl || 'https://goarxyz.com',
+              url: btn.dataset.wvUrl || 'https://goar.app',
               mode: 'floating'
             };
             this.render();
@@ -4491,7 +4491,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
         this._sendMockChatMessage(cmd, `### Generated Media Inline · Pinned to Session Media\n\nRendered **"${prompt}"** via \`generate_image\` directly from Main Chat — now live in your **Session Media** dock below.\n\n- **Tap thumbnail** to inspect full-screen, remix, or animate with Veo 3.1.`);
       } else if (lower.startsWith('/design ')) {
         const style = cmd.slice(8).trim() || 'Minimalism & Swiss Style';
-        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Edge API\n\nFetched **${style}** from \`https://goarxyz.com/api/v1/design-systems/index.json\` (**759** visual design systems with live HTML specimens).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
+        this._sendMockChatMessage(cmd, `### Applied DESIGN.md Spec from Goar Open Edge API\n\nFetched **${style}** from \`https://goar.app/api/v1/design-systems/index.json\` (**759** visual design systems with live HTML specimens).\n\n- **Tokens Applied**: Extracted color palette, display/body fonts & component elevation rules ready for your next \`/build\` turn.`);
       } else if (lower.startsWith('/subagent ')) {
         const task = cmd.slice(10).trim();
         this._sendMockChatMessage(cmd, `### Parallel Subagent Swarm Completed\n\nDispatched **2 tool-enabled subagents** via \`fan_out_tasks\` with shared persistent \`TaskLedger\`:\n\n- **Subagent 1 (API Researcher)**: Queried Zero-Key Open Hub APIs (\`/api/v1/index.json\`, GitHub, OpenAlex) — verified live payloads\n- **Subagent 2 (Builder & Verifier)**: Synthesized deliverable for **"${task}"** with loop-breaker & exit-code checks\n\nEverything is verified and ready in your workspace.`);

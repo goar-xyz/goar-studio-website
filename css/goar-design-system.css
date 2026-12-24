@@ -203,27 +203,27 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* ── Crisp Alabaster Light Palette (Color.kt v2.1.0) ── */
-  --bg: #FAFAFB;
-  --on-bg: #0B0B0E;
+  /* ── Airy White Canvas Light Palette (Color.kt v2.1.0) ── */
+  --bg: #FAFAFC;
+  --on-bg: #111318;
   --surface: #FFFFFF;
-  --on-surface: #0B0B0E;
-  --surface-variant: #F3F3F6;
-  --on-surface-variant: #65656F;
+  --on-surface: #111318;
+  --surface-variant: #F3F4F6;
+  --on-surface-variant: #525866;
   --surface-lowest: #FFFFFF;
   --surface-low: #FFFFFF;
-  --surface-container: #F3F3F6;
-  --surface-high: #E8E8ED;
-  --surface-highest: #E2E2E8;
+  --surface-container: #F3F4F6;
+  --surface-high: #ECEEF2;
+  --surface-highest: #E5E7EB;
   --surface-bright: #FFFFFF;
   --surface-elev-1: #FFFFFF;
-  --surface-elev-2: #F3F3F6;
-  --surface-elev-6: #E8E8ED;
+  --surface-elev-2: #F3F4F6;
+  --surface-elev-6: #ECEEF2;
 
-  --primary: #0B0B0E;
+  --primary: #111318;
   --on-primary: #FFFFFF;
-  --primary-container: #E8E8ED;
-  --on-primary-container: #0B0B0E;
+  --primary-container: #ECEEF2;
+  --on-primary-container: #111318;
 
   --secondary: #52525B;
   --on-secondary: #FFFFFF;

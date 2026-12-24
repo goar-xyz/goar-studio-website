@@ -8,7 +8,7 @@
 (function () {
   window.goarInitTheme && window.goarInitTheme();
 
-  const SITE_ORIGIN = "https://goarxyz.com";
+  const SITE_ORIGIN = "https://goar.app";
 
   const esc = (s) => String(s || "")
     .replace(/&/g, "&amp;")

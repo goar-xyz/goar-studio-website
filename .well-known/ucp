@@ -1,0 +1,49 @@
+{
+  "ucp": {
+    "version": "2026-01-11",
+    "services": {},
+    "capabilities": {
+      "dev.ucp.shopping": [
+        { "version": "2026-01-11" }
+      ],
+      "dev.ucp.shopping.checkout": [
+        { "version": "2026-01-11", "extends": "dev.ucp.shopping" }
+      ],
+      "dev.ucp.shopping.catalog": [
+        { "version": "2026-01-11", "extends": "dev.ucp.shopping" }
+      ],
+      "dev.ucp.food": [
+        { "version": "2026-01-11" }
+      ],
+      "dev.ucp.lodging": [
+        { "version": "2026-01-11" }
+      ]
+    },
+    "payment_handlers": {
+      "dev.ucp.payment.tokenizer": [
+        {
+          "id": "ucp_tokenizer",
+          "version": "2026-01-11",
+          "spec": "https://ucp.dev/2026-01-11/specification/payment/tokenization",
+          "schema": "https://ucp.dev/2026-01-11/handlers/tokenization/openapi.json"
+        }
+      ],
+      "com.stripe": [
+        {
+          "id": "stripe_card",
+          "version": "2026-01-11",
+          "spec": "https://stripe.com/docs/api",
+          "schema": "https://ucp.dev/2026-01-11/schemas/payment_handler.json"
+        }
+      ],
+      "com.paypal": [
+        {
+          "id": "paypal_orders",
+          "version": "2026-01-11",
+          "spec": "https://developer.paypal.com/docs/api/orders/v2/",
+          "schema": "https://ucp.dev/2026-01-11/schemas/payment_handler.json"
+        }
+      ]
+    }
+  }
+}

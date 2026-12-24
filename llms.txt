@@ -3,34 +3,34 @@
 > Local-first AI studio for Android (v2.2.0) with built-in keyless free AI defaults (Kilo Gateway, OVHcloud, Free.ai) plus full BYOK/local GGUF support, inline scrollable 759 DESIGN.md picker, agent-spawned inline & draggable floating WebView windows, direct in-chat API/MCP connectors, unified app-wide proxy routing, parallel autonomous subagents, and a public read-only catalog hosting 759 visual DESIGN.md systems (Markdown specs, WebP covers, and standalone HTML specimens), 120 curated open-source SKILL.md playbooks across 16 sources, 185 third-party REST APIs (54 zero-key), and 31 official MCP servers.
 
 ## Discovery (Zero Auth · CORS * · Static JSON)
-- Root Catalog Manifest: https://goarxyz.com/api/v1/index.json
-- OpenAPI 3.1.0 Schema: https://goarxyz.com/api/v1/openapi.json
-- WebMCP Manifest: https://goarxyz.com/_webmcp/manifest.json
+- Root Catalog Manifest: https://goar.app/api/v1/index.json
+- OpenAPI 3.1.0 Schema: https://goar.app/api/v1/openapi.json
+- WebMCP Manifest: https://goar.app/_webmcp/manifest.json
 
 ## Design Systems (759 Visual Styles + 37 Guides)
-- Index: https://goarxyz.com/api/v1/design-systems/index.json
-- Spec Markdown: https://goarxyz.com/api/v1/design-systems/md/{slug}.md
-- Live HTML Specimen: https://goarxyz.com/api/v1/design-systems/html/{slug}.html
-- WebP Cover: https://goarxyz.com/api/v1/design-systems/covers/{slug}.webp
-- Authoring Guides Index: https://goarxyz.com/api/v1/design-systems/docs.json
-- Authoring Guide Markdown: https://goarxyz.com/api/v1/design-systems/docs/{slug}.md
+- Index: https://goar.app/api/v1/design-systems/index.json
+- Spec Markdown: https://goar.app/api/v1/design-systems/md/{slug}.md
+- Live HTML Specimen: https://goar.app/api/v1/design-systems/html/{slug}.html
+- WebP Cover: https://goar.app/api/v1/design-systems/covers/{slug}.webp
+- Authoring Guides Index: https://goar.app/api/v1/design-systems/docs.json
+- Authoring Guide Markdown: https://goar.app/api/v1/design-systems/docs/{slug}.md
 
 ## Agent Skills (120 Curated Open-Source Playbooks)
-- Index: https://goarxyz.com/api/v1/skills/index.json
-- Skill Markdown: https://goarxyz.com/api/v1/skills/md/{slug}.md
+- Index: https://goar.app/api/v1/skills/index.json
+- Skill Markdown: https://goar.app/api/v1/skills/md/{slug}.md
 
 ## Public Integrations Directory (196 Unified Connectors (60 Official MCPs + 136 Non-MCP REST/Native APIs))
-- Third-Party REST APIs Index: https://goarxyz.com/api/v1/connectors/index.json (unified MCP-first Connectors) and /api/v1/apis/index.json
-- Official MCP Servers Index: https://goarxyz.com/api/v1/mcp/index.json
+- Third-Party REST APIs Index: https://goar.app/api/v1/connectors/index.json (unified MCP-first Connectors) and /api/v1/apis/index.json
+- Official MCP Servers Index: https://goar.app/api/v1/mcp/index.json
 
 ## Web Pages
-- Overview & Interactive 1:1 Android Simulator: https://goarxyz.com/
-- Android App Showcase (v2.2): https://goarxyz.com/app.html
-- DESIGN.md Studio: https://goarxyz.com/design.html
-- Skills Hub: https://goarxyz.com/skills.html
-- APIs & Official MCP Directory: https://goarxyz.com/apis.html
-- Open API & Developer Portal: https://goarxyz.com/developers.html
-- Privacy & Google Play Data Safety: https://goarxyz.com/privacy.html
-- Security Architecture & Data Deletion: https://goarxyz.com/data-protection.html
-- Terms of Service: https://goarxyz.com/terms.html
-- Open Source Licenses: https://goarxyz.com/licenses.html
+- Overview & Interactive 1:1 Android Simulator: https://goar.app/
+- Android App Showcase (v2.2): https://goar.app/app.html
+- DESIGN.md Studio: https://goar.app/design.html
+- Skills Hub: https://goar.app/skills.html
+- APIs & Official MCP Directory: https://goar.app/apis.html
+- Open API & Developer Portal: https://goar.app/developers.html
+- Privacy & Google Play Data Safety: https://goar.app/privacy.html
+- Security Architecture & Data Deletion: https://goar.app/data-protection.html
+- Terms of Service: https://goar.app/terms.html
+- Open Source Licenses: https://goar.app/licenses.html

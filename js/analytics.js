@@ -1,19 +1,19 @@
 /* ============================================================================
  * GOAR STUDIO — FIRST-PARTY GTM, GA4, CLOUDFLARE RUM & EDGE ANALYTICS
- * Subdomain: https://metrics.goarxyz.com (Cloudflare Edge Worker + KV)
+ * Subdomain: https://metrics.goar.app (Cloudflare Edge Worker + KV)
  *
  * Automatically wires:
  *   1. Standard Google Tag Manager (`window.dataLayer`) loaded first-party via
- *      https://metrics.goarxyz.com/gtm.js?id=GTM-XXXXXXX
+ *      https://metrics.goar.app/gtm.js?id=GTM-XXXXXXX
  *   2. Google Analytics 4 (`gtag`) routed first-party via
- *      https://metrics.goarxyz.com/gtag/js + transport_url: metrics.goarxyz.com
+ *      https://metrics.goar.app/gtag/js + transport_url: metrics.goar.app
  *   3. Cloudflare Web Analytics (RUM) beacon (auto-injected + token synced)
  *   4. Core Web Vitals (LCP, CLS, INP, TTFB) + product interaction telemetry
- *      to https://metrics.goarxyz.com/collect
+ *      to https://metrics.goar.app/collect
  * ============================================================================ */
 
 (function () {
-  const METRICS_ORIGIN = "https://metrics.goarxyz.com";
+  const METRICS_ORIGIN = "https://metrics.goar.app";
   const DEFAULT_CF_TOKEN = "f17ba046de5441f68cc3bdeb44d5e652";
   const DEFAULT_GA4_ID = "G-0LSX2P657V";
 
@@ -181,7 +181,7 @@
     if (el.dataset.action === "toggle-site-theme") return sendEdgeBeacon("theme_toggle", { label: currentTheme() });
   }, { passive: true });
 
-  // Load runtime GTM/GA4 config from first-party metrics.goarxyz.com/config.js
+  // Load runtime GTM/GA4 config from first-party metrics.goar.app/config.js
   function loadRuntimeConfigAndBoot() {
     const cfgScript = document.createElement("script");
     cfgScript.async = true;

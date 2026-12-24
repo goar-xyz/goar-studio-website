@@ -16,13 +16,14 @@
     starterShift: 0,
     activeFlow: null,
     briefDesignSlug: 'minimalism-swiss-style',
+    briefSiteKind: 'website',
     briefGameDim: '2D',
     wsOpenFile: '',
     isSending: false,
     streamAbort: null
   };
 
-  var GATEWAY_BASE = 'https://api.goarxyz.com/v1';
+  var GATEWAY_BASE = 'https://api.goar.app/v1';
   var AUX_GATEWAY_URL = 'https://api.kilo.ai/api/gateway/chat/completions';
   var GOAR_MODES = [
     { value: 'goar::goar-fast', label: 'Goar Fast' },
@@ -52,12 +53,12 @@
   };
 
   var STARTER_FLOWS = [
-    { id: 'build_website', label: 'Build Website', kicker: 'WEBSITE STUDIO - DESIGN.MD', title: 'Choose a visual system & copy', sub: 'Pick a DESIGN.md aesthetic and launch your build.' },
-    { id: 'build_game', label: 'Build Game', kicker: 'GAME ENGINE STUDIO', title: 'Choose 2D or 3D engine', sub: 'Select 2D arcade or 3D WebGL game.' },
-    { id: 'build_app', label: 'Build App', kicker: 'FULL-STACK APP BUILDER', title: 'Describe your app or tool', sub: 'Goar plans architecture and generates live UI.' },
-    { id: 'deep_research', label: 'Research', kicker: 'AUTONOMOUS RESEARCH', title: 'What should Goar investigate?', sub: 'Structured synthesis with citations.' },
-    { id: 'connect_automate', label: 'Connect Apps', kicker: 'CONNECTED APPS (MCP)', title: 'Connect an MCP server', sub: 'Sync MCP servers across web and Android.' },
-    { id: 'create_media', label: 'Create Media', kicker: 'CREATIVE STUDIO', title: 'Generate images, video, or audio', sub: 'Routes to connected providers or local Stable Diffusion.' }
+    { id: 'build_website', label: 'Build Website', kicker: 'WEBSITES & ONLINE STORES', title: 'Choose Website or Online Store', sub: 'Describe your brand, products, or page and Goar builds it.' },
+    { id: 'build_game', label: 'Build Game', kicker: 'GAME CREATOR', title: 'Choose 2D or 3D game', sub: 'Select 2D arcade or 3D touch game.' },
+    { id: 'build_app', label: 'Build App', kicker: 'APP BUILDER', title: 'Describe your app or tool', sub: 'Goar plans the layout and generates live UI.' },
+    { id: 'deep_research', label: 'Research', kicker: 'DEEP RESEARCH', title: 'What should Goar investigate?', sub: 'Clear briefings with live citations.' },
+    { id: 'connect_automate', label: 'Connect Apps', kicker: 'CONNECTED APPS', title: 'Connect an external service', sub: 'Sync connected apps across web and Android.' },
+    { id: 'create_media', label: 'Create Media', kicker: 'CREATIVE STUDIO', title: 'Generate images, video, or audio', sub: 'Routes to connected models or Offline Image Studio.' }
   ];
 
   var SETTINGS_GROUPS = [
@@ -75,7 +76,7 @@
     ]}
   ];
   var ADVANCED_ITEMS = [
-    { key: 'sandbox', title: 'Workspace Computer', desc: 'Alpine 3.21 & One-Tap Tool Packs (LAN)' },
+    { key: 'sandbox', title: 'Code & File Workspace', desc: 'On-device workspace & developer packs (LAN)' },
     { key: 'phone', title: 'Phone SDK Tools', desc: 'Zero-permission Android intents (LAN)' }
   ];
 
@@ -124,7 +125,11 @@
     });
   };
   var savedTheme = localStorage.getItem('goar_webui_theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') window.applyThemeMode(savedTheme);
+  window.applyThemeMode(savedTheme === 'dark' ? 'dark' : 'light');
+  if (location.search.indexOf('billing=success') !== -1) {
+    setTimeout(function () { toast('Payment complete - your Goar Token Wallet is synced.'); }, 400);
+    try { history.replaceState(null, '', location.pathname); } catch (_) {}
+  }
 
   window.toggleDrawer = function () {
     var d = document.getElementById('appDrawer');
@@ -193,7 +198,7 @@
     if (id === 'apps') window.switchAppsSubtab(sub || 'built');
     if (id === 'tasks') window.loadTasks();
     if (id === 'settings') { renderSettingsNav(''); window.openSettingsCategory(sub || state.settingsCat); }
-    if (id === 'browser') { var fr = document.getElementById('studioBrowserFrame'); if (fr && !fr.src) window.browserOpen('https://goarxyz.com'); }
+    if (id === 'browser') { var fr = document.getElementById('studioBrowserFrame'); if (fr && !fr.src) window.browserOpen('https://goar.app'); }
   };
   window.openAppsMediaBadge = function () { window.switchTab('apps', 'built'); };
 
@@ -209,14 +214,20 @@
       ordered.map(function (f) { return '<button type="button" class="starter-chip" onclick="openStarterBrief(\'' + f.id + '\')">' + esc(f.label) + '</button>'; }).join('');
   }
   window.cycleStarterStrip = function () { state.starterShift += 1; renderStarterStrip(); };
+  window.pickWebSiteKind = function (kind) { state.briefSiteKind = kind; window.openStarterBrief('build_website'); };
   window.openStarterBrief = function (id) {
     var f = STARTER_FLOWS.find(function (x) { return x.id === id; });
     if (!f) return;
     state.activeFlow = f;
     document.getElementById('starterPromptsWrap').hidden = true;
     var box = document.getElementById('starterBriefCard');
+    var siteToggle = f.id === 'build_website'
+      ? '<div class="btn-row"><button type="button" class="seg-chip ' + (state.briefSiteKind !== 'store' ? 'active' : '') + '" onclick="pickWebSiteKind(\'website\')">Website / Landing Page</button>' +
+        '<button type="button" class="seg-chip ' + (state.briefSiteKind === 'store' ? 'active' : '') + '" onclick="pickWebSiteKind(\'store\')">Online Store + Checkout</button></div>'
+      : '';
     box.innerHTML = '<div class="panel-head"><span class="brief-kicker">' + esc(f.kicker) + '</span><button type="button" class="icon-plain" onclick="dismissStarterBrief()">Close</button></div>' +
       '<div><strong>' + esc(f.title) + '</strong><div class="muted">' + esc(f.sub) + '</div></div>' +
+      siteToggle +
       '<input id="briefNotes" placeholder="Describe what you want to build..." />' +
       '<div class="btn-row" style="justify-content:flex-end;"><button type="button" class="btn-primary btn-sm" onclick="submitStarterBrief()">Start Building</button></div>';
     box.hidden = false;
@@ -230,7 +241,8 @@
     var f = state.activeFlow;
     var notes = val('briefNotes').trim();
     window.dismissStarterBrief();
-    document.getElementById('chatInput').value = f.label + ': ' + (notes || 'Build something clean and production-ready.');
+    var prefix = (f.id === 'build_website' && state.briefSiteKind === 'store') ? 'Build Online Store + Checkout' : f.label;
+    document.getElementById('chatInput').value = prefix + ': ' + (notes || 'Build something clean and production-ready.');
     window.sendChat();
   };
 
@@ -505,6 +517,7 @@
       toast('Sign in first to upgrade your Goar account.');
       return;
     }
+    var currentUser = window.goarAccount.getUser();
     window.goarAccount.getIdToken(false).then(function (idToken) {
       if (!idToken) throw new Error('Unable to verify session.');
       return fetch(GATEWAY_BASE + '/billing/stripe/checkout', {
@@ -516,7 +529,9 @@
         },
         body: JSON.stringify({
           productId: productId,
-          successUrl: location.origin + '/chat?billing=success',
+          appUserId: currentUser.uid,
+          billingProvider: 'stripe',
+          successUrl: location.origin + '/chat?billing=success&product=' + encodeURIComponent(productId),
           cancelUrl: location.origin + '/chat?billing=cancel'
         })
       });
@@ -812,10 +827,11 @@
     document.getElementById('settingsDetailTitle').textContent = cat.toUpperCase();
     if (cat === 'provider') {
       var keys = (state.workspace && state.workspace.keyVault && state.workspace.keyVault.apiKeys) || [];
-      body.innerHTML = '<div class="card"><h3>Encrypted Vault (AES-256-GCM)</h3><div class="btn-row">' +
-        '<select id="vaultProvider"><option>OpenAI</option><option>Open Router</option><option>Gemini</option><option>DeepSeek</option><option>Groq</option><option>Mistral AI</option><option>Anthropic</option><option>xAI</option><option>NVIDIA</option></select>' +
-        '<input id="vaultApiKey" type="password" placeholder="Paste API key to encrypt & sync" style="flex:1;min-width:180px;" />' +
-        '<button type="button" class="btn-primary btn-sm" onclick="addVaultApiKey()">Save Key</button></div></div>' +
+      body.innerHTML = '<div class="card"><h3>Google AI Studio &amp; Encrypted Key Vault (AES-256-GCM)</h3><div class="btn-row">' +
+        '<select id="vaultProvider"><option value="Gemini">Google AI Studio (Gemini)</option><option value="OpenAI">OpenAI</option><option value="Open Router">Open Router</option><option value="Anthropic">Anthropic</option><option value="DeepSeek">DeepSeek</option><option value="Groq">Groq</option><option value="Mistral AI">Mistral AI</option><option value="xAI">xAI</option><option value="NVIDIA">NVIDIA</option></select>' +
+        '<input id="vaultApiKey" type="password" placeholder="Paste API key to encrypt &amp; sync" style="flex:1;min-width:180px;" />' +
+        '<button type="button" class="btn-primary btn-sm" onclick="addVaultApiKey()">Save Key</button>' +
+        '<a class="btn-secondary btn-sm" style="text-decoration:none;" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get Google AI Studio Key</a></div></div>' +
         '<div class="card"><h3>Synced Keys</h3>' + (keys.length ? keys.map(function (k, i) {
           return '<div class="table-row"><span class="mono">' + esc(k.provider) + ' - ' + esc(maskKey(k.key)) + '</span><button type="button" class="btn-secondary btn-sm btn-danger" onclick="removeVaultApiKey(' + i + ')">Remove</button></div>';
         }).join('') : '<span class="muted">Sign in to decrypt your key vault.</span>') + '</div>';

@@ -13,7 +13,8 @@
       { "source": "/connectors/**", "destination": "/apis.html" },
       { "source": "/api/v1/connectors", "destination": "/api/v1/connectors/index.json" },
       { "source": "/v1/models", "destination": "/v1/models/index.json" },
-      { "source": "/v1/health", "destination": "/v1/health/index.json" }
+      { "source": "/v1/health", "destination": "/v1/health/index.json" },
+      { "source": "/.well-known/ucp", "destination": "/.well-known/ucp.json" }
     ],
     "ignore": [
       "firebase.json",

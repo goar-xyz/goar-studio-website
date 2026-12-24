@@ -63,7 +63,7 @@
   const rootCopyBtn = document.getElementById("design-copy-api-root");
   if (rootCopyBtn) {
     rootCopyBtn.addEventListener("click", () => {
-      navigator.clipboard && navigator.clipboard.writeText("https://goarxyz.com/api/v1/design-systems/index.json").catch(() => {});
+      navigator.clipboard && navigator.clipboard.writeText("https://goar.app/api/v1/design-systems/index.json").catch(() => {});
       rootCopyBtn.textContent = "Copied API URL!";
       setTimeout(() => { rootCopyBtn.textContent = "Copy REST API JSON"; }, 1400);
     });
@@ -390,7 +390,7 @@
             </div>
           </div>
           <div style="display:flex;gap:8px">
-            <input type="text" class="ds-sb-input" value="https://goarxyz.com/api/v1/design-systems/md/${esc(it.slug)}.md" readonly />
+            <input type="text" class="ds-sb-input" value="https://goar.app/api/v1/design-systems/md/${esc(it.slug)}.md" readonly />
           </div>
         </div>
       </div>
@@ -427,7 +427,7 @@
   }
 
   function renderStudioAgentPane(it) {
-    const url = it.mdUrl || `https://goarxyz.com/api/v1/design-systems/md/${it.slug}.md`;
+    const url = it.mdUrl || `https://goar.app/api/v1/design-systems/md/${it.slug}.md`;
     const cards = [
       {
         title: "Google Stitch Prompt",
@@ -721,42 +721,42 @@
       name: "Google Stitch",
       sub: "Official DESIGN.md creator — paste tokens directly into Stitch UI generation",
       docSlug: "what-is-design-md",
-      snippet: `# 1. Pick any of 892 specs above and click "Copy DESIGN.md"\n# 2. Paste into Google Stitch (stitch.withgoogle.com) or Stitch MCP:\nUse the attached DESIGN.md tokens for all surfaces, typography, spacing, and components.\n\n# Or pull Google Labs' own Atmospheric Glass reference via Goar Open API:\ncurl -sL https://goarxyz.com/api/v1/design-systems/md/stitch-atmospheric-glass.md -o DESIGN.md`
+      snippet: `# 1. Pick any of 892 specs above and click "Copy DESIGN.md"\n# 2. Paste into Google Stitch (stitch.withgoogle.com) or Stitch MCP:\nUse the attached DESIGN.md tokens for all surfaces, typography, spacing, and components.\n\n# Or pull Google Labs' own Atmospheric Glass reference via Goar Open API:\ncurl -sL https://goar.app/api/v1/design-systems/md/stitch-atmospheric-glass.md -o DESIGN.md`
     },
     {
       id: "goar",
       name: "Goar Studio",
       sub: "Built-in /design command & zero-key Open Hub REST API",
       docSlug: "what-is-design-md",
-      snippet: `# Inside Goar Studio Android (Main Chat)\n/design brand-linear Build an analytics dashboard with dark/light toggle\n\n# Connect all 892 specs + 3,291 skills via API Hub -> Quick Connect:\nhttps://goarxyz.com/api/v1/openapi.json`
+      snippet: `# Inside Goar Studio Android (Main Chat)\n/design brand-linear Build an analytics dashboard with dark/light toggle\n\n# Connect all 892 specs + 3,291 skills via API Hub -> Quick Connect:\nhttps://goar.app/api/v1/openapi.json`
     },
     {
       id: "claude",
       name: "Claude Code",
       sub: "Save DESIGN.md at repo root and reference in CLAUDE.md",
       docSlug: "guides-claude-code",
-      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-apple.md -o DESIGN.md\n\n# In CLAUDE.md:\nAlways read DESIGN.md before authoring or refactoring any UI component.`
+      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/brand-apple.md -o DESIGN.md\n\n# In CLAUDE.md:\nAlways read DESIGN.md before authoring or refactoring any UI component.`
     },
     {
       id: "cursor",
       name: "Cursor",
       sub: "Reference @DESIGN.md inside .cursor/rules/design.mdc",
       docSlug: "guides-cursor",
-      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-stripe.md -o DESIGN.md\n\n# .cursor/rules/design.mdc (alwaysApply: true)\nFollow @DESIGN.md strictly for every color hex, font pairing, radius, and Do's/Don'ts.`
+      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/brand-stripe.md -o DESIGN.md\n\n# .cursor/rules/design.mdc (alwaysApply: true)\nFollow @DESIGN.md strictly for every color hex, font pairing, radius, and Do's/Don'ts.`
     },
     {
       id: "codex",
       name: "OpenAI Codex",
       sub: "Reference DESIGN.md from AGENTS.md",
       docSlug: "guides-codex",
-      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# In AGENTS.md:\nRead DESIGN.md before generating UI and preserve every token verbatim.`
+      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# In AGENTS.md:\nRead DESIGN.md before generating UI and preserve every token verbatim.`
     },
     {
       id: "windsurf",
       name: "Windsurf / Cline",
       sub: "Attach DESIGN.md to .windsurfrules or .clinerules",
       docSlug: "guides-windsurf",
-      snippet: `curl -sL https://goarxyz.com/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n# Reference DESIGN.md in .windsurfrules or .clinerules.`
+      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n# Reference DESIGN.md in .windsurfrules or .clinerules.`
     }
   ];
 

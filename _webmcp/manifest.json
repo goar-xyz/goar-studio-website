@@ -1,101 +1,101 @@
 {
   "schemaVersion": "2.0",
-  "site": "https://goarxyz.com",
+  "site": "https://goar.app",
   "name": "Goar Studio Public Catalog",
   "description": "Public read-only catalog hosting 759 visual DESIGN.md specs, 120 curated open-source SKILL.md playbooks, 185 third-party REST APIs, and 31 official MCP servers.",
-  "openapi": "https://goarxyz.com/api/v1/openapi.json",
-  "manifest": "https://goarxyz.com/api/v1/index.json",
-  "llmsTxt": "https://goarxyz.com/llms.txt",
+  "openapi": "https://goar.app/api/v1/openapi.json",
+  "manifest": "https://goar.app/api/v1/index.json",
+  "llmsTxt": "https://goar.app/llms.txt",
   "collections": {
     "designSystems": {
       "count": 759,
-      "index": "https://goarxyz.com/api/v1/design-systems/index.json"
+      "index": "https://goar.app/api/v1/design-systems/index.json"
     },
     "skills": {
       "count": 120,
-      "index": "https://goarxyz.com/api/v1/skills/index.json"
+      "index": "https://goar.app/api/v1/skills/index.json"
     },
     "apis": {
       "count": 185,
-      "index": "https://goarxyz.com/api/v1/apis/index.json"
+      "index": "https://goar.app/api/v1/apis/index.json"
     },
     "mcp": {
       "count": 31,
-      "index": "https://goarxyz.com/api/v1/mcp/index.json"
+      "index": "https://goar.app/api/v1/mcp/index.json"
     }
   },
   "featuredDesignSystems": [
     {
       "slug": "minimalism-swiss-style",
       "title": "Minimalism & Swiss Style",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/minimalism-swiss-style.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/minimalism-swiss-style.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/minimalism-swiss-style.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/minimalism-swiss-style.html"
     },
     {
       "slug": "aurora-ui",
       "title": "Aurora UI",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/aurora-ui.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/aurora-ui.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/aurora-ui.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/aurora-ui.html"
     },
     {
       "slug": "vercel-geist-minimal",
       "title": "Vercel Geist Minimal",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/vercel-geist-minimal.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/vercel-geist-minimal.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/vercel-geist-minimal.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/vercel-geist-minimal.html"
     },
     {
       "slug": "apple-hig",
       "title": "Apple HIG (pre-Liquid flat)",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/apple-hig.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/apple-hig.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/apple-hig.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/apple-hig.html"
     },
     {
       "slug": "bento-grid",
       "title": "Bento Grid",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/bento-grid.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/bento-grid.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/bento-grid.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/bento-grid.html"
     },
     {
       "slug": "claymorphism",
       "title": "Claymorphism",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/claymorphism.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/claymorphism.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/claymorphism.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/claymorphism.html"
     },
     {
       "slug": "glassmorphism",
       "title": "Glassmorphism",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/glassmorphism.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/glassmorphism.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/glassmorphism.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/glassmorphism.html"
     },
     {
       "slug": "bauhaus",
       "title": "Bauhaus",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/bauhaus.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/bauhaus.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/bauhaus.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/bauhaus.html"
     },
     {
       "slug": "art-deco",
       "title": "Art Deco",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/art-deco.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/art-deco.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/art-deco.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/art-deco.html"
     },
     {
       "slug": "3d-hyperrealism",
       "title": "3D & Hyperrealism",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/3d-hyperrealism.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/3d-hyperrealism.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/3d-hyperrealism.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/3d-hyperrealism.html"
     },
     {
       "slug": "3d-product-preview",
       "title": "3D Product Preview",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/3d-product-preview.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/3d-product-preview.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/3d-product-preview.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/3d-product-preview.html"
     },
     {
       "slug": "3x3-grid-design",
       "title": "3x3 Grid Design",
-      "mdUrl": "https://goarxyz.com/api/v1/design-systems/md/3x3-grid-design.md",
-      "htmlUrl": "https://goarxyz.com/api/v1/design-systems/html/3x3-grid-design.html"
+      "mdUrl": "https://goar.app/api/v1/design-systems/md/3x3-grid-design.md",
+      "htmlUrl": "https://goar.app/api/v1/design-systems/html/3x3-grid-design.html"
     }
   ]
 }

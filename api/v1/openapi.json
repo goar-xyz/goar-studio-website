@@ -4,15 +4,15 @@
     "title": "Goar Studio Public Catalog API",
     "version": "2.0.0",
     "summary": "Public read-only static catalog for visual DESIGN.md systems, open-source SKILL.md playbooks, third-party REST APIs, and official MCP servers.",
-    "description": "Zero-key, CORS-enabled static catalog hosted on goarxyz.com providing structured read access to 759 visual DESIGN.md systems (Markdown specs, standalone HTML specimens, and WebP covers), 120 curated open-source SKILL.md playbooks across 16 public sources, 185 third-party REST APIs (54 zero-key), and 31 official MCP servers.",
+    "description": "Zero-key, CORS-enabled static catalog hosted on goar.app providing structured read access to 759 visual DESIGN.md systems (Markdown specs, standalone HTML specimens, and WebP covers), 120 curated open-source SKILL.md playbooks across 16 public sources, 185 third-party REST APIs (54 zero-key), and 31 official MCP servers.",
     "license": {
       "name": "See Open Source Licenses",
-      "url": "https://goarxyz.com/licenses.html"
+      "url": "https://goar.app/licenses.html"
     }
   },
   "servers": [
     {
-      "url": "https://goarxyz.com",
+      "url": "https://goar.app",
       "description": "Goar Studio Public Catalog Origin"
     }
   ],

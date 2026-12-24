@@ -154,7 +154,7 @@
           </div>
           <div id="goar-cmd-body" class="cm-cmd-body"></div>
           <div class="cm-cmd-foot">
-            <span>Public Static Catalog · goarxyz.com/api/v1</span>
+            <span>Public Static Catalog · goar.app/api/v1</span>
             <span>Enter to open · Esc to close</span>
           </div>
         </div>

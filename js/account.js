@@ -1,7 +1,7 @@
 /* ============================================================================
  * GOAR STUDIO — USER PROFILE, 36-PROVIDER OAUTH TOKENIZATION & E2EE VAULT SYNC
- * Authenticates via https://auth.goarxyz.com and tokenizes OAuth connections
- * via https://api.goarxyz.com/v1/oauth/{provider}/* onto the user's profile:
+ * Authenticates via https://auth.goar.app and tokenizes OAuth connections
+ * via https://api.goar.app/v1/oauth/{provider}/* onto the user's profile:
  *   - Cloud Firestore `users/{uid}/connections/{id}` (live metadata across Web & Android)
  *   - Cloud Firestore `users/{uid}/sync_state/key_vault` (AES-256-GCM encrypted vault,
  *     100% compatible with Android GoarCloudSyncEngine.kt)
@@ -14,15 +14,13 @@
   const SDK_VER = "11.6.0";
   const LOCAL_KEY = "goar_saved_library_v2";
   const WEB_OAUTH_SESSION_KEY = "goar_web_oauth_tokens_v1";
-  const OAUTH_API_BASE = "https://api.goarxyz.com/v1/oauth";
+  const OAUTH_API_BASE = "https://api.goar.app/v1/oauth";
   const DB_NAME = "ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7";
   const VAULT_PBKDF2_ITERS = 65536;
 
   const APP_CFG = {
     apiKey: ["AIzaSy", "DS4gjANvPa4YrPqwyu2WVMKCh-LKxWY-4"].join(""),
-    authDomain: (location.hostname === "goarxyz.com" || location.hostname === "www.goarxyz.com")
-      ? "auth.goarxyz.com"
-      : "gen-lang-client-0394515538.firebaseapp.com",
+    authDomain: window.GOAR_CUSTOM_AUTH_DOMAIN || "gen-lang-client-0394515538.firebaseapp.com",
     projectId: "gen-lang-client-0394515538",
     storageBucket: "gen-lang-client-0394515538.firebasestorage.app",
     messagingSenderId: "643070442465",
@@ -691,7 +689,7 @@
   function friendlyAuthError(err) {
     const code = (err && err.code) || "";
     if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return "Sign-in window closed.";
-    if (code === "auth/popup-blocked") return "Popup blocked by browser. Allow popups for goarxyz.com and retry.";
+    if (code === "auth/popup-blocked") return "Popup blocked by browser. Allow popups for goar.app and retry.";
     if (code === "auth/invalid-email") return "Enter a valid email address.";
     if (code === "auth/weak-password") return "Password must be at least 6 characters.";
     if (code === "auth/email-already-in-use") return "An account with this email already exists — sign in instead.";
@@ -855,7 +853,7 @@
       return;
     }
 
-    setModalStatus(`Completing OAuth token exchange via api.goarxyz.com for ${cb.provider}…`, "");
+    setModalStatus(`Completing OAuth token exchange via api.goar.app for ${cb.provider}…`, "");
     try {
       const idToken = await user.getIdToken(true);
       const res = await fetch(`${OAUTH_API_BASE}/${encodeURIComponent(cb.provider)}/exchange`, {
@@ -891,7 +889,7 @@
         kind: "oauth_broker",
         scope: storedToken.scope,
         accountLabel: storedToken.accountLabel,
-        endpointUrl: `https://auth.goarxyz.com/oauth/${cb.provider}/callback`
+        endpointUrl: `https://auth.goar.app/oauth/${cb.provider}/callback`
       });
       await syncOAuthTokenToEncryptedVault(cb.provider, storedToken).catch(() => {});
 
@@ -953,7 +951,7 @@
       kind: "api_key",
       scope: "profile_token",
       accountLabel: storedToken.accountLabel,
-      endpointUrl: `https://auth.goarxyz.com/oauth/${pid}/callback`
+      endpointUrl: `https://auth.goar.app/oauth/${pid}/callback`
     });
     await syncOAuthTokenToEncryptedVault(pid, storedToken);
     return true;
@@ -1095,14 +1093,14 @@
                   </div>
                   ${isOpen ? `
                     <div class="goar-config-box">
-                      <div style="font-size:11.5px;opacity:.8">Authorize through <strong>auth.goarxyz.com</strong> or save a direct personal token to your encrypted Goar Profile vault:</div>
+                      <div style="font-size:11.5px;opacity:.8">Authorize through <strong>auth.goar.app</strong> or save a direct personal token to your encrypted Goar Profile vault:</div>
                       <div class="goar-code-pill">
                         <span>${esc(p.callbackUrl)}</span>
                         <button type="button" class="goar-mini-btn" data-copy-value="${esc(p.callbackUrl)}" style="height:24px;font-size:11px">Copy URI</button>
                       </div>
                       <input type="text" class="goar-acct-input" data-cfg-cid="${esc(p.id)}" placeholder="${esc(p.name)} OAuth Client ID" />
                       <input type="password" class="goar-acct-input" data-cfg-csec="${esc(p.id)}" placeholder="OAuth Client Secret (optional if PKCE public client)" />
-                      <button type="button" class="goar-mini-btn primary" data-start-profile-oauth="${esc(p.id)}" style="width:100%;height:34px">Authorize via auth.goarxyz.com →</button>
+                      <button type="button" class="goar-mini-btn primary" data-start-profile-oauth="${esc(p.id)}" style="width:100%;height:34px">Authorize via auth.goar.app →</button>
                       <div style="font-size:11px;opacity:.65;text-align:center">— or save a direct token directly to your profile —</div>
                       <input type="password" class="goar-acct-input" data-cfg-pat="${esc(p.id)}" placeholder="Paste ${esc(p.name)} Personal Access Token / API Token" />
                       <button type="button" class="goar-mini-btn" data-save-pat="${esc(p.id)}" data-save-pat-name="${esc(p.name)}" style="width:100%;height:34px">Save Encrypted Token to Profile</button>
@@ -1110,7 +1108,7 @@
                   ` : ""}
                 </div>
               `;
-            }).join("") : '<div style="padding:18px;text-align:center;opacity:.7;font-size:13px">Loading OAuth catalog from api.goarxyz.com…</div>'}
+            }).join("") : '<div style="padding:18px;text-align:center;opacity:.7;font-size:13px">Loading OAuth catalog from api.goar.app…</div>'}
           </div>
         ` : (state.tab === "library" ? `
           <div class="goar-provider-list">
@@ -1172,7 +1170,7 @@
           const cid = (body.querySelector(`[data-cfg-cid="${pid}"]`)?.value || "").trim();
           const csec = (body.querySelector(`[data-cfg-csec="${pid}"]`)?.value || "").trim();
           if (!cid) {
-            setModalStatus(`Enter your ${pid} OAuth Client ID first (Redirect URI: https://auth.goarxyz.com/oauth/${pid}/callback).`, "error");
+            setModalStatus(`Enter your ${pid} OAuth Client ID first (Redirect URI: https://auth.goar.app/oauth/${pid}/callback).`, "error");
             return;
           }
           b.disabled = true;
@@ -1180,7 +1178,7 @@
           const res = await connectService(pid, { clientId: cid, clientSecret: csec });
           if (!res.ok) {
             b.disabled = false;
-            b.textContent = "Authorize via auth.goarxyz.com →";
+            b.textContent = "Authorize via auth.goar.app →";
             setModalStatus(res.message || "Unable to start profile OAuth.", "error");
           }
         });
