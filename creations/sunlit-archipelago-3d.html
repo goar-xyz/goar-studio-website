@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunlit Island Glider 3D — Built with Goar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" />
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #87CEEB;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(17, 19, 24, 0.08);
+      border-radius: 999px;
+      padding: 9px 18px;
+      color: #111318;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(14, 42, 71, 0.12);
+      pointer-events: auto;
+    }
+    .hud-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hud-stat {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0369A1;
+    }
+    .hud-cta {
+      background: #111318;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .hud-bottom {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 19, 24, 0.78);
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-top">
+    <div class="hud-card">
+      <span class="hud-title">Sunlit Island Glider 3D</span>
+      <span class="hud-stat">Rings: <span id="scoreVal">12</span></span>
+      <span class="hud-stat">Speed: <span id="spdVal">184</span> kt</span>
+    </div>
+    <a class="hud-card hud-cta" href="../chat.html?q=Create%20a%20playable%203D%20game%20from%20my%20idea%20with%20smooth%20touch%20controls">Make Your Own Game in Goar</a>
+  </div>
+
+  <canvas id="world"></canvas>
+  <div class="hud-bottom">Move mouse or drag finger to bank &amp; fly through golden sky rings</div>
+
+  <script>
+    var canvas = document.getElementById('world');
+    var ctx = canvas.getContext('2d');
+    var W = 1280, H = 840;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    var steerX = 0, steerY = 0, userActive = false;
+    window.addEventListener('mousemove', function(e) {
+      userActive = true;
+      steerX = (e.clientX / W - 0.5) * 2;
+      steerY = (e.clientY / H - 0.5) * 2;
+    });
+    window.addEventListener('touchmove', function(e) {
+      if (!e.touches[0]) return;
+      userActive = true;
+      steerX = (e.touches[0].clientX / W - 0.5) * 2;
+      steerY = (e.touches[0].clientY / H - 0.5) * 2;
+    }, { passive: true });
+
+    var islands = [
+      { x: -340, z: 520, r: 175, h: 78, lighthouse: true },
+      { x: 390, z: 860, r: 220, h: 96, lighthouse: false },
+      { x: -160, z: 1280, r: 195, h: 88, lighthouse: false },
+      { x: 310, z: 1680, r: 165, h: 72, lighthouse: true },
+      { x: -420, z: 2050, r: 240, h: 110, lighthouse: false }
+    ];
+    var rings = [
+      { x: 40, y: -45, z: 420 },
+      { x: -120, y: -70, z: 920 },
+      { x: 150, y: -55, z: 1420 },
+      { x: -40, y: -65, z: 1920 }
+    ];
+    var clouds = [
+      { x: -480, y: -230, z: 700, s: 1.2 },
+      { x: 380, y: -260, z: 1050, s: 1.5 },
+      { x: -90, y: -290, z: 1500, s: 1.3 },
+      { x: 520, y: -210, z: 1850, s: 1.1 }
+    ];
+
+    var t = 1.4;
+    var score = 12;
+    var camX = 0, camY = -75;
+
+    function project(wx, wy, wz) {
+      var fov = 560;
+      var scale = fov / Math.max(40, wz);
+      return {
+        x: W * 0.5 + (wx - camX) * scale,
+        y: H * 0.50 + (wy - camY) * scale,
+        s: scale
+      };
+    }
+
+    function drawFrame() {
+      t += 0.025;
+      var targetX = userActive ? steerX * 260 : Math.sin(t * 0.8) * 90;
+      var targetY = userActive ? (-75 + steerY * 70) : (-78 + Math.cos(t * 0.6) * 14);
+      camX += (targetX - camX) * 0.08;
+      camY += (targetY - camY) * 0.08;
+      var bank = (targetX - camX) * 0.0018;
+
+      var sky = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+      sky.addColorStop(0, '#38BDF8');
+      sky.addColorStop(0.65, '#BAE6FD');
+      sky.addColorStop(1, '#FEF3C7');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Warm golden sun
+      var sunX = W * 0.74, sunY = H * 0.22;
+      var sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 150);
+      sunGlow.addColorStop(0, 'rgba(255, 251, 235, 0.98)');
+      sunGlow.addColorStop(0.35, 'rgba(253, 224, 71, 0.45)');
+      sunGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath(); ctx.arc(sunX, sunY, 150, 0, Math.PI * 2); ctx.fill();
+
+      // Horizon ocean
+      var horizonY = H * 0.52;
+      var sea = ctx.createLinearGradient(0, horizonY, 0, H);
+      sea.addColorStop(0, '#0284C7');
+      sea.addColorStop(0.45, '#0369A1');
+      sea.addColorStop(1, '#0C4A6E');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+
+      // Sunlit ocean wave sparkles
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.28)';
+      ctx.lineWidth = 2;
+      for (var i = 0; i < 24; i++) {
+        var wz = ((i * 90 - (t * 240) % 90) + 120);
+        var p1 = project(-900, 35, wz);
+        var p2 = project(900, 35, wz);
+        if (p1.y > horizonY && p1.y < H) {
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
+      // Clouds
+      clouds.forEach(function(c) {
+        c.z -= 4.5;
+        if (c.z < 120) c.z += 1900;
+        var p = project(c.x, c.y, c.z);
+        var r = 48 * p.s * c.s;
+        ctx.fillStyle = 'rgba(255,255,255,0.86)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.arc(p.x + r * 0.75, p.y + r * 0.12, r * 0.78, 0, Math.PI * 2);
+        ctx.arc(p.x - r * 0.7, p.y + r * 0.16, r * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Sort islands back-to-front
+      islands.forEach(function(isl) {
+        isl.z -= 7.5;
+        if (isl.z < 110) isl.z += 2050;
+      });
+      islands.slice().sort(function(a, b) { return b.z - a.z; }).forEach(function(isl) {
+        var p = project(isl.x, 35, isl.z);
+        var rx = isl.r * p.s;
+        var ry = isl.r * 0.34 * p.s;
+        var peakH = isl.h * p.s;
+
+        // Turquoise lagoon halo
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + ry * 0.18, rx * 1.32, ry * 1.35, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Warm sand beach
+        ctx.fillStyle = '#FDE68A';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, rx * 1.06, ry * 1.05, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lush emerald island hill
+        var hillGrad = ctx.createLinearGradient(p.x, p.y - peakH, p.x, p.y + ry * 0.4);
+        hillGrad.addColorStop(0, '#34D399');
+        hillGrad.addColorStop(1, '#047857');
+        ctx.fillStyle = hillGrad;
+        ctx.beginPath();
+        ctx.moveTo(p.x - rx * 0.92, p.y);
+        ctx.quadraticCurveTo(p.x - rx * 0.15, p.y - peakH * 1.5, p.x + rx * 0.92, p.y);
+        ctx.closePath();
+        ctx.fill();
+
+        if (isl.lighthouse && p.s > 0.22) {
+          var lx = p.x + rx * 0.12, ly = p.y - peakH * 0.68;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(lx - 4 * p.s, ly - 32 * p.s, 8 * p.s, 32 * p.s);
+          ctx.fillStyle = '#EF4444';
+          ctx.fillRect(lx - 5 * p.s, ly - 38 * p.s, 10 * p.s, 7 * p.s);
+        }
+      });
+
+      // Golden sky rings
+      rings.forEach(function(rg) {
+        rg.z -= 8.5;
+        if (rg.z < 95) {
+          if (Math.abs(rg.x - camX) < 120) {
+            score++;
+            document.getElementById('scoreVal').textContent = score;
+          }
+          rg.z += 1950;
+          rg.x = (Math.sin(score * 1.7) * 200);
+        }
+        var p = project(rg.x, rg.y, rg.z);
+        var rad = 64 * p.s;
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = Math.max(3, 9 * p.s);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Sleek white-and-coral glider in foreground
+      var gx = W * 0.5, gy = H * 0.73;
+      ctx.save();
+      ctx.translate(gx, gy);
+      ctx.rotate(bank + Math.sin(t * 1.4) * 0.05);
+
+      // Soft shadow on water
+      ctx.fillStyle = 'rgba(12, 74, 110, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(0, 76, 68, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Main swept wing
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -18);
+      ctx.lineTo(118, 14);
+      ctx.lineTo(104, 24);
+      ctx.lineTo(0, 4);
+      ctx.lineTo(-104, 24);
+      ctx.lineTo(-118, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Coral wingtips
+      ctx.fillStyle = '#F97316';
+      ctx.beginPath(); ctx.moveTo(96, 8); ctx.lineTo(118, 14); ctx.lineTo(104, 24); ctx.lineTo(88, 20); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-96, 8); ctx.lineTo(-118, 14); ctx.lineTo(-104, 24); ctx.lineTo(-88, 20); ctx.closePath(); ctx.fill();
+
+      // Fuselage & tail fin
+      ctx.fillStyle = '#F8FAFC';
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 12, 36, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.ellipse(0, -14, 6, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#F97316';
+      ctx.beginPath();
+      ctx.moveTo(0, 10);
+      ctx.lineTo(4, 34);
+      ctx.lineTo(-4, 34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      requestAnimationFrame(drawFrame);
+    }
+    drawFrame();
+  </script>
+</body>
+</html>

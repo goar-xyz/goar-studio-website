@@ -1299,7 +1299,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       const sysPromptHtml = s.systemPromptOpen ? this._renderSystemPromptSheet() : '';
       const agentsHtml = s.agentsSheetOpen ? this._renderAgentsSheet() : '';
       const voiceHtml = s.voiceOpen ? this._renderVoiceOverlay() : '';
-      const pipHtml = s.pipOpen ? this._renderManusPip() : '';
+      const pipHtml = s.pipOpen ? this._renderGoarPip() : '';
       const vncHtml = s.vncOpen ? this._renderFloatingVncOverlay() : '';
       const webviewHtml = s.webviewWindow ? this._renderFloatingWebViewOverlay() : '';
       const snackHtml = s.snackbar ? `<div class="g-snackbar">${esc(s.snackbar)}</div>` : '';
@@ -1390,6 +1390,9 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
             </button>
             <div class="g-topbar-center-title" style="${isNewChat ? 'opacity:0;pointer-events:none' : ''}">${esc(centerTitle)}</div>
             <div class="g-topbar-right-group">
+              <button type="button" class="g-topbar-circle-btn g-topbar-pill-circle" data-action="drawer-nav" data-dest="apphub" title="My Apps &amp; Session Media" aria-label="My Apps and Media" style="color:var(--icon-chrome)">
+                ${I('image', 17, 'var(--icon-chrome)')}
+              </button>
               <button class="g-topbar-circle-btn g-topbar-pill-circle" data-action="top-right-action" title="New Chat" aria-label="New Chat" style="color:var(--icon-chrome)">
                 ${I('edit', 18, 'var(--icon-chrome)')}
               </button>
@@ -1522,22 +1525,21 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Bottom "Create from Template" Starter Row right above Composer (1:1 Mirror of ChatStarterPromptsBar.kt) ── */
+    /* ── Bottom Quick Pick Row right above Composer (1:1 Mirror of ChatStarterPromptsBar.kt) ── */
     _renderStarterPromptsBar() {
       const base = [
-        { id: 'website', label: 'Build Website', color: '#EC4899', icon: 'ic_goar_sparkle' },
-        { id: 'game', label: 'Build Game', color: '#38BDF8', icon: 'apps' },
-        { id: 'app', label: 'Build App', color: '#A78BFA', icon: 'code' },
-        { id: 'research', label: 'Deep Research', color: '#34D399', icon: 'search' },
-        { id: 'connect', label: 'Connect API', color: '#F59E0B', icon: 'ic_goar_plus' },
-        { id: 'media', label: 'Create Media', color: '#FB7185', icon: 'image' }
+        { id: 'game', label: 'Build Game', color: 'var(--on-surface)', icon: 'apps' },
+        { id: 'website', label: 'Build Website', color: 'var(--on-surface)', icon: 'ic_nav_browser' },
+        { id: 'app', label: 'Build App', color: 'var(--on-surface)', icon: 'code' },
+        { id: 'research', label: 'Research', color: 'var(--on-surface)', icon: 'search' },
+        { id: 'connect', label: 'Connect Apps', color: 'var(--on-surface)', icon: 'ic_goar_plus' },
+        { id: 'media', label: 'Create Media', color: 'var(--on-surface)', icon: 'image' }
       ];
       const shift = ((this.state.starterShuffleOffset || 0) % base.length + base.length) % base.length;
       const items = base.slice(shift).concat(base.slice(0, shift));
       return `
         <div class="g-template-bar-wrap">
-          <div class="g-template-bar-label">Quick Pick (DESIGN.md &amp; Engines)</div>
-          <div class="g-starter-rail" role="list" aria-label="Quick Pick (DESIGN.md &amp; Engines)">
+          <div class="g-starter-rail" role="list" aria-label="Quick Picks">
             <button type="button" class="g-starter-shuffle-btn" data-action="starter-shuffle" title="Cycle quick picks" aria-label="Cycle quick picks">
               ${I('refresh', 16, 'currentColor')}
             </button>
@@ -2016,7 +2018,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
                     </svg>
                   </button>
                 ` : ''}
-                <button class="g-composer-circle-btn" data-action="toggle-pop" data-pop="settings" title="Agent modifiers & tools">
+                <button class="g-composer-circle-btn" data-action="toggle-pop" data-pop="settings" title="Agent modifiers &amp; tools">
                   ${I('tune', 16, 'var(--icon-chrome)')}
                 </button>
               </div>
@@ -2216,7 +2218,20 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
 
       const contentHtml = `
         ${!q ? `
-          <div class="g-drawer-section-lbl" style="margin-top:6px">HISTORY</div>
+          <div class="g-drawer-section-lbl" style="margin-top:4px">WORKSPACE</div>
+          <button class="g-drawer-row" data-action="open-agents-sheet">
+            <span class="g-boxless-icon-slot">${I('ic_goar_sparkle', 20, 'var(--icon-category)')}</span>
+            <div><div style="font-weight:600">Goar Agents</div><div style="font-size:11px;color:var(--on-surface-variant)">Official specialists &amp; custom AI agents</div></div>
+          </button>
+          <button class="g-drawer-row" data-action="drawer-nav" data-dest="files">
+            <span class="g-boxless-icon-slot">${I('ic_nav_files', 20, 'var(--icon-category)')}</span>
+            <div><div style="font-weight:600">My Apps &amp; Files</div><div style="font-size:11px;color:var(--on-surface-variant)">Workspace, Cloud Storage &amp; saved apps</div></div>
+          </button>
+          <button class="g-drawer-row" data-action="drawer-nav" data-dest="tasks">
+            <span class="g-boxless-icon-slot">${I('ic_nav_tasks', 20, 'var(--icon-category)')}</span>
+            <div><div style="font-weight:600">Automations</div><div style="font-size:11px;color:var(--on-surface-variant)">Scheduled tasks, calendar &amp; briefings</div></div>
+          </button>
+          <div class="g-drawer-section-lbl" style="margin-top:8px">HISTORY</div>
         ` : ''}
         ${filteredConvs.length ? filteredConvs.map(c => `
           <button class="g-conv-item ${s.activeConvId === c.id && s.screen === 'ask' ? 'selected' : ''}" data-action="open-conv" data-id="${c.id}">
@@ -2752,7 +2767,7 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
               </div>
             </div>
           ` : `
-            <div style="margin-top:10px;font-size:12px;color:var(--accent-emerald)">âœ“ Revision ${diff.status}. Ready for Word (.docx) export.</div>
+            <div style="margin-top:10px;font-size:12px;color:var(--accent-emerald)">Revision ${diff.status}. Ready for Word (.docx) export.</div>
           `}
         </div>
         ${this._renderComposer({
@@ -2970,15 +2985,15 @@ button{width:100%;background:#E8E2D6;color:#000;border:none;border-radius:12px;p
       `;
     }
 
-    /* ── Manus Glass Live Agent PiP Window (ManusGlassPipOverlay.kt v2.1.0) ── */
-    _renderManusPip() {
+    /* ── Goar Glass Live Agent PiP Window ── */
+    _renderGoarPip() {
       const s = this.state;
       return `
         <div class="g-pip-window">
           <div class="g-pip-head">
             <span style="display:inline-flex;align-items:center;gap:6px">
               <span style="width:7px;height:7px;border-radius:50%;background:${s.pipTakeover ? '#F59E0B' : '#10B981'}"></span>
-              <span>Manus Glass · Live</span>
+              <span>Goar Glass - Live</span>
             </span>
             <button style="background:none;border:none;color:var(--on-surface-variant);cursor:pointer;padding:2px" data-action="pip-close">${I('close', 14)}</button>
           </div>

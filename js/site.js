@@ -101,7 +101,7 @@
       id: 'browser',
       label: 'Studio Browser',
       dot: 'var(--m-drw-browser)',
-      caption: '<strong>Privacy Shield Browser + Manus Glass PiP:</strong> Shared user/agent browser with per-host Ad/Tracker Shield, <code>Sec-GPC: 1</code>, DevTools Network/Console inspector, and 1-tap takeover.'
+      caption: '<strong>Privacy Shield Browser + Goar Glass PiP:</strong> Shared user/agent browser with per-host Ad/Tracker Shield, <code>Sec-GPC: 1</code>, DevTools Network/Console inspector, and 1-tap takeover.'
     },
     {
       id: 'tasks',

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://goar.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://goar.app/chat</loc><priority>0.95</priority></url>
+  <url><loc>https://goar.app/community</loc><priority>0.95</priority></url>
   <url><loc>https://goar.app/app</loc><priority>0.95</priority></url>
   <url><loc>https://goar.app/simulator</loc><priority>0.90</priority></url>
   <url><loc>https://goar.app/design</loc><priority>0.95</priority></url>

@@ -6,6 +6,8 @@
   "policy_uri": "https://goar.app/privacy",
   "tos_uri": "https://goar.app/terms",
   "redirect_uris": [
+    "https://goar.app/oauth/callback",
+    "https://www.goar.app/oauth/callback",
     "https://auth.goar.app/oauth/callback",
     "goar://oauth/callback"
   ],

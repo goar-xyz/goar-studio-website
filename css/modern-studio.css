@@ -17,44 +17,44 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ── Airy White Canvas Palette (goar.app) ── */
-  --bg: #FAFAFC;
+  /* ── Warm Stone-Cream Paper Palette (goar.app) ── */
+  --bg: #F3F0EA;
   --surface: #FFFFFF;
-  --surface-lowest: #FAFAFC;
-  --surface-low: #F6F7FA;
-  --surface-container: #F3F4F6;
-  --surface-high: #ECEEF2;
-  --surface-highest: #E5E7EB;
-  --surface-variant: #F3F4F6;
+  --surface-lowest: #F3F0EA;
+  --surface-low: #EFECE5;
+  --surface-container: #EAE5DC;
+  --surface-high: #E2DBD0;
+  --surface-highest: #D6CCBD;
+  --surface-variant: #EBE6DD;
   --surface-bright: #FFFFFF;
   --surface-elev-1: #FFFFFF;
-  --surface-elev-2: #FAFAFC;
-  --surface-elev-6: #F3F4F6;
+  --surface-elev-2: #F7F5F0;
+  --surface-elev-6: #EDE8DF;
 
-  --on-bg: #111318;
-  --on-surface: #111318;
-  --on-surface-variant: #525866;
-  --outline: #D1D5DB;
-  --outline-variant: #E5E7EB;
+  --on-bg: #17181C;
+  --on-surface: #17181C;
+  --on-surface-variant: #56585E;
+  --outline: #C8BFB2;
+  --outline-variant: #DDD6CB;
 
-  --primary: #111318;
+  --primary: #17181C;
   --on-primary: #FFFFFF;
-  --primary-container: #F3F4F6;
-  --on-primary-container: #111318;
+  --primary-container: #EAE5DC;
+  --on-primary-container: #17181C;
 
   --accent-emerald: #15803D;
   --accent-cobalt: #2B4BFF;
   --accent-amber: #D97706;
 
   /* ── Commercial Tokens ── */
-  --cm-bg: #FAFAFC;
-  --cm-bg-elev: #F3F4F6;
-  --cm-band-bg: #F6F7FA;
+  --cm-bg: #F3F0EA;
+  --cm-bg-elev: #EAE5DC;
+  --cm-band-bg: #ECE7DE;
   --cm-card-bg: #FFFFFF;
   --cm-card-hover: #FFFFFF;
-  --cm-hairline: #E5E7EB;
-  --cm-hairline-strong: #D1D5DB;
-  --cm-nav-bg: rgba(250, 250, 252, 0.92);
+  --cm-hairline: #DDD6CB;
+  --cm-hairline-strong: #C5BCB0;
+  --cm-nav-bg: rgba(243, 240, 234, 0.92);
   --cm-spec-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --cm-shadow-sm: 0 1px 2px rgba(23, 24, 28, 0.04), 0 6px 18px -10px rgba(23, 24, 28, 0.08);
   --cm-shadow-md: 0 8px 28px -12px rgba(23, 24, 28, 0.12), 0 2px 6px rgba(23, 24, 28, 0.05);
@@ -167,14 +167,16 @@ footer {
   overflow-x: clip;
 }
 
-/* Subtle ultra-clean ambient grain disabled in Airy White Canvas */
+/* Subtle Base44 fine tactile paper grain overlay on body */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(23, 24, 28, 0.045) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
 }
 [data-theme="dark"] body::before {
   opacity: 0.14;

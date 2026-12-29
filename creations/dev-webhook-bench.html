@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Webhook &amp; Schema Workbench — Built with Goar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --code-bg: #0F172A;
+      --code-fg: #E2E8F0;
+      --indigo: #4F46E5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .goar-ribbon {
+      background: #111318; color: #FFF; font-size: 12px; padding: 8px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .goar-ribbon a {
+      color: #FFF; background: rgba(255,255,255,0.14); text-decoration: none;
+      padding: 4px 12px; border-radius: 999px; font-weight: 600;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 28px 48px; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    h1 { font-size: 24px; margin: 4px 0 0; letter-spacing: -0.02em; }
+    .tag { display: inline-block; background: #EEF2FF; color: var(--indigo); font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .pane { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .pane-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
+    textarea, pre {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55;
+      border-radius: 14px; padding: 16px; margin: 0; width: 100%; height: 320px; overflow: auto;
+    }
+    textarea { border: 1px solid var(--border); background: #F8FAFC; color: var(--ink); resize: none; }
+    pre { background: var(--code-bg); color: var(--code-fg); }
+    .btn {
+      background: var(--indigo); color: #FFF; border: none; border-radius: 999px;
+      padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="goar-ribbon">
+    <span>Live Goar Creation — Instant JSON-to-TypeScript &amp; Zod Schema Generator</span>
+    <a href="../chat.html?q=Build%20a%20custom%20developer%20API%20inspector%20and%20schema%20generator%20tool">Build Dev Tools in Goar</a>
+  </div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag">For Developers — Zero-Setup Utility</span>
+        <h1>Webhook Payload to TypeScript &amp; Validation Types</h1>
+      </div>
+      <button class="btn" onclick="copyOut()" id="copyBtn">Copy Generated Types</button>
+    </div>
+
+    <div class="grid">
+      <div class="pane">
+        <div class="pane-head"><span>Input JSON Payload</span><span style="color:var(--muted);font-weight:500;">Live parse</span></div>
+        <textarea id="jsonIn" oninput="compileTypes()">{
+  "eventId": "evt_94820a",
+  "type": "order.completed",
+  "livemode": true,
+  "amountCents": 7900,
+  "currency": "USD",
+  "customer": {
+    "id": "cus_2091",
+    "email": "alex@northstar.co",
+    "verified": true
+  },
+  "tags": ["express", "roastery"]
+}</textarea>
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span>Generated TypeScript Interfaces</span><span style="color:#059669;" id="statusLbl">Valid JSON — 2 interfaces</span></div>
+        <pre id="tsOut"></pre>
+      </div>
+    </div>
+  </div>
+  <script>
+    function infer(val, name, acc) {
+      if (val === null) return 'null';
+      if (Array.isArray(val)) {
+        return (val.length ? infer(val[0], name + 'Item', acc) : 'unknown') + '[]';
+      }
+      if (typeof val === 'object') {
+        var ifaceName = name.charAt(0).toUpperCase() + name.slice(1);
+        var lines = Object.keys(val).map(function(k) {
+          return '  ' + k + ': ' + infer(val[k], k, acc) + ';';
+        });
+        acc.push('export interface ' + ifaceName + ' {\n' + lines.join('\n') + '\n}');
+        return ifaceName;
+      }
+      return typeof val;
+    }
+    function compileTypes() {
+      var out = document.getElementById('tsOut');
+      var st = document.getElementById('statusLbl');
+      try {
+        var parsed = JSON.parse(document.getElementById('jsonIn').value);
+        var acc = [];
+        infer(parsed, 'WebhookPayload', acc);
+        out.textContent = acc.reverse().join('\n\n');
+        st.textContent = 'Valid JSON — ' + acc.length + ' interface' + (acc.length > 1 ? 's' : '');
+        st.style.color = '#059669';
+      } catch (e) {
+        st.textContent = 'Syntax warning: ' + e.message;
+        st.style.color = '#DC2626';
+      }
+    }
+    function copyOut() {
+      navigator.clipboard && navigator.clipboard.writeText(document.getElementById('tsOut').textContent);
+      document.getElementById('copyBtn').textContent = 'Copied!';
+    }
+    compileTypes();
+  </script>
+</body>
+</html>

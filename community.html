@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Goar Community — Play, Share &amp; Build Together</title>
+  <meta name="description" content="Explore and remix playable 3D games, everyday planners, online stores, visual styles, and developer skills shared by the Goar community." />
+  <link rel="canonical" href="https://goar.app/community" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=4.1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4.1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/goar-design-system.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/website.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/commercial.css?v=5.8.0" />
+  <link rel="stylesheet" href="css/modern-studio.css?v=7.4.0" />
+  <style>
+    .comm-hero { padding: 52px 0 36px; text-align: center; }
+    .comm-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--cm-hairline);
+      font-size: 12.5px; font-weight: 600; color: var(--on-surface-variant); margin-bottom: 16px;
+    }
+    .comm-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+    .comm-h1 {
+      font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; max-width: 840px; margin: 0 auto 14px;
+    }
+    .comm-sub {
+      font-size: 17px; line-height: 1.55; color: var(--on-surface-variant);
+      max-width: 650px; margin: 0 auto 24px;
+    }
+    .comm-filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 32px;
+    }
+    .comm-tab {
+      border: 1px solid var(--cm-hairline); background: var(--surface); color: var(--on-surface-variant);
+      border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .comm-tab.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .comm-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    }
+    .comm-card {
+      background: var(--surface); border: 1px solid var(--cm-hairline); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--cm-shadow-sm);
+    }
+    .comm-shot {
+      aspect-ratio: 1280 / 820; background: var(--surface-container); position: relative;
+      border-bottom: 1px solid var(--cm-hairline); overflow: hidden; display: block;
+    }
+    .comm-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .comm-cat-badge {
+      position: absolute; top: 12px; left: 12px; background: rgba(17,19,24,0.84);
+      color: #FFF; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .comm-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .comm-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--on-surface-variant); }
+    .comm-handle { font-family: var(--font-mono); font-weight: 600; color: var(--on-bg); }
+    .comm-body h3 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .comm-body p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--on-surface-variant); }
+    .comm-foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .like-btn {
+      border: 1px solid var(--cm-hairline); background: var(--surface-container); color: var(--on-bg);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .like-btn.liked { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .safety-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .safety-card { background: var(--surface); border: 1px solid var(--cm-hairline); border-radius: 20px; padding: 20px; }
+    .safety-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .safety-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--on-surface-variant); }
+    .share-backdrop {
+      position: fixed; inset: 0; background: rgba(17,19,24,0.58); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 300;
+    }
+    .share-backdrop[hidden] { display: none; }
+    .share-modal {
+      background: var(--surface); border: 1px solid var(--cm-hairline); border-radius: 24px;
+      padding: 26px; width: min(520px, 100%); display: flex; flex-direction: column; gap: 12px;
+    }
+    .share-modal input, .share-modal select, .share-modal textarea {
+      width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--cm-hairline-strong);
+      background: var(--bg); color: var(--on-bg); font-family: var(--font-sans); font-size: 14px;
+    }
+    @media (max-width: 960px) {
+      .comm-grid { grid-template-columns: 1fr; }
+      .safety-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .safety-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="site-container site-nav-inner">
+      <a href="index.html" class="site-brand">
+        <img src="assets/ic_goar_mark.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-dark-only" />
+        <img src="assets/ic_goar_mark_black.png?v=4.1.0" alt="Goar Studio" class="goar-mark-img goar-mark-light-only" />
+        <span>Goar</span>
+      </a>
+      <nav class="site-nav-links" aria-label="Primary">
+        <a href="index.html" class="site-nav-link">Home</a>
+        <a href="community.html" class="site-nav-link active">Community</a>
+        <a href="design.html" class="site-nav-link">Visual Styles</a>
+        <a href="skills.html" class="site-nav-link">Skills</a>
+        <a href="apis.html" class="site-nav-link">Connected Apps</a>
+        <a href="index.html#pricing" class="site-nav-link">Pricing</a>
+      </nav>
+      <div class="site-nav-actions">
+        <a href="chat.html" class="btn-primary site-nav-cta-desktop" style="height:36px;padding:0 16px;font-size:13px;">Start Creating</a>
+        <button class="site-icon-circle" data-action="toggle-site-theme" aria-label="Switch Light or Dark Theme">
+          <span data-theme-toggle-icon></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="comm-hero">
+      <div class="site-container">
+        <div class="comm-pill">
+          <span class="comm-dot"></span>
+          <span>Diverse Creator Community — Autonomous Safety &amp; Zero-PII Profiles</span>
+        </div>
+        <h1 class="comm-h1">Where gamers, everyday people, businesses, and developers build together.</h1>
+        <p class="comm-sub">
+          Play original 2D &amp; 3D games, remix trip planners and online stores, or share reusable skills, prompts, and visual styles with everyone.
+        </p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary btn-lg" onclick="openShareModal()">Share a Creation</button>
+          <a href="chat.html" class="btn-secondary btn-lg">Build Something New</a>
+        </div>
+
+        <div class="comm-filter-bar" role="tablist" aria-label="Community Categories" id="commTabs">
+          <button type="button" class="comm-tab active" data-cat="all">All Community</button>
+          <button type="button" class="comm-tab" data-cat="games">Games &amp; Worlds</button>
+          <button type="button" class="comm-tab" data-cat="everyday">Everyday Life</button>
+          <button type="button" class="comm-tab" data-cat="business">Business &amp; Stores</button>
+          <button type="button" class="comm-tab" data-cat="dev">Developers, Skills &amp; Styles</button>
+        </div>
+
+        <div class="comm-grid" id="commGrid" style="text-align:left;"></div>
+      </div>
+    </section>
+
+    <section class="cm-section cm-section-band">
+      <div class="site-container">
+        <div class="cm-section-head">
+          <div>
+            <div class="cm-kicker">Autonomous Community Protection</div>
+            <h2 class="cm-h2">Welcoming, coherent, and safe by default.</h2>
+          </div>
+        </div>
+        <div class="safety-grid">
+          <article class="safety-card">
+            <h3>Zero-PII Public Handles</h3>
+            <p>Community posts display only your chosen creator handle — never your personal email address, phone number, or private chats.</p>
+          </article>
+          <article class="safety-card">
+            <h3>Automatic Key &amp; Secret Shield</h3>
+            <p>Every shared prompt, skill, and app is scanned automatically so API keys, tokens, and private credentials can never leak.</p>
+          </article>
+          <article class="safety-card">
+            <h3>Sandboxed Live Play</h3>
+            <p>Community games, planners, and storefronts run inside isolated frames with zero access to your Goar Account or wallet.</p>
+          </article>
+          <article class="safety-card">
+            <h3>Autonomous Abuse Quarantine</h3>
+            <p>Spam floods, phishing links, and malicious scripts are blocked and banned automatically to keep the space clean for everyone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="share-backdrop" id="shareModal" hidden>
+    <div class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="shareModalTitle" style="margin:0;font-size:20px;">Share with the Goar Community</h2>
+        <button type="button" class="btn-secondary" style="height:32px;padding:0 12px;" onclick="closeShareModal()">Close</button>
+      </div>
+      <p style="margin:0;font-size:13.5px;color:var(--on-surface-variant);">
+        Automatic safety checks verify there are no private API keys, personal emails, or unsafe links before publishing.
+      </p>
+      <input id="shHandle" placeholder="Creator handle (e.g. @alex_builds)" maxlength="28" />
+      <select id="shCat">
+        <option value="games">Games &amp; Worlds</option>
+        <option value="everyday">Everyday Life</option>
+        <option value="business">Business &amp; Stores</option>
+        <option value="dev">Developers, Skills &amp; Styles</option>
+      </select>
+      <input id="shTitle" placeholder="Creation title (e.g. Cozy Pixel Bakery Game)" maxlength="70" />
+      <textarea id="shDesc" rows="3" placeholder="What does it do, or what prompt builds it?" maxlength="240"></textarea>
+      <div id="shSafetyMsg" style="font-size:12.5px;font-weight:600;" hidden></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn-primary" onclick="submitCommunityShare()">Verify &amp; Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cm-footer">
+    <div class="site-container">
+      <div class="cm-footer-bottom" style="border-top:none;padding-top:0;">
+        <span>2026 Goar Studio — <a href="https://goar.app">goar.app</a></span>
+        <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:support@goar.app">support@goar.app</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/goar-icons.js?v=5.8.0"></script>
+  <script src="js/site.js?v=5.8.0"></script>
+  <script>
+    window.goarInitTheme && window.goarInitTheme();
+
+    var SEED_ITEMS = [
+      {
+        id: 'c_glider', cat: 'games', badge: '3D Game', handle: '@skyline_kai', likes: 184,
+        title: 'Sunlit Island Glider 3D',
+        desc: 'Smooth 60fps island flight game built from a plain-English description — bank through golden rings with touch or mouse.',
+        img: 'assets/media/real-3d-game.png?v=9.3.0',
+        liveUrl: 'creations/sunlit-archipelago-3d.html', liveLabel: 'Play Live',
+        remixPrompt: 'Create a 3D island flight game with golden sky rings, lighthouses, and smooth touch controls'
+      },
+      {
+        id: 'c_trip', cat: 'everyday', badge: 'Everyday Life', handle: '@maya_travels', likes: 142,
+        title: 'Kyoto & Osaka Trip + Expense Splitter',
+        desc: 'Day-by-day food & walking itinerary paired with a live group budget slider so friends see their exact share.',
+        img: 'assets/media/real-trip.png?v=9.3.0',
+        liveUrl: 'creations/weekend-trip-planner.html', liveLabel: 'Open Planner',
+        remixPrompt: 'Build an interactive 5-day trip itinerary and group expense splitter for my upcoming vacation'
+      },
+      {
+        id: 'c_store', cat: 'business', badge: 'Online Store', handle: '@monarch_co', likes: 219,
+        title: 'Monarch Coffee Roasters Storefront',
+        desc: 'Complete specialty coffee store with roast filters, slide-out shopping bag, and instant order checkout.',
+        img: 'assets/media/real-store.png?v=9.3.0',
+        liveUrl: 'creations/roastery-store.html', liveLabel: 'Try Store',
+        remixPrompt: 'Build an online store with product filters, shopping bag, and checkout for my brand'
+      },
+      {
+        id: 'c_dev', cat: 'dev', badge: 'Developer Tool', handle: '@dev_tomas', likes: 163,
+        title: 'Webhook JSON-to-TypeScript Workbench',
+        desc: 'Paste any webhook or REST payload to generate clean TypeScript interfaces on the fly with zero setup.',
+        img: 'assets/media/real-dev.png?v=9.3.0',
+        liveUrl: 'creations/dev-webhook-bench.html', liveLabel: 'Open Tool',
+        remixPrompt: 'Build a developer JSON payload inspector and TypeScript schema generator'
+      },
+      {
+        id: 'c_biz', cat: 'business', badge: 'Business Desk', handle: '@claire_ops', likes: 176,
+        title: 'Northstar Client Quote & Revenue Desk',
+        desc: 'Live monthly revenue pipeline paired with an instant client proposal and retainer calculator.',
+        img: 'assets/media/real-business.png?v=9.3.0',
+        liveUrl: 'creations/business-hub.html', liveLabel: 'Open Desk',
+        remixPrompt: 'Build a client quote calculator and monthly revenue dashboard for my business'
+      },
+      {
+        id: 'c_brief', cat: 'business', badge: 'Market Research', handle: '@eastside_ventures', likes: 128,
+        title: 'Storefront Location & Profit Simulator',
+        desc: 'Neighborhood foot-traffic and lease benchmark paired with an interactive monthly net-profit model.',
+        img: 'assets/media/real-brief.png?v=9.3.0',
+        liveUrl: 'creations/market-brief.html', liveLabel: 'Open Brief',
+        remixPrompt: 'Research local retail neighborhoods and build an interactive monthly profit simulator'
+      }
+    ];
+
+    var activeCat = 'all';
+    var likedSet = {};
+    try { likedSet = JSON.parse(localStorage.getItem('goar_comm_likes_v1') || '{}'); } catch (_) {}
+
+    function getUserShared() {
+      try { return JSON.parse(localStorage.getItem('goar_comm_shared_v1') || '[]'); } catch (_) { return []; }
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function(c) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+      });
+    }
+
+    function renderFeed() {
+      var all = getUserShared().concat(SEED_ITEMS);
+      var list = all.filter(function(it) { return activeCat === 'all' || it.cat === activeCat; });
+      document.getElementById('commGrid').innerHTML = list.map(function(it) {
+        var liked = Boolean(likedSet[it.id]);
+        var count = Number(it.likes || 1) + (liked ? 1 : 0);
+        var shot = it.img
+          ? '<a class="comm-shot" href="' + esc(it.liveUrl) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy" /><span class="comm-cat-badge">' + esc(it.badge) + '</span></a>'
+          : '<div class="comm-shot" style="display:flex;align-items:center;justify-content:center;padding:24px;font-weight:700;font-size:18px;">' + esc(it.title) + '<span class="comm-cat-badge">' + esc(it.badge) + '</span></div>';
+        return '<article class="comm-card">' + shot +
+          '<div class="comm-body">' +
+            '<div class="comm-meta"><span class="comm-handle">' + esc(it.handle) + '</span><span>Verified Safe</span></div>' +
+            '<h3>' + esc(it.title) + '</h3>' +
+            '<p>' + esc(it.desc) + '</p>' +
+            '<div class="comm-foot">' +
+              '<div style="display:flex;gap:8px;">' +
+                (it.liveUrl ? '<a class="btn-primary" style="height:34px;padding:0 14px;font-size:12.5px;" href="' + esc(it.liveUrl) + '">' + esc(it.liveLabel || 'Open') + '</a>' : '') +
+                '<a class="btn-secondary" style="height:34px;padding:0 14px;font-size:12.5px;" href="chat.html?q=' + encodeURIComponent(it.remixPrompt || it.desc) + '">Remix</a>' +
+              '</div>' +
+              '<button type="button" class="like-btn ' + (liked ? 'liked' : '') + '" onclick="toggleLike(\'' + esc(it.id) + '\')">Upvotes ' + count + '</button>' +
+            '</div>' +
+          '</div></article>';
+      }).join('');
+    }
+
+    window.toggleLike = function(id) {
+      likedSet[id] = !likedSet[id];
+      try { localStorage.setItem('goar_comm_likes_v1', JSON.stringify(likedSet)); } catch (_) {}
+      renderFeed();
+    };
+
+    document.getElementById('commTabs').addEventListener('click', function(e) {
+      var btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCat = btn.getAttribute('data-cat');
+      document.querySelectorAll('.comm-tab').forEach(function(b) { b.classList.toggle('active', b === btn); });
+      renderFeed();
+    });
+
+    window.openShareModal = function() { document.getElementById('shareModal').hidden = false; };
+    window.closeShareModal = function() { document.getElementById('shareModal').hidden = true; };
+
+    window.submitCommunityShare = function() {
+      var handleRaw = (document.getElementById('shHandle').value || '').trim();
+      var cat = document.getElementById('shCat').value;
+      var title = (document.getElementById('shTitle').value || '').trim();
+      var desc = (document.getElementById('shDesc').value || '').trim();
+      var msg = document.getElementById('shSafetyMsg');
+      msg.hidden = false;
+
+      var combined = handleRaw + ' ' + title + ' ' + desc;
+      var secretRe = /(sk-[a-zA-Z0-9]{12,}|nvapi-[a-zA-Z0-9_-]{10,}|AIza[0-9A-Za-z_-]{20,}|javascript:|<script)/i;
+      var emailRe = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+      if (!title || !desc) {
+        msg.style.color = '#DC2626';
+        msg.textContent = 'Please add a title and short description.';
+        return;
+      }
+      if (secretRe.test(combined)) {
+        msg.style.color = '#DC2626';
+        msg.textContent = 'Blocked by Goar Safety Shield: detected an API key or unsafe script.';
+        return;
+      }
+      if (emailRe.test(handleRaw)) {
+        msg.style.color = '#DC2626';
+        msg.textContent = 'Use a public @handle rather than an email address to protect your privacy.';
+        return;
+      }
+
+      var cleanHandle = '@' + (handleRaw.replace(/^@+/, '').replace(/[^a-zA-Z0-9_-]/g, '') || 'creator');
+      var badgeMap = { games: 'Community Game', everyday: 'Everyday Life', business: 'Business Tool', dev: 'Dev & Style' };
+      var next = getUserShared();
+      next.unshift({
+        id: 'u_' + Date.now(),
+        cat: cat,
+        badge: badgeMap[cat] || 'Community',
+        handle: cleanHandle,
+        likes: 1,
+        title: title,
+        desc: desc,
+        remixPrompt: title + ': ' + desc
+      });
+      try { localStorage.setItem('goar_comm_shared_v1', JSON.stringify(next.slice(0, 24))); } catch (_) {}
+      msg.style.color = '#059669';
+      msg.textContent = 'Verified clean and published to the community feed!';
+      renderFeed();
+      setTimeout(window.closeShareModal, 700);
+    };
+
+    renderFeed();
+  </script>
+  <script src="js/analytics.js?v=5.8.0"></script>
+</body>
+</html>

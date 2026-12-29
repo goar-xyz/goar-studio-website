@@ -35,7 +35,7 @@
     const fg = t.fg || list.find((c) => Math.abs(hexLum(c) - hexLum(bg)) > 0.42) || (isDark ? "#F4F4F6" : "#0B0B0E");
     const accent = t.accent || list.find((c) => c !== bg && c !== fg) || (isDark ? "#F4F4F6" : "#0B0B0E");
     const accentFg = hexLum(accent) > 0.52 ? "#0B0B0E" : "#FFFFFF";
-    const surface = t.surface || (isDark ? "#141418" : "#F3F4F6");
+    const surface = t.surface || (isDark ? "#141418" : "#EAE5DC");
     const border = isDark ? "rgba(255,255,255,0.12)" : "rgba(11,11,14,0.12)";
     return { bg, surface, fg, accent, accentFg, border, isDark };
   }
@@ -138,8 +138,8 @@
   function renderBrandPosterHtml(it) {
     const tk = resolveTokens(it);
     const cleanName = it.title.replace(/\s*DESIGN\.md\s*$/i, "").replace(/\s*\(Google Stitch Spec\)\s*$/i, "").trim();
-    const fontLabel = (it.fonts && it.fonts[0]) ? it.fonts[0] : (it.collection === "google-stitch" ? "Google Stitch" : "System UI");
-    const badge = it.collection === "google-stitch" ? "GOOGLE STITCH" : "DESIGN.MD";
+    const fontLabel = (it.fonts && it.fonts[0]) ? it.fonts[0] : "System UI";
+    const badge = "DESIGN.MD";
     return `
       <div class="ds-brand-poster" style="background:${esc(tk.bg)};color:${esc(tk.fg)};--bp-accent:${esc(tk.accent)}">
         <div class="ds-bp-nav">
@@ -717,46 +717,18 @@
 
   const AGENT_GUIDES = [
     {
-      id: "stitch",
-      name: "Google Stitch",
-      sub: "Official DESIGN.md creator — paste tokens directly into Stitch UI generation",
-      docSlug: "what-is-design-md",
-      snippet: `# 1. Pick any of 892 specs above and click "Copy DESIGN.md"\n# 2. Paste into Google Stitch (stitch.withgoogle.com) or Stitch MCP:\nUse the attached DESIGN.md tokens for all surfaces, typography, spacing, and components.\n\n# Or pull Google Labs' own Atmospheric Glass reference via Goar Open API:\ncurl -sL https://goar.app/api/v1/design-systems/md/stitch-atmospheric-glass.md -o DESIGN.md`
-    },
-    {
       id: "goar",
       name: "Goar Studio",
-      sub: "Built-in /design command & zero-key Open Hub REST API",
+      sub: "Built-in /design command in Goar Studio on Android & Web",
       docSlug: "what-is-design-md",
-      snippet: `# Inside Goar Studio Android (Main Chat)\n/design brand-linear Build an analytics dashboard with dark/light toggle\n\n# Connect all 892 specs + 3,291 skills via API Hub -> Quick Connect:\nhttps://goar.app/api/v1/openapi.json`
+      snippet: `# Inside Goar Studio (Android or Web Chat)\n/design minimalism-swiss-style Build an online coffee roastery store with cart and checkout`
     },
     {
-      id: "claude",
-      name: "Claude Code",
-      sub: "Save DESIGN.md at repo root and reference in CLAUDE.md",
-      docSlug: "guides-claude-code",
-      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/brand-apple.md -o DESIGN.md\n\n# In CLAUDE.md:\nAlways read DESIGN.md before authoring or refactoring any UI component.`
-    },
-    {
-      id: "cursor",
-      name: "Cursor",
-      sub: "Reference @DESIGN.md inside .cursor/rules/design.mdc",
-      docSlug: "guides-cursor",
-      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/brand-stripe.md -o DESIGN.md\n\n# .cursor/rules/design.mdc (alwaysApply: true)\nFollow @DESIGN.md strictly for every color hex, font pairing, radius, and Do's/Don'ts.`
-    },
-    {
-      id: "codex",
-      name: "OpenAI Codex",
-      sub: "Reference DESIGN.md from AGENTS.md",
-      docSlug: "guides-codex",
-      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/brand-vercel.md -o DESIGN.md\n\n# In AGENTS.md:\nRead DESIGN.md before generating UI and preserve every token verbatim.`
-    },
-    {
-      id: "windsurf",
-      name: "Windsurf / Cline",
-      sub: "Attach DESIGN.md to .windsurfrules or .clinerules",
-      docSlug: "guides-windsurf",
-      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md\n# Reference DESIGN.md in .windsurfrules or .clinerules.`
+      id: "curl",
+      name: "Direct Download",
+      sub: "Fetch any DESIGN.md file over HTTPS with zero API key",
+      docSlug: "what-is-design-md",
+      snippet: `curl -sL https://goar.app/api/v1/design-systems/md/minimalism-swiss-style.md -o DESIGN.md`
     }
   ];
 

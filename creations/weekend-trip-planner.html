@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Day Trip &amp; Budget Planner — Built with Goar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --ink: #141518;
+      --muted: #5A606D;
+      --border: #E6E8EC;
+      --coral: #EA580C;
+      --coral-soft: #FFF7ED;
+      --teal: #0D9488;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    .goar-ribbon {
+      background: #111318; color: #FFF; font-size: 12px; padding: 8px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .goar-ribbon a {
+      color: #FFF; background: rgba(255,255,255,0.14); text-decoration: none;
+      padding: 4px 12px; border-radius: 999px; font-weight: 600;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px; }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; gap: 16px; }
+    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; margin: 4px 0 0; letter-spacing: -0.025em; }
+    .badge { display: inline-block; background: var(--coral-soft); color: var(--coral); font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .day-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .day-tab {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .day-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; }
+    .stop {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 10px;
+    }
+    .stop-time { font-size: 12px; font-weight: 700; color: var(--coral); }
+    .stop-title { font-weight: 700; font-size: 15px; margin: 2px 0; }
+    .stop-sub { font-size: 13px; color: var(--muted); }
+    .split-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .per-person {
+      background: #0F172A; color: #FFF; border-radius: 16px; padding: 18px; margin-top: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .per-person strong { font-size: 26px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="goar-ribbon">
+    <span>Live Goar Creation — Everyday Trip &amp; Group Budget Planner</span>
+    <a href="../chat.html?q=Plan%20a%205-day%20trip%20itinerary%20with%20a%20live%20shared%20budget%20calculator">Plan My Trip in Goar</a>
+  </div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="badge">Everyday Life — Interactive Itinerary</span>
+        <h1>Kyoto &amp; Osaka Autumn Food Trip</h1>
+      </div>
+      <div style="font-size:13.5px;color:var(--muted);">4 Friends — Shared Budget &amp; Walking Stops</div>
+    </div>
+
+    <div class="day-tabs" id="dayTabs"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 14px;font-size:17px;" id="dayHeading">Day 1 — Higashiyama Lanes &amp; Night Ramen</h2>
+        <div id="stopsList"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 14px;font-size:17px;">Group Expense Splitter</h2>
+        <div style="margin-bottom:14px;">
+          <label style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px;">
+            <span>Travelers</span><span id="pplLbl">4 people</span>
+          </label>
+          <input type="range" id="pplInput" min="1" max="8" value="4" style="width:100%;accent-color:var(--coral);" oninput="calc()" />
+        </div>
+        <div class="split-row"><span>Boutique Townhouse (4 nights)</span><strong>$1,120</strong></div>
+        <div class="split-row"><span>Rail Passes &amp; Metro</span><strong>$340</strong></div>
+        <div class="split-row"><span>Markets, Ramen &amp; Tea Houses</span><strong>$680</strong></div>
+        <div class="split-row"><span>Temples &amp; TeamLab Tickets</span><strong>$220</strong></div>
+        <div class="per-person">
+          <div><div style="font-size:12px;opacity:0.75;">Each Person Pays</div><strong id="shareVal">$590</strong></div>
+          <span style="font-size:12.5px;background:rgba(255,255,255,0.14);padding:6px 12px;border-radius:999px;">$2,360 total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var DAYS = [
+      { title: 'Day 1 — Higashiyama Lanes & Night Ramen', stops: [
+        { time: '09:00 AM', name: 'Kiyomizu-dera Morning Walk', note: 'Beat the crowds and grab roasted green tea on Sannenzaka slope', cost: '$12' },
+        { time: '12:30 PM', name: 'Nishiki Market Tasting Loop', note: 'Fresh tamagoyaki, sesame dumplings, and matcha soft serve', cost: '$24' },
+        { time: '07:15 PM', name: 'Pontocho Alley Yuzu Ramen', note: 'Riverside counter seating — no reservation needed before 7:30', cost: '$18' }
+      ]},
+      { title: 'Day 2 — Arashiyama Bamboo & River Boat', stops: [
+        { time: '08:15 AM', name: 'Arashiyama Bamboo Grove', note: 'Quiet early walk through Tenryu-ji north gate', cost: '$10' },
+        { time: '01:00 PM', name: 'Katsura River Espresso Stand', note: 'Pour-over coffee right beside Togetsukyo Bridge', cost: '$8' },
+        { time: '06:30 PM', name: 'Gion Izakaya Small Plates', note: 'Shared yakitori and crispy lotus root', cost: '$32' }
+      ]},
+      { title: 'Day 3 — Bullet Train to Osaka Street Food', stops: [
+        { time: '10:30 AM', name: 'Kuromon Market Seafood Grill', note: 'Scallops and fresh fruit skewers', cost: '$26' },
+        { time: '03:30 PM', name: 'Nakazakicho Indie Cafes', note: 'Converted wooden houses with vintage vinyl & cake', cost: '$14' },
+        { time: '08:00 PM', name: 'Dotonbori Takoyaki Crawl', note: 'Canal lights and hot octopusashi', cost: '$16' }
+      ]}
+    ];
+    var cur = 0;
+    function render() {
+      document.getElementById('dayTabs').innerHTML = DAYS.map(function(d, i) {
+        return '<button class="day-tab ' + (i === cur ? 'active' : '') + '" onclick="cur=' + i + ';render()">Day ' + (i + 1) + '</button>';
+      }).join('');
+      document.getElementById('dayHeading').textContent = DAYS[cur].title;
+      document.getElementById('stopsList').innerHTML = DAYS[cur].stops.map(function(s) {
+        return '<div class="stop"><div><div class="stop-time">' + s.time + '</div><div class="stop-title">' + s.name + '</div><div class="stop-sub">' + s.note + '</div></div><strong>' + s.cost + '</strong></div>';
+      }).join('');
+    }
+    function calc() {
+      var n = Number(document.getElementById('pplInput').value);
+      document.getElementById('pplLbl').textContent = n + (n === 1 ? ' person' : ' people');
+      document.getElementById('shareVal').textContent = '$' + Math.round(2360 / n).toLocaleString();
+    }
+    render();
+    calc();
+  </script>
+</body>
+</html>

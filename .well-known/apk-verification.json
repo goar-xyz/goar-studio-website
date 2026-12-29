@@ -1,0 +1,65 @@
+{
+  "application": "Goar Studio for Android",
+  "website": "https://goar.app",
+  "auth_endpoints": {
+    "firebase_authorized_domains": [
+      "goar.app",
+      "www.goar.app",
+      "auth.goar.app",
+      "api.goar.app",
+      "gen-lang-client-0394515538.firebaseapp.com",
+      "gen-lang-client-0394515538.web.app"
+    ],
+    "oauth_callbacks": [
+      "https://auth.goar.app/oauth/callback",
+      "https://goar.app/oauth/callback",
+      "https://www.goar.app/oauth/callback",
+      "goar://oauth/callback"
+    ],
+    "billing_callbacks": [
+      "goar://billing/success",
+      "goar://billing/cancel",
+      "https://goar.app/chat?billing=success",
+      "https://goar.app/chat?billing=cancel"
+    ]
+  },
+  "packages": [
+    {
+      "package_name": "com.goar.android",
+      "firebase_app_id": "1:643070442465:android:7a93eef4530af250a970a0",
+      "signing_certificates": [
+        {
+          "profile": "release",
+          "subject": "CN=Goar Studio, OU=Android, O=Goar, L=San Francisco, ST=CA, C=US",
+          "serial_hex": "3b30b5ae",
+          "serial_decimal": "993047982",
+          "sha1": "42:F9:12:DD:62:AF:D1:ED:4A:0D:8A:1E:35:06:13:3F:DC:86:A5:32",
+          "sha256": "C3:E9:E5:4E:19:EC:3B:91:34:99:B9:87:10:34:FC:76:3A:E6:34:7F:FB:DA:31:38:02:E9:EA:A9:8F:46:A6:CC"
+        },
+        {
+          "profile": "play_app_signing",
+          "sha1": "0C:22:E3:D6:2E:66:41:EB:3A:5E:A4:60:EB:66:ED:E2:6B:7B:B2:69",
+          "sha256": "97:CD:67:B7:90:1E:8C:0E:B1:EA:FD:70:C0:91:93:42:C9:0E:B8:6B:0F:94:81:3D:F6:B6:BA:29:35:B8:76:5C"
+        },
+        {
+          "profile": "debug",
+          "subject": "CN=Android Debug, O=Android, C=US",
+          "serial_hex": "01",
+          "serial_decimal": "1",
+          "sha1": "8B:CC:B9:08:27:57:3A:93:9F:22:02:52:5F:19:84:4A:15:D6:88:AD",
+          "sha256": "89:3F:2D:80:E6:23:10:22:B5:6C:2D:E2:D8:E5:DC:A8:36:49:BE:6A:53:35:09:B0:10:64:BF:5F:BF:C3:23:96"
+        }
+      ]
+    },
+    {
+      "package_name": "com.goar.android.fdroid",
+      "signing_certificates": [
+        {
+          "profile": "release",
+          "serial_hex": "3b30b5ae",
+          "sha256": "C3:E9:E5:4E:19:EC:3B:91:34:99:B9:87:10:34:FC:76:3A:E6:34:7F:FB:DA:31:38:02:E9:EA:A9:8F:46:A6:CC"
+        }
+      ]
+    }
+  ]
+}

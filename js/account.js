@@ -15,6 +15,7 @@
   const LOCAL_KEY = "goar_saved_library_v2";
   const WEB_OAUTH_SESSION_KEY = "goar_web_oauth_tokens_v1";
   const OAUTH_API_BASE = "https://api.goar.app/v1/oauth";
+  const STORAGE_API_BASE = "https://api.goar.app/v1/storage";
   const DB_NAME = "ai-studio-android-goarstud-abf1f0f1-bb46-4591-8e89-93744c5cc5e7";
   const VAULT_PBKDF2_ITERS = 65536;
 
@@ -90,12 +91,15 @@
     tab: "connections", // connections | library | account
     providerSearch: "",
     configuringProviderId: null,
-    listeners: new Set()
+    listeners: new Set(),
+    workspaceListeners: new Set()
   };
 
   let fb = null;
   let unsubBookmarks = null;
   let unsubConnections = null;
+  let unsubWorkspaceWatchers = [];
+  let wsNotifyTimer = null;
   let modalEl = null;
 
   function esc(s) {
@@ -431,7 +435,7 @@
     const uid = state.user.uid;
     const { doc, collection, getDoc, getDocs } = sdk.fsMod;
 
-    const [settingsData, vaultData, promptsData, browserData, chatsSnap, buildsSnap, entitlementSnap] =
+    const [settingsData, vaultData, promptsData, browserData, chatsSnap, buildsSnap, mediaSnap, entitlementSnap] =
       await Promise.all([
         readAndDecodeDoc(doc(sdk.db, "users", uid, "sync_state", "settings"), uid).catch(() => null),
         pullKeyVault().catch(() => defaultVault()),
@@ -439,6 +443,7 @@
         readAndDecodeDoc(doc(sdk.db, "users", uid, "sync_state", "browser"), uid).catch(() => null),
         getDocs(collection(sdk.db, "users", uid, "chats")).catch(() => null),
         getDocs(collection(sdk.db, "users", uid, "builds")).catch(() => null),
+        getDocs(collection(sdk.db, "users", uid, "media")).catch(() => null),
         getDoc(doc(sdk.db, "users", uid, "account", "entitlement")).catch(() => null)
       ]);
 
@@ -446,6 +451,7 @@
     if (chatsSnap) {
       chatsSnap.forEach((d) => {
         const v = d.data() || {};
+        if (v.deleted === true) return;
         chats.push({ id: d.id, ...v });
       });
       chats.sort((a, b) => Number(b.lastMessageAtMs || b.lastUpdated || 0) - Number(a.lastMessageAtMs || a.lastUpdated || 0));
@@ -460,6 +466,15 @@
       builds.sort((a, b) => Number(b.buildUpdatedAtMs || b.updatedAtMs || 0) - Number(a.buildUpdatedAtMs || a.updatedAtMs || 0));
     }
 
+    const media = [];
+    if (mediaSnap) {
+      mediaSnap.forEach((d) => {
+        const v = d.data() || {};
+        media.push({ id: d.id, ...v });
+      });
+      media.sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+    }
+
     const entitlement = entitlementSnap && entitlementSnap.exists() ? entitlementSnap.data() : null;
 
     return {
@@ -470,6 +485,7 @@
       browser: browserData || {},
       chats,
       builds,
+      media,
       entitlement
     };
   }
@@ -506,6 +522,242 @@
 
   async function loadBuildBundle(slug) {
     return await loadChunkedBundle("builds", String(slug || "").trim());
+  }
+
+  async function loadMediaBundle(mediaId) {
+    return await loadChunkedBundle("media", String(mediaId || "").trim());
+  }
+
+  function normalizeSlug(raw) {
+    return String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, "-")
+      .replace(/\.{2,}/g, "-")
+      .replace(/^[._-]+|[._-]+$/g, "")
+      .slice(0, 100) || ("app-" + Date.now());
+  }
+
+  async function deleteChat(chatId) {
+    const sdk = await ensureSdk();
+    if (!state.user) throw new Error("Sign in required.");
+    const cleanId = String(chatId || "").trim().slice(0, 160);
+    if (!cleanId) return false;
+    const { doc, getDoc, setDoc, serverTimestamp } = sdk.fsMod;
+    const ref = doc(sdk.db, "users", state.user.uid, "chats", cleanId);
+    const snap = await getDoc(ref).catch(() => null);
+    if (snap && snap.exists()) {
+      await setDoc(ref, {
+        deleted: true,
+        platform: "web",
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+    return true;
+  }
+
+  async function saveBuildBundle(opts = {}) {
+    const sdk = await ensureSdk();
+    if (!state.user) throw new Error("Sign in required.");
+    const uid = state.user.uid;
+    const { doc, setDoc, collection, getDocs, deleteDoc, serverTimestamp } = sdk.fsMod;
+    const nowMs = Date.now();
+    const safeSlug = normalizeSlug(opts.slug || opts.title || ("web-app-" + nowMs));
+    const safeTitle = String(opts.title || safeSlug).trim().slice(0, 200) || safeSlug;
+    const safeCategory = String(opts.category || "WEB").trim().toUpperCase().slice(0, 64) || "WEB";
+    const safeDesc = String(opts.description || "Built in Goar Studio").trim().slice(0, 600);
+    const safeEntry = String(opts.entryFile || "index.html").replace(/[\\/]/g, "").replace(/\.\./g, "").slice(0, 120) || "index.html";
+    const filesMap = (opts.files && typeof opts.files === "object" && Object.keys(opts.files).length)
+      ? opts.files
+      : { [safeEntry]: String(opts.html || "") };
+
+    let totalBytes = 0;
+    Object.values(filesMap).forEach((txt) => { totalBytes += new TextEncoder().encode(String(txt || "")).length; });
+
+    const bundle = {
+      metadata: {
+        slug: safeSlug,
+        title: safeTitle,
+        description: safeDesc,
+        category: safeCategory,
+        entryFile: safeEntry,
+        dirPath: "",
+        isFavorite: Boolean(opts.isFavorite),
+        createdAt: nowMs,
+        updatedAt: nowMs
+      },
+      files: filesMap,
+      binaryFilesBase64: {}
+    };
+
+    const rawJson = JSON.stringify(bundle);
+    const encrypted = await encryptVaultPayload(rawJson, uid);
+    const chunks = chunkString(encrypted, 500000);
+    if (chunks.length > 90) throw new Error("Build bundle exceeds cloud sync chunk limit.");
+    const checksum = await sha256Hex(rawJson);
+
+    const chunksCol = collection(sdk.db, "users", uid, "builds", safeSlug, "chunks");
+    const existingSnap = await getDocs(chunksCol).catch(() => null);
+    if (existingSnap) {
+      const obsolete = [];
+      existingSnap.forEach((d) => {
+        const idx = Number((d.data() || {}).index ?? -1);
+        if (idx >= chunks.length) obsolete.push(deleteDoc(d.ref).catch(() => {}));
+      });
+      if (obsolete.length) await Promise.all(obsolete);
+    }
+
+    for (let i = 0; i < chunks.length; i++) {
+      await setDoc(doc(sdk.db, "users", uid, "builds", safeSlug, "chunks", `c${i}`), {
+        index: i,
+        encoding: "aes256gcm_base64",
+        payload: chunks[i],
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    await setDoc(doc(sdk.db, "users", uid, "builds", safeSlug), {
+      schemaVersion: 1,
+      slug: safeSlug,
+      title: safeTitle,
+      category: safeCategory,
+      description: safeDesc,
+      entryFile: safeEntry,
+      fileCount: Object.keys(filesMap).length,
+      sizeBytes: Math.min(50000000, Math.max(0, totalBytes)),
+      chunkCount: chunks.length,
+      checksum,
+      isFavorite: Boolean(opts.isFavorite),
+      buildUpdatedAtMs: nowMs,
+      platform: "web",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    return { slug: safeSlug, title: safeTitle, chunkCount: chunks.length };
+  }
+
+  async function saveMediaBundle(opts = {}) {
+    const sdk = await ensureSdk();
+    if (!state.user) throw new Error("Sign in required.");
+    const uid = state.user.uid;
+    const { doc, setDoc, serverTimestamp } = sdk.fsMod;
+    const nowMs = Date.now();
+    const safeId = normalizeSlug(opts.id || ("media-" + nowMs));
+    const allowedKinds = ["IMAGE", "VIDEO", "AUDIO", "APP", "GAME", "DOCUMENT"];
+    const kind = allowedKinds.includes(String(opts.kind || "").toUpperCase()) ? String(opts.kind).toUpperCase() : "IMAGE";
+    const safeTitle = String(opts.title || "Goar Creation").trim().slice(0, 200) || "Goar Creation";
+    const safeSubtitle = String(opts.subtitle || "").trim().slice(0, 400);
+    const safeMime = String(opts.mimeType || "application/octet-stream").trim().slice(0, 120);
+    const safeFileName = String(opts.fileName || `${safeId}.bin`).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120);
+    const b64 = typeof opts.binaryBase64 === "string" && opts.binaryBase64.length <= 4600000 ? opts.binaryBase64 : "";
+    const sizeBytes = Math.min(50000000, Math.max(0, Number(opts.sizeBytes || Math.floor((b64.length * 3) / 4))));
+
+    const bundle = {
+      item: {
+        id: safeId,
+        conversationId: String(opts.conversationId || "web").slice(0, 160),
+        kind,
+        title: safeTitle,
+        subtitle: safeSubtitle,
+        filePath: String(opts.filePath || ""),
+        mimeType: safeMime,
+        toolName: "goar_studio_web",
+        projectSlug: "",
+        createdAtMs: nowMs
+      },
+      fileName: safeFileName,
+      binaryBase64: b64
+    };
+
+    const rawJson = JSON.stringify(bundle);
+    const encrypted = await encryptVaultPayload(rawJson, uid);
+    const chunks = chunkString(encrypted, 500000);
+    if (chunks.length > 55) return null;
+    const checksum = await sha256Hex(rawJson);
+
+    for (let i = 0; i < chunks.length; i++) {
+      await setDoc(doc(sdk.db, "users", uid, "media", safeId, "chunks", `c${i}`), {
+        index: i,
+        encoding: "aes256gcm_base64",
+        payload: chunks[i],
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    await setDoc(doc(sdk.db, "users", uid, "media", safeId), {
+      schemaVersion: 1,
+      mediaId: safeId,
+      conversationId: String(opts.conversationId || "web").slice(0, 160),
+      kind,
+      title: safeTitle,
+      subtitle: safeSubtitle,
+      mimeType: safeMime,
+      projectSlug: "",
+      fileName: safeFileName,
+      sizeBytes,
+      chunkCount: chunks.length,
+      checksum,
+      createdAtMs: nowMs,
+      platform: "web",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    return { mediaId: safeId, chunkCount: chunks.length };
+  }
+
+  /* ── Per-User S4 Cloud Storage Client (https://api.goar.app/v1/storage/*) ── */
+  async function storageGetQuota() {
+    if (!state.user) return null;
+    const idToken = await state.user.getIdToken(false);
+    const res = await fetch(`${STORAGE_API_BASE}/quota`, {
+      headers: { Authorization: `Bearer ${idToken}`, "X-Goar-Client": "web", Accept: "application/json" }
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  }
+
+  async function storageUploadFile(blobOrBytes, fileName, category = "file", mimeOverride = "") {
+    if (!state.user) throw new Error("Sign in required to upload to Goar Cloud Storage.");
+    const idToken = await state.user.getIdToken(false);
+    const mime = mimeOverride || (blobOrBytes && blobOrBytes.type) || "application/octet-stream";
+    const res = await fetch(`${STORAGE_API_BASE}/upload`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+        "X-Goar-Client": "web",
+        "Content-Type": mime,
+        "X-File-Name": encodeURIComponent(String(fileName || "file.bin").slice(0, 180)),
+        "X-File-Category": String(category || "file").slice(0, 32)
+      },
+      body: blobOrBytes
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error((data.error && data.error.message) || data.error || `Storage upload failed (${res.status})`);
+    }
+    return data.file || data;
+  }
+
+  async function storageDownloadBlob(fileId) {
+    if (!state.user) throw new Error("Sign in required.");
+    const idToken = await state.user.getIdToken(false);
+    const res = await fetch(`${STORAGE_API_BASE}/file/${encodeURIComponent(fileId)}`, {
+      headers: { Authorization: `Bearer ${idToken}`, "X-Goar-Client": "web" }
+    });
+    if (!res.ok) throw new Error(`Download failed (${res.status})`);
+    return await res.blob();
+  }
+
+  async function storageDeleteFile(fileId) {
+    if (!state.user) throw new Error("Sign in required.");
+    const idToken = await state.user.getIdToken(false);
+    const res = await fetch(`${STORAGE_API_BASE}/file/${encodeURIComponent(fileId)}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${idToken}`, "X-Goar-Client": "web" }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data.error && data.error.message) || `Delete failed (${res.status})`);
+    return data;
   }
 
   async function saveChatBundle(bundle) {
@@ -712,17 +964,23 @@
       const auth = authMod.getAuth(app);
       const db = fsMod.getFirestore(app, DB_NAME);
       fb = { app, auth, db, authMod, fsMod };
+      authMod.getRedirectResult(auth).catch(() => {});
 
       authMod.onAuthStateChanged(auth, async (user) => {
         state.user = user || null;
         state.ready = true;
         if (unsubBookmarks) { unsubBookmarks(); unsubBookmarks = null; }
         if (unsubConnections) { unsubConnections(); unsubConnections = null; }
+        if (unsubWorkspaceWatchers.length) {
+          unsubWorkspaceWatchers.forEach((u) => { try { u(); } catch (_) {} });
+          unsubWorkspaceWatchers = [];
+        }
 
         if (user) {
           syncProfile(user).catch(() => {});
           subscribeBookmarks(user.uid);
           subscribeConnections(user.uid);
+          subscribeWorkspaceLive(user.uid);
           fetchBrokerProviders().catch(() => {});
           if (state.pendingOAuthCallback) {
             completePendingOAuthCallback(user).catch(() => {});
@@ -792,6 +1050,42 @@
       state.connections = next;
       notify();
     }, () => {});
+  }
+
+  function scheduleWorkspaceLiveNotify() {
+    clearTimeout(wsNotifyTimer);
+    wsNotifyTimer = setTimeout(() => {
+      state.workspaceListeners.forEach((fn) => {
+        try { fn(); } catch (_) {}
+      });
+    }, 550);
+  }
+
+  function subscribeWorkspaceLive(uid) {
+    if (!fb) return;
+    const { collection, doc, onSnapshot } = fb.fsMod;
+    ["chats", "builds", "media", "sync_state"].forEach((colName) => {
+      let seenInitial = false;
+      const unsub = onSnapshot(collection(fb.db, "users", uid, colName), (snap) => {
+        if (!seenInitial) {
+          seenInitial = true;
+          return;
+        }
+        if (snap.metadata && snap.metadata.hasPendingWrites) return;
+        scheduleWorkspaceLiveNotify();
+      }, () => {});
+      unsubWorkspaceWatchers.push(unsub);
+    });
+    let seenEntInitial = false;
+    const unsubEnt = onSnapshot(doc(fb.db, "users", uid, "account", "entitlement"), (snap) => {
+      if (!seenEntInitial) {
+        seenEntInitial = true;
+        return;
+      }
+      if (snap.metadata && snap.metadata.hasPendingWrites) return;
+      scheduleWorkspaceLiveNotify();
+    }, () => {});
+    unsubWorkspaceWatchers.push(unsubEnt);
   }
 
   async function upsertConnection(providerId, meta = {}) {
@@ -1273,13 +1567,27 @@
     const gBtn = document.getElementById("goar-google-btn");
     gBtn && gBtn.addEventListener("click", async () => {
       gBtn.disabled = true;
-      setModalStatus("Opening Google sign-in…", "");
+      setModalStatus("Opening Google sign-in...", "");
       try {
         const sdk = await ensureSdk();
         const provider = new sdk.authMod.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
         await sdk.authMod.signInWithPopup(sdk.auth, provider);
+        if (!document.getElementById("goar-auth-page-container")) closeModal();
       } catch (err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            const sdk = await ensureSdk();
+            const provider = new sdk.authMod.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+            setModalStatus("Redirecting to Google sign-in...", "");
+            await sdk.authMod.signInWithRedirect(sdk.auth, provider);
+            return;
+          } catch (redirErr) {
+            err = redirErr;
+          }
+        }
         gBtn.disabled = false;
         setModalStatus(friendlyAuthError(err), "error");
       }
@@ -1306,6 +1614,7 @@
         } else {
           await sdk.authMod.signInWithEmailAndPassword(sdk.auth, email, pass);
         }
+        if (!document.getElementById("goar-auth-page-container")) closeModal();
       } catch (err) {
         if (subBtn) subBtn.disabled = false;
         setModalStatus(friendlyAuthError(err), "error");
@@ -1334,11 +1643,7 @@
     const openTrigger = e.target.closest('[data-action="open-account-modal"]');
     if (openTrigger) {
       e.preventDefault();
-      if (document.getElementById("goar-auth-page-container")) {
-        openModal(openTrigger.dataset.accountMode || "connections");
-      } else {
-        window.location.href = "auth.html";
-      }
+      openModal(openTrigger.dataset.accountMode || (state.user ? "connections" : "signin"));
     }
   });
 
@@ -1363,9 +1668,20 @@
       saveSettings,
       loadChatBundle,
       saveChatBundle,
+      deleteChat,
       loadBuildBundle,
+      saveBuildBundle,
+      loadMediaBundle,
+      saveMediaBundle,
       decodeSyncPayload
     },
+    storage: {
+      getQuota: storageGetQuota,
+      uploadFile: storageUploadFile,
+      downloadBlob: storageDownloadBlob,
+      deleteFile: storageDeleteFile
+    },
+    onWorkspaceChange: (fn) => { state.workspaceListeners.add(fn); return () => state.workspaceListeners.delete(fn); },
     subscribe: (fn) => { state.listeners.add(fn); return () => state.listeners.delete(fn); }
   };
 

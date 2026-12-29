@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Retail Location &amp; Profit Brief — Built with Goar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" />
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --card: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .goar-ribbon {
+      background: #111318;
+      color: #FFF;
+      font-size: 12px;
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .goar-ribbon a {
+      color: #FFF;
+      background: rgba(255,255,255,0.14);
+      text-decoration: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 28px 28px 56px; }
+    .brief-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Newsreader', serif;
+      font-size: 34px;
+      margin: 0 0 8px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .sub { color: var(--muted); font-size: 15px; margin: 0; max-width: 640px; line-height: 1.5; }
+    .verdict-box {
+      background: #0F766E;
+      color: #FFF;
+      border-radius: 16px;
+      padding: 18px 22px;
+      min-width: 250px;
+    }
+    .verdict-box span { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+    .verdict-box strong { display: block; font-size: 22px; margin: 4px 0; }
+    .verdict-box small { font-size: 12.5px; opacity: 0.9; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 17px; margin: 0 0 16px; }
+    .bar-row { margin-bottom: 16px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+    .bar-track { height: 12px; background: #F3F4F6; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .sim-row { margin-bottom: 16px; }
+    .sim-row label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+    .sim-row input { width: 100%; accent-color: var(--accent); }
+    .profit-readout {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .profit-readout strong { font-size: 28px; color: #166534; display: block; }
+    .sources {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .source-pill {
+      font-size: 12px;
+      background: #F3F4F6;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .brief-header { flex-direction: column; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="goar-ribbon">
+    <span>Live Goar Creation — Executive Research &amp; Interactive Profit Brief</span>
+    <a href="../chat.html?q=Research%20my%20local%20market%20and%20build%20an%20interactive%20profit%20calculator">Research Your Market in Goar</a>
+  </div>
+
+  <div class="container">
+    <div class="brief-header">
+      <div>
+        <span class="tag">Goar Research Briefing — Retail &amp; Hospitality</span>
+        <h1>Second Storefront Site Selection &amp; Unit Economics</h1>
+        <p class="sub">Comparative foot-traffic, commercial lease ratio, and net payback model across 3 candidate neighborhoods before signing a 3-year retail lease.</p>
+      </div>
+      <div class="verdict-box">
+        <span>Top Recommendation</span>
+        <strong>Eastside Corner</strong>
+        <small>7.4 month payback — 11.2% rent-to-sales</small>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Neighborhood Score (Foot Traffic vs Monthly Lease Cost)</h2>
+        <div class="bar-row">
+          <div class="bar-meta"><span>1. Eastside Transit Corner ($4,200/mo lease)</span><span>92 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%;background:#0F766E;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>2. Harbor Arts Promenade ($5,900/mo lease)</span><span>79 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:79%;background:#0284C7;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span>3. Central Financial Tower ($7,800/mo lease)</span><span>64 / 100</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:64%;background:#64748B;"></div></div>
+        </div>
+
+        <h2 style="margin-top:24px;">Key Findings</h2>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.65;">
+          <li><strong>Morning commuter capture:</strong> Eastside Corner sees 6,400 weekday pedestrian passes between 7:00 AM and 10:00 AM while costing 46% less rent than Central Tower.</li>
+          <li><strong>Weekend resilience:</strong> Saturday farmer's market keeps weekend volume within 8% of weekday peak.</li>
+        </ul>
+
+        <div class="sources">
+          <span class="source-pill">Source: Municipal Pedestrian Count 2026</span>
+          <span class="source-pill">Source: Commercial Retail Lease Index Q3</span>
+          <span class="source-pill">Source: Specialty Coffee Margin Benchmark</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Interactive Monthly Net Profit Simulator</h2>
+        <div class="sim-row">
+          <label><span>Daily Orders</span><span id="ordVal">240 orders / day</span></label>
+          <input type="range" id="ordSlider" min="100" max="450" step="10" value="240" oninput="sim()" />
+        </div>
+        <div class="sim-row">
+          <label><span>Average Customer Ticket</span><span id="tktVal">$7.50</span></label>
+          <input type="range" id="tktSlider" min="5" max="14" step="0.5" value="7.5" oninput="sim()" />
+        </div>
+        <div class="sim-row">
+          <label><span>Monthly Fixed Rent &amp; Payroll</span><span id="fixVal">$21,500</span></label>
+          <input type="range" id="fixSlider" min="14000" max="34000" step="500" value="21500" oninput="sim()" />
+        </div>
+
+        <div class="profit-readout">
+          <div>
+            <span style="font-size:12px;font-weight:600;color:#166534;">Projected Monthly Net Profit</span>
+            <strong id="netVal">+$16,300</strong>
+          </div>
+          <div style="text-align:right;font-size:12.5px;color:#166534;">
+            <div id="revReadout">$54,000 gross sales</div>
+            <div>70% gross product margin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function sim() {
+      var orders = Number(document.getElementById('ordSlider').value);
+      var ticket = Number(document.getElementById('tktSlider').value);
+      var fixed = Number(document.getElementById('fixSlider').value);
+      document.getElementById('ordVal').textContent = orders + ' orders / day';
+      document.getElementById('tktVal').textContent = '$' + ticket.toFixed(2);
+      document.getElementById('fixVal').textContent = '$' + fixed.toLocaleString();
+      var gross = orders * ticket * 30;
+      var net = Math.round(gross * 0.70 - fixed);
+      document.getElementById('revReadout').textContent = '$' + gross.toLocaleString() + ' gross sales';
+      var netEl = document.getElementById('netVal');
+      netEl.textContent = (net >= 0 ? '+$' : '-$') + Math.abs(net).toLocaleString();
+      netEl.style.color = net >= 0 ? '#166534' : '#B91C1C';
+    }
+    sim();
+  </script>
+</body>
+</html>

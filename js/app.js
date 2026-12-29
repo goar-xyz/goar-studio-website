@@ -52,31 +52,39 @@
   };
 
   var STARTER_FLOWS = [
-    { id: 'build_website', label: 'Build Website', kicker: 'WEBSITES & ONLINE STORES', title: 'Choose Website or Online Store', sub: 'Describe your brand, products, or page and Goar builds it.' },
     { id: 'build_game', label: 'Build Game', kicker: 'GAME CREATOR', title: 'Choose 2D or 3D game', sub: 'Select 2D arcade or 3D touch game.' },
+    { id: 'build_website', label: 'Build Website', kicker: 'WEBSITES & ONLINE STORES', title: 'Choose Website or Online Store', sub: 'Describe your brand, products, or page and Goar builds it.' },
     { id: 'build_app', label: 'Build App', kicker: 'APP BUILDER', title: 'Describe your app or tool', sub: 'Goar plans the layout and generates live UI.' },
     { id: 'deep_research', label: 'Research', kicker: 'DEEP RESEARCH', title: 'What should Goar investigate?', sub: 'Clear briefings with live citations.' },
     { id: 'connect_automate', label: 'Connect Apps', kicker: 'CONNECTED APPS', title: 'Connect an external service', sub: 'Sync connected apps across web and Android.' },
-    { id: 'create_media', label: 'Create Media', kicker: 'CREATIVE STUDIO', title: 'Generate images, video, or audio', sub: 'Routes to connected models or Offline Image Studio.' }
+    { id: 'create_media', label: 'Create Media', kicker: 'CREATIVE STUDIO', title: 'Generate images, video, or music', sub: 'Instant studio images, short video, and music synced to your Media tab.' }
   ];
+  var STARTER_ICONS = {
+    build_game: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M7 13h4M9 11v4M15.5 12h.01M17.5 14h.01"/></svg>',
+    build_website: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    build_app: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>',
+    deep_research: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
+    connect_automate: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg>',
+    create_media: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L19.6 10.6l-5.4 2.2L12 18.2l-2.2-5.4L4.4 10.6l5.4-2.2L12 3z"/></svg>'
+  };
 
   var SETTINGS_GROUPS = [
     { title: 'AI & Models', items: [
-      { key: 'provider', title: 'AI Providers & Vault', desc: 'AES-256-GCM synced BYOK keys & models' },
-      { key: 'imagegen', title: 'Image, Video & Audio', desc: 'Offline Image Studio (LAN Pair)' }
+      { key: 'provider', title: 'AI Models & Keys', desc: 'Goar modes & synced personal API keys' },
+      { key: 'imagegen', title: 'Image, Video & Audio', desc: 'Creative media & Offline Image Studio' }
     ]},
     { title: 'Apps & Extensions', items: [
-      { key: 'mcp', title: 'Connected Apps', desc: 'Synced MCP servers' }
+      { key: 'mcp', title: 'Connected Apps', desc: 'Synced business & personal tools' }
     ]},
     { title: 'App & Privacy', items: [
-      { key: 'appearance', title: 'Appearance', desc: 'Theme & display mode' },
-      { key: 'usage', title: 'Usage & Storage', desc: 'Synced model token ledger' },
+      { key: 'appearance', title: 'Appearance', desc: 'Light or dark studio theme' },
+      { key: 'usage', title: 'Usage & Balance', desc: 'Synced token balance & activity' },
       { key: 'about', title: 'About', desc: 'Privacy, terms, data protection & licenses' }
     ]}
   ];
   var ADVANCED_ITEMS = [
-    { key: 'sandbox', title: 'Code & File Workspace', desc: 'On-device workspace & developer packs (LAN)' },
-    { key: 'phone', title: 'Phone SDK Tools', desc: 'Zero-permission Android intents (LAN)' }
+    { key: 'sandbox', title: 'Code & File Workspace', desc: 'On-device workspace (Phone Link)' },
+    { key: 'phone', title: 'Phone Actions', desc: 'Safe Android actions (Phone Link)' }
   ];
 
   function normProv(p) { return String(p || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
@@ -201,19 +209,22 @@
   };
   window.openAppsMediaBadge = function () { window.switchTab('apps', 'built'); };
 
-  /* Starter Templates Strip */
+  /* Quick Pick Strip */
   function renderStarterStrip() {
     var strip = document.getElementById('starterStrip');
     if (!strip) return;
     var n = STARTER_FLOWS.length;
     var shift = ((state.starterShift % n) + n) % n;
     var ordered = STARTER_FLOWS.slice(shift).concat(STARTER_FLOWS.slice(0, shift));
-    strip.innerHTML = '<button type="button" class="starter-shuffle" onclick="cycleStarterStrip()" aria-label="Cycle templates">' +
+    strip.innerHTML = '<button type="button" class="starter-shuffle" onclick="cycleStarterStrip()" aria-label="More ideas">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>' +
-      ordered.map(function (f) { return '<button type="button" class="starter-chip" onclick="openStarterBrief(\'' + f.id + '\')">' + esc(f.label) + '</button>'; }).join('');
+      ordered.map(function (f) {
+        return '<button type="button" class="starter-chip" data-flow="' + esc(f.id) + '" onclick="openStarterBrief(\'' + f.id + '\')">' + (STARTER_ICONS[f.id] || '') + '<span>' + esc(f.label) + '</span></button>';
+      }).join('');
   }
   window.cycleStarterStrip = function () { state.starterShift += 1; renderStarterStrip(); };
   window.pickWebSiteKind = function (kind) { state.briefSiteKind = kind; window.openStarterBrief('build_website'); };
+  window.pickWebMediaKind = function (kind) { state.briefMediaKind = kind; window.openStarterBrief('create_media'); };
   window.openStarterBrief = function (id) {
     var f = STARTER_FLOWS.find(function (x) { return x.id === id; });
     if (!f) return;
@@ -224,11 +235,17 @@
       ? '<div class="btn-row"><button type="button" class="seg-chip ' + (state.briefSiteKind !== 'store' ? 'active' : '') + '" onclick="pickWebSiteKind(\'website\')">Website / Landing Page</button>' +
         '<button type="button" class="seg-chip ' + (state.briefSiteKind === 'store' ? 'active' : '') + '" onclick="pickWebSiteKind(\'store\')">Online Store + Checkout</button></div>'
       : '';
+    var mediaToggle = f.id === 'create_media'
+      ? '<div class="btn-row">' +
+        '<button type="button" class="seg-chip ' + ((!state.briefMediaKind || state.briefMediaKind === 'image') ? 'active' : '') + '" onclick="pickWebMediaKind(\'image\')">Image</button>' +
+        '<button type="button" class="seg-chip ' + (state.briefMediaKind === 'video' ? 'active' : '') + '" onclick="pickWebMediaKind(\'video\')">Video</button>' +
+        '<button type="button" class="seg-chip ' + (state.briefMediaKind === 'music' ? 'active' : '') + '" onclick="pickWebMediaKind(\'music\')">Music</button></div>'
+      : '';
     box.innerHTML = '<div class="panel-head"><span class="brief-kicker">' + esc(f.kicker) + '</span><button type="button" class="icon-plain" onclick="dismissStarterBrief()">Close</button></div>' +
       '<div><strong>' + esc(f.title) + '</strong><div class="muted">' + esc(f.sub) + '</div></div>' +
-      siteToggle +
-      '<input id="briefNotes" placeholder="Describe what you want to build..." />' +
-      '<div class="btn-row" style="justify-content:flex-end;"><button type="button" class="btn-primary btn-sm" onclick="submitStarterBrief()">Start Building</button></div>';
+      siteToggle + mediaToggle +
+      '<input id="briefNotes" placeholder="Describe what you want to create..." />' +
+      '<div class="btn-row" style="justify-content:flex-end;"><button type="button" class="btn-primary btn-sm" onclick="submitStarterBrief()">Start Creating</button></div>';
     box.hidden = false;
   };
   window.dismissStarterBrief = function () {
@@ -236,10 +253,59 @@
     document.getElementById('starterBriefCard').hidden = true;
     if (!state.chatHistory.length) document.getElementById('starterPromptsWrap').hidden = false;
   };
+  function generateWebMedia(kind, promptText) {
+    if (!(window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser())) {
+      appendMsg('assistant', 'Sign in with your Goar account to generate studio images, videos, and music.');
+      return;
+    }
+    var ep = kind === 'video' ? '/videos/generations' : (kind === 'music' ? '/music/generations' : '/images/generations');
+    var payload = kind === 'video' ? { prompt: promptText, duration: 6 } : (kind === 'music' ? { prompt: promptText, duration: 10 } : { prompt: promptText, size: '1024x1024', n: 1 });
+    appendMsg('user', 'Create ' + kind + ': ' + promptText);
+    var bubble = createStreamBubble();
+    bubble.body.textContent = 'Creating ' + kind + '...';
+    window.goarAccount.getIdToken(false).then(function (idToken) {
+      if (!idToken) throw new Error('Sign in required.');
+      return fetch(GATEWAY_BASE + ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken, 'X-Goar-Client': 'web' },
+        body: JSON.stringify(payload)
+      });
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (r.status === 402) {
+          var reason = (d.error && d.error.message) || 'You reached your Goar Token limit.';
+          window.openUpgradeModal(reason);
+          throw new Error(reason);
+        }
+        if (!r.ok) throw new Error((d.error && d.error.message) || 'Media studio unavailable');
+        return d;
+      });
+    }).then(function (d) {
+      var first = (d.data && d.data[0]) || d;
+      if (kind === 'image' && (first.b64_json || first.url)) {
+        var src = first.url || ('data:' + (first.mime_type || 'image/webp') + ';base64,' + first.b64_json);
+        bubble.body.innerHTML = '<img src="' + src + '" alt="Goar Studio" style="max-width:100%;border-radius:14px;display:block;margin-top:4px;" />';
+      } else if (kind === 'video' && (first.b64_video || first.url)) {
+        var vsrc = first.url || ('data:' + (first.mime_type || 'video/mp4') + ';base64,' + first.b64_video);
+        bubble.body.innerHTML = '<video src="' + vsrc + '" controls autoplay loop playsinline style="max-width:100%;border-radius:14px;display:block;margin-top:4px;"></video>';
+      } else if (kind === 'music' && (first.b64_audio || first.b64_json || first.url)) {
+        var asrc = first.url || ('data:' + (first.mime_type || 'audio/wav') + ';base64,' + (first.b64_audio || first.b64_json));
+        bubble.body.innerHTML = '<audio src="' + asrc + '" controls style="width:100%;margin-top:4px;"></audio>';
+      } else {
+        bubble.body.textContent = 'Media generated.';
+      }
+    }).catch(function (e) {
+      bubble.body.textContent = e.message || 'Could not generate media.';
+    });
+  }
   window.submitStarterBrief = function () {
     var f = state.activeFlow;
     var notes = val('briefNotes').trim();
     window.dismissStarterBrief();
+    if (f && f.id === 'create_media') {
+      generateWebMedia(state.briefMediaKind || 'image', notes || 'Warm sunlit minimalist studio composition');
+      return;
+    }
     var prefix = (f.id === 'build_website' && state.briefSiteKind === 'store') ? 'Build Online Store + Checkout' : f.label;
     document.getElementById('chatInput').value = prefix + ': ' + (notes || 'Build something clean and production-ready.');
     window.sendChat();
@@ -371,11 +437,15 @@
               if (!dataStr || dataStr === '[DONE]') return;
               try {
                 var obj = JSON.parse(dataStr);
-                var delta = obj.choices && obj.choices[0] && obj.choices[0].delta && obj.choices[0].delta.content;
+                var choiceDelta = obj.choices && obj.choices[0] && obj.choices[0].delta;
+                var delta = choiceDelta && choiceDelta.content;
+                var reasoning = choiceDelta && choiceDelta.reasoning_content;
                 if (delta) {
                   accumulated += delta;
                   bubble.body.textContent = accumulated;
                   bubble.log.scrollTop = bubble.log.scrollHeight;
+                } else if (reasoning && !accumulated) {
+                  bubble.body.textContent = 'Thinking...';
                 }
               } catch (_) {}
             });
@@ -491,6 +561,84 @@
     custom.push({ id: 'custom_' + Date.now(), name: name, handle: handle, title: 'Custom Assistant', desc: prompt || ('Custom assistant: ' + name), model: 'goar::goar-fast', prompt: prompt || ('You are ' + name + ', a helpful specialist assistant.') });
     localStorage.setItem('goar_web_custom_agents_v1', JSON.stringify(custom));
     window.selectWebAgent(handle);
+  };
+
+  window.openAccountOrUpgrade = function () {
+    var user = window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser();
+    if (!user) {
+      if (window.goarAccount && window.goarAccount.openSignIn) {
+        window.goarAccount.openSignIn();
+      } else {
+        window.openUpgradeModal('Sign in to sync chats, apps, keys, and cloud storage across Android and Web.');
+      }
+      return;
+    }
+    window.openUpgradeModal();
+  };
+
+  window.refreshStorageQuota = function () {
+    var labelEl = document.getElementById('cloudStorageLabel');
+    var barEl = document.getElementById('cloudStorageBar');
+    var listEl = document.getElementById('cloudStorageList');
+    if (!labelEl || !window.goarAccount || !window.goarAccount.storage) return;
+    if (!window.goarAccount.getUser || !window.goarAccount.getUser()) {
+      labelEl.textContent = 'Sign in to view your synced cloud storage';
+      if (barEl) barEl.style.width = '0%';
+      if (listEl) listEl.innerHTML = '';
+      return;
+    }
+    window.goarAccount.storage.getQuota().then(function (q) {
+      if (!q) return;
+      var usedMb = ((q.used_bytes || 0) / (1024 * 1024)).toFixed(1);
+      var quotaMb = ((q.quota_bytes || (250 * 1024 * 1024)) / (1024 * 1024)).toFixed(0);
+      var pct = Math.min(100, Math.max(0, Math.round(((q.used_bytes || 0) / Math.max(1, q.quota_bytes || 1)) * 100)));
+      labelEl.textContent = usedMb + ' MB of ' + quotaMb + ' MB used (' + pct + '%)';
+      if (barEl) barEl.style.width = pct + '%';
+      if (listEl) {
+        var files = q.files || [];
+        if (!files.length) {
+          listEl.innerHTML = '<div class="muted" style="font-size:12px;">No cloud files uploaded yet.</div>';
+        } else {
+          listEl.innerHTML = files.map(function (f) {
+            var kb = ((f.size_bytes || 0) / 1024).toFixed(1);
+            var safeName = String(f.file_name || f.id).replace(/[&<>"]/g, function (c) {
+              return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+            });
+            return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">' +
+              '<div style="min-width:0;flex:1;"><div style="font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + safeName + '</div><div class="muted" style="font-size:11px;">' + kb + ' KB</div></div>' +
+              '<button type="button" class="btn-secondary btn-sm" onclick="deleteCloudFile(\'' + String(f.id).replace(/'/g, '') + '\')">Delete</button>' +
+              '</div>';
+          }).join('');
+        }
+      }
+    }).catch(function () {});
+  };
+
+  window.uploadCloudFile = function (input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    if (!window.goarAccount || !window.goarAccount.storage || !window.goarAccount.getUser || !window.goarAccount.getUser()) {
+      toast('Sign in first to upload files to Goar Cloud Storage.');
+      input.value = '';
+      return;
+    }
+    toast('Uploading ' + file.name + '...');
+    window.goarAccount.storage.uploadFile(file, 'user').then(function () {
+      toast('Uploaded ' + file.name);
+      input.value = '';
+      window.refreshStorageQuota();
+    }).catch(function (err) {
+      toast((err && err.message) || 'Upload failed.');
+      input.value = '';
+    });
+  };
+
+  window.deleteCloudFile = function (id) {
+    if (!window.goarAccount || !window.goarAccount.storage) return;
+    window.goarAccount.storage.deleteFile(id).then(function () {
+      toast('File removed from cloud storage.');
+      window.refreshStorageQuota();
+    }).catch(function () { toast('Could not delete file.'); });
   };
 
   window.openUpgradeModal = function (reason) {
@@ -626,7 +774,7 @@
     }
     var matchKey = keys.find(function (k) { return normProv(k.provider) === provider; });
     if (!provider || !matchKey || !PROVIDER_ENDPOINTS[provider]) {
-      window.openUpgradeModal('Select Goar Fast or add an API key in Settings -> AI Providers & Vault.');
+      window.openUpgradeModal('Select Goar Fast or add a personal API key in Settings -> AI Models & Keys.');
       return;
     }
     var ep = PROVIDER_ENDPOINTS[provider];
@@ -719,6 +867,9 @@
     document.getElementById('appsSubtabFiles').hidden = tab !== 'files';
     document.getElementById('appsSubtabMedia').hidden = tab !== 'media';
     if (tab === 'built') renderApps(state.apps);
+    if (tab === 'files') {
+      window.refreshStorageQuota();
+    }
     if (tab === 'files' && state.mode === 'lan') {
       document.getElementById('wsLanHint').hidden = true;
       document.getElementById('wsSplit').hidden = false;
@@ -821,26 +972,26 @@
     document.getElementById('settingsDetailTitle').textContent = cat.toUpperCase();
     if (cat === 'provider') {
       var keys = (state.workspace && state.workspace.keyVault && state.workspace.keyVault.apiKeys) || [];
-      body.innerHTML = '<div class="card"><h3>Google AI Studio &amp; Encrypted Key Vault (AES-256-GCM)</h3><div class="btn-row">' +
-        '<select id="vaultProvider"><option value="Gemini">Google AI Studio (Gemini)</option><option value="OpenAI">OpenAI</option><option value="Open Router">Open Router</option><option value="Anthropic">Anthropic</option><option value="DeepSeek">DeepSeek</option><option value="Groq">Groq</option><option value="Mistral AI">Mistral AI</option><option value="xAI">xAI</option><option value="NVIDIA">NVIDIA</option></select>' +
+      body.innerHTML = '<div class="card"><h3>Personal API Keys (Encrypted &amp; Synced)</h3><div class="btn-row">' +
+        '<select id="vaultProvider"><option value="Gemini">Google AI Studio (Gemini)</option><option value="OpenAI">OpenAI</option><option value="Open Router">Open Router</option><option value="Anthropic">Anthropic</option><option value="DeepSeek">DeepSeek</option><option value="Groq">Groq</option><option value="Mistral AI">Mistral AI</option><option value="xAI">xAI</option></select>' +
         '<input id="vaultApiKey" type="password" placeholder="Paste API key to encrypt &amp; sync" style="flex:1;min-width:180px;" />' +
         '<button type="button" class="btn-primary btn-sm" onclick="addVaultApiKey()">Save Key</button>' +
         '<a class="btn-secondary btn-sm" style="text-decoration:none;" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get Google AI Studio Key</a></div></div>' +
         '<div class="card"><h3>Synced Keys</h3>' + (keys.length ? keys.map(function (k, i) {
           return '<div class="table-row"><span class="mono">' + esc(k.provider) + ' - ' + esc(maskKey(k.key)) + '</span><button type="button" class="btn-secondary btn-sm btn-danger" onclick="removeVaultApiKey(' + i + ')">Remove</button></div>';
-        }).join('') : '<span class="muted">Sign in to decrypt your key vault.</span>') + '</div>';
+        }).join('') : '<span class="muted">Sign in to view your synced keys.</span>') + '</div>';
     } else if (cat === 'mcp') {
       var mcps = (state.workspace && state.workspace.settings && state.workspace.settings.mcpServers) || [];
-      body.innerHTML = '<div class="card"><h3>Synced MCP Servers</h3>' + (mcps.length ? mcps.map(function (m) {
+      body.innerHTML = '<div class="card"><h3>Connected Apps</h3>' + (mcps.length ? mcps.map(function (m) {
         return '<div class="table-row"><span><strong>' + esc(m.name || m.id) + '</strong><br><span class="mono muted">' + esc(m.url || '') + '</span></span><span class="pill">' + (m.enabled === false ? 'Off' : 'Active') + '</span></div>';
-      }).join('') : '<span class="muted">No MCP servers synced yet.</span>') + '</div>';
+      }).join('') : '<span class="muted">No connected apps synced yet.</span>') + '</div>';
     } else if (cat === 'usage') {
       var rows = (state.workspace && state.workspace.settings && state.workspace.settings.usageStats) || [];
-      body.innerHTML = '<div class="card"><h3>Model Token Usage</h3>' + (rows.length ? rows.map(function (r) {
+      body.innerHTML = '<div class="card"><h3>Token Activity</h3>' + (rows.length ? rows.map(function (r) {
         return '<div class="table-row"><span class="mono">' + esc(r.modelId) + '</span><span class="mono muted">' + (Number(r.inputTokens || 0) + Number(r.outputTokens || 0)).toLocaleString() + ' tok</span></div>';
       }).join('') : '<span class="muted">No usage stats recorded yet.</span>') + '</div>';
     } else if (cat === 'appearance') {
-      body.innerHTML = '<div class="card"><div class="btn-row"><button type="button" class="btn-secondary" onclick="applyThemeMode(\'LIGHT\')">Light Paper</button><button type="button" class="btn-secondary" onclick="applyThemeMode(\'DARK\')">Obsidian Dark</button></div></div>';
+      body.innerHTML = '<div class="card"><div class="btn-row"><button type="button" class="btn-secondary" onclick="applyThemeMode(\'LIGHT\')">Warm Paper</button><button type="button" class="btn-secondary" onclick="applyThemeMode(\'DARK\')">Obsidian Dark</button></div></div>';
     } else if (cat === 'about') {
       body.innerHTML = '<div class="card"><h3>Goar Studio Web App</h3><div class="btn-row">' +
         '<a class="btn-secondary btn-sm" style="text-decoration:none;" href="privacy.html">Privacy Policy</a>' +
@@ -848,7 +999,7 @@
         '<a class="btn-secondary btn-sm" style="text-decoration:none;" href="data-protection.html">Data Protection</a>' +
         '<a class="btn-secondary btn-sm" style="text-decoration:none;" href="licenses.html">Licenses</a></div></div>';
     } else {
-      body.innerHTML = '<div class="card muted">Switch to LAN Pair mode to control this live Android device subsystem directly.</div>';
+      body.innerHTML = '<div class="card muted">Switch to Phone Link mode to control this Android feature from your browser.</div>';
     }
   };
   window.addVaultApiKey = function () {
@@ -883,12 +1034,26 @@
       }).catch(function () { setStatus('LAN Offline', 'offline'); });
       return;
     }
-    if (!window.goarAccount || !window.goarAccount.getUser()) { setStatus('Sign in', ''); return; }
+    if (!window.goarAccount || !window.goarAccount.getUser()) {
+      var anOut = document.getElementById('accountName');
+      var aiOut = document.getElementById('accountInitials');
+      if (anOut) anOut.textContent = 'Sign in to Goar';
+      if (aiOut) aiOut.textContent = 'G';
+      setStatus('Sign in', '');
+      window.refreshStorageQuota();
+      return;
+    }
+    var curUser = window.goarAccount.getUser();
+    var anIn = document.getElementById('accountName');
+    var aiIn = document.getElementById('accountInitials');
+    var displayName = curUser.displayName || (curUser.email ? curUser.email.split('@')[0] : 'Goar Account');
+    if (anIn) anIn.textContent = displayName;
+    if (aiIn) aiIn.textContent = (displayName || 'G').trim().charAt(0).toUpperCase();
     setStatus('Syncing', '');
     window.goarAccount.sync.pullWorkspace().then(function (ws) {
       state.workspace = ws;
       state.conversations = ws.chats || [];
-      setStatus('Synced E2EE', 'online');
+      setStatus('Synced', 'online');
       var badge = document.getElementById('webPlanBadge');
       if (badge && ws.entitlement) {
         badge.textContent = ws.entitlement.planLabel || ws.entitlement.plan || 'Free';
@@ -897,6 +1062,19 @@
       renderSidebarHistory(state.conversations);
       renderApps(ws.builds || []);
       populateModelSelect();
+      window.refreshStorageQuota();
+      window.goarAccount.getIdToken(false).then(function (idToken) {
+        if (!idToken) return;
+        return fetch(GATEWAY_BASE + '/entitlements', {
+          headers: { Authorization: 'Bearer ' + idToken, 'X-Goar-Client': 'web' }
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (d && d.entitlement && state.workspace) {
+            state.workspace.entitlement = d.entitlement;
+            if (badge) badge.textContent = d.entitlement.planLabel || d.entitlement.plan || 'Free';
+            refreshTopBarWalletPill();
+          }
+        });
+      }).catch(function () {});
     }).catch(function () { setStatus('Sync Error', 'offline'); });
   };
 
@@ -911,11 +1089,33 @@
     renderModeUi();
     renderStarterStrip();
     updateTopBarChrome();
+    try {
+      var qp = new URLSearchParams(location.search);
+      var prefill = (qp.get('q') || '').trim();
+      var flow = (qp.get('flow') || '').trim();
+      if (prefill) {
+        var inp = document.getElementById('chatInput');
+        if (inp) { inp.value = prefill; inp.focus(); }
+      } else if (flow) {
+        window.openStarterBrief(flow);
+      }
+      if (location.hash === '#upgrade' || qp.get('upgrade') === '1') {
+        setTimeout(function () { window.openUpgradeModal(); }, 250);
+      }
+      if (prefill || flow) {
+        history.replaceState(null, '', location.pathname + (location.hash || ''));
+      }
+    } catch (_) {}
     var t = setInterval(function () {
       if (window.goarAccount && window.goarAccount.subscribe) {
         clearInterval(t);
         window.refreshWorkspace();
         window.goarAccount.subscribe(function () { if (state.mode === 'cloud') window.refreshWorkspace(); });
+        if (window.goarAccount.onWorkspaceChange) {
+          window.goarAccount.onWorkspaceChange(function () {
+            if (state.mode === 'cloud') window.refreshWorkspace();
+          });
+        }
       }
     }, 150);
   });

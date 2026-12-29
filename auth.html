@@ -106,14 +106,25 @@
     <a href="privacy.html" style="color:inherit; text-decoration:underline;">Privacy &amp; Data Safety</a>
   </footer>
 
-  <script src="js/analytics.js?v=8.0.0"></script>
-  <script src="js/account.js?v=8.0.0"></script>
+  <script src="js/analytics.js?v=9.4.0"></script>
+  <script src="js/account.js?v=9.4.0"></script>
   <script>
     (function () {
       var btn = document.getElementById('auth-open-webapp-btn');
+      var params = new URLSearchParams(location.search);
+      var returnTo = params.get('returnTo') || 'chat.html';
+      var isManage = params.get('manage') === '1' || (location.hash && location.hash.indexOf('oauth_provider=') !== -1);
+      var redirected = false;
       function syncBtn() {
         var u = window.goarAccount && window.goarAccount.getUser && window.goarAccount.getUser();
-        if (btn) btn.hidden = !u;
+        if (btn) {
+          btn.hidden = !u;
+          btn.href = returnTo;
+        }
+        if (u && !isManage && !redirected && /^(chat|community|apis|design|index|app)(\.html)?([?#].*)?$/i.test(returnTo)) {
+          redirected = true;
+          setTimeout(function () { location.replace(returnTo); }, 350);
+        }
       }
       var timer = setInterval(function () {
         if (window.goarAccount && window.goarAccount.subscribe) {

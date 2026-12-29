@@ -56,8 +56,9 @@ MIT / Apache 2.0 compatible open-source components are used across Jetpack Compo
   };
 
   const MODELS = [
-    { id: 'NVIDIA:nvidia/nemotron-3.5-super-vl', provider: 'NVIDIA', icon: 'ic_goar_sparkle', label: 'Nemotron 3.5 Super VL', context: 1000000, defaultActive: true },
-    { id: 'NVIDIA:nvidia/nemotron-3-ultra-550b', provider: 'NVIDIA', icon: 'ic_goar_sparkle', label: 'Nemotron 3 Ultra 550B', context: 1000000 },
+    { id: 'Goar:goar-fast', provider: 'Goar AI', icon: 'ic_goar_sparkle', label: 'Goar Fast', context: 256000, defaultActive: true },
+    { id: 'Goar:goar-think', provider: 'Goar AI', icon: 'ic_goar_sparkle', label: 'Goar Think', context: 256000 },
+    { id: 'Goar:goar-builder', provider: 'Goar AI', icon: 'ic_goar_sparkle', label: 'Goar Builder', context: 256000 },
     { id: 'Qwen:qwen-3.5-397b', provider: 'Qwen', icon: 'ic_goar_sparkle', label: 'Qwen 3.5 397B', context: 262144 },
     { id: 'OpenSource:gpt-oss-120b', provider: 'Open Source', icon: 'ic_goar_sparkle', label: 'GPT-OSS 120B', context: 131072 },
     { id: 'Anthropic:claude-sonnet-4-5', provider: 'Anthropic', icon: 'provider_anthropic', label: 'Claude Sonnet 4.5', context: 200000 },
@@ -570,7 +571,7 @@ Goar Studio binds **llama.cpp** and **whisper.cpp** natively via JNI (\`arm64-v8
     { name: 'App Screen & .ICO Icon Studio', icon: 'apps' },
     { name: 'Private Studio Browser', icon: 'ic_nav_browser' },
     { name: 'Android Keystore AES-256-GCM', icon: 'ic_set_lock' },
-    { name: 'Manus Glass Live Agent PiP', icon: 'devices' },
+    { name: 'Goar Glass Live Agent PiP', icon: 'devices' },
     { name: 'Local Workspace ZIP Export', icon: 'ic_mcp_gdrive' },
     { name: 'SSH / SFTP & Atomic JNI Transfer', icon: 'ic_nav_terminal' },
     { name: 'Revise .docx Tracked Redlines', icon: 'article' },

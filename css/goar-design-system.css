@@ -203,27 +203,27 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* ── Airy White Canvas Light Palette (Color.kt v2.1.0) ── */
-  --bg: #FAFAFC;
-  --on-bg: #111318;
+  /* ── Warm Stone-Cream Paper Light Palette (Color.kt v2.1.0) ── */
+  --bg: #F3F0EA;
+  --on-bg: #17181C;
   --surface: #FFFFFF;
-  --on-surface: #111318;
-  --surface-variant: #F3F4F6;
-  --on-surface-variant: #525866;
-  --surface-lowest: #FFFFFF;
-  --surface-low: #FFFFFF;
-  --surface-container: #F3F4F6;
-  --surface-high: #ECEEF2;
-  --surface-highest: #E5E7EB;
+  --on-surface: #17181C;
+  --surface-variant: #EAE5DC;
+  --on-surface-variant: #56585E;
+  --surface-lowest: #F3F0EA;
+  --surface-low: #EFECE5;
+  --surface-container: #EAE5DC;
+  --surface-high: #E2DBD0;
+  --surface-highest: #D6CCBD;
   --surface-bright: #FFFFFF;
   --surface-elev-1: #FFFFFF;
-  --surface-elev-2: #F3F4F6;
-  --surface-elev-6: #ECEEF2;
+  --surface-elev-2: #F7F5F0;
+  --surface-elev-6: #EDE8DF;
 
-  --primary: #111318;
+  --primary: #17181C;
   --on-primary: #FFFFFF;
-  --primary-container: #ECEEF2;
-  --on-primary-container: #111318;
+  --primary-container: #EAE5DC;
+  --on-primary-container: #17181C;
 
   --secondary: #52525B;
   --on-secondary: #FFFFFF;
